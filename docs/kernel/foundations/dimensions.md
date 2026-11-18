@@ -10,7 +10,7 @@ aliases:
 
 > [!QUESTION] Goal: along which dimensions are the problem and its solution structured, and which values does each dimension admit?
 
-Each dimension is represented by one or two objects of the kernel. The method profile and the agent settings name or select the values of each dimension, and never add a dimension. ^dimensions
+Each dimension is represented by one or two objects of the kernel. The domain profile and the agent settings name or select the values of each dimension, and never add a dimension. ^dimensions
 
 ## Dimensions of the work
 

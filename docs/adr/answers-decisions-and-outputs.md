@@ -22,7 +22,7 @@ Within a work package, some tasks deliver no part of its result but an answer or
 
 - **Generic task.** Every task follows one schema: it states its `action` and its [activity](roles-outputs-and-activities.md), and the field `produces` is retired.
 - **Output of a task.** A task may state its `output`: the key of an existing output, or a placeholder `{type, name}` for an output to create. Without the field, the task names no output instance, and the type of its output follows from its activity. A task or a work package that depends on an output names it by its key in `depends_on`. The note that holds an answer or a decision, such as a file of the folder `_decisions/` of the domain, is the output of its task.
-- **Groups of fields.** The kernel defines groups of fields, and the method profile binds a group to an activity, whose tasks then admit the fields of the group beside the generic fields. The group of a decision, `options`, the option `chosen` and its `rationale`, is bound to *deciding*. The default method profile holds the bindings, and a plan may add or override them, as the decision on [settings, profiles and records](settings-and-profiles.md) states.
+- **Groups of fields.** The kernel defines groups of fields, and the domain profile binds a group to an activity, whose tasks then admit the fields of the group beside the generic fields. The group of a decision, `options`, the option `chosen` and its `rationale`, is bound to *deciding*. The default domain profile holds the bindings, and a plan may add or override them, as the decision on [settings, profiles and records](settings-and-profiles.md) states.
 - **Question.** A task may state its `question` in place of its `action`, one interrogative sentence ending with a question mark, and then admits its `answer`. A question task does not recur. The question does not follow from an activity, since a question may be answered by deriving, simulating or surveying.
 - **Time box of a question.** The budget of a task that answers a question is its time box: once the time spent on the task reaches the budget, the selection holds the task, until the agent renews the budget or closes the task.
 - **Output of a work package.** A work package states its `output`, the result that it delivers, named as a noun phrase or a state.
@@ -49,7 +49,7 @@ Within a work package, some tasks deliver no part of its result but an answer or
 ## Consequences
 
 - The schema of a task is the generic schema, extended by the groups of fields bound to its activity, with the question as an alternative to the action. A work package states its output or, as an exploration, its question.
-- Whether Ekphrasis offers the fields of a group from the value of `activity`, or the schema of a task is generated from the method profile, remains to be checked.
+- Whether Ekphrasis offers the fields of a group from the value of `activity`, or the schema of a task is generated from the domain profile, remains to be checked.
 - The selection reads the time box of a question; the error messages of the loader follow the closest alternative.
 - The command `stages` writes the output of the work package of a stage.
 - This decision renames the main objective of a day, of the decision on [keyed records, groups of fields and requests](keyed-records-groups-and-requests.md), the main task.

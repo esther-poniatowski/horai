@@ -12,7 +12,7 @@ aliases:
 
 > [!QUESTION] Goal: how are unplanned requests served within their expected time of response, without displacing the planned work at the moment of their arrival?
 
-A **request** is a demand that an [external party](../objects/external-party.md) sends at a time that the plan did not fix, with an expected time of response. The requests answered in request windows are served by the reserve that serves requests. That reserve is a [bucket](../objects/bucket.md) attached to no category, since the category of a request is unknown when its time is set aside. Each request has a **kind**, which the method profile declares, such as a defect report or a question. ^request
+A **request** is a demand that an [external party](../objects/external-party.md) sends at a time that the plan did not fix, with an expected time of response. The requests answered in request windows are served by the reserve that serves requests. That reserve is a [bucket](../objects/bucket.md) attached to no category, since the category of a request is unknown when its time is set aside. Each request has a **kind**, which the domain profile declares, such as a defect report or a question. ^request
 
 ## Response modes
 

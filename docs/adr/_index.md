@@ -42,10 +42,13 @@ Records the choices of method that later work on `horai` must respect, so that a
 - [Ratified core rules](ratified-core-rules.md): fixes the rules of the core before the first increment, and ratifies the amendments of its documentation gate
 - [Roles, outputs and activities](roles-outputs-and-activities.md): decides how a piece of work is classified by its role, its outputs and its activities
 - [Task classes and direction](task-classes-and-direction.md): decides how the relation of a task to the capacity of the agent follows from its final output and its direction
-- [Vocabulary of activities](activity-vocabulary.md): decides which activities the default method profile declares, with their signatures and default directions
-- [Aims and targets](aims-and-targets.md): decides what an aim states, and how the strategic review compares each role with its targets
+- [Vocabulary of activities](activity-vocabulary.md): decides which activities the default domain profile declares, with their signatures and default directions
+- [Aims and targets](aims-and-targets.md): decides what an aim states, and how the strategic planning compares each role with its targets and admits its deliverables
 - [Classes of service](classes-of-service.md): decides what the class of service of a task names, and how the response to a request is named
 - [Members and delegation](members-and-delegation.md): decides how the AI agent runs to which the user delegates work enter a plan
+- [Plannings across horizons](plannings-across-horizons.md): decides how each planning takes in the proposals of every author and records its commitments
+- [Fit of work to capacity](fit-of-work-to-capacity.md): decides how a planning fits the work that it commits to the time of each bucket
+- [Wait records](wait-records.md): decides how an awaited response or event is recorded for the tasks that depend on it
 
 ## Architecture of the method
 

@@ -33,7 +33,7 @@ The first statement of the [graph of production](roles-outputs-and-activities.md
   - the task **restores** when it brings an existing output back to a standard that the output met or was declared to meet;
   - the task **improves** when it creates an output or adds to its standard.
 
-  The method profile gives each activity a default direction, and a task may state `direction: restores` or `direction: improves` to override it. The defaults of the default profile are stated by the decision on the [vocabulary of activities](activity-vocabulary.md). The check reports a task that restores and names, in its `output`, a placeholder rather than an existing output.
+  The domain profile gives each activity a default direction, and a task may state `direction: restores` or `direction: improves` to override it. The defaults of the default profile are stated by the decision on the [vocabulary of activities](activity-vocabulary.md). The check reports a task that restores and names, in its `output`, a placeholder rather than an existing output.
 - **Learning.** Training builds the competence of the agent, a capability declared as an asset, and is therefore capability building. `horai` plans and budgets learning without stating how learning is done or judged.
 
 ## Constraints that decide the design
@@ -57,6 +57,6 @@ The first statement of the [graph of production](roles-outputs-and-activities.md
 ## Consequences
 
 - The inner side of the [capacity allocation](buckets-and-capacity-allocation.md) bounds maintenance and capability building as sets of tasks filtered by their task class.
-- The schema of a task admits the field `direction`, and the method profile states the default direction of each activity.
+- The schema of a task admits the field `direction`, and the domain profile states the default direction of each activity.
 - The weekly review reports the hours of each task class as a view.
 - The names follow the decision on [explicit names](explicit-names.md): the task class and the class of service are always written in full.

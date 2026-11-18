@@ -20,10 +20,10 @@ The terms "theme", "enablement", "capability", "cycle", "role" and "regime" were
 ## Decision
 
 - **Criterion.** A field name, read with its value in a record, states what the value means without the glossary. The criterion binds the keys and the values alike. It complements the rule of terms of the [alignment with the time-management course](time-management-alignment.md), which takes a term of the references where one exists.
-- **Renames.** The names of the tables below replace the current ones. A name absent from the tables is kept, such as `title`, `deadline`, `budget`, `importance`, `steps`, `scheduled`, `committed_week`, `depends_on`, `prepares`, `non_negotiable` and `overhead`.
+- **Renames.** The names of the tables below replace the current ones. A name absent from the tables is kept, such as `title`, `deadline`, `budget`, `importance`, `steps`, `scheduled`, `depends_on`, `prepares`, `non_negotiable` and `overhead`.
 - **Instances, types and classes.** The names of outputs and of acts follow one scheme, an instance, its type and its class on each side, as the [table of outputs and activities](#outputs-and-activities) states.
 - **Two classes of a task.** The task class and the class of service are always written in full, and "class" alone names neither.
-- **Names kept after weighing.** The author kept `rank`, `appointed` and `predictable`, and the name of the procedure "weekly review", which is the term of Getting Things Done.
+- **Names kept after weighing.** The author kept `rank`, `appointed` and `predictable`. The author first kept the name "weekly review", the term of Getting Things Done, then named each planning by its planning horizon, as the decision on [plannings across horizons](plannings-across-horizons.md) states.
 
 ### Stream
 
@@ -101,6 +101,21 @@ The decision on [members and delegation](members-and-delegation.md) adopts the n
 | — | `author` · `assignee` of a task, with `user` reserved for the user | who recorded the task, and who acts on it next? |
 | — | `acknowledged` of a task and of the entry of a day | when did the user last see the events recorded on the task? |
 | key "Hand-off to a party" | key "Hand-off" | which act starts the work of a party or of a member? |
+
+### Plannings, profiles, waits and logs
+
+The decisions on [plannings across horizons](plannings-across-horizons.md), on [settings, profiles and records](settings-and-profiles.md), on [wait records](wait-records.md) and on the [fit of work to capacity](fit-of-work-to-capacity.md) adopt the names below. The renames of the request field `class` and of the clock field `milestone` are decided in this record.
+
+| Current | New | Question answered |
+| --- | --- | --- |
+| daily planning · weekly review · strategic review | day planning · week planning · strategic planning | at which planning horizon is the work planned? |
+| `planning.committed_week` of a task, `cycle` of a work package | the entry of the log of plannings, named by the committed record | which planning committed the record? |
+| a proposed `scheduled` date | `proposed_for`: a date, or `day` · `week` · `cycle` · `strategic` | for which planning does an author propose the task? |
+| method profile | domain profile | which file declares the vocabulary of a domain? |
+| `expects`, `follow_up` and `received` of a request | the same fields on a wait, under `waits` | which response is awaited, when is the party reminded, and when did the response arrive? |
+| request entry `class` | `response_mode` | which response mode applied to the request? |
+| clock entry `milestone` | `work_package` | to which work package is the session charged? |
+| `milestones_open` | retired | — |
 
 ### Tasks
 

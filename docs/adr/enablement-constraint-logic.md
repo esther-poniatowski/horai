@@ -14,7 +14,7 @@ aliases:
 The first statement of the method capped all tool work at 20% of the week.
 
 > [!WARNING] Partly replaced
-> The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the ceiling of the stream of tools: a tool is a capability, and the work that builds it is capability building, as the decision on [roles, outputs and activities](roles-outputs-and-activities.md) states.
+> The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the ceiling of the stream of tools: a tool is a capability, and the work that builds it is capability building, as the decision on [roles, outputs and activities](roles-outputs-and-activities.md) states. The decision on [stores of actions and the life of a task](stores-of-actions-and-task-life.md) replaces the charge of the blocking slice to the consuming milestone: the slice is charged as the parent of its work package states.
 
 ## Decision
 

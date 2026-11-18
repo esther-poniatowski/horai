@@ -43,9 +43,9 @@ A deliverable is one instance of an aim, a final output yielded to an external p
 | `id` | always | authored | the slug of the title, fixed at creation and unique in the plan; it names the file of the record | — |
 | `title` | always | authored | the title, from which the identifier is formed | [file layout](file-layout.md) |
 | *open*: the role | always | authored | a role of the agent settings | [aims and targets](../adr/aims-and-targets.md) |
-| `type` | always | authored | the identifier of a deliverable type of the method profile, which supplies the defaults below; with the role, it names the aim of the deliverable | [method profile record](method-profile-record.md) |
+| `type` | always | authored | the identifier of a deliverable type of the domain profile, which supplies the defaults below; with the role, it names the aim of the deliverable | [domain profile record](domain-profile-record.md) |
 | `phase` | when the deliverable has left its starting phase | authored | `exploration` · `validation` · `delivery`; the starting phase of the type when absent | [phases](../kernel/objects/phase.md#^phases) |
-| `stages` | optional | authored | the stages of the deliverable, in place of those of its type, in the form of the method profile | [method profile record](method-profile-record.md) |
+| `stages` | optional | authored | the stages of the deliverable, in place of those of its type, in the form of the domain profile | [domain profile record](domain-profile-record.md) |
 | `status` | always | authored | `active` · `awaiting-admission` · `stopped` · `done` | [admission](../kernel/processes/planning-horizons.md#^admission) |
 | `accountable_to` | option external parties | authored | the identifier of the party to whom the agent answers for the deliverable | [accountability](../kernel/objects/external-party.md) |
 | `derived_from` | for a deliverable that presents another | authored | the identifier of the deliverable that it presents, such as the article of a talk, itself derived from none; the two share one place under `active_deliverables_max` | [derived deliverables](../adr/parties-and-derived-deliverables.md) |
@@ -55,7 +55,7 @@ A deliverable is one instance of an aim, a final output yielded to an external p
 
 An asset is a final output that the agent declares independent of any deliverable, by naming it as the parent of its work package, as the decision on [roles, outputs and activities](../adr/roles-outputs-and-activities.md) states. An asset is a capability, which typically performs an activity, such as a tool, a platform or a competence, or a process asset, which typically governs an activity, such as a template or a grading scale. An asset is a root beside the roles: its hours are charged to it, and never attributed to a role, as the decision on [stores of actions and life of a task](../adr/stores-of-actions-and-task-life.md) states.
 
-An asset is a plan record. Its file and its fields are not yet fixed by a record, beyond its type of asset from the method profile, which the buckets of the outer side read.
+An asset is a plan record. Its file and its fields are not yet fixed by a record, beyond its type of asset from the domain profile, which the buckets of the outer side read.
 
 ## Work package or exploration
 

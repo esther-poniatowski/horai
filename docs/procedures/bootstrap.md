@@ -10,10 +10,10 @@ aliases:
 
 > [!QUESTION] Goal: how is the method installed on an existing inventory of tasks, without the installation becoming tooling work of its own?
 
-The installation is a work package of the overhead, and receives the appetite `bootstrap_appetite`. Its output is the settings of the new plan. The bootstrap installs the [minimal core](../kernel/foundations/core-and-options.md#^core), and the options turned on at step 2. The steps keep the settings, in the folder `settings/`, apart from the plan records, and the method profile apart from the agent settings, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) states.
+The installation is a work package of the overhead, and receives the appetite `bootstrap_appetite`. Its output is the settings of the new plan. The bootstrap installs the [minimal core](../kernel/foundations/core-and-options.md#^core), and the options turned on at step 2. The steps keep the settings, in the folder `settings/`, apart from the plan records, and the domain profile apart from the agent settings, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) states.
 
 1. **Membership.** Check the situation against the [conditions of the class](../kernel/foundations/problem-class.md#^conditions). If discretion is below `discretion_min`, install the degraded mode.
-2. **Method profile.** Take the [method profile](../specification/method-profile-record.md) of the domain from the [profiles](../profiles/_index.md), or the default method profile that `horai` ships. Declare in the plan only the further activities, types of output and types of deliverable, and the overrides of declared ones. Turn on only the options whose modulator is clearly present.
+2. **Domain profile.** Take the [domain profile](../specification/domain-profile-record.md) of the domain from the [profiles](../profiles/_index.md), or the default domain profile that `horai` ships. Declare in the plan only the further activities, types of output and types of deliverable, and the overrides of declared ones. Turn on only the options whose modulator is clearly present.
 3. **Agent settings.** Fill the [agent settings](../specification/agent-settings-record.md), whose file remains open:
    - the roles of the agent;
    - the [aims](../kernel/objects/role-and-aim.md) of each role, with their optional targets;

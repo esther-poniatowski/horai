@@ -10,7 +10,7 @@ aliases:
 ---
 # Vocabulary of activities
 
-> [!QUESTION] Goal: which activities does the default method profile declare, so that each activity has a precise signature and a default direction?
+> [!QUESTION] Goal: which activities does the default domain profile declare, so that each activity has a precise signature and a default direction?
 
 An [activity](roles-outputs-and-activities.md) is a verb applied to a type of output, declared by its signature. The vocabulary of the research profile held activities without a precise signature. *Coding* produced simulations and libraries, *maintaining* named no change, and *teaching* named an appointment. *Networking* named the aim served, and *administering* named a role. *Planning* named both the plan of a week and the work packages of one deliverable.
 
@@ -34,6 +34,14 @@ An [activity](roles-outputs-and-activities.md) is a verb applied to a type of ou
   - *reviewing*: plan of a period and logs → review of that period;
   - *triaging*: entries of the inbox → tasks, entries of the ideas file, or discarded entries;
   - *configuring*: situation of the agent → settings.
+- **Signatures of upkeep, reading and learning.**
+  - *fixing*: component, recorded defect, such as a failing test or a defect report → repaired component;
+  - *refactoring*: component, the control that fixes its behavior, such as its test suite → restructured component, with its behavior kept;
+  - *clearing*: storage, retention rules → cleared storage;
+  - *documenting*: component, its specification → documentation;
+  - *surveying*: literature, question → notes, references;
+  - *watching*: new items of a source, such as alerts and new publications → reading list;
+  - *training*: material, exercises → competence.
 - **Default directions.** *Fixing* and *clearing* restore. *Refactoring* restores up to the declared standard of the component, and improves beyond it. The other activities improve by default. *Documenting* restores when it brings an existing component to its standard, and the documentation of a new component belongs to the task that develops it. A task may override its default, as the decision on [task classes and direction](task-classes-and-direction.md) states.
 
 ## Constraints that decide the vocabulary
@@ -54,7 +62,8 @@ An [activity](roles-outputs-and-activities.md) is a verb applied to a type of ou
 
 ## Consequences
 
-- The default method profile, shipped with `horai` as the decision on [settings, profiles and records](settings-and-profiles.md) states, declares this vocabulary with the signatures, the complexities and the default directions.
+- The default domain profile, shipped with `horai` as the decision on [settings, profiles and records](settings-and-profiles.md) states, declares this vocabulary with the signatures, the complexities and the default directions.
 - The research profile restates its vocabulary of activities with signatures.
 - The fields of a task that an activity calls for, such as the fields of a decision, follow the decision on [answers, decisions and outputs](answers-decisions-and-outputs.md).
-- The signatures of *fixing*, *refactoring*, *clearing*, *documenting*, *surveying*, *watching* and *training* remain to be stated in the default profile.
+- The research profile links to the seven signatures above, in place of its proposals.
+- The complexities of the activities remain to be stated in the default profile.

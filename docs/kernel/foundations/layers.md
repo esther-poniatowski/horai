@@ -18,7 +18,7 @@ The method is stated in three layers, as the decision on the [three-layer archit
 | Profile | the vocabulary and the values of one domain | the statement names a value of a dimension or of a parameter that the kernel declares |
 | Module | a process attached to one kind of work | the process exists only for that kind of work, and only in some domains |
 
-The decision on [settings, profiles and records](../../adr/settings-and-profiles.md) separates the method profile from the agent settings. The method profile declares the vocabulary of a domain, shared by every agent of that domain. The agent settings declare the roles, the aims and the buckets of one agent. The file that holds the agent settings remains open.
+The decision on [settings, profiles and records](../../adr/settings-and-profiles.md) separates the domain profile from the agent settings. The domain profile declares the vocabulary of a domain, shared by every agent of that domain. The agent settings declare the roles, the aims and the buckets of one agent. The file that holds the agent settings remains open.
 
 *Example*: "work on means is pulled by a result that consumes its output" is a statement of the kernel. "The bucket of tools receives a share of at most 15%" is a value of the agent settings. "A text is read at one of three depths" belongs to the module of [bibliography](../../modules/bibliography/_index.md).
 
@@ -35,4 +35,4 @@ The test of the first row therefore has two parts: no vocabulary of a domain, an
 - **A profile turns options on, and adds no rule.** The [options](core-and-options.md#^options) are defined in the kernel, and a profile declares which apply.
 - **Policies and estimates are revised differently.** A policy changes only by a decision at the strategic review, and an estimate is revised from the logs, as the [parameters](parameters.md#^parameter-kinds) state.
 
-The fields of a profile are documented in the [method profile record](../../specification/method-profile-record.md) and in the [agent settings record](../../specification/agent-settings-record.md).
+The fields of a profile are documented in the [domain profile record](../../specification/domain-profile-record.md) and in the [agent settings record](../../specification/agent-settings-record.md).

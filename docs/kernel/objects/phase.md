@@ -11,7 +11,7 @@ aliases:
 
 > [!QUESTION] Goal: in which phases of a deliverable can results be named in advance, and how is the work planned in the others?
 
-The **phase** of a deliverable states what is known of its ends and of its means. Three phases are distinguished, and every method profile uses their names. ^phases
+The **phase** of a deliverable states what is known of its ends and of its means. Three phases are distinguished, and every domain profile uses their names. ^phases
 
 | Phase | State of knowledge | Goal of the work | Unit of planning | Judged by |
 | --- | --- | --- | --- | --- |

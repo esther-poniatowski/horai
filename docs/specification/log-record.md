@@ -87,7 +87,7 @@ Where reactive work is on, one entry is written at each [request triage](../proc
 | --- | --- |
 | `arrived` | the date and the hour of arrival, recorded by the tool |
 | `party` | the requester |
-| `kind` | the kind of the request, from the method profile |
+| `kind` | the kind of the request, from the domain profile |
 | `class` | the response mode of the request: `immediate` · `windowed` · `scheduled` |
 | `outcome` | `respond` · `convert` · `redirect` · `decline` |
 | `responded` | the date and the hour of the response, recorded by the tool |

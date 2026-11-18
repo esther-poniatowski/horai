@@ -1,0 +1,87 @@
+---
+tags:
+  - decision
+status: accepted
+created: 2026-11-18
+index: "[Architecture decisions](docs/adr/_index.md)"
+aliases:
+  - Plannings across horizons
+  - Day planning
+  - Week planning
+  - Strategic planning
+  - Log of plannings
+  - Proposal of a task
+---
+# Plannings across horizons
+
+> [!QUESTION] Goal: how does a planning take in the proposals of every author and record its commitments, so that one policy serves the user and the members at every planning horizon?
+
+A plan is planned at four planning horizons: the day, the week, the cycle and the strategic level. Each procedure took in work, committed it and recorded the commitment in its own way. An assessment of the procedures against the records found four defects:
+
+- **Four forms of commitment.** The daily planning listed its marks in the log of days, the weekly review wrote `committed_week` on each task, the cycle planning wrote `cycle` on each work package, and the strategic review set the `status` of a deliverable.
+- **Two records of one admission.** A task admitted into the week at the daily planning was listed in the entry of the day, and no record stated how the task entered the state `week`.
+- **A proposal held by a commitment.** A member signalled an urgent task by a proposed `scheduled` date, whereas only the weekly review assigned `scheduled`.
+- **Plannings not logged.** A cycle planning held was not logged, and a strategic review held was known only from the last completion of its recurring task.
+
+## Decision
+
+- **Names.** Each planning takes the name of its planning horizon: the *day planning*, formerly the daily planning; the *week planning*, formerly the weekly review; the *cycle planning*; and the *strategic planning*, formerly the strategic review. The activity *reviewing* and its management output, the review of a period, keep their names, since they name the retrospective step of a planning.
+- **Common policy.** Every planning follows six steps:
+  1. Read the records of the planning horizon above, and the logs written since the last planning of the same horizon.
+  2. Take in the proposals for the horizon.
+  3. List the proposals first.
+  4. Commit or refuse each proposal. The decision on a proposal recorded by a member acknowledges that proposal.
+  5. Write one entry in the log of plannings.
+  6. Record each commitment against that entry.
+- **Parameters of a horizon.** The plannings differ by six parameters: the period, the object committed, the limit, the test of entry, the expiry of a commitment, and whether the planning reads the events of members.
+- **Rules specific to a horizon.** The marks of the day stay marks, not commitments. A recurring task is always in the state `week`, and no planning commits it. The admission of a deliverable at the strategic planning does not expire at the next strategic planning: it holds until the deliverable is stopped or done.
+- **Log of plannings.** Each planning held writes one entry in the log of plannings, keyed by its date and its horizon, since two plannings of different horizons may fall on one date.
+  - The entry lists the records that the planning commits and the proposals that it refuses.
+  - Each committed record names the entry that commits it, so that the form of the record shows its commitment.
+  - The log of plannings replaces the review log, the log of days, the field `planning.committed_week` of a task and the field `cycle` of a work package. The `status` of a deliverable remains, since an admission does not expire.
+- **Proposal.** Any author, the user or a member, may state on a task `proposed_for`: a date, or a planning horizon, `day`, `week`, `cycle` or `strategic`.
+  - A task may be proposed for every horizon. At the cycle planning, a proposed task prompts the creation or the choice of a work package.
+  - Each planning lists first the tasks proposed for its horizon. Only a planning commits a task, and only a planning sets `scheduled`.
+  - A refused proposal is recorded in the log entry of the planning, and the field `proposed_for` is cleared. The task stays in its store.
+- **Urgent tasks.** The candidates that the day planning lists first, under the decision on [members and delegation](members-and-delegation.md), are the proposals of the day horizon. A member signals an urgent task by `proposed_for` and by the importance of the task.
+
+## Constraints that decide the design
+
+- **One process for every author.** The user and the members record tasks in the same stores, so one rule takes in the work of both.
+- **A commitment belongs to the planning that made it,** as the decision on [dates, reviews and recurring tasks](dates-reviews-and-recurring-tasks.md) states for the week.
+- **The stores are spread across the projects.** If a planning recorded each commitment only on its task, the planning would rewrite the stores of the projects. The decision on [keyed records, groups of fields and requests](keyed-records-groups-and-requests.md) kept the marks of the day out of the stores for that reason.
+- **Any author proposes, and one owner commits.**
+  - Kanban keeps the submitted items as options until a commitment point, as the note on [Kanban and lean pull](../references/kanban-and-lean-pull.md) states.
+  - Getting Things Done brings an item back on a date without committing it, by "date-specific triggers", as the note on [Getting Things Done and PARA](../references/getting-things-done-and-para.md) states.
+  - In Scrum, outside the reference notes, "those wanting to change the Product Backlog can do so by trying to convince the Product Owner" ([Scrum Guide 2020](https://scrumguides.org/scrum-guide.html)).
+
+## Options weighed
+
+- **Commitments recorded by fields per horizon.** Rejected: four forms of commitment would remain, and a task admitted at the day would keep two records.
+- **The log of plannings without a reference on the committed record.** Rejected by the author: the form of a record would no longer show its commitment.
+- **A proposal written in `scheduled`.** Rejected: a proposal and a commitment would look the same.
+- **A proposed date without a planning horizon.** Rejected by the author in favour of a date or a horizon.
+- **Proposals limited to the object that each horizon commits.** Rejected by the author: a task may be proposed for every horizon.
+- **A refused proposal listed again at every planning, or dropped without a record.** Rejected: the first lists one decision again at each planning, and the second loses the decision.
+- **`consider_at` or `bring_to` for the proposal.** Rejected in favour of `proposed_for`, whose name states that an author proposes the task.
+- **"Review" in the names of the procedures.** Rejected by the author: "review" also names the check of an output, and the names of the procedures follow the planning horizons.
+
+## Consequences
+
+- This decision amends in place:
+  - the [explicit names](explicit-names.md): the name "weekly review" is no longer kept;
+  - the decision on [members and delegation](members-and-delegation.md), whose signal of an urgent task becomes `proposed_for`.
+- This decision also replaces points of other decisions, and each of them names it in a callout:
+  - the review log and the field `committed_week` of the decision on [dates, reviews and recurring tasks](dates-reviews-and-recurring-tasks.md);
+  - the field `planning.committed_week` and the log of days of the decision on [keyed records, groups of fields and requests](keyed-records-groups-and-requests.md).
+- The kernel notes, the procedures and the specification adopt the names and the log of plannings when they are restated.
+- Nine questions remain open:
+  - which planning lists a task proposed for a date;
+  - the effect of a task proposed for the strategic planning;
+  - whether a proposal that a member records is an event that needs acknowledgement;
+  - whether the cycle planning and the strategic planning read the events of members;
+  - the order, at the week planning, of the proposals and of the unfinished tasks of the ending week;
+  - the group of fields of a task that holds `proposed_for`;
+  - the check that compares a log entry with the references on the committed records, and which of the two prevails;
+  - the files of the log of plannings, and whether the entry of a day planning holds the marks of the day and the watermark of acknowledgement;
+  - the expiry of a commitment at each horizon, such as a task that a day planning admits into the week.

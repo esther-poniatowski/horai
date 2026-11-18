@@ -6,7 +6,7 @@ created: 2026-11-14
 index: "[Architecture decisions](docs/adr/_index.md)"
 aliases:
   - Settings folder
-  - Method profile
+  - Domain profile
   - Agent settings
 ---
 # Settings, profiles and records
@@ -19,8 +19,8 @@ The tree of a plan mixed settings with records: `calendar/` held the typical wee
 
 - **Rule of placement.** A setting is rewritten when the situation changes, and a record accumulates.
 - **Settings folder.** The folder `settings/` holds the settings of a plan. The other folders hold records: `plan/`, `calendar/` (cycles and dates), `capture/` and `log/`.
-- **Method profile.** The method profile declares the vocabulary of a domain, which every agent of that domain may share, such as the types of output, the activities with their signatures, their complexities, their default directions and the groups of fields bound to them, the types of deliverable with their stages, and the kinds of request and of deadline.
-- **Default method profile.** `horai` ships a default method profile. A plan may declare further activities or override declared ones, so that projects of research and of teaching share one vocabulary.
+- **Domain profile.** The domain profile, formerly the method profile, declares the vocabulary of a domain, which every agent of that domain may share, such as the types of output, the activities with their signatures, their complexities, their default directions and the groups of fields bound to them, the types of deliverable with their stages, and the kinds of request and of deadline.
+- **Default domain profile.** `horai` ships a default domain profile. A plan may declare further activities or override declared ones, so that projects of research and of teaching share one vocabulary.
 - **Agent settings.** The agent settings declare the roles of one agent, their [aims](aims-and-targets.md) with their targets, and the buckets.
 - **Plan records.** The deliverables, the assets, the work packages and the tasks are records.
 - **Yields.** The yields are retired.
@@ -35,7 +35,7 @@ The tree of a plan mixed settings with records: `calendar/` held the typical wee
 
 - **Settings at the root of the plan.** Rejected: the boundary would be a convention that the reader must know.
 - **The cycles and the dates in `plan/`.** Rejected: `calendar/` names the records of time well enough once the typical week leaves it.
-- **One method profile written by each plan.** Rejected by the author: every project of research and of teaching would declare the whole set of activities again.
+- **One domain profile written by each plan.** Rejected by the author: every project of research and of teaching would declare the whole set of activities again.
 - **One profile for the domain and the agent.** Rejected for the second constraint: the vocabulary of a domain could not be shared without the situation of one agent.
 - **Roles and aims as plan records.** Rejected: roles and aims are rewritten when the situation of the agent changes, and do not accumulate.
 - **The yields, as a list per stream.** Rejected for the third constraint.
@@ -43,7 +43,7 @@ The tree of a plan mixed settings with records: `calendar/` held the typical wee
 ## Consequences
 
 - The loader reads the settings in `settings/`; the paths of the issues follow.
-- The profile schema is split into the schema of the method profile and the schema of the agent settings, and loses `yields`.
+- The profile schema is split into the schema of the domain profile and the schema of the agent settings, and loses `yields`.
 - The kernel note on streams, the usual pairings, the dimensions and the profiles no longer state the yields.
-- The complexity is declared per activity in the method profile. The placement of the other fields of the profile remains open: the recurrences, the response times, the scale of worth, the parameters of calibration, the energy, and the lengths and caps. The file that holds the agent settings remains open as well.
-- The loader merges the additions and the overrides of a plan into the default method profile.
+- The complexity is declared per activity in the domain profile. The placement of the other fields of the profile remains open: the recurrences, the response times, the scale of worth, the parameters of calibration, the energy, and the lengths and caps. The file that holds the agent settings remains open as well.
+- The loader merges the additions and the overrides of a plan into the default domain profile.

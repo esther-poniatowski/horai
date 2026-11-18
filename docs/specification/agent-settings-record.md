@@ -14,7 +14,7 @@ aliases:
 > [!WARNING] Target of the implementation
 > This note specifies the formats that the software is to implement. The current software still implements the former formats, built on streams.
 
-The agent settings describe the situation of one agent, whereas the [method profile](method-profile-record.md) declares the vocabulary of a domain, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) separates them. The agent settings declare the roles of the agent, their aims with their targets, and the buckets. All their fields are authored. The agent rewrites them when its situation changes.
+The agent settings describe the situation of one agent, whereas the [domain profile](domain-profile-record.md) declares the vocabulary of a domain, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) separates them. The agent settings declare the roles of the agent, their aims with their targets, and the buckets. All their fields are authored. The agent rewrites them when its situation changes.
 
 > [!IMPORTANT] Names left open
 > The records fix the content of the agent settings. The file that holds them and most of their field names remain open. A field written *open* below holds content that a record ratifies under no name yet.
@@ -26,7 +26,7 @@ A [role](../kernel/objects/role-and-aim.md) is a mission assigned to the agent a
 | Field | When it is required | Values | Source |
 | --- | --- | --- | --- |
 | *open*: the roles | always | one entry per role of the agent, each holding its aims | [roles, outputs and activities](../adr/roles-outputs-and-activities.md) |
-| *open*: the aims of a role | per role | one entry per aim, each naming a deliverable type of the method profile, with its characteristic properties and its typical acceptance criteria | [aims and targets](../adr/aims-and-targets.md) |
+| *open*: the aims of a role | per role | one entry per aim, each naming a deliverable type of the domain profile, with its characteristic properties and its typical acceptance criteria | [aims and targets](../adr/aims-and-targets.md) |
 | *open*: the targets of an aim | optional | quantitative targets, each over a period, such as two articles per year | [aims and targets](../adr/aims-and-targets.md) |
 
 A target is read at the review that closes its period: the weekly review, the cycle planning or the strategic review. The strategic review assesses the admission criteria on the aims.
@@ -65,7 +65,7 @@ A bucket states no further property. The request windows, the protection of an a
 
 ## Fields whose placement is open
 
-The decision on [settings, profiles and records](../adr/settings-and-profiles.md) leaves open whether the fields below belong to the agent settings or to the method profile. The [method profile record](method-profile-record.md) lists them.
+The decision on [settings, profiles and records](../adr/settings-and-profiles.md) leaves open whether the fields below belong to the agent settings or to the domain profile. The [domain profile record](domain-profile-record.md) lists them.
 
 ## Checks
 

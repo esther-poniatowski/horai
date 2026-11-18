@@ -26,19 +26,20 @@ The kernel counted an automated agent to which work is handed as an [external pa
 
 - **Member.** A member is an agent run that works only on tasks of the plan and writes its records, under the control of the user. A party does neither: a supervisor, a co-author, a delegated student and a computing cluster remain parties. The hours of a member are never allocated.
 - **Team file.** The record `plan/team.yml` declares the members, keyed by their short name. Each member states a `name`, an optional `description`, and the times `joined` and `left`; its status follows from these times. A member that has left stays declared, so that the tasks that name it stay valid. The identifier `user` is reserved for the user. The team file accumulates, apart from the stable file of the parties.
+- **Option.** Members belong to the option Delegation of the kernel: a plan that does not enable it declares no team file, and the `author` of its tasks is `user` by default.
 - **Author and assignee.** Each task states its `author`, a member or `user`, and an optional `assignee`: `user`, a member, or none for future work.
 - **Events.** Each dated event of the life of a task records its time and its actor, as `{at, by}`. The events of a member hold a timestamp with its offset, in the form of ISO 8601, as the clock log does; the events of the user hold a date or a timestamp.
-- **Acknowledgement.** A task states `acknowledged`, a timestamp with its offset at which the user last acknowledged the task, empty until the first acknowledgement. The entry of the day may hold a watermark `acknowledged`, which acknowledges every event recorded before its time; the field of the task records an acknowledgement made out of order. A task needs acknowledgement when a member recorded an event on it after both times. The acknowledgement of a record differs from the evaluation of a delegated output, which the review of its request states.
+- **Acknowledgement.** A task states `acknowledged`, a timestamp with its offset at which the user last acknowledged the task, empty until the first acknowledgement. The log entry of a day planning may hold a watermark `acknowledged`, which acknowledges every event recorded before its time; the field of the task records an acknowledgement made out of order. A task needs acknowledgement when a member recorded an event on it after both times. The acknowledgement of a record differs from the evaluation of a delegated output, which the review of its request states.
 - **No gate.** A member carries out tasks without waiting for an acknowledgement, and filters the tasks by their assignee, whereas the user filters them by acknowledgement. Two limits hold:
   - a member makes no promise for the user: it changes no commitment and cancels no task of the user;
   - a task that a member writes for the user to perform is not committed for the user until the user acknowledges it.
-- **Digest.** The daily planning reads a digest of the events recorded by members since the watermark, and the weekly review reads the events still unacknowledged.
-- **Urgent tasks.** A task recorded after the weekly commitment, by the user or by a member, enters the week at the daily planning when it passes a test of importance, of date or dependency, and of room. The test defines the eighth lateral entry of the [planning horizons](../kernel/processes/planning-horizons.md).
-  - The daily planning lists first the candidates: the tasks that are important, that hold a date within the week, or on which a task of a member depends.
-  - Admitting or refusing a candidate acknowledges it. The other tasks of members wait in the digest, to be acknowledged at the latest at the weekly review.
-  - Urgency is read on recorded facts. A member signals it by the importance of a task and a proposed `scheduled` date, not by a label.
-  - The entry of the day lists the admitted tasks, and the strategic review counts them.
-- **Delegated task.** A task assigned to a member keeps its request, without `party`, and its `follow_up` states the expected delivery.
+- **Digest.** The day planning reads a digest of the events recorded by members since the watermark, and the week planning reads the events still unacknowledged.
+- **Urgent tasks.** A task recorded after the weekly commitment, by the user or by a member, enters the week at the day planning when it passes a test of importance, of date or dependency, and of room. The test defines the eighth lateral entry of the [planning horizons](../kernel/processes/planning-horizons.md).
+  - The day planning lists first the candidates: the tasks proposed for the day, as the decision on [plannings across horizons](plannings-across-horizons.md) states.
+  - Admitting or refusing a candidate acknowledges it. The other tasks of members wait in the digest, to be acknowledged at the latest at the week planning.
+  - Urgency is read on recorded facts. A member signals it by the importance of a task and by `proposed_for`, not by a label.
+  - The log entry of the day planning lists the admitted tasks, and the strategic planning counts them.
+- **Delegated task.** A task assigned to a member keeps its request, without `party`, and the `follow_up` of its wait states the expected delivery, as the decision on [wait records](wait-records.md) states.
   - The sessions of the user on the task count as *delegating* before the delivery, and as *evaluating* after it; the time of *evaluating* is the time of verification that the log records.
   - The hours of the member do not consume the capacity of the user, and the charge to the final output of the work package is unchanged.
   - A question that blocks a member is answered in the conversation of the member, or recorded as a question task assigned to the user, on which the task of the member depends.
@@ -83,7 +84,7 @@ The kernel counted an automated agent to which work is handed as an [external pa
   - the [research profile](../profiles/research.md).
 - Eight notes remain to be restated with the kernel on the new objects:
   - the notes on task selection, the planning horizons, the views, the log, the file layout and the task record;
-  - the procedures of the daily planning and of the weekly review.
+  - the procedures of the day planning and of the week planning.
 - Eleven questions remain open:
   - whether the actor of the event `created` replaces the field `author`;
   - a claim of a task by its assignee, after a fresh read of the store;

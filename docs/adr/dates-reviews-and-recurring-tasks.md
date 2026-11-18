@@ -18,7 +18,7 @@ The record of a week held two objects with different calendars. It bounded the c
 The loose tasks showed two further defects. A recurring act, such as the weekly review, and a one-off task shared one form, whose single date of completion closed the recurring act for good. A loose task was in the state `cycle` as soon as it named its stream, so it could not wait in the backlog.
 
 > [!WARNING] Partly replaced
-> The decision on [the strategic review and the recurrence rules](strategic-review-and-recurrence-rules.md) extends `recurs` with periods, named rules and a count since the last completion.
+> The decision on [the strategic review and the recurrence rules](strategic-review-and-recurrence-rules.md) extends `recurs` with periods, named rules and a count since the last completion. The decision on [plannings across horizons](plannings-across-horizons.md) replaces the review log and the field `committed_week` by the log of plannings.
 
 ## Decision
 

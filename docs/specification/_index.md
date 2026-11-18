@@ -24,7 +24,7 @@ Documents the fields of each record of a plan and the views computed from them.
 
 ## Configuration
 
-- [Method profile record](method-profile-record.md): documents the vocabulary by which a domain configures the kernel
+- [Domain profile record](domain-profile-record.md): documents the vocabulary by which a domain configures the kernel
 - [Agent settings record](agent-settings-record.md): documents the situation of one agent, by which its work is evaluated and receives its time
 - [Typical week record](typical-week-record.md): documents the time of the agent in a typical week and its placement in blocks
 

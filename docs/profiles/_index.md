@@ -10,7 +10,7 @@ aliases:
 Configures the [kernel](../kernel/_index.md) for a typical agent of each domain
 
 > [!IMPORTANT] Form of a profile
-> Each profile states the vocabulary of its domain, whose fields the [method profile record](../specification/method-profile-record.md) fixes, and the situation of a typical agent of that domain, whose fields the [agent settings record](../specification/agent-settings-record.md) fixes. A profile states values and adds no rule, as the [layers](../kernel/foundations/layers.md) require.
+> Each profile states the vocabulary of its domain, whose fields the [domain profile record](../specification/domain-profile-record.md) fixes, and the situation of a typical agent of that domain, whose fields the [agent settings record](../specification/agent-settings-record.md) fixes. A profile states values and adds no rule, as the [layers](../kernel/foundations/layers.md) require.
 
 > [!WARNING] Status of the profiles
 > Only the research profile has been elaborated for use and submitted to a review. The four others are sketches, written to test that the kernel holds outside research, and their values are illustrative.

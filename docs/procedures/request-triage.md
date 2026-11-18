@@ -11,7 +11,7 @@ aliases:
 
 The triage applies the rules of [reactive work](../kernel/processes/reactive-work.md), and takes place in a request window, or at once for a request whose response mode is `immediate`.
 
-1. **Kind and response mode.** Assign the request one of the kinds declared in the method profile, and read the [response mode](../kernel/processes/reactive-work.md#^response-modes) of that kind. A party may state its own response mode per kind in the file of the parties. A request does not choose its own response mode.
+1. **Kind and response mode.** Assign the request one of the kinds declared in the domain profile, and read the [response mode](../kernel/processes/reactive-work.md#^response-modes) of that kind. A party may state its own response mode per kind in the file of the parties. A request does not choose its own response mode.
 2. **Size.** Judge whether the response fits in a request window.
 3. **Decide.** Record exactly one [outcome](../kernel/processes/reactive-work.md#^triage):
    - **Respond**, now for `immediate`, in this or the next request window for `windowed`.

@@ -21,7 +21,7 @@ A plan is a set of YAML files, whose fields are documented in the record notes. 
 | Path | Record | Schema |
 | --- | --- | --- |
 | `horai.yml`, by default | configuration of the tool: the central folder of the plan, the roots under which records are found, and the time zone | `horai:configuration@1` |
-| `settings/profile.yml` | the [method profile](method-profile-record.md) of the plan: its additions to the default method profile shipped with `horai`, and its overrides | *open* |
+| `settings/profile.yml` | the [domain profile](domain-profile-record.md) of the plan: its additions to the default domain profile shipped with `horai`, and its overrides | *open* |
 | *open* | the [agent settings](agent-settings-record.md): the roles, the aims with their targets, and the buckets | *open* |
 | `settings/parties.yml` | the [parties](party-record.md): each declared party, with an identifier, a name, and optionally its relations and response modes | `horai:parties@1` |
 | `plan/team.yml` | the [team](team-record.md): the members of the plan | *open* |

@@ -15,7 +15,7 @@ aliases:
 A review of the framework found two objects without a form of their own. A request window was an entry of the typical week apart from the blocks, and named no stream. Every stream triggered by arrival was measured against the whole time of the windows, so two such streams counted it twice, and the command `next` stopped inside a window. The stages of a type of deliverable were named by generic titles, such as `draft`, whereas the identifier of a milestone is unique in the plan. No milestone recorded its stage, the type gave one predictability to all its stages, and no procedure or command created the milestones of the stages.
 
 > [!WARNING] Partly replaced
-> The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the request window as a block of a stream, and the stream of the work package of a stage.
+> The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the request window as a block of a stream, and the stream of the work package of a stage. The decision on the [fit of work to capacity](fit-of-work-to-capacity.md) replaces the class of calibration by the type of output and the predictability.
 
 ## Decision
 

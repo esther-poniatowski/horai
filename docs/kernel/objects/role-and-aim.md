@@ -21,7 +21,7 @@ A **role** is a mission assigned to the agent and evaluated by a party through t
 An **aim** is a deliverable type bound to a role, with its characteristic properties and its typical acceptance criteria. Peer-reviewed articles are an aim of the role of researcher, and assessments of students an aim of the role of teacher. The agent settings declare the aims with their roles, and an aim has no record of its own. The rules are stated in the decision on [aims and targets](../../adr/aims-and-targets.md). ^aim
 
 - **Target.** An aim may state quantitative targets, each over a period, such as two articles per year. A target is read at the review that closes its period: the weekly review, the cycle planning or the strategic review. An aim may omit its targets. ^target
-- **Deliverable type.** The method profile declares the deliverable types, as a vocabulary shared by every agent of a domain, and the agent settings bind them to roles.
+- **Deliverable type.** The domain profile declares the deliverable types, as a vocabulary shared by every agent of a domain, and the agent settings bind them to roles.
 
 ## Deliverable
 

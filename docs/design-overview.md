@@ -11,7 +11,7 @@ aliases:
 > [!QUESTION] Goal: which objects classify work, carry its hours and its time, and hold the work not yet placed, so that a reader can place each note and each record before reading it?
 
 > [!WARNING] Design under adoption
-> The decision records linked below state this design, and the kernel notes, the procedures, the profiles and the specifications are restated on it. The specifications describe the target of the implementation: the schemas, the rules, the guide to the commands and the pilot still follow the former design, built on streams, yields and triggers.
+> The decision records linked below state this design, and the kernel notes, the procedures, the profiles and the specifications are restated on it. The specifications describe the target of the implementation: the schemas, the rules, the guide to the commands and the pilot still follow the former design, built on streams, yields and triggers. The decisions on [plannings across horizons](adr/plannings-across-horizons.md), on the [fit of work to capacity](adr/fit-of-work-to-capacity.md) and on [wait records](adr/wait-records.md) are not yet carried into the notes.
 
 ## Roles and aims
 
@@ -31,13 +31,13 @@ Each unit of work names at most one parent, so the hours of a task count once at
 | Asset | a capability or a process asset, such as a library or a grading template, charged to itself and never to a role | — | plan record |
 | [Task](adr/stores-of-actions-and-task-life.md) | one action, stating its activity and possibly its output | a work package, the overhead for a loose task of an activity of the overhead, or none for any other loose task | store of actions |
 
-- The **agent settings** describe the situation of one agent, and the **method profile** declares the vocabulary of a domain, as the decision on [settings, profiles and records](adr/settings-and-profiles.md) separates them.
+- The **agent settings** describe the situation of one agent, and the **domain profile** declares the vocabulary of a domain, as the decision on [settings, profiles and records](adr/settings-and-profiles.md) separates them.
 - A **store of actions** is the single file of a folder holding its work packages and its loose tasks. A cycle is the period of four to six weeks over which work packages are planned.
-- The **overhead** is a root beside the roles, for the tasks whose final output is a management output, such as a plan or a review of a period. Among them are the planning rituals that plan every role at once: the daily planning, the weekly review, the cycle planning and the strategic review.
+- The **overhead** is a root beside the roles, for the tasks whose final output is a management output, such as a plan or a review of a period. Among them are the planning rituals that plan every role at once: the day planning, the week planning, the cycle planning and the strategic planning.
 
 ## Graph of production
 
-- An **activity** is a verb applied to a type of output, the type of a task. The method profile declares each activity by its complexity and by its signature, the types of output consumed and the type produced: *plotting* turns results and data into figures, and *writing* turns results, figures and references into a manuscript. `horai` ships a default method profile, which a plan may extend or override, as the decision on the [vocabulary of activities](adr/activity-vocabulary.md) records.
+- An **activity** is a verb applied to a type of output, the type of a task. The domain profile declares each activity by its complexity and by its signature, the types of output consumed and the type produced: *plotting* turns results and data into figures, and *writing* turns results, figures and references into a manuscript. `horai` ships a default domain profile, which a plan may extend or override, as the decision on the [vocabulary of activities](adr/activity-vocabulary.md) records.
 - Each output, each output type and each output class has its counterpart among the acts: a task, an activity and a task class, as the decision on [explicit names](adr/explicit-names.md) tabulates.
 - The **output class** of an output is one of six categories. Four of them are **final outputs**, outputs not embedded in another one: the deliverable, the process asset, the capability and the management output. The categories are:
   - a **deliverable** is a final output yielded to an external party;
@@ -65,19 +65,25 @@ These rules are stated in the decision on [buckets and capacity allocation](adr/
   - The reserve of the overhead serves the planning rituals, which belong to no role.
   - The reserve that serves requests holds time for work whose category is unknown when the time is set aside. Each hour spent from it is charged to the task that answers the request; whether those hours also count against the shares remains open, as the decision on buckets states.
 - The bound `at_least` makes a floor, which a deadline may take only at its last adjustment. The bound `exact` fixes an amount, and `at_most` makes a ceiling; a deadline may take their time at its second adjustment, but never the time of the reserve for requests or of the overhead.
-- The buckets of the outer side receive the shares, and the buckets of the inner side receive only floors and ceilings, such as maintenance between 10 % and 20 %. The buckets of one side are disjoint, and the work without a final output is served by a reserve.
+- The buckets of the outer side receive the shares, and the buckets of the inner side receive only floors and ceilings, such as maintenance between 10 % and 20 %. The buckets of one side are disjoint, and the work without a final output is served only by a reserve. The cycle planning fits the work of each bucket of the outer side against its amount, as the decision on the [fit of work to capacity](adr/fit-of-work-to-capacity.md) states.
 - The **allocation** policy states how much time each bucket receives, checked on the hours logged over its period, wherever they were spent. The **distribution** policy states where, and in what grain, that time is placed in **blocks**, the spans of the calendar, so that maintenance of 20 % may be done in one long block or in many short ones. A block of the typical week may be fixed, so that it keeps its hour. The reserve for requests is spent in request windows between blocks. In a block that serves several buckets, the next task comes from the bucket with the lowest cover: its hours logged plus the hours of its own blocks still ahead, divided by its amount.
-- An **appointment** is time fixed by a party, such as a meeting or a lecture, and is removed from the plannable time. It may state the type of deliverable expected for it and the duration of its preparation, which the weekly review fills by default and the agent may adjust.
+- An **appointment** is time fixed by a party, such as a meeting or a lecture, and is removed from the plannable time. It may state the type of deliverable expected for it and the duration of its preparation. A preparation is charged to its parent, and its budget is reserved in the weeks in which its tasks are committed, before the shares are divided.
 
 ## Members
 
-The AI agent runs to which the user delegates work are members of the team of the plan, declared in `plan/team.yml`, as the decision on [members and delegation](adr/members-and-delegation.md) states. Each task names its `author` and, optionally, its `assignee`. The tasks of members enter the order of the work and never the allocation of time; the sessions of the user on a delegated task count as *delegating* before its delivery and as *evaluating* after it. The user sees the events of members through the times `acknowledged` and a digest read at the daily planning. The daily planning also admits the urgent tasks recorded since the weekly commitment.
+The AI agent runs to which the user delegates work are members of the team of the plan, declared in `plan/team.yml`, as the decision on [members and delegation](adr/members-and-delegation.md) states. Each task names its `author` and, optionally, its `assignee`. The tasks of members enter the order of the work and never the allocation of time; the sessions of the user on a delegated task count as *delegating* before its delivery and as *evaluating* after it. The user sees the events of members through the times `acknowledged` and a digest read at the day planning. The day planning also admits the urgent tasks recorded since the weekly commitment.
+
+## Plannings and waits
+
+The plan is planned at four planning horizons: the day, the week, the cycle and the strategic level. Every planning follows one policy, as the decision on [plannings across horizons](adr/plannings-across-horizons.md) states. Any author, the user or a member, may propose a task for a date or a horizon by `proposed_for`, and each planning lists the proposals for its horizon first. A planning commits or refuses each proposal, and writes one entry in the log of plannings. Each committed record names that entry.
+
+A response awaited from a party or a member, or an event that the agent did not request, is a wait: a keyed record of the store of actions, on which the tasks that need the response depend, as the decision on [wait records](adr/wait-records.md) states.
 
 ## Capture
 
 Capture holds the work not yet placed in the hierarchy, in three files: the inbox, the ideas file and the archive. Its rules are stated in the decision on the [ratified ontology](adr/ratified-ontology.md).
 
-- The weekly review empties the inbox. Each entry becomes a task, becomes an entry of the ideas file, or is discarded.
+- The week planning empties the inbox. Each entry becomes a task, becomes an entry of the ideas file, or is discarded.
 - The ideas file holds the deliverables and work packages not yet admitted, and the readings not yet committed.
 - A one-off loose task left uncommitted for `orphan_cycles` cycle plannings goes to the archive, unless it waits on a party or another open task depends on it.
 

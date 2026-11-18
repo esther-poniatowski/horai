@@ -19,6 +19,7 @@ aliases:
 - **Class of service.** The class of service of a task is one of `expedite`, `fixed_date`, `standard` and `intangible`, in the sense of Kanban.
 - **Computed.** The class is computed for each task from its recorded fields, and the agent does not state it.
 - **Response mode.** The speed at which the agent answers a kind of request is its response mode, stated optionally per party, as the decision on [parties, derived deliverables and the lifetimes of the profile](parties-and-derived-deliverables.md) records.
+- **Required response mode.** Each kind of request states its default response mode, and the check rejects a kind without a response mode.
 
 ## Constraints that decide the terms
 

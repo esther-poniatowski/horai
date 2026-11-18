@@ -31,7 +31,7 @@ The review of the first plan of the author exposed five defects. A share of the 
   - floors and ceilings on the buckets of the inner side;
   - reserves, set aside before the shares are divided.
 
-  The buckets of one side are disjoint, so that no hour counts twice on a side, and the check rejects two filters of the inner side that admit a common task. The shares of the outer side cover all of its categories, whereas the buckets of the inner side need not cover every task. The hours of the category without final output are served by a reserve, calibrated from the logged load as the reserve that serves requests is.
+  The buckets of one side are disjoint, so that no hour counts twice on a side, and the check rejects two filters of the inner side that admit a common task. The shares of the outer side cover every category that holds a final output, whereas the buckets of the inner side need not cover every task. The hours of the category without final output are served only by a reserve, calibrated from the logged load as the reserve that serves requests is.
 - **Maintenance and capability building.** A floor and a ceiling on a bucket of the inner side state a band, such as maintenance between 10 % and 20 % of the plannable time, as strategic buckets do.
 - **Two policies.** The **allocation** policy states how much time each bucket receives, and is checked on the hours logged over the period of the bucket, wherever those hours were spent. The **distribution** policy states where, and in what grain, the time is placed in the blocks of the calendar. The two policies are independent: a bucket of maintenance bounded at 20 % may be served in one long block or in many short ones, and its hours count in the same way. The rules of the distribution policy follow.
 - **Blocks by default.** Each block is labelled with one bucket of the outer side or with the overhead, or is general. A block lasts a half-day or a day. A block that carries a floor of the outer side is fixed.
@@ -48,7 +48,7 @@ The review of the first plan of the author exposed five defects. A share of the 
 - **Within a bucket.** During the hours of high energy, the complexity of a task orders the tasks within the bucket chosen by the cover, and does not override the cover. Between tasks of equal rank, the task of the work package served last in the block comes first, so that the agent switches less.
 - **Floors of the inner side.** A floor of the inner side is protected by step 2 of the selection and by the check of the weekly review; a block fixed for it is an option.
 - **Pooled blocks of the inner side.** A block may serve one bucket of the inner side across the types of final output, such as one block of maintenance. Such blocks are an option, and their committed tasks count against the dedicated blocks of their types of final output.
-- **Tolerance.** A week cannot hold whole sessions within `allocation_tolerance`. The bounds below hold in the pooled blocks of a period, when every bucket keeps admitted tasks and none enters the pooled blocks above its amount. Let n be the number of buckets compared, M the longest session, A the amount of a bucket and ΣA the sum of the amounts.
+- **Tolerance.** The parameter `allocation_tolerance` is the fraction of the plannable time by which the hours of a bucket bounded `exact` may depart from its amount. A week cannot hold whole sessions within that tolerance. The bounds below hold in the pooled blocks of a period, when every bucket keeps admitted tasks and none enters the pooled blocks above its amount. Let n be the number of buckets compared, M the longest session, A the amount of a bucket and ΣA the sum of the amounts.
   - A bucket ends at most M above its amount, unless its dedicated blocks alone exceed the amount.
   - A bucket ends at most (n − 1) · M · A / ΣA below its amount. A bucket of 70 % among three may thus end 1.4 sessions short.
 
@@ -70,7 +70,7 @@ The review of the first plan of the author exposed five defects. A share of the 
 - **Room on a dated week.** On each dated week, the planned blocks leave room, jointly for the buckets of each side, for the amounts of the buckets bounded `at_least` or `exact`; a shortfall is reported, unless a recorded adjustment suspends a bucket. A general block of 3 hours does not give room to two buckets that each lack 2 hours.
 - **Borrowing under a deadline.** An imposed deadline may take time, as a recorded adjustment, from a bucket bounded `exact` or `at_most` at the second adjustment, and from a bucket bounded `at_least` only at the last. A deadline never takes the time of the reserve that serves requests or of the overhead.
 - **Preparation of an appointment.** An appointment may state the type of the deliverable expected for it, such as slides or a report, and the duration of its preparation, independent of the length of the appointment.
-  - The preparation of a deliverable is a work package that names it, budgeted like any work package; a preparation without a deliverable is a loose task with its budget.
+  - The charge and the reserve of a preparation follow the decision on the [fit of work to capacity](fit-of-work-to-capacity.md).
   - The weekly review fills the duration of preparation by default from the allocation, and the agent may adjust it; the check reports a duration that departs from the default.
 - **Worth.** The settings state `worth: {scale}`, where `scale` is `ordinal` or `cardinal`. A cardinal worth also states its `unit` and its `worth_per_hour`. Under an ordinal worth, the field `rank` of an item carries the order.
 - **Parties.** A file `parties.yml` declares each party with an identifier and a name. A field `party` or `accountable_to` names a declared party by its identifier, or an occasional party by a mapping `{name: ...}`. An undeclared identifier is an error.
@@ -113,11 +113,10 @@ The review of the first plan of the author exposed five defects. A share of the 
   - the names `worth: {by}`, `permanent-area` and the forms of allocation of the decision on [explicit names](explicit-names.md);
   - the standing parent of a folder of the decision on [distributed records](distributed-records.md).
 - The schemas of the agent settings, the work package, the typical week and the parties follow.
-- Five questions remain open:
+- The decision on the [fit of work to capacity](fit-of-work-to-capacity.md) settles the fit of a cycle per bucket, the class of calibration and the reserve of a preparation, and keeps open the feasibility of deadlines per bucket.
+- Three questions remain open:
   - the categories that receive a lower bound, and the check of the settings that replaces the minimums on knowledge and competence;
-  - the fit of a cycle per bucket, and the feasibility of deadlines per bucket;
   - the stream of an appointment and the overrun, restated on buckets;
-  - the class of calibration;
   - the amendments of the distribution policy proposed by the assessment of the buckets of the inner side:
     - the precedence of the floors of the inner side in step 2;
     - the cover limited to the committed hours of a bucket;

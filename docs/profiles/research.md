@@ -12,7 +12,7 @@ aliases:
 
 ## Roles and aims
 
-The roles and their aims belong to the agent settings, and the types of deliverable to the method profile, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) separates them. A [role](../kernel/objects/role-and-aim.md) is evaluated by a party through its deliverables, and each aim binds one type of deliverable to its role.
+The roles and their aims belong to the agent settings, and the types of deliverable to the domain profile, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) separates them. A [role](../kernel/objects/role-and-aim.md) is evaluated by a party through its deliverables, and each aim binds one type of deliverable to its role.
 
 - **Researcher.** The supervisor evaluates this role. The role holds one aim for each type of deliverable below: abstracts, articles, posters, talks, chapters of the thesis and software. The profile proposes no target. A target such as two articles per year is an example value.
 - **Teacher.** This role exists when teaching is assigned. Its aims are example values: courses, teaching materials and assessments of students. Its lectures are appointments, and the tasks that prepare them state their own activities.
@@ -44,10 +44,10 @@ The reserves of `requests` and of `overhead` are removed before the shares divid
 
 ## Activities
 
-The research profile uses the activities of the default method profile. The decision on the [vocabulary of activities](../adr/activity-vocabulary.md) records them. An [activity](../kernel/objects/activity.md) is declared by its signature, the types of output consumed and the type produced. The default direction applies to a task whose final output is an asset, and a task may override it, as the decision on [task classes and direction](../adr/task-classes-and-direction.md) states.
+The research profile uses the activities of the default domain profile. The decision on the [vocabulary of activities](../adr/activity-vocabulary.md) records them. An [activity](../kernel/objects/activity.md) is declared by its signature, the types of output consumed and the type produced. The default direction applies to a task whose final output is an asset, and a task may override it, as the decision on [task classes and direction](../adr/task-classes-and-direction.md) states.
 
-> [!WARNING] Proposed signatures
-> The decision on the vocabulary leaves seven signatures to be stated: those of *fixing*, *refactoring*, *clearing*, *documenting*, *surveying*, *watching* and *training*. The signatures given below for these seven activities are proposals awaiting the author.
+> [!IMPORTANT] Ratified signatures
+> The signatures of *fixing*, *refactoring*, *clearing*, *documenting*, *surveying*, *watching* and *training*, first proposed in this note, are ratified by the decision on the [vocabulary of activities](../adr/activity-vocabulary.md).
 
 | Activity | Signature: consumed → produced | Default direction | Status of the signature |
 | --- | --- | --- | --- |
@@ -62,13 +62,13 @@ The research profile uses the activities of the default method profile. The deci
 | *grading*, the name of *evaluating* applied to copies | copies, template, grading scale → grade sheets | improves | ratified |
 | *deciding* | the options and the criteria of a choice → decision record | improves | ratified |
 | *delegating* | task, its context → brief for a member | improves | ratified |
-| *fixing* | component, recorded defect, such as a failing test or a defect report → repaired component | restores | proposal |
-| *refactoring* | component, the control that fixes its behavior, such as its test suite → restructured component, with its behavior kept | restores up to the declared standard of the component, and improves beyond it | proposal |
-| *clearing* | storage, retention rules → cleared storage | restores | proposal |
-| *documenting* | component, its specification → documentation | restores when it brings an existing component to its standard; the documentation of a new component belongs to the task that develops it | proposal |
-| *surveying* | literature, question → notes, references | improves | proposal |
-| *watching* | new items of a source, such as alerts and new publications → reading list | improves | proposal |
-| *training* | material, exercises → competence | improves | proposal |
+| *fixing* | component, recorded defect, such as a failing test or a defect report → repaired component | restores | ratified |
+| *refactoring* | component, the control that fixes its behavior, such as its test suite → restructured component, with its behavior kept | restores up to the declared standard of the component, and improves beyond it | ratified |
+| *clearing* | storage, retention rules → cleared storage | restores | ratified |
+| *documenting* | component, its specification → documentation | restores when it brings an existing component to its standard; the documentation of a new component belongs to the task that develops it | ratified |
+| *surveying* | literature, question → notes, references | improves | ratified |
+| *watching* | new items of a source, such as alerts and new publications → reading list | improves | ratified |
+| *training* | material, exercises → competence | improves | ratified |
 
 The overhead holds four further activities, whose signatures are ratified:
 

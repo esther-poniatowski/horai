@@ -4,23 +4,23 @@ tags:
   - wip
 index: "[Specification](docs/specification/_index.md)"
 aliases:
-  - Method profile record
+  - Domain profile record
   - Profile record
 ---
-# Method profile record
+# Domain profile record
 
-> [!QUESTION] Goal: which fields does a method profile state, so that the kernel is configured for a domain without any change of its rules?
+> [!QUESTION] Goal: which fields does a domain profile state, so that the kernel is configured for a domain without any change of its rules?
 
 > [!WARNING] Target of the implementation
 > This note specifies the formats that the software is to implement. The current software still implements the former formats, built on streams.
 
-The method profile declares the vocabulary of a domain, which every agent of that domain may share, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) states. The situation of one agent, its roles, its aims and its buckets, belongs to the [agent settings](agent-settings-record.md). All fields of the method profile are authored.
+The domain profile declares the vocabulary of a domain, which every agent of that domain may share, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) states. The situation of one agent, its roles, its aims and its buckets, belongs to the [agent settings](agent-settings-record.md). All fields of the domain profile are authored.
 
-## Default method profile
+## Default domain profile
 
-`horai` ships a default method profile, which declares the vocabulary of activities recorded by the decision on the [vocabulary of activities](../adr/activity-vocabulary.md). A plan may declare further activities, or override declared ones, and may add or override the groups of fields bound to them. The loader merges these additions and overrides into the default method profile, so that projects of research and of teaching share one vocabulary.
+`horai` ships a default domain profile, which declares the vocabulary of activities recorded by the decision on the [vocabulary of activities](../adr/activity-vocabulary.md). A plan may declare further activities, or override declared ones, and may add or override the groups of fields bound to them. The loader merges these additions and overrides into the default domain profile, so that projects of research and of teaching share one vocabulary.
 
-The signatures of *fixing*, *refactoring*, *clearing*, *documenting*, *surveying*, *watching* and *training* remain to be stated in the default method profile.
+The signatures of *fixing*, *refactoring*, *clearing*, *documenting*, *surveying*, *watching* and *training* are stated by the decision on the [vocabulary of activities](../adr/activity-vocabulary.md).
 
 ## Fields
 
@@ -42,7 +42,7 @@ The signatures of *fixing*, *refactoring*, *clearing*, *documenting*, *surveying
 
 ## Fields whose placement is open
 
-The decision on [settings, profiles and records](../adr/settings-and-profiles.md) leaves open whether the fields below belong to the method profile or to the agent settings. Each keeps the form that its own record states.
+The decision on [settings, profiles and records](../adr/settings-and-profiles.md) leaves open whether the fields below belong to the domain profile or to the agent settings. Each keeps the form that its own record states.
 
 | Field | Values | Source |
 | --- | --- | --- |
