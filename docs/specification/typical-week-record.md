@@ -20,7 +20,7 @@ The typical week states the [availability](../kernel/objects/availability.md#^av
 
 | Field | When it is required | Kind | Values | Source |
 | --- | --- | --- | --- | --- |
-| `predictable` | always | authored | whether the free time of the coming week is known at the weekly review | [availability](../kernel/objects/availability.md#^availability) |
+| `predictable` | always | authored | whether the free time of the coming week is known at the week planning | [availability](../kernel/objects/availability.md#^availability) |
 | `poor_week` | always | authored | a duration: the working time of a poor week, on which an unpredictable week is planned | [availability](../kernel/objects/availability.md#^availability) |
 | `days` | unless `weekly_hours` is stated | authored | for each weekday, the fields of the next table | [block](../kernel/objects/horizon.md#^block) |
 | `weekly_hours` | unless `days` is stated | authored | a duration: the working time of a typical week, for an agent without fixed spans | [availability](../kernel/objects/availability.md#^availability) |
@@ -36,12 +36,12 @@ A span is written as its start and its end, such as `08:30-12:30`, and the end m
 | Field | When it is required | Kind | Values | Source |
 | --- | --- | --- | --- | --- |
 | `spans` | always | authored | the spans available on the weekday, disjoint | [availability](../kernel/objects/availability.md#^availability) |
-| `appointed` | optional | authored | the recurring appointments of the weekday, each with an identifier, a start, a length, the party, optionally a title, optionally the type of the deliverable expected for it and the duration of its preparation, as the [calendar record](calendar-record.md) states, optionally `from`, the date of its first occurrence, and either `every`, a number of weeks such as `P2W` counted from `from`, or `occurrences_in_month`, such as `[1, -1]` for the first and the last of the month; every week when neither is stated | [recurrence](../adr/uniform-selection-and-recurrence.md) |
-| `blocks` | optional | authored | per block, a start, a length, its label, and optionally `fixed`, by which the block keeps its hour when a week departs from the typical week | [block](../kernel/objects/horizon.md#^block), [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
+| `appointed` | optional | authored | the recurring appointments of the weekday, each with an identifier, a start, a length, the party, optionally a title, optionally `deliverable_type`, the type of the deliverable expected for it, and `preparation`, the duration of its preparation, as the [calendar record](calendar-record.md) states, optionally `from`, the date of its first occurrence, and either `every`, a number of weeks such as `P2W` counted from `from`, or `occurrences_in_month`, such as `[1, -1]` for the first and the last of the month; every week when neither is stated | [recurrence](../adr/uniform-selection-and-recurrence.md) |
+| `blocks` | optional | authored | per block, a start, a length, optionally `serves`, its label, and optionally `fixed`, by which the block keeps its hour when a week departs from the typical week | [block](../kernel/objects/horizon.md#^block), [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
 
 The identifier of a recurring appointment is unique in the plan, and an appointment held on several weekdays keeps one identifier on all of them. A week cancels or moves one occurrence of it by that identifier.
 
-A block is a contiguous span of a day, which lasts a half-day or a day. Its label names one [bucket](../kernel/objects/bucket.md) of the outer side or the overhead, or the block is general, as the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) states. When a block carries a floor of the outer side, the block is fixed. The field that holds the label is not yet fixed by a record. The reserve that serves requests is placed in request windows between blocks. The decision on the [ratified ontology](../adr/ratified-ontology.md) also admits a block labelled with that reserve. The two records differ on this point. The form of a request window in the typical week therefore remains open.
+A block is a contiguous span of a day, which lasts a half-day or a day. Its field `serves` names one [bucket](../kernel/objects/bucket.md) of the outer side or `overhead`, as the decisions on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) and on [explicit names](../adr/explicit-names.md) state. A block that names neither is general. When a block carries a floor of the outer side, the block is fixed. The reserve that serves requests is not a label of a block. That reserve is placed in request windows between blocks, as the decisions on buckets and on the [ratified ontology](../adr/ratified-ontology.md) state. No record fixes the form of a request window in the typical week.
 
 The bucket of an appointment, which replaces its former stream, remains open, as the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) lists.
 
@@ -49,7 +49,7 @@ The bucket of an appointment, which replaces its former stream, remains open, as
 
 - **Spans.** The spans of a weekday end after they start, and do not overlap.
 - **Placement.** Each block and appointment lies within a span, and no two of them overlap.
-- **Labels.** A block names a bucket of the outer side of the [agent settings](agent-settings-record.md) or the overhead, or is general. Whether a block may name the reserve that serves requests is open, as stated above.
+- **Labels.** The field `serves` of a block names a bucket of the outer side of the [agent settings](agent-settings-record.md) or `overhead`, or the block is general. No block names the reserve that serves requests.
 - **Recurrence.** The date `from` of a recurring appointment falls on its weekday.
 - **Energy.** No record restates on buckets the check of energy on the blocks of the typical week. The complexity of a block is computed from the complexity of its committed tasks, weighted by their budgets, and the distribution policy places the blocks of high complexity in the hours of high energy.
 - **Plannable time.** The plannable time of the typical week is its spans, less the mean weekly time of the recurring and the unplaced appointments, less the reserves per week and per day. The shares of the buckets divide that remainder. The allocation is checked on the hours logged over the period of each bucket, wherever they were spent, and not on the blocks that bear its label, as the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) states.

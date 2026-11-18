@@ -38,5 +38,5 @@ Under a cardinal worth, three quantities are stated: a work package states the f
 
 ## Limits
 
-- **Worth never reduces a floor or the reserve that serves requests,** by the ninth [commitment](../foundations/commitments.md#^c-valuation). The work of deferred payoff, such as capability building, has a cost of delay that is real and cannot be observed in time, so a comparison in a unit would starve it. Between [buckets](bucket.md#^bound) that bear no floor, a comparison of cardinal worths may inform a recorded decision at the strategic review.
+- **Worth never reduces a floor or the reserve that serves requests,** by the ninth [commitment](../foundations/commitments.md#^c-valuation). The work of deferred payoff, such as capability building, has a cost of delay that is real and cannot be observed in time, so a comparison in a unit would starve it. Between [buckets](bucket.md#^bound) that bear no floor, a comparison of cardinal worths may inform a recorded decision at the strategic planning.
 - **A quantity is an authored judgment.** Each value is stated by the agent with its basis, and its precision is that of the basis.

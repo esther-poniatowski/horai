@@ -12,7 +12,7 @@ Defines the rules that govern the objects of a plan. Each process answers one or
 ## Allocation, commitment and ordering
 
 - [Allocation of capacity](capacity-allocation.md): divides the plannable time among the buckets before any task is selected, and places that time in the calendar
-- [Planning across horizons](planning-horizons.md): links the plans of the four planning horizons, from the strategic review to the day
+- [Planning across horizons](planning-horizons.md): links the plans of the four planning horizons, from the strategic planning to the day planning
 - [Selection of the next task](task-selection.md): fixes the rule by which the next task follows from the plan
 
 ## Termination and adaptation

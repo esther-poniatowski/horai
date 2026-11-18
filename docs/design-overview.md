@@ -11,7 +11,7 @@ aliases:
 > [!QUESTION] Goal: which objects classify work, carry its hours and its time, and hold the work not yet placed, so that a reader can place each note and each record before reading it?
 
 > [!WARNING] Design under adoption
-> The decision records linked below state this design, and the kernel notes, the procedures, the profiles and the specifications are restated on it. The specifications describe the target of the implementation: the schemas, the rules, the guide to the commands and the pilot still follow the former design, built on streams, yields and triggers. The decisions on [plannings across horizons](adr/plannings-across-horizons.md), on the [fit of work to capacity](adr/fit-of-work-to-capacity.md) and on [wait records](adr/wait-records.md) are not yet carried into the notes.
+> The decision records linked below state this design, and the kernel notes, the procedures, the profiles and the specifications are restated on it. The specifications describe the target of the implementation: the schemas, the rules, the guide to the commands and the pilot still follow the former design, built on streams, yields and triggers.
 
 ## Roles and aims
 

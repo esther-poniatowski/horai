@@ -32,52 +32,19 @@ Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision
 | `reading` | inner: the tasks of the activities *surveying* and *watching* | a share, `at_least`, 10% | two fixed blocks a week |
 | `maintenance` | inner: the tasks of the task class maintenance | no amount proposed; the band from 10% to 20% of the decision on buckets is an example value | the blocks outside the hours of high energy |
 | `requests` | the reserve that serves requests, without category | a reserve, `exact`, `PT1H30M` per week, a prior that the logged load replaces | one request window a day |
-| `overhead` | the overhead | a reserve, `at_most`, `PT1H45M` per week | the blocks of the weekly review and of the daily plannings |
+| `overhead` | the overhead | a reserve, `at_most`, `PT1H45M` per week | the blocks of the week planning and of the day plannings |
 
-The reserves of `requests` and of `overhead` are removed before the shares divide the plannable time. The tasks without a final output are served by a further reserve, calibrated from the logged load, and the profile proposes no prior for it. The values are [policies](../kernel/foundations/parameters.md#^parameter-kinds): the logs report deviations from them, and only the strategic review changes them.
+The reserves of `requests` and of `overhead` are removed before the shares divide the plannable time. The reserve of a preparation is removed in the same way, in the weeks in which its tasks are committed. The tasks without a final output are served by a further reserve, calibrated from the logged load, and the profile proposes no prior for it. The values are [policies](../kernel/foundations/parameters.md#^parameter-kinds): the logs report deviations from them, and only the strategic planning changes them.
 
 - **Base of the floor on reading.** The floor of `reading` counts every task of surveying and of watching, the reading of a deliverable included. The former stream `bibliography` held only the reading tied to no work package. The value of 10% is kept as a proposal on the new base.
 - **Coverage of the outer side.** The shares of the outer side must cover all of its categories. The profile proposes no amount for `teaching` and no bucket for the process assets, such as templates, and it does not state how the plannable time left above the three proposed shares is divided. These amounts await the author.
 - **Open question on floors.** The decision on buckets leaves open the categories that receive a floor, and the check that replaces the former minimums on knowledge and competence.
-- **Appointments.** The supervision meetings and the lab meetings are appointments, removed from the plannable time. An appointment may state the type of deliverable expected for it and the duration of its preparation. The weekly review fills that duration by default, and the agent may adjust it. The profile proposes `PT3H` as the default duration of preparation of a meeting. The bucket that receives the hours of an appointment remains open in the decision on buckets.
+- **Appointments.** The supervision meetings and the lab meetings are appointments, removed from the plannable time. An appointment may state the type of deliverable expected for it and the duration of its preparation. The week planning fills that duration by default from the allocation, and the agent may adjust it. The profile proposes `PT3H` as the default duration of preparation of a meeting, whereas the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) leaves that default open. A preparation is charged to its parent: the work package that names the expected deliverable, such as the slides of a talk, or no parent, such as the reading before a meeting. Its budget is reserved in the weeks in which its tasks are committed, as that decision states. Its hours count against that reserve, not against the shares. The bucket that receives the hours of an appointment remains open in the decision on buckets.
 - **Software and tools.** A framework intended for publication is a deliverable of the type `software`, under `research`. A tool built for the use of the agent is a capability, under `tools`, once the agent names it as the parent of its work package, as the [test of membership](../adr/roles-outputs-and-activities.md) states.
 
 ## Activities
 
-The research profile uses the activities of the default domain profile. The decision on the [vocabulary of activities](../adr/activity-vocabulary.md) records them. An [activity](../kernel/objects/activity.md) is declared by its signature, the types of output consumed and the type produced. The default direction applies to a task whose final output is an asset, and a task may override it, as the decision on [task classes and direction](../adr/task-classes-and-direction.md) states.
-
-> [!IMPORTANT] Ratified signatures
-> The signatures of *fixing*, *refactoring*, *clearing*, *documenting*, *surveying*, *watching* and *training*, first proposed in this note, are ratified by the decision on the [vocabulary of activities](../adr/activity-vocabulary.md).
-
-| Activity | Signature: consumed → produced | Default direction | Status of the signature |
-| --- | --- | --- | --- |
-| *deriving* | prior results, literature → results | improves | ratified |
-| *plotting* | results, data → figures | improves | ratified |
-| *developing* | specification → code | improves | ratified |
-| *simulating* | code, parameters → data | improves | ratified |
-| *writing* | results, figures, references → manuscript | improves | ratified |
-| *corresponding* | the thread so far, possibly empty, and the matter of the exchange → message sent | improves | ratified |
-| *decomposing* | final output, its acceptance criteria, the stages of its type → work packages | improves | ratified |
-| *evaluating* | output, its acceptance criteria → verdict | improves | ratified |
-| *grading*, the name of *evaluating* applied to copies | copies, template, grading scale → grade sheets | improves | ratified |
-| *deciding* | the options and the criteria of a choice → decision record | improves | ratified |
-| *delegating* | task, its context → brief for a member | improves | ratified |
-| *fixing* | component, recorded defect, such as a failing test or a defect report → repaired component | restores | ratified |
-| *refactoring* | component, the control that fixes its behavior, such as its test suite → restructured component, with its behavior kept | restores up to the declared standard of the component, and improves beyond it | ratified |
-| *clearing* | storage, retention rules → cleared storage | restores | ratified |
-| *documenting* | component, its specification → documentation | restores when it brings an existing component to its standard; the documentation of a new component belongs to the task that develops it | ratified |
-| *surveying* | literature, question → notes, references | improves | ratified |
-| *watching* | new items of a source, such as alerts and new publications → reading list | improves | ratified |
-| *training* | material, exercises → competence | improves | ratified |
-
-The overhead holds four further activities, whose signatures are ratified:
-
-- *planning*: settings, records, logs and calendar → plan of a period, a day, a week or a cycle;
-- *reviewing*: plan of a period and logs → review of that period;
-- *triaging*: entries of the inbox → tasks, entries of the ideas file, or discarded entries;
-- *configuring*: situation of the agent → settings.
-
-The records state no complexity for the activities of this section. *Teaching*, *networking* and *administering* are not activities: a lecture is an appointment, and the network of contacts and the deliverables of the role of administrator may each receive a bucket.
+The research profile uses the activities of the default domain profile, and declares no activity of its own. The decision on the [vocabulary of activities](../adr/activity-vocabulary.md) states the complexity and the default direction of each of these activities. That decision also states their signatures, except the signatures of *deriving* and *plotting*. The decision on [roles, outputs and activities](../adr/roles-outputs-and-activities.md) states those two signatures. An [activity](../kernel/objects/activity.md) is declared by its signature, the types of output consumed and the type produced. The default direction applies to a task whose final output is an asset, and a task may override it, as the decision on [task classes and direction](../adr/task-classes-and-direction.md) states.
 
 ## Types of deliverable
 
@@ -105,7 +72,7 @@ Each stage becomes a [work package](../kernel/objects/work-package.md) when its 
 | --- | --- |
 | Tooling control | on |
 | Graph of work packages | on, for the deliverables in the phase delivery |
-| Calibration | on once `calibration_min_samples` entries exist in a class of calibration, a type of deliverable with a class of predictability |
+| Calibration | on once `calibration_min_samples` entries exist in a class of calibration, a type of output with a class of predictability |
 | Reactive work | on, light: kinds correspondence and requests of the lab, response modes `windowed` and `scheduled`, no `immediate` mode |
 | External parties | on: the supervisor is the party to whom the agent is accountable (`reviews`, `imposes`); co-authors (`supplies`, `reviews`); reviewers and editors (`reviews`); the selection committees of conferences (`reviews`) |
 | Delegation | on: AI agent runs as [members](../kernel/objects/member.md), and delegated persons as parties (`delegates`), whose output is reviewed and the review logged |
@@ -116,8 +83,8 @@ The profile proposes three latencies: a few weeks for the supervisor on a chapte
 
 ## Modules
 
-- [Bibliography](../modules/bibliography/_index.md), for the bucket `reading`.
-- [Mathematical mastery](../modules/mathematical-mastery/_index.md), for the bucket `competence`.
+- [Bibliography](../modules/bibliography/_index.md), for the activities *surveying* and *watching*, whose tasks count toward the bucket `reading`.
+- [Mathematical mastery](../modules/mathematical-mastery/_index.md), for the activity *training*, whose tasks on the competence of the agent fall in the bucket `competence`.
 - Four further modules are proposed for this profile, as the [index of modules](../modules/_index.md) lists.
 
 ## Notes specific to the domain
@@ -125,4 +92,4 @@ The profile proposes three latencies: a few weeks for the supervisor on a chapte
 - **Delegation to agents.** AI agent runs are [members](../adr/members-and-delegation.md) of the team of the plan: each delegated task has a brief with a test of acceptance, and the time spent verifying the output is [logged apart](../kernel/processes/feedback.md#^verification-time).
 - **Margins before calibration.** The prior margin of exploratory work is raised to 4, after the range of 4 to 10 that the [time-management course](../references/time-management-course.md) gives for research.
 - **Review loops.** A submission and its revision are two work packages separated by the latency of the reviewers, as [external coordination](../kernel/processes/external-coordination.md) states. The latency is used for another article.
-- **Choice of problems.** The kernel does not address the choice of a problem. The quarterly review of the ideas file is its place, with the sources that the [phases of research](../references/research-phases.md) cite.
+- **Choice of problems.** The kernel does not address the choice of a problem. The strategic planning reads the ideas file and is the place of that choice, with the sources that the [phases of research](../references/research-phases.md) cite.

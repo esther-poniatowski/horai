@@ -34,7 +34,7 @@ Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision
 
 The process assets have no bucket in this sketch, although the shares of the outer side must cover all of its categories.
 
-The meetings with investors and partners are appointments, removed from the plannable time. An appointment may state the type of deliverable expected for it and the duration of its preparation. That duration replaces the bound per meeting of the former profile. The bucket that receives the hours of an appointment remains open in the decision on buckets.
+The meetings with investors and partners are appointments, removed from the plannable time. An appointment may state the type of deliverable expected for it and the duration of its preparation. That duration replaces the bound per meeting of the former profile. The budget of a preparation is reserved in the weeks in which its tasks are committed, as the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) states. Its hours count against that reserve, not against the shares. The bucket that receives the hours of an appointment remains open in the decision on buckets.
 
 ## Types of deliverable
 

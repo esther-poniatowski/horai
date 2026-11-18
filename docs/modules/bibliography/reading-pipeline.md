@@ -13,7 +13,7 @@ aliases:
 
 ## Entry point
 
-Each deliverable maintains a list of **positioning questions**, such as "which existing result is closest to this claim?" or "which method solves this subproblem?". Reading is selected against these questions, which gives the bucket of reading a starting point. ^positioning-questions
+Each deliverable maintains a list of **positioning questions**, such as "which existing result is closest to this claim?" or "which method solves this subproblem?". Reading is selected against these questions, which gives the tasks of *surveying* a starting point. ^positioning-questions
 
 ## Pipeline
 
@@ -28,7 +28,7 @@ A paper passes through four stages: inbox, triaged, read, synthesized. ^pipeline
 
 | Mode | Source of the reading | Budget |
 | --- | --- | --- |
-| Targeted | a positioning question or a work package | the fixed blocks of the bucket of reading |
+| Targeted | a positioning question or a work package | the fixed blocks given to reading by a profile, such as the blocks of `reading` in the research profile |
 | Surveillance | alerts and new publications | one session a week |
 
 The steps of a session are given in the [procedure for a reading session](reading-session.md).

@@ -24,8 +24,8 @@ The rules of this note are stated in the decision on [roles, outputs and activit
 The [activities](activity.md) and their outputs form a bipartite **graph of production**. At its entry, the activities consume external resources. At its end, they yield the deliverables. Between the two, they produce outputs used by other activities. The graph may hold cycles, such as a draft revised after a review. ^graph-of-production
 
 - **Instance, type and class.** An output is an instance. Its output type is the type stated in the signatures of the activities, and its output class is its category below. The acts follow the same scheme: a task, an activity and a task class, as the decision on [explicit names](../../adr/explicit-names.md) tabulates.
-- **Grain of the types.** The domain profile declares the output types at the grain needed to state the signatures, not at the grain of each file. The domain profile also proposes predefined types of asset, grouped by output class: types of capability, such as tools, and types of process asset, such as templates.
-- **A type carries no class.** A type such as code has instances under deliverables and under assets. A type may list the output classes admitted by its instances, as the types of management output admit only their own.
+- **Grain of the types.** The domain profile declares the output types under `output_types`, at the grain needed to state the signatures, not at the grain of each file. The domain profile also proposes predefined types of asset, grouped by output class: types of capability, such as tools, and types of process asset, such as templates.
+- **A type carries no class.** A type such as code has instances under deliverables and under assets. A type may list the output classes admitted by its instances, in `output_classes`, as the types of management output admit only their own.
 
 ## Output class
 

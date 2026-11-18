@@ -16,7 +16,7 @@ aliases:
 
 The team file `plan/team.yml` declares the [members](../kernel/objects/member.md) of the plan under its key `members`, as the decision on [members and delegation](../adr/members-and-delegation.md) states. A member is an agent run that works only on tasks of the plan and writes its records, under the control of the user. A party does neither, so a supervisor, a co-author, a delegated student and a computing cluster stay in the [party record](party-record.md). The hours of a member are never allocated.
 
-The team file is a record: it accumulates, whereas the file of the parties is a stable setting. The name of its schema is not yet fixed.
+The team file is a record of type `horai:team@1`, as the decision on [explicit names](../adr/explicit-names.md) fixes. The team file accumulates, whereas the file of the parties is a stable setting.
 
 ## Member
 

@@ -16,11 +16,11 @@ Every parameter is of one of three kinds, which are revised by different acts. ^
 
 | Kind | Meaning | Revised by |
 | --- | --- | --- |
-| Policy | a rule of conduct that the agent sets for itself | a decision at the strategic review, recorded with its reason |
+| Policy | a rule of conduct that the agent sets for itself | a decision at the strategic planning, recorded with its reason |
 | Estimate | a quantity of the world, measured from the logs | the [feedback process](../processes/feedback.md), at each cycle |
 | Authored | a judgment on one unit of work | the agent, with its basis, when the unit is planned |
 
-**A log never revises a policy.** When a floor is under-spent over a cycle, the shortfall is a deviation. The strategic review answers the deviation by protecting the floor or by deciding to lower it, and never by an automatic adjustment. Otherwise the logs would ratify the drift that the policy exists to prevent. ^policy-not-from-logs
+**A log never revises a policy.** When a floor is under-spent over a cycle, the shortfall is a deviation. The strategic planning answers the deviation by protecting the floor or by deciding to lower it, and never by an automatic adjustment. Otherwise the logs would ratify the drift that the policy exists to prevent. ^policy-not-from-logs
 
 ## Policies
 
@@ -33,7 +33,6 @@ All values are defaults without a source, unless a reference is named. A profile
 | reserve of the overhead | `PT1H45M` per week, bounded `at_most` | a duration per week | [overhead](core-and-options.md#^overhead) |
 | `active_deliverables_max` | 3 | an integer of at least 1; a derived deliverable shares the place of its source | [admission](../processes/planning-horizons.md#^admission) |
 | `stall_cycles` | 2 | an integer of at least 1 | [admission](../processes/planning-horizons.md#^admission) |
-| `milestones_open` | 5 to 10 | an interval of integers, per deliverable in a structured phase | [work package](../objects/work-package.md) |
 | `cycle_length` | 4 to 6 | an interval of weeks, the last week being the cool-down | [planning horizon](../objects/horizon.md#^cycle) |
 | `block_length` | 0.5 | a fraction of a working day; when the minimum block of the [availability](../objects/availability.md) is shorter, slots replace the blocks | [block](../objects/horizon.md#^block) |
 | `daily_marks` | 3 | an integer of at least 1 | [commitment states](../objects/commitment-state.md) |
@@ -46,7 +45,7 @@ All values are defaults without a source, unless a reference is named. A profile
 | `prior_margin` | `routine` 2, `exploratory` 3 | a ratio of at least 1 per class of predictability, used as the quantile ratio before calibration | [calibration](../processes/uncertainty-control.md#^calibration) |
 | `calibration_min_samples` | 8 | an integer of at least 1, in entries per class | [calibration](../processes/uncertainty-control.md#^calibration) |
 | `latency_min_samples` | 5 | an integer of at least 1, in responses per party | [latency](../objects/external-party.md#^latency) |
-| `ritual_durations` | `strategic_review` 120 min, `cycle_planning` 60 min, `weekly_review` 45 min, `daily_planning` 5 min | a duration per ritual: per strategic planning horizon, per cycle, per week and per day | [planning](../processes/planning-horizons.md) |
+| `ritual_durations` | `strategic_planning` 120 min, `cycle_planning` 60 min, `week_planning` 45 min, `day_planning` 5 min | a duration per planning: per strategic planning horizon, per cycle, per week and per day | [planning](../processes/planning-horizons.md) |
 | `allocation_tolerance` | 0.02 | a fraction of the plannable time, by which the hours of a bucket bounded `exact` may depart from its amount | [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) |
 | `bootstrap_appetite` | 4 h | a duration | [bootstrap](../../procedures/bootstrap.md) |
 
@@ -56,8 +55,8 @@ An optional limit bounds the deliveries of members that await an evaluation, as 
 
 | Estimate | Computed from | Used in |
 | --- | --- | --- |
-| median ratio $r_{50}$, quantile ratio $r_q$ and $\hat\sigma$, per class of predictability | decision entries, with censoring | [calibration](../processes/uncertainty-control.md#^calibration) |
-| latency of each party | the requests of the tasks | [latency](../objects/external-party.md#^latency) |
+| median ratio $r_{50}$, quantile ratio $r_q$ and $\hat\sigma$, per class of calibration: the type of output and the class of predictability | decision entries, with censoring | [calibration](../processes/uncertainty-control.md#^calibration) |
+| latency of each party | the date `sent` of each request and the date `received` of its wait | [latency](../objects/external-party.md#^latency) |
 | reactive load per request window | request entries | [request windows](../processes/reactive-work.md#^reserve) |
 | weekly capacity, as a distribution | clock entries | [availability](../objects/availability.md) |
 
@@ -65,7 +64,7 @@ An optional limit bounds the deliveries of members that await an evaluation, as 
 
 The following quantities are authored judgments, stated with their basis:
 
-- the budget of a work package, and the appetite;
+- the budget of a work package, recorded as the raw estimate of the agent and corrected by the median ratio only when a rule reads it, and the appetite;
 - the value $V$, the cost of delay $\gamma$ and the worth per hour $\kappa$;
 - the rank of a work package;
 - the level of risk of a task.

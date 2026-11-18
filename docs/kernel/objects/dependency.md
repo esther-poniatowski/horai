@@ -13,7 +13,7 @@ aliases:
 
 ## Dependencies between work packages
 
-A work package or a task states its dependencies in `depends_on`, as the decisions on [keyed records, groups of fields and requests](../../adr/keyed-records-groups-and-requests.md) and on [answers, decisions and outputs](../../adr/answers-decisions-and-outputs.md) state. Each entry is `{on, because}`: `on` names a work package, a task or an output by its key, and `because`, optional, states why. The **graph of work packages** is the directed acyclic graph of the dependencies between the [work packages](work-package.md) of the deliverables in a structured [phase](phase.md). The graph keeps its name because each work package is a milestone toward its parent. ^work-package-graph
+A work package or a task states its dependencies in `depends_on`, as the decisions on [keyed records, groups of fields and requests](../../adr/keyed-records-groups-and-requests.md) and on [answers, decisions and outputs](../../adr/answers-decisions-and-outputs.md) state. Each entry is `{on, because}`: `on` names a work package, a task, an output or a [wait](external-party.md#^waiting) by its key, and `because`, optional, states why. The **graph of work packages** is the directed acyclic graph of the dependencies between the [work packages](work-package.md) of the deliverables in a structured [phase](phase.md). ^work-package-graph
 
 - The graph is small enough to be drawn on one canvas.
 - A dependency between two tasks orders them, in one parent or across parents: a task is taken only once its predecessors are done. A dependency between two tasks does not make their work packages depend on each other.

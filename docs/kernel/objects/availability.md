@@ -16,13 +16,13 @@ The **availability** of the agent describes its working time by four features. T
 | Feature | Statement | Effect |
 | --- | --- | --- |
 | Amount | the weekly capacity, as a distribution: its median and a low quantile | the feasibility test uses the low quantile |
-| Predictability | whether the time of next week is known at the weekly review | an unpredictable week is planned on its low quantile |
+| Predictability | whether the time of next week is known at the week planning | an unpredictable week is planned on its low quantile |
 | Minimum block | the shortest contiguous span of time that the agent can usually count on | bounds the length of a [block](horizon.md#^block) |
 | Energy hours | the hours of high energy, at which demanding work succeeds, for every day or per weekday | places the blocks of high complexity, and orders the tasks within a bucket during those hours |
 
 ## Plannable capacity
 
-The **plannable capacity** of a week is the available time less the appointments and less the reserves. The appointments are the times fixed by others: the recurring appointments, the appointments without a fixed slot, listed as unplaced in the typical week, and the appointments of one date. The reserves are the amounts of the [buckets](bucket.md#^form) stated as durations. Whether the budgets of the tasks that prepare an appointment of the week are removed as well is unsettled. The decision on [appointments and stages](../../adr/appointments-and-stages.md) removes them, whereas the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) budgets a preparation like any work package. The shares of the buckets divide the plannable capacity, and not the whole time. The plannable capacity of a cycle is that of its weeks, less the reserves per cycle. ^plannable-capacity
+The **plannable capacity** of a week is the available time less the appointments and less the reserves. The appointments are the times fixed by others: the recurring appointments, the appointments without a fixed slot, listed as unplaced in the typical week, and the appointments of one date. The reserves are the amounts of the [buckets](bucket.md#^form) stated as durations, and the budgets of the preparations whose tasks are committed in the week, as the [allocation of capacity](../processes/capacity-allocation.md#^preparation) states. The shares of the buckets divide the plannable capacity, and not the whole time. The plannable capacity of a cycle is that of its weeks, less the reserves per cycle. ^plannable-capacity
 
 ## Fragmented time
 

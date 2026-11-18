@@ -42,6 +42,12 @@ An [activity](roles-outputs-and-activities.md) is a verb applied to a type of ou
   - *surveying*: literature, question → notes, references;
   - *watching*: new items of a source, such as alerts and new publications → reading list;
   - *training*: material, exercises → competence.
+- **Complexities.** The default complexity of an activity is:
+  - `high` for *deriving*, *writing*, *developing*, *decomposing*, *deciding* and *training*;
+  - `medium` for *plotting*, *simulating*, *evaluating*, *delegating*, *fixing*, *refactoring*, *documenting*, *surveying*, *planning* and *reviewing*;
+  - `low` for *corresponding*, *clearing*, *watching*, *triaging* and *configuring*.
+
+  *Grading* takes the complexity of *evaluating*.
 - **Default directions.** *Fixing* and *clearing* restore. *Refactoring* restores up to the declared standard of the component, and improves beyond it. The other activities improve by default. *Documenting* restores when it brings an existing component to its standard, and the documentation of a new component belongs to the task that develops it. A task may override its default, as the decision on [task classes and direction](task-classes-and-direction.md) states.
 
 ## Constraints that decide the vocabulary
@@ -66,4 +72,3 @@ An [activity](roles-outputs-and-activities.md) is a verb applied to a type of ou
 - The research profile restates its vocabulary of activities with signatures.
 - The fields of a task that an activity calls for, such as the fields of a decision, follow the decision on [answers, decisions and outputs](answers-decisions-and-outputs.md).
 - The research profile links to the seven signatures above, in place of its proposals.
-- The complexities of the activities remain to be stated in the default profile.

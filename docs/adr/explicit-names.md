@@ -104,7 +104,7 @@ The decision on [members and delegation](members-and-delegation.md) adopts the n
 
 ### Plannings, profiles, waits and logs
 
-The decisions on [plannings across horizons](plannings-across-horizons.md), on [settings, profiles and records](settings-and-profiles.md), on [wait records](wait-records.md) and on the [fit of work to capacity](fit-of-work-to-capacity.md) adopt the names below. The renames of the request field `class` and of the clock field `milestone` are decided in this record.
+The decisions on [plannings across horizons](plannings-across-horizons.md), on [settings, profiles and records](settings-and-profiles.md), on [wait records](wait-records.md) and on the [fit of work to capacity](fit-of-work-to-capacity.md) adopt the names below. The renames of the request field `class` and of the decision field `milestone` are decided in this record.
 
 | Current | New | Question answered |
 | --- | --- | --- |
@@ -114,8 +114,42 @@ The decisions on [plannings across horizons](plannings-across-horizons.md), on [
 | method profile | domain profile | which file declares the vocabulary of a domain? |
 | `expects`, `follow_up` and `received` of a request | the same fields on a wait, under `waits` | which response is awaited, when is the party reminded, and when did the response arrive? |
 | request entry `class` | `response_mode` | which response mode applied to the request? |
-| clock entry `milestone` | `work_package` | to which work package is the session charged? |
+| decision entry `milestone` | `work_package` | on which work package was the checkpoint decision taken? |
 | `milestones_open` | retired | — |
+
+### Fields named after the ratification of their content
+
+The author ratified the names below for content that the decisions had ratified under no name.
+
+| Object | Name | Question answered |
+| --- | --- | --- |
+| file of the agent settings | `settings/agent-settings.yml`, of type `horai:agent-settings@1` | which file declares the roles, the aims and the buckets of the agent? |
+| file of the domain profile | `settings/domain-profile.yml`, of type `horai:domain-profile@1`, formerly `settings/profile.yml` | which file adds to or overrides the default domain profile? |
+| file of the team | `plan/team.yml`, of type `horai:team@1` | which file declares the members? |
+| file of an asset | `plan/assets/<id>.yml`, of type `horai:asset@1` | which record holds one asset? |
+| file of the log of plannings | `log/plannings/<month>.yml`, of type `horai:planning-log@1` | where are the plannings held in a month logged? |
+| types of output of the domain profile | `output_types: {<id>: {description, output_classes}}` | which types of output does the domain declare, and which output classes do their instances admit? |
+| activities of the domain profile | `activities: {<verb>: {...}}` | which activities does the domain declare? |
+| signature of an activity | `signature: {consumed: [{type, use}], produced: <type>}` | which types does the activity consume, with which use, and which type does it produce? |
+| complexity and direction of an activity | `complexity`, `default_direction` | how complex are its tasks, and do they restore or improve unless they state otherwise? |
+| groups of fields bound to an activity | `field_groups`, such as `[decision]` | which fields do its tasks admit beside the generic ones? |
+| an activity named for one use of another | `variant_of`, such as `variant_of: evaluating` for *grading* | of which activity is it the declared name? |
+| roles, aims and targets | `roles: {<id>: {aims: {<deliverable type>: {targets}}}}` | which roles does the agent hold, toward which deliverable types? |
+| a target | `{count: 2, per: P1Y}` | how many deliverables of the aim, over which period? |
+| admission criteria of an aim | `admission: {ready_when, active_during}` | which recorded facts must hold, and within which period may a deliverable of the aim be active? |
+| name and attachment of a bucket | the key of the bucket under `buckets`, and `attaches_to` | how is the bucket named, and which object does it attach to? |
+| role of a deliverable | `role` | which role requires the deliverable? |
+| completion of a deliverable | `completed` | on which date did the deliverable become done? |
+| fields of an asset | `title`, `type`, and optionally `standard` | what is the asset, of which type, and which standard does it meet? |
+| parent of a work package or of a loose task | `serves`: a deliverable, an asset or `overhead` | which final output does the work serve? |
+| work packages of a store | `work_packages`, beside `tasks` and `waits` | which work packages does the store hold? |
+| party of a wait that no request opens | `party`, on the wait | from whom is the event awaited? |
+| label of a block | `serves`: a bucket or `overhead` | which bucket does the block serve? |
+| preparation of an appointment | `deliverable_type`, and `preparation`, a duration | which deliverable does the appointment expect, and how long is its preparation? |
+| entry of the log of plannings | `<date>: {<horizon>: {committed, refused}}`; the entry of a day planning also holds `marked`, `main` and `acknowledged` | what did a planning commit and refuse? |
+| reference of a committed record | `committed_by`, such as `committed_by: 2026-11-18/week` | which planning committed the record? |
+| durations of the rituals | `ritual_durations` with `day_planning`, `week_planning`, `cycle_planning` and `strategic_planning` | how long may each planning last? |
+| recurring tasks of the overhead | `day-planning`, `week-planning`, `cycle-planning`, `strategic-planning` | which task holds each planning? |
 
 ### Tasks
 

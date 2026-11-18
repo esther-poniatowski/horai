@@ -63,9 +63,9 @@ The class of calibration also remained open, since its former definition named t
   - the removal of the budget of a preparation from the plannable time, of the decision on [appointments and stages](appointments-and-stages.md);
   - the class of calibration of the decisions on [request windows and stages](request-windows-and-stages.md) and on the [typical week and the types of deliverable](typical-week-and-deliverable-types.md).
 - The procedures of the cycle planning and of the week planning, the notes on capacity allocation and on uncertainty control, and the parameters adopt these rules when they are restated.
-- Six questions remain open:
+- The decision on [cumulative feasibility](cumulative-feasibility.md) tests the deadlines per bucket, then over the plan.
+- Five questions remain open:
   - the fit of the work packages without a final output and of the overhead against their reserves;
-  - the feasibility of deadlines per bucket;
   - the default duration of a preparation, filled "from the allocation" under the decision on buckets;
   - whether a deadline may borrow the reserve of a preparation;
   - whether the hours served from the other reserves count against the shares;

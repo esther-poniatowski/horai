@@ -31,7 +31,7 @@ Documents the fields of each record of a plan and the views computed from them.
 ## Plan
 
 - [Level records](level-records.md): documents the records of the work above the task
-- [Task record](task-record.md): documents the fields that a task adds to its identifier and its dependencies
+- [Task record](task-record.md): documents the fields of a task, and of the waits on which tasks depend
 - [Team record](team-record.md): documents the members to which the user delegates work
 - [Party record](party-record.md): documents the fields of an external party and of an exchange with it
 - [Calendar record](calendar-record.md): documents the cycles, and the departures of single dates from the typical week

@@ -14,30 +14,30 @@ aliases:
 > [!WARNING] Target of the implementation
 > This note specifies the formats that the software is to implement. The current software still implements the former formats, built on streams.
 
-The domain profile declares the vocabulary of a domain, which every agent of that domain may share, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) states. The situation of one agent, its roles, its aims and its buckets, belongs to the [agent settings](agent-settings-record.md). All fields of the domain profile are authored.
+The domain profile declares the vocabulary of a domain, which every agent of that domain may share, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) states. A plan states its additions and its overrides in the file `settings/domain-profile.yml`, of type `horai:domain-profile@1`, formerly `settings/profile.yml`. The situation of one agent, its roles, its aims and its buckets, belongs to the [agent settings](agent-settings-record.md). All fields of the domain profile are authored.
 
 ## Default domain profile
 
 `horai` ships a default domain profile, which declares the vocabulary of activities recorded by the decision on the [vocabulary of activities](../adr/activity-vocabulary.md). A plan may declare further activities, or override declared ones, and may add or override the groups of fields bound to them. The loader merges these additions and overrides into the default domain profile, so that projects of research and of teaching share one vocabulary.
 
-The signatures of *fixing*, *refactoring*, *clearing*, *documenting*, *surveying*, *watching* and *training* are stated by the decision on the [vocabulary of activities](../adr/activity-vocabulary.md).
+The decision on the [vocabulary of activities](../adr/activity-vocabulary.md) states the signatures of the activities that it declares, and the default complexity and the default direction of each, among them the signatures of *fixing*, *refactoring*, *clearing*, *documenting*, *surveying*, *watching* and *training*.
 
 ## Fields
 
-> [!IMPORTANT] Names left open
-> The records fix the content of the types of output, of the activities and of the groups of fields. Their field names remain open. A field written *open* below holds content that a record ratifies under no name yet.
+The decision on [explicit names](../adr/explicit-names.md) fixes the names of the types of output, of the activities and of the fields of an activity.
 
 | Field | When it is required | Values | Source |
 | --- | --- | --- | --- |
 | `name` | always | the name of the domain | [layers](../kernel/foundations/layers.md) |
-| *open*: the types of output | always | one entry per [type of output](../kernel/objects/output.md), declared at the grain that a signature reads; a type carries no output class, and may list the output classes that its instances admit. The predefined types of asset are grouped by output class: types of capability, such as tools, and types of process asset, such as templates | [roles, outputs and activities](../adr/roles-outputs-and-activities.md) |
-| *open*: the activities | always | one entry per [activity](../kernel/objects/activity.md), a verb applied to a type of output, each with the fields of the next three rows | [roles, outputs and activities](../adr/roles-outputs-and-activities.md) |
-| *open*: the signature of an activity | per activity | the types of output consumed, each with its use on the edge, as an input, a control or a mechanism, and the one type produced; an activity whose signature does not fix the type produced is split until it does | [roles, outputs and activities](../adr/roles-outputs-and-activities.md) |
-| *open*: the complexity of an activity | per activity | `low` · `medium` · `high`: the default `complexity` of its tasks | [stores of actions and life of a task](../adr/stores-of-actions-and-task-life.md) |
-| *open*: the default direction of an activity | per activity | `restores` · `improves`: the default `direction` of its tasks | [task classes and direction](../adr/task-classes-and-direction.md) |
-| *open*: the bindings of groups of fields | optional | per activity, the groups of fields that the kernel defines and that its tasks admit beside the generic fields, such as the group of a decision, `options`, `chosen` and `rationale`, bound to *deciding* | [answers, decisions and outputs](../adr/answers-decisions-and-outputs.md) |
+| `output_types` | always | one entry per [type of output](../kernel/objects/output.md), keyed by its identifier, `{description, output_classes}`, declared at the grain that a signature reads; a type carries no output class, and may list in `output_classes` the output classes that its instances admit. The predefined types of asset are grouped by output class: types of capability, such as tools, and types of process asset, such as templates | [roles, outputs and activities](../adr/roles-outputs-and-activities.md) |
+| `activities` | always | one entry per [activity](../kernel/objects/activity.md), keyed by its verb, a verb applied to a type of output, each with the fields of the next five rows | [roles, outputs and activities](../adr/roles-outputs-and-activities.md) |
+| `signature` | per activity | `{consumed: [{type, use}], produced: <type>}`: the types of output consumed, each with its `use` on the edge, as an input, a control or a mechanism, and the single type produced; an activity whose signature does not fix the type produced is split until it does | [roles, outputs and activities](../adr/roles-outputs-and-activities.md) |
+| `complexity` | per activity | `low` · `medium` · `high`: the default `complexity` of its tasks | [stores of actions and life of a task](../adr/stores-of-actions-and-task-life.md), [vocabulary of activities](../adr/activity-vocabulary.md) |
+| `default_direction` | per activity | `restores` · `improves`: the default `direction` of its tasks | [task classes and direction](../adr/task-classes-and-direction.md), [vocabulary of activities](../adr/activity-vocabulary.md) |
+| `field_groups` | optional | per activity, the groups of fields that the kernel defines and that its tasks admit beside the generic fields, such as `[decision]`, the group of `options`, `chosen` and `rationale`, bound to *deciding* | [answers, decisions and outputs](../adr/answers-decisions-and-outputs.md) |
+| `variant_of` | for an activity named for one use of another | the activity of which it is the declared name, such as `variant_of: evaluating` for *grading*, which takes the complexity of *evaluating*, so that a filter on *evaluating* includes *grading* | [vocabulary of activities](../adr/activity-vocabulary.md) |
 | `deliverable_types` | always | one entry per type of deliverable, keyed by its identifier: a description, the `predictability` of its work, its `starting_phase`, and optionally its `prior_margin`, and its `stages`, in their order, each keyed by its identifier, with the phase from which it exists as a work package, `validation` or `delivery`, and optionally a `predictability` and a `prior_margin` that replace those of the type | [typical week and types of deliverable](../adr/typical-week-and-deliverable-types.md), [request windows and stages](../adr/request-windows-and-stages.md) |
-| `reactive` | option reactive work | the kinds of request, each with its default response mode, `immediate` · `windowed` · `scheduled`, which a party may override | [classes of service](../adr/classes-of-service.md), [reactive work](../kernel/processes/reactive-work.md) |
+| `reactive` | option reactive work | the kinds of request, each with its default response mode, `immediate` · `windowed` · `scheduled`, which a party may override; the check rejects a kind without a response mode | [classes of service](../adr/classes-of-service.md), [reactive work](../kernel/processes/reactive-work.md) |
 | `deadlines` | option imposed deadlines | the kinds of deadline met in the domain | [deadline](../kernel/objects/deadline.md) |
 
 ## Fields whose placement is open

@@ -14,10 +14,10 @@ aliases:
 > [!WARNING] Target of the implementation
 > This note specifies the formats that the software is to implement. The current software still implements the former formats, built on streams.
 
-The agent settings describe the situation of one agent, whereas the [domain profile](domain-profile-record.md) declares the vocabulary of a domain, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) separates them. The agent settings declare the roles of the agent, their aims with their targets, and the buckets. All their fields are authored. The agent rewrites them when its situation changes.
+The agent settings describe the situation of one agent, whereas the [domain profile](domain-profile-record.md) declares the vocabulary of a domain, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) separates them. The agent settings declare the roles of the agent, their aims with their targets, and the buckets. Their file is `settings/agent-settings.yml`, of type `horai:agent-settings@1`, as the decision on [explicit names](../adr/explicit-names.md) fixes. All their fields are authored. The agent rewrites them when its situation changes.
 
 > [!IMPORTANT] Names left open
-> The records fix the content of the agent settings. The file that holds them and most of their field names remain open. A field written *open* below holds content that a record ratifies under no name yet.
+> The records ratify the characteristic properties and the typical acceptance criteria of an aim, but name no field for them. A field written *open* below holds content that a record ratifies under no name yet.
 
 ## Roles and aims
 
@@ -25,11 +25,17 @@ A [role](../kernel/objects/role-and-aim.md) is a mission assigned to the agent a
 
 | Field | When it is required | Values | Source |
 | --- | --- | --- | --- |
-| *open*: the roles | always | one entry per role of the agent, each holding its aims | [roles, outputs and activities](../adr/roles-outputs-and-activities.md) |
-| *open*: the aims of a role | per role | one entry per aim, each naming a deliverable type of the domain profile, with its characteristic properties and its typical acceptance criteria | [aims and targets](../adr/aims-and-targets.md) |
-| *open*: the targets of an aim | optional | quantitative targets, each over a period, such as two articles per year | [aims and targets](../adr/aims-and-targets.md) |
+| `roles` | always | one entry per role of the agent, keyed by its identifier, each holding its `aims` | [roles, outputs and activities](../adr/roles-outputs-and-activities.md), [explicit names](../adr/explicit-names.md) |
+| `aims` | per role | one entry per aim, keyed by a deliverable type of the domain profile | [aims and targets](../adr/aims-and-targets.md), [explicit names](../adr/explicit-names.md) |
+| *open*: the properties and the criteria of an aim | per aim | the characteristic properties of the aim and its typical acceptance criteria, which its deliverables take | [aims and targets](../adr/aims-and-targets.md) |
+| `targets` | optional | the quantitative targets of the aim, each a count of deliverables over a period, such as `{count: 2, per: P1Y}` for two articles per year | [aims and targets](../adr/aims-and-targets.md), [explicit names](../adr/explicit-names.md) |
+| `admission` | optional | the admission criteria of the aim, `{ready_when, active_during}`: `ready_when` names the recorded facts that must hold, such as an existing result for an article or an accepted abstract for a talk; `active_during` names the period within which a deliverable of the aim may be active, such as the term of a course | [aims and targets](../adr/aims-and-targets.md), [explicit names](../adr/explicit-names.md) |
 
-A target is read at the review that closes its period: the weekly review, the cycle planning or the strategic review. The strategic review assesses the admission criteria on the aims.
+The form of the roles is `roles: {<id>: {aims: {<deliverable type>: {targets}}}}`. An aim carries no state: it exists by its declaration, and is removed when the agent drops it. An aim states targets, not deadlines.
+
+A target is read at the planning that closes its period: the week planning, the cycle planning or the strategic planning. A target counts the deliverables of its aim whose `completed` date falls within its period. A target missed at the close of its period records a deviation, as the [log record](log-record.md) states.
+
+The strategic planning reads the admission criteria of an aim when it admits the deliverables of that aim, beside the cap `active_deliverables_max` and the test of feasibility. When the candidates outnumber the free places, three keys order them. The candidates of a bucket of the outer side that holds no active work come first, and then the candidates with the earliest deadline. Last, the agent chooses, and the entry of the strategic planning in the [log of plannings](log-record.md) records the choice. The form of a criterion of readiness remains open, as the decision on [aims and targets](../adr/aims-and-targets.md) lists.
 
 ## Buckets
 
@@ -42,8 +48,8 @@ A [bucket](../kernel/objects/bucket.md) is a named amount of time, as the decisi
 
 | Field | When it is required | Values | Source |
 | --- | --- | --- | --- |
-| *open*: the name of the bucket | always | the name by which the blocks and the views name the bucket | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
-| *open*: the attachment | always | a set of types of final output, a filter on the task class, the activity and the type produced, the overhead, or no category | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
+| key | always | the name of the bucket under `buckets`, by which the blocks and the views name it | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md), [explicit names](../adr/explicit-names.md) |
+| `attaches_to` | always | a set of types of final output, a filter on the task class, the activity and the type produced, the overhead, or no category | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md), [explicit names](../adr/explicit-names.md) |
 | `mode` | always | `share`, a fraction of the plannable time, or `reserve`, a duration set aside before the shares are divided | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
 | `bound` | always | `at_least`, a floor · `exact`, a fixed amount · `at_most`, a ceiling | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
 | `amount` | always | a fraction for a share, a duration for a reserve | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
@@ -69,6 +75,7 @@ The decision on [settings, profiles and records](../adr/settings-and-profiles.md
 
 ## Checks
 
+- **Aims.** The check rejects an aim whose deliverable type falls in no bucket of the outer side with a positive amount.
 - **Disjoint sides.** The buckets of one side are disjoint, so that no hour counts twice on a side. The check rejects two filters of the inner side that admit a common task.
 - **Cover of the outer side.** The shares of the outer side cover all of its categories. The buckets of the inner side need not cover every task.
 - **Coherent form.** The check rejects an incoherent combination of `mode` and `amount`, such as a share stated as a duration.

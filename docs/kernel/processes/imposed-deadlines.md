@@ -12,7 +12,7 @@ aliases:
 
 ## Feasibility test
 
-At the acceptance or the proposal of a [deadline](../objects/deadline.md), and at each cycle planning, the [cumulative slack](../objects/deadline.md#^slack) is computed for every deadline of the plan. All deadlines are tested together against the capacity $C(D)$ that their work receives until each date. ^feasibility-test
+At the acceptance or the proposal of a [deadline](../objects/deadline.md), and at each cycle planning, the [cumulative slack](../objects/deadline.md#^slack) is computed for every deadline of the plan. All deadlines are tested together against the capacity $C(D)$ that their work receives until each date. The test runs first in the bucket of the outer side that holds the final output of each deadline, then over the plan. ^feasibility-test
 
 A failure of the test opens the adjustments in their fixed order. The adjustments draw on the [buckets](../objects/bucket.md) by their bound:
 
@@ -20,7 +20,7 @@ A failure of the test opens the adjustments in their fixed order. The adjustment
 - a bucket bounded `at_least` gives up its time only at the last adjustment;
 - the reserve that serves requests and the overhead never give up their time.
 
-The feasibility of deadlines per bucket remains open, as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) states, and with it the count of $C(D)$ per bucket.
+The decision on [cumulative feasibility](../../adr/cumulative-feasibility.md) states why the test runs per bucket. A test over the plan alone would count the floors of the other buckets in the capacity of a deadline, before the order of adjustments lets the deadline take them. A failure of the test in a bucket opens the order of adjustments, whose second step is the only recorded transfer of time between buckets. The capacity of a deadline whose work has no final output remains open. Whether a deadline may borrow the reserve of a preparation remains open as well, as the decision on the [fit of work to capacity](../../adr/fit-of-work-to-capacity.md) states.
 
 ## Outcomes
 

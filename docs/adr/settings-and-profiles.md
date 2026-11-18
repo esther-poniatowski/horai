@@ -45,5 +45,5 @@ The tree of a plan mixed settings with records: `calendar/` held the typical wee
 - The loader reads the settings in `settings/`; the paths of the issues follow.
 - The profile schema is split into the schema of the domain profile and the schema of the agent settings, and loses `yields`.
 - The kernel note on streams, the usual pairings, the dimensions and the profiles no longer state the yields.
-- The complexity is declared per activity in the domain profile. The placement of the other fields of the profile remains open: the recurrences, the response times, the scale of worth, the parameters of calibration, the energy, and the lengths and caps. The file that holds the agent settings remains open as well.
+- The complexity is declared per activity in the domain profile. The placement of the other fields of the profile remains open: the recurrences, the response times, the scale of worth, the parameters of calibration, the energy, and the lengths and caps. The [explicit names](explicit-names.md) fix the file of the agent settings, `settings/agent-settings.yml`.
 - The loader merges the additions and the overrides of a plan into the default domain profile.

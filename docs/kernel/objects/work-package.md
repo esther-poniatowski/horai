@@ -12,13 +12,13 @@ aliases:
 
 > [!QUESTION] Goal: which object carries the budget, the output and the dependencies of a piece of work, at a grain where a roadmap is legible?
 
-A **work package** is a group of tasks with one budget and one stated output, finished within one cycle. Each work package is a milestone toward its parent in the [hierarchy of charging](work-hierarchy.md#^levels), when it names one: one output, built by tasks that each produce a component of it. ^work-package
+A **work package** is a group of tasks with one budget and one stated output, finished within one cycle. Each work package advances its parent in the [hierarchy of charging](work-hierarchy.md#^levels), when it names one in `serves`, by one output, built by tasks that each produce a component of it. ^work-package
 
 - **Output.** A work package states its `output`, the result delivered, named as a noun phrase or a state, as the decision on [answers, decisions and outputs](../../adr/answers-decisions-and-outputs.md) states.
 - **Acceptance criteria.** The test of done is written before the work starts, as an optional list `acceptance_criteria`, each criterion an observable state that can be checked. When the output is handed to an [external party](external-party.md), one criterion is the acceptance by that party. A work package without the list, such as the follow-up of a conference, is done once its tasks are closed, since a criterion would restate them. ^definition-of-done
-- **Grain.** A deliverable in a structured [phase](phase.md) holds `milestones_open` open work packages, so that the [graph](dependency.md#^work-package-graph) of all active deliverables stays within a few tens of nodes.
+- **Grain.** The open work packages of a deliverable are bounded by the [fit of each cycle](../processes/capacity-allocation.md#^cycle-fit) to its buckets, and by no count of items. The decision on the [fit of work to capacity](../../adr/fit-of-work-to-capacity.md) retires the former count `milestones_open`.
 - **Unit of worth.** A work package is the smallest unit whose completion stops a cost of delay or delivers a value. Therefore, the worth of a result is stated, and compared, at the work package and not at the task, as the [selection rule](../processes/task-selection.md#^valuation-key) states.
-- **Carried attributes.** The [records of the levels](../../specification/level-records.md) document the attributes of a work package. Among them are its parent, its output, its budget, its predictability, the time consumed, its dependencies and its stage. Where they apply, a work package also carries its [deadline](deadline.md), its rank or its [value](value.md).
+- **Carried attributes.** The [records of the levels](../../specification/level-records.md) document the attributes of a work package. Among them are its parent, its output, its budget, its predictability, the time consumed, its dependencies and its stage. Where they apply, a work package also carries its [deadline](deadline.md), its rank or its [value](value.md). A work package selected at a cycle planning names the entry of that planning in `committed_by`, as the [log of plannings](../processes/planning-horizons.md#^planning-log) states.
 
 ## Exploration
 

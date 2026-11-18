@@ -37,8 +37,8 @@ The decision on [keyed records, groups of fields and requests](keyed-records-gro
 - This decision amends in place the decision on [members and delegation](members-and-delegation.md), whose delegated task states its expected delivery on its wait.
 - This decision also replaces the fields `expects`, `follow_up` and `received` of the request of the decision on [keyed records, groups of fields and requests](keyed-records-groups-and-requests.md). That decision names it in a callout.
 - The schema of the store of actions gains the mapping `waits`, and the kernel note on the external party and the task record follow.
-- Four questions remain open:
-  - where the party of a wait is stated when no request opens it;
+- A wait that no request opens states its `party`, as the [explicit names](explicit-names.md) fix.
+- Three questions remain open:
   - when a wait counts as done for the tasks that depend on it;
   - whether the sending task still counts as done for its dependents once the response is received;
   - which planning lists a wait whose `follow_up` date has passed.

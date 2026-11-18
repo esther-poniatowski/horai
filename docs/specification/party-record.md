@@ -5,7 +5,6 @@ tags:
 index: "[Specification](docs/specification/_index.md)"
 aliases:
   - Party record
-  - Wait record
 ---
 # Party record
 
@@ -14,7 +13,7 @@ aliases:
 > [!WARNING] Target of the implementation
 > This note specifies the formats that the software is to implement. The current software still implements the former formats, built on streams.
 
-A party is an entry of the file `settings/parties.yml`, which every plan that names a party holds, keyed by its identifier; its relations matter under the option of external parties. A party works outside the plan. An agent run that works on the tasks of the plan is a [member](../kernel/objects/member.md), declared in the [team record](team-record.md), and not a party. An exchange with a party is recorded on the task that opens it, in its field `coordination.request`, as the [task record](task-record.md) states.
+A party is an entry of the file `settings/parties.yml`, which every plan that names a party holds, keyed by its identifier; its relations matter under the option of external parties. A party works outside the plan. An agent run that works on the tasks of the plan is a [member](../kernel/objects/member.md), declared in the [team record](team-record.md), and not a party. An exchange with a party is recorded on the task that opens it, in its field `coordination.request`. The awaited response is recorded on the wait that the request names, under `waits` in the store of actions, as the [task record](task-record.md) states.
 
 ## Party
 
@@ -32,5 +31,5 @@ The request of a task records the three acts of an [external dependency](../kern
 
 | Field | When it is required | Kind | Values | Source |
 | --- | --- | --- | --- | --- |
-| `expected` | from `latency_min_samples` logged exchanges with the party | computed | the date at which the response is expected, read from the latency of the party; until then, the authored `follow_up` stands in its place | [latency](../kernel/objects/external-party.md#^latency) |
+| `expected` | from `latency_min_samples` logged exchanges with the party | computed | the date at which the response is expected, read from the latency of the party; until then, the authored `follow_up` of the wait stands in its place | [latency](../kernel/objects/external-party.md#^latency) |
 | `latest` | under a deadline, or for the work package of largest successor work | computed | the latest date at which the work package can be met without the response, compared with the authored `fallback` | [three acts](../kernel/processes/external-coordination.md#^three-acts) |

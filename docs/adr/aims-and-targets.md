@@ -55,4 +55,5 @@ A purpose stated a title, a description read by no rule, and a deadline. A first
 
 - This decision, amended in place, replaces the objective with its outcome, its indicators and its assumptions.
 - The record of a purpose is retired. The strategic planning replaces its step on purposes by the targets of the aims and by the admission criteria of each aim, read when its deliverables are admitted.
-- Two questions remain open: the form in which an aim states its admission criteria, and the name of the field that dates the completion of a deliverable.
+- The [explicit names](explicit-names.md) name the admission criteria `admission`, with `ready_when` and `active_during`, and the date of completion of a deliverable `completed`.
+- Two questions remain open: the form of a criterion of readiness, and the field of the log entry that records the choice of the agent among the candidates.

@@ -12,7 +12,7 @@ The roadmap of horai lists the steps of each increment, with the state of each s
 - [x] **Commands**: `check`, `next`, `view week`, `start` and `stop`. (2026-11-13)
 - [x] **Tests**: a fixture plan of the research profile, and tests of each rule with planted failures. (2026-11-13)
 - [x] **Streams**: identify the streams of the research profile by slugs. (2026-11-13)
-- [ ] **Exit criterion**: the plan of the author passes `check`, and `next`, `view week`, `start` and `stop` serve one week of daily planning.
+- [ ] **Exit criterion**: the plan of the author passes `check`, and `next`, `view week`, `start` and `stop` serve one week of day plannings.
 
 ## Integration with Geonexus
 
@@ -40,6 +40,8 @@ The roadmap of horai lists the steps of each increment, with the state of each s
 - [x] **Settings and yields**: implement the decision on [settings and yields](docs/adr/settings-and-profiles.md): the folder `settings/`, and `yields` as a list of nine values. (2026-11-14)
 - [x] **Strategic review and recurrence rules**: write the procedure of the strategic review, and implement the periods and the named rules of `recurs`. (2026-11-14)
 - [x] **Stores of actions and life of a task**: implement the decision on [stores of actions and the life of a task](docs/adr/stores-of-actions-and-task-life.md) in the schemas, the loader, the rules, the command `stages`, the fixture plan, the notes, and the plan of the author. (2026-11-15)
+- [x] **Redesign of the method**: record the decisions on outputs, activities, task classes, members, plannings across horizons, the fit of work to capacity, waits and cumulative feasibility, name their fields, and restate the notes on them. (2026-11-18)
+- [ ] **Implementation of the redesign**: restate the schemas, the loader, the rules, the tests, the [CLI reference](docs/guide/cli-reference.md) and the pilot in Geonexus on the redesign, as the [design overview](docs/design-overview.md) states it.
 - [ ] **Suggested blocks**: compute the blocks of a typical week from the allocation of the streams, the spans, the appointments and the energy hours, as a proposal that the author edits.
 - [ ] **Forms**: publish the schemas of horai as a registry of Kleisis, and pin horai in the schema resources of Geonexus, so that Ekphrasis renders the records.
 - [ ] **Migration**: carry the plan of the author in Geonexus to the new formats, and settle the placeholders with the author.

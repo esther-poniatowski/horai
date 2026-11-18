@@ -22,17 +22,19 @@ aliases:
 | `id` | always | authored | an identifier, which names the file of the cycle | [file layout](file-layout.md) |
 | `start`, `end` | always | authored | dates | [cycle](../kernel/objects/horizon.md#^cycle) |
 | `cool_down` | always | authored | the dates of the cool-down | [cycle](../kernel/objects/horizon.md#^cycle) |
-| `capacity` | always | computed | the plannable capacity of the cycle: that of its weeks, less the reserves per cycle, at the low quantile of the availability; the fit of a cycle per bucket remains open | [plannable capacity](../kernel/objects/availability.md#^plannable-capacity), [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
+| `capacity` | always | computed | the plannable capacity of the cycle: that of its weeks, less the reserves per cycle, at the low quantile of the availability; the amounts of the buckets on types of deliverable are computed on the cycle less its cool-down, whose capacity serves the work on assets and the overhead | [plannable capacity](../kernel/objects/availability.md#^plannable-capacity), [fit of work to capacity](../adr/fit-of-work-to-capacity.md) |
+
+The cycle planning fits the budgets of the selected work packages of each bucket of the outer side against the amount of that bucket, as the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) states.
 
 ## Dates of a month
 
-The departures of single dates from the [typical week](typical-week-record.md) are recorded in the file of their month, as soon as they are known, whatever the date of the next weekly review. The week of commitment does not depend on these files: it starts at a review held, as the [review log](log-record.md) records it.
+The departures of single dates from the [typical week](typical-week-record.md) are recorded in the file of their month, as soon as they are known, whatever the date of the next week planning. The week of commitment does not depend on these files: it starts at a week planning held, as the [log of plannings](log-record.md) records it.
 
 | Field | When it is required | Kind | Values | Source |
 | --- | --- | --- | --- | --- |
 | `month` | always | authored | the month of the file, which names it | [file layout](file-layout.md) |
 | `unavailable` | when an absence starts in the month | authored | per absence, `from`, its first date, optionally `to`, its last date, `from` when absent, and optionally a `reason`, shown in the week view | [availability](../kernel/objects/availability.md#^availability) |
-| `days` | when a date of the month departs from the typical week | authored | for each such date, the fields of the next table | [weekly review](../procedures/weekly-review.md) |
+| `days` | when a date of the month departs from the typical week | authored | for each such date, the fields of the next table | [week planning](../procedures/week-planning.md) |
 
 ## Departures of a date
 
@@ -43,11 +45,13 @@ A date takes only the fields of its departures. The calendar of the date is the 
 | `blocks` | blocks in the form of the [typical week](typical-week-record.md) | the blocks of the date, in place of those of the typical day |
 | `removed_blocks` | the starts of typical blocks | those blocks are removed on this date |
 | `added_blocks` | blocks in the form of the typical week | blocks added on this date |
-| `appointments` | per appointment, an identifier, a start, a length, the party, and optionally a title, the type of the deliverable expected for it, the duration of its preparation, and `places`, the identifier of the unplaced appointment that it places | appointments of this date only, added to the recurring ones |
+| `appointments` | per appointment, an identifier, a start, a length, the party, and optionally a title, `deliverable_type`, the type of the deliverable expected for it, `preparation`, the duration of its preparation, and `places`, the identifier of the unplaced appointment that it places | appointments of this date only, added to the recurring ones |
 | `cancelled` | identifiers of recurring appointments | the occurrences of this date are cancelled |
 | `moved` | per recurring appointment, its identifier, a new start, and optionally a new length | the occurrence of this date is held at another hour |
 
-An appointment may state the type of the deliverable expected for it, such as slides or a report, and the duration of its preparation, independent of the length of the appointment, as the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) states. The names of these two fields are not yet fixed by a record. The preparation of a deliverable is a work package that names it, budgeted like any work package, and a preparation without a deliverable is a loose task with its budget. A task of the preparation names the appointment in `coordination.prepares`. The weekly review fills the duration of preparation by default from the allocation, and the agent may adjust it.
+An appointment may state `deliverable_type`, the type of the deliverable expected for it, such as slides or a report. An appointment may also state `preparation`, the duration of its preparation, independent of the length of the appointment, as the decisions on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) and on [explicit names](../adr/explicit-names.md) state. A task of the preparation names the appointment in `coordination.prepares`. The week planning fills `preparation` by default from the allocation, and the agent may adjust it.
+
+The preparation is charged to its parent, as the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) states. The parent is a work package that names the deliverable expected for the appointment, such as the slides of a talk. A preparation such as the reading before a meeting has no parent. The budget of the preparation is reserved in the weeks in which its tasks are committed, before the shares are divided. The hours spent on the preparation count against that reserve, and not against the shares. The same decision leaves open, among other questions, three questions on the preparation: the default duration of a preparation, whether a deadline may borrow its reserve, and whether that reserve counts in the check of `discretion_min`.
 
 The bucket of an appointment, which replaces its former stream, and the overrun, restated on buckets, remain open, as the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) lists.
 
@@ -57,8 +61,8 @@ The bucket of an appointment, which replaces its former stream, and the overrun,
 - **Absences.** An absence ends on or after its first date.
 - **Recurring appointments.** A cancelled or moved identifier names a recurring appointment of the weekday of the date.
 - **Blocks.** A removed start names a block of the date.
-- **Unplaced appointments.** Each unplaced appointment of the typical week is placed `times` in each of its periods. A period of one week is the seven dates that start at the last review held; a longer period is checked in the week in which it ends. A week whose dates are all unavailable is not checked, nor is an ended week; a shortfall is reported as a warning.
-- **Preparations.** The check reports a duration of preparation that departs from the default filled by the weekly review.
+- **Unplaced appointments.** Each unplaced appointment of the typical week is placed `times` in each of its periods. A period of one week is the seven dates that start at the last week planning held; a longer period is checked in the week in which it ends. A week whose dates are all unavailable is not checked, nor is an ended week; a shortfall is reported as a warning.
+- **Preparations.** The check reports a duration of preparation that departs from the default filled by the week planning.
 - **Fixed blocks.** When a dated appointment overlaps a block of the typical week marked `fixed`, the check reports the overlap.
 - **Room on a dated week.** On each dated week, the planned blocks leave room, jointly for the buckets of each side, for the amounts of the buckets bounded `at_least` or `exact`. A shortfall is reported, unless a recorded adjustment suspends a bucket. A general block of 3 hours does not give room to two buckets that each lack 2 hours.
-- **Labels.** A block follows the labels of the [typical week](typical-week-record.md), where the label of the reserve that serves requests remains open.
+- **Labels.** A block follows the labels of the [typical week](typical-week-record.md).

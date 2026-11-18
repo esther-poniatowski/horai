@@ -13,13 +13,13 @@ aliases:
 
 ## Metrics
 
-The weekly review reads three core metrics, computed from the [log records](../../specification/log-record.md). ^core-metrics
+The week planning reads three core metrics, computed from the [log records](../../specification/log-record.md). ^core-metrics
 
 1. **Hours per bucket**, each compared with its amount according to its bound, as the [form of a bucket](capacity-allocation.md#^bucket-form) states. The time of verification of a delegated output, reported apart, is the time of the sessions of the user on the delegated task after the delivery or the response. That time counts as *evaluating*, as the decision on [members and delegation](../../adr/members-and-delegation.md) states. ^verification-time
-2. **Ratio of time consumed to budget**, by class of predictability, with its median and its quantile.
+2. **Ratio of time consumed to budget**, by [class of calibration](uncertainty-control.md#^calibration), with its median and its quantile.
 3. **Overhead of the method**, the hours of the tasks of the overhead over the week, against the reserve of the overhead.
 
-The weekly review also reports the hours of each task class as a view, as the decision on [task classes and direction](../../adr/task-classes-and-direction.md) states.
+The week planning also reports the hours of each task class as a view, as the decision on [task classes and direction](../../adr/task-classes-and-direction.md) states.
 
 Each option that the settings turn on adds one metric. ^extension-metrics
 
@@ -34,7 +34,7 @@ Each option that the settings turn on adds one metric. ^extension-metrics
 The observations are used differently according to the [kind of parameter](../foundations/parameters.md#^parameter-kinds) that they concern. ^two-revisions
 
 - **Estimates are revised at each cycle,** without a decision: the ratios, the latencies, the reactive load and the availability are recomputed from the logs.
-- **A deviation from a policy is recorded as a deviation entry,** listed for the strategic review. It is never corrected by changing the policy to match the logs: an under-spent floor calls for its protection, or for a recorded decision to lower it. A deviation calls for no additional effort either.
+- **A deviation from a policy is recorded as a deviation entry,** listed for the strategic planning. It is never corrected by changing the policy to match the logs: an under-spent floor calls for its protection, or for a recorded decision to lower it. A deviation calls for no additional effort either.
 
 ## Weekly report
 

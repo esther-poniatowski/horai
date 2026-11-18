@@ -32,7 +32,7 @@ Activity-based costing (Cooper & Kaplan, HBR from 1988). Resources are assigned 
 | fix the reading of input files | fixing | library L, release 1.0 | 3 |
 | add the spectral module | developing | library L, release 1.0 | 7 |
 | grade the exam copies | grading | course C, session | 4 |
-| hold the weekly review | reviewing | overhead | 2 |
+| review the past week at the week planning | reviewing | overhead | 2 |
 
 The same 36 hours can be read in two ways.
 
@@ -50,7 +50,7 @@ Activities are classed into four levels of consumption [libretexts-abc]:
 | Unit-level | "required to produce individual units of product" | grading one exam copy: the hours grow with the number of copies |
 | Batch-level | "required to produce batches (or groups) of products" | writing one exam paper: one paper serves every copy of a session |
 | Product-level, or customer-level | "required to develop, produce, and sell specific types of products" | updating the lecture notes of a course, whatever the number of its students |
-| Facility-level | "required to sustain facility operations" | the weekly review, or the administration of the laboratory, which serve every course and project |
+| Facility-level | "required to sustain facility operations" | the week planning, or the administration of the laboratory, which serve every course and project |
 
 In a working paper of 1989, Cooper identified three levels, unit, batch and product sustaining [noreen1991]. The textbook of the table credits the four levels to Cooper and Kaplan in 1991 [libretexts-abc], and other authors call the last two levels product-sustaining and facility-sustaining [noreen1991] [chea2011]. Cooper and Kaplan urged "that facility-level costs not be allocated down to the product level" [noreen1991]. Chea holds that these costs "are dealt with best if they can be treated as an expense of operating the facility for the period and not allocated to products" [chea2011].
 
@@ -111,7 +111,7 @@ The two methods differ in two respects.
 - `horai` uses no driver at either stage. The clock entries charge each span of time to a task, whose activity and parent are recorded, whereas activity-based costing estimates the shares of time by surveys, and its time-driven form by unit times.
 - The [overhead](../adr/stores-of-actions-and-task-life.md) holds the planning rituals apart from the roles and is not allocated to them, as Cooper and Kaplan urged that facility-level costs not be allocated to products.
 - The [plannable capacity](../kernel/objects/availability.md#^plannable-capacity) removes the appointments and the reserves from the available time, as the practical capacity of time-driven activity-based costing removes a part of the theoretical capacity. The two removals differ: the practical capacity removes breaks, arrival and departure, communication and training, whereas the plannable capacity removes time committed to other work.
-- The [core metrics](../kernel/processes/feedback.md#^core-metrics) of the weekly review compare the hours logged with each allocation, an allocation of buckets once the kernel is restated, as time-driven activity-based costing compares the capacity used with the capacity supplied.
+- The [core metrics](../kernel/processes/feedback.md#^core-metrics) of the week planning compare the hours logged in each bucket with its amount, as time-driven activity-based costing compares the capacity used with the capacity supplied.
 
 ## Sources
 

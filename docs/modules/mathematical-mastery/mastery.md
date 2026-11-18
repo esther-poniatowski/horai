@@ -16,7 +16,7 @@ aliases:
 The concepts that the deliverables require form a small **competency graph**, ordered by prerequisite. Two tracks draw on it. ^competency-graph
 
 - **Just in time.** Concepts are derived from the proof obligations of the active deliverables and of their coming work packages.
-- **Foundational.** Concepts that several deliverables presuppose are studied in the floor of the bucket on competence.
+- **Foundational.** Concepts that several deliverables presuppose are studied in the time protected by a floor on the competence, such as the share `at_least` of `competence` in the research profile.
 
 ## How to practice
 

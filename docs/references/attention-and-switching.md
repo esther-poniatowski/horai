@@ -17,7 +17,7 @@ aliases:
 ## Bearing on `horai`
 
 - The findings support fewer changes between kinds of work. They do not support a particular length of block.
-- Therefore, the decision on [day theming](../adr/day-theming.md) makes a block a half-day or a day long. The decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) labels each block with one bucket of the outer side, with the overhead or with the reserve that serves requests, or leaves it general, and keeps the hour of a block only when the block states `fixed`.
+- Therefore, the decision on [day theming](../adr/day-theming.md) makes a block a half-day or a day long. The decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) labels each block with one bucket of the outer side or with the overhead, or leaves it general. That decision places the reserve that serves requests in request windows between blocks, and keeps the hour of a block only when the block states `fixed`.
 
 ## Sources
 

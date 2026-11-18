@@ -30,15 +30,15 @@ A deadline attaches to the level that it concerns: a deliverable or a [work pack
 
 ## Demand, buffer and slack
 
-Let $r_{50}$ and $r_q$ be the median and the quantile `calibration_quantile` of the logged ratio of time consumed to budget, and $C(D)$ the capacity received by the work of the deadline until the date $D$, at the low quantile of the [availability](availability.md). How that capacity is counted per bucket remains an open question of the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md). For a deadline $j$: ^slack
+Let $r_{50}$ and $r_q$ be the median and the quantile `calibration_quantile` of the logged ratio of time consumed to budget, in the [class of calibration](../processes/uncertainty-control.md#^calibration) of each work package. Let $C(D)$ be the capacity received by the work of the deadline until the date $D$, at the low quantile of the [availability](availability.md). That capacity is counted first in the [bucket](bucket.md#^sides) of the outer side that holds the final output of the deadline, then over the plan. The decision on [cumulative feasibility](../../adr/cumulative-feasibility.md) states this order. The capacity of a deadline whose work has no final output remains open. For a deadline $j$: ^slack
 
-- the **planned demand** is $W_j = r_{50}\, w_j$;
+- the **planned demand** is $W_j = r_{50}\, w_j$: a recorded budget is the raw estimate of the agent, and this product corrects it once;
 - the **buffer** is $B_j = (r_q - r_{50})\, w_j$, the margin pooled for the whole deadline, after the [critical chain](../../references/critical-path-and-constraints.md). A work package that states three durations contributes its pessimistic duration less its PERT value, in place of its share of that product; ^buffer
 - with the deadlines sorted by date, $D_1 \le \dots \le D_n$, the **slack** at the $k$-th deadline is
 
 $$s_k = C(D_k) - \sum_{j \le k} \left( W_j + B_j \right).$$
 
-The slack is cumulative: a deadline is charged with the demand of every earlier deadline that draws on the same capacity, which is the test of feasibility of earliest-deadline-first scheduling for one agent.
+The slack is cumulative, in the bucket and over the plan: a deadline is charged with the demand of every earlier deadline that draws on the same capacity. The cumulative slack is the test of feasibility of earliest-deadline-first scheduling for one agent.
 
 ## Consumption of the buffer
 

@@ -20,7 +20,7 @@ An [external dependency](../objects/dependency.md#^external-dependency) is manag
 | Act | Content | Date |
 | --- | --- | --- |
 | Request | what is asked, in a form that the party can answer without a further exchange | no later than the latest date below |
-| Follow-up | a reminder, or a check of the state | the expected date of the response, read from the [latency](../objects/external-party.md#^latency) |
+| Follow-up | a reminder, or a check of the state | the expected date of the response, read from the [latency](../objects/external-party.md#^latency), and recorded as the `follow_up` of the [wait](../objects/external-party.md#^waiting) |
 | Fallback | another supplier, a reduced scope, or work on a stated assumption | the latest date at which the work package can still be met without the party |
 
 - **Hand off first.** The request is made as soon as its content can be stated, and before the work of the agent that could run in parallel, as the [key of the hand-off](task-selection.md#^hand-off-key) states. It may be made in the next request window.
@@ -32,7 +32,7 @@ An [external dependency](../objects/dependency.md#^external-dependency) is manag
 
 A *delegation* is the relation in which the user assigns work to a member and keeps the accountability for it, as the decision on [members and delegation](../../adr/members-and-delegation.md) states. The relation `delegates` of a party keeps its name for the work handed to persons outside the plan, such as a delegated student. Either way, the delegated task keeps one request, and adds two acts to the three above. ^delegation-acts
 
-- **Brief.** The brief states the output expected and the test by which the user will accept it, so that the review is a check against a stated test. A request addressed to a member omits `party`, and its `follow_up` states the expected delivery.
+- **Brief.** The brief states the output expected and the test by which the user will accept it, so that the review is a check against a stated test. A request addressed to a member omits `party`, and the `follow_up` of the wait that it names states the expected delivery.
 - **Review.** The review of the output belongs to the delegated task. The time of the user on the delegated task after the delivery or the response counts as *evaluating*, the time of [verification](feedback.md#^verification-time). A delegated task is completed once the review accepts the output. Two questions remain open. The first is which tasks a member completes itself, and which it only delivers to the acceptance of the user. The second is whether the rounds of a request are kept as a list when a check rejects an output.
 - **Hours of a member.** The hours of a member do not consume the capacity of the user, and the charge to the final output of the work package is unchanged. A question that blocks a member is answered in the conversation of the member. Otherwise, it is recorded as a question task assigned to the user, on which the task of the member depends.
 
@@ -44,6 +44,6 @@ A *delegation* is the relation in which the user assigns work to a member and ke
 
 ## Synchronization
 
-The recurring meetings with each [party to whom the agent is accountable](../objects/external-party.md) are appointments, whose preparation has its own budget, as the [allocation of capacity](capacity-allocation.md) states. The meetings with a single such party bound the cycles, as the [planning process](planning-horizons.md) states. Between two meetings, the questions for that party are batched, unless one of them hands off to a party under a deadline.
+The recurring meetings with each [party to whom the agent is accountable](../objects/external-party.md) are appointments, whose preparation has its own reserve, as the [allocation of capacity](capacity-allocation.md#^preparation) states. The meetings with a single such party bound the cycles, as the [planning process](planning-horizons.md) states. Between two meetings, the questions for that party are batched, unless one of them hands off to a party under a deadline.
 
 The steps are given in the [procedure for an external request](../../procedures/external-request.md).

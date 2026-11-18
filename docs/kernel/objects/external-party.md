@@ -42,11 +42,19 @@ The **party to whom the agent is accountable** for a deliverable is the party th
 
 ## Waiting
 
-A task or a work package is **waiting** when its next act belongs to a party. The task that sends a request records the exchange in its field `coordination.request`. The request states the party, the expected return, the date sent, the date of the follow-up, the fallback and the date received. The task waits from the date sent to the date received, and each task that needs the response names it in `depends_on`. Under the option of external parties, the latency of the party computes the expected date of the response. ^waiting
+A task or a work package is **waiting** when its next act belongs to a party. The awaited response or event is recorded once, as a **wait**, as the decision on [wait records](../../adr/wait-records.md) states. Any number of tasks then depend on the wait, and no task restates it. ^waiting
 
+- **Wait.** A wait is a keyed record of a store of actions, under the mapping `waits`, beside the tasks of that store. A wait states the response that it `expects`, the date of its `follow_up`, and the date at which the response is `received`.
+- **Opening.** A wait is opened by the request of a task, or by no task, for an event that the agent did not request, such as a dataset that others will release. A wait that no request opens states its `party`.
+- **Request.** The task that sends a request records the exchange in its field `coordination.request`. The request names its wait, and states the `party`, the date `sent`, the `fallback` and the `review`. The sending task waits from the date sent to the date at which its wait records the response as received.
+- **Dependents.** Each task that needs the response states `depends_on: {on: <key of the wait>}`. Under the option of external parties, the latency of the party computes the expected date of the response.
 - **The wait attaches to the tasks that need the output.** These tasks leave the candidates of the selection until the response arrives. The other tasks of the same work package remain candidates. A work package is shown as waiting when it holds an open waiting task, and each of its open tasks waits or follows a waiting task in its local order.
-- **The follow-up is a task of the agent.** It is dated at the moment of the request, and appears in the week in which it falls.
+- **The follow-up is an act of the agent.** Its date, the `follow_up` of the wait, is set at the moment of the request, and the follow-up appears in the week in which that date falls.
 - **Waiting is a condition, not a commitment state.** A task keeps its [commitment state](commitment-state.md) while it waits.
+- **Open questions.** The decision on wait records leaves three questions open:
+  - when a wait counts as done for the tasks that depend on it;
+  - whether the sending task still counts as done for its dependents once the response is received;
+  - which planning lists a wait whose `follow_up` date has passed.
 
 ## Latency
 

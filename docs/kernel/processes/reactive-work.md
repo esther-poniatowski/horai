@@ -16,15 +16,15 @@ A **request** is a demand that an [external party](../objects/external-party.md)
 
 ## Response modes
 
-The **response mode** of a kind of request states how fast the agent answers a request of that kind. The record of the parties, `parties.yml`, may state a response mode per kind of request for each party. The decision on [parties, derived deliverables and the lifetimes of the profile](../../adr/parties-and-derived-deliverables.md) records this field. Three response modes are distinguished. ^response-modes
+The **response mode** of a kind of request states how fast the agent answers a request of that kind. Each kind of request states its default response mode, and `check` rejects a kind without one, as the decision on [classes of service](../../adr/classes-of-service.md) states. The record of the parties, `parties.yml`, may state a response mode per kind of request for each party. The decision on [parties, derived deliverables and the lifetimes of the profile](../../adr/parties-and-derived-deliverables.md) records this field. Three response modes are distinguished. ^response-modes
 
 | Response mode | Served | Effect on the plan |
 | --- | --- | --- |
 | `immediate` | at once | interrupts the current block; the interruption is logged and counted in the reactive load |
 | `windowed` | in the next [request window](../objects/horizon.md#^window) | none on the blocks |
-| `scheduled` | as planned work | enters the inbox, then a plan through the weekly review |
+| `scheduled` | as planned work | enters the inbox, then a plan through the week planning |
 
-The response mode `immediate` is the one exception to the seventh [commitment](../foundations/commitments.md#^c-reserve). That response mode is kept for the requests whose delay harms a party beyond repair within a day. Two placements remain open: the response mode of a kind of request that no party states, and the response times of the response modes. The decision on [settings, profiles and records](../../adr/settings-and-profiles.md) leaves the placement of the response times open.
+The response mode `immediate` is the one exception to the seventh [commitment](../foundations/commitments.md#^c-reserve). That response mode is kept for the requests whose delay harms a party beyond repair within a day. The response times of the response modes remain open, since the decision on [settings, profiles and records](../../adr/settings-and-profiles.md) leaves their placement open.
 
 A response mode differs from a class of service. The class of service of a task is one of the four classes of Kanban, computed from the fields of the task, as the decision on [classes of service](../../adr/classes-of-service.md) states.
 
@@ -44,7 +44,7 @@ The reserve that serves requests is spent in the request windows, placed between
 Each request receives exactly one of four outcomes. ^triage
 
 1. **Respond**, within its response mode, when the response fits in a request window.
-2. **Convert**, when the response exceeds a request window: the request becomes a task or a work package, and enters a plan with the origin `request`. Its hours count in the buckets of its categories, as the hours of any task do. Conversions that persist over a cycle are a deviation for the strategic review, which may change the allocation.
+2. **Convert**, when the response exceeds a request window: the request becomes a task or a work package, and enters a plan with the origin `request`. Its hours count in the buckets of its categories, as the hours of any task do. Conversions that persist over a cycle are a deviation for the strategic planning, which may change the allocation.
 3. **Redirect**, to the party that can serve it.
 4. **Decline**, with the reason stated to the requester.
 

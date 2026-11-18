@@ -113,7 +113,7 @@ The review of the first plan of the author exposed five defects. A share of the 
   - the names `worth: {by}`, `permanent-area` and the forms of allocation of the decision on [explicit names](explicit-names.md);
   - the standing parent of a folder of the decision on [distributed records](distributed-records.md).
 - The schemas of the agent settings, the work package, the typical week and the parties follow.
-- The decision on the [fit of work to capacity](fit-of-work-to-capacity.md) settles the fit of a cycle per bucket, the class of calibration and the reserve of a preparation, and keeps open the feasibility of deadlines per bucket.
+- The decision on the [fit of work to capacity](fit-of-work-to-capacity.md) settles the fit of a cycle per bucket, the class of calibration and the reserve of a preparation, and the decision on [cumulative feasibility](cumulative-feasibility.md) settles the feasibility of deadlines per bucket.
 - Three questions remain open:
   - the categories that receive a lower bound, and the check of the settings that replaces the minimums on knowledge and competence;
   - the stream of an appointment and the overrun, restated on buckets;

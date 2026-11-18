@@ -12,7 +12,7 @@ aliases:
 
 > [!QUESTION] Goal: how does an agent run to which the user delegates work enter the plan, so that the user sees each event recorded by the run?
 
-A **member** is an agent run that works only on tasks of the plan and writes its records, under the control of the user, the agent whom the plan serves. An [external party](external-party.md#^party) does neither: a supervisor, a co-author, a delegated student and a computing cluster remain parties. The hours of a member are never allocated, and members have no capacity. The rules are stated in the decision on [members and delegation](../../adr/members-and-delegation.md). ^member
+A **member** is an agent run that works only on tasks of the plan and writes its records, under the control of the user, the agent whom the plan serves. An [external party](external-party.md#^party) does neither: a supervisor, a co-author, a delegated student and a computing cluster remain parties. The hours of a member are never allocated, and members have no capacity. The rules are stated in the decision on [members and delegation](../../adr/members-and-delegation.md). Members belong to the option Delegation of the kernel: a plan that does not enable it declares no team file, and the `author` of its tasks is `user` by default. ^member
 
 ## Team file
 
@@ -21,8 +21,9 @@ The record `plan/team.yml` declares the members, keyed by their short name, as t
 ## Author, assignee and events
 
 - **Author and assignee.** Each task states its `author`, a member or `user`, and an optional `assignee`: `user`, a member, or none for future work.
+- **Proposal.** A member, like the user, may propose a task for a planning by `proposed_for`, as the [proposal](../processes/planning-horizons.md#^proposal) states. Only a planning commits the task.
 - **Events.** Each dated event of the life of a task records its time and its actor, as `{at, by}`.
-- **Acknowledgement.** A task states `acknowledged`, the time at which the user last acknowledged it. The entry of a day may hold a watermark `acknowledged`, which acknowledges every event recorded before its time. A task needs acknowledgement when a member recorded an event on it after both times. The daily planning reads a digest of these events, and the weekly review reads the events still unacknowledged. ^acknowledgement
+- **Acknowledgement.** A task states `acknowledged`, the time at which the user last acknowledged it. The log entry of a day planning may hold a watermark `acknowledged`, which acknowledges every event recorded before its time. A task needs acknowledgement when a member recorded an event on it after both times. The day planning reads a digest of these events, and the week planning reads the events still unacknowledged. ^acknowledgement
 
 ## Limits of a member
 
@@ -33,7 +34,7 @@ A member carries out tasks without waiting for an acknowledgement. Two limits ho
 
 ## Delegated task
 
-A task assigned to a member keeps its [request](external-party.md#^waiting), without `party`, and the `follow_up` of the request states the expected delivery. A delegated task passes through two states of the work of the user. ^delegated-task
+A task assigned to a member keeps its [request](external-party.md#^waiting), without `party`, and the `follow_up` of the wait that the request names states the expected delivery. A delegated task passes through two states of the work of the user. ^delegated-task
 
 - **Before the delivery,** the sessions of the user on the task count as *delegating*.
 - **After the delivery,** they count as *evaluating*, the time of verification that the log records, and the task is completed once the review of the request accepts the output.

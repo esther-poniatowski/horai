@@ -75,7 +75,8 @@ A plan is planned at four planning horizons: the day, the week, the cycle and th
   - the review log and the field `committed_week` of the decision on [dates, reviews and recurring tasks](dates-reviews-and-recurring-tasks.md);
   - the field `planning.committed_week` and the log of days of the decision on [keyed records, groups of fields and requests](keyed-records-groups-and-requests.md).
 - The kernel notes, the procedures and the specification adopt the names and the log of plannings when they are restated.
-- Nine questions remain open:
+- The [explicit names](explicit-names.md) fix the files of the log of plannings, the form of its entries, and the entry of a day planning, which holds the marks of the day and the watermark of acknowledgement.
+- Eight questions remain open:
   - which planning lists a task proposed for a date;
   - the effect of a task proposed for the strategic planning;
   - whether a proposal that a member records is an event that needs acknowledgement;
@@ -83,5 +84,4 @@ A plan is planned at four planning horizons: the day, the week, the cycle and th
   - the order, at the week planning, of the proposals and of the unfinished tasks of the ending week;
   - the group of fields of a task that holds `proposed_for`;
   - the check that compares a log entry with the references on the committed records, and which of the two prevails;
-  - the files of the log of plannings, and whether the entry of a day planning holds the marks of the day and the watermark of acknowledgement;
   - the expiry of a commitment at each horizon, such as a task that a day planning admits into the week.
