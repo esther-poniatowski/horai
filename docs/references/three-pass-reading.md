@@ -20,7 +20,7 @@ The source is a paper of advice, and reports no test of the method.
 ## Bearing on `horai`
 
 - The three depths of the [reading pipeline](../modules/bibliography/reading-pipeline.md#^pipeline) correspond to the three passes.
-- In `horai`, the first pass is prepared by agents, and the third is reserved for a paper whose method is reused.
+- In `horai`, the first pass is prepared by [members](../kernel/objects/member.md), and the third is reserved for a paper whose method is reused.
 
 ## Sources
 

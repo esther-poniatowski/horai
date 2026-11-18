@@ -6,25 +6,30 @@ index: "[Specification](docs/specification/_index.md)"
 aliases:
   - Capture record
   - Inbox
-  - Holding file
   - Ideas file
+  - Archive
 ---
 # Capture record
 
 > [!QUESTION] Goal: which records keep captured work outside the commitments, so that it waits for a planning session without competing for attention, and leaves the plan when no session selects it?
 
+> [!WARNING] Target of the implementation
+> This note specifies the formats that the software is to implement. The current software still implements the former formats, built on streams.
+
+Capture holds the work not yet placed in the hierarchy, in three files: the inbox, the ideas file and the archive, as the decision on the [ratified ontology](../adr/ratified-ontology.md) states.
+
 ## Inbox
 
-The inbox receives the work that arises during a block, and is emptied at each [weekly review](../procedures/weekly-review.md). Each entry is one line of authored text: an interruption, a task, an idea, a defect, or a request of the class `scheduled`. An entry bears no other field.
+The inbox receives the work that arises during a block. Each entry is one line of authored text: an interruption, a task, an idea, a defect, or a request of the response mode `scheduled`. An entry bears no other field.
 
-## Holding file
-
-The holding file keeps the tasks that serve no milestone and name no stream. Each entry is a [task record](task-record.md) without a `parent` and without a `stream`. Its field `held_since` states the date at which it entered the file.
+The inbox is emptied at each [weekly review](../procedures/weekly-review.md). Each entry becomes a task, becomes an entry of the ideas file, or is discarded.
 
 ## Ideas file
 
-The [ideas file](../kernel/objects/work-hierarchy.md#^ideas-file) keeps the ideas of possible deliverables, for the strategic review. Each entry is one line of authored text, and is never archived.
+The [ideas file](../kernel/objects/work-hierarchy.md#^ideas-file) keeps the deliverables and the work packages not yet admitted, and the readings not yet committed. The strategic review reads it. Each entry is one line of authored text, and is never archived.
 
 ## Archive
 
-The archive keeps, unchanged, the task records removed from the holding file by the [orphan rule](../kernel/objects/work-hierarchy.md#^orphan-rule).
+The archive keeps, unchanged, the task records that the [orphan rule](../kernel/objects/work-hierarchy.md#^orphan-rule) removes from a store of actions, keyed by their identifiers. At each cycle planning, a one-off loose task goes to the archive once no weekly review has committed it for `orphan_cycles` cycle plannings. Two kinds of task are spared: a task that waits on a party, and a task on which another open task depends.
+
+Whether the orphan rule also spares a task assigned to a member, or a task that waits on one, is open, as the decision on [members and delegation](../adr/members-and-delegation.md) lists.

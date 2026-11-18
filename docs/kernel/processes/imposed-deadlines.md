@@ -12,12 +12,15 @@ aliases:
 
 ## Feasibility test
 
-At the acceptance or the proposal of a [deadline](../objects/deadline.md), and at each cycle planning, the [cumulative slack](../objects/deadline.md#^slack) is computed for every deadline of the plan, in two passes. ^feasibility-test
+At the acceptance or the proposal of a [deadline](../objects/deadline.md), and at each cycle planning, the [cumulative slack](../objects/deadline.md#^slack) is computed for every deadline of the plan. All deadlines are tested together against the capacity $C(D)$ that their work receives until each date. ^feasibility-test
 
-1. **Per stream.** The deadlines whose work lies in one stream are tested against the capacity of that stream.
-2. **Over the plan.** All deadlines are tested together against the capacity of all streams triggered by selection and by demand.
+A failure of the test opens the adjustments in their fixed order. The adjustments draw on the [buckets](../objects/bucket.md) by their bound:
 
-A deadline whose work spans several streams enters the pass of each stream with the part of its work that lies there. A failure in the first pass with success in the second is resolved by the second adjustment, the transfer of capacity. A failure in the second pass requires the first, the third or the fourth adjustment.
+- a bucket bounded `exact` or `at_most` gives up its time at the second adjustment;
+- a bucket bounded `at_least` gives up its time only at the last adjustment;
+- the reserve that serves requests and the overhead never give up their time.
+
+The feasibility of deadlines per bucket remains open, as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) states, and with it the count of $C(D)$ per bucket.
 
 ## Outcomes
 
@@ -31,14 +34,14 @@ Each adjustment is recorded with what it displaces, so that the cost of the dead
 
 ## Particular cases
 
-- **Exploration gives no estimate.** A deliverable in [exploration](../objects/phase.md) has no estimate of its remaining work. Its demand is the appetite of its exploration, and the plan states the date at which it must have left that phase. The test reports the deadline as a risk until then.
+- **Exploration gives no estimate.** A deliverable in [exploration](../objects/phase.md) has no estimate of its remaining work. Its demand is the appetite of its explorations, and the plan states the date at which it must have left that phase. The test reports the deadline as a risk until then.
 - **A deadline set by a resource is re-estimated.** The exhaustion of a resource, such as funds, is a `hard` deadline. The agent re-estimates its date, which no party can move, at each cycle planning, from the quantity left and its rate of consumption.
 - **External dependencies give latest dates.** The [latest date of each request](external-coordination.md#^three-acts) is computed with the test, and a request whose latest date has passed opens its fallback.
 
 ## Guards
 
 - **Only dates that the agent cannot move alone are deadlines.** A date set for oneself [is not one](../objects/deadline.md#^no-self-deadline), which prevents the inflation of dates that the [diagnosis](../foundations/diagnosis.md) describes. A date proposed to a party passes the test first.
-- **A deadline does not cancel a checkpoint.** An exploratory item under a deadline keeps its appetite, which is part of the demand that the test checks.
-- **Repeated suspension of the minima is a deviation.** It shows that the commitments accepted exceed the capacity, which the [admission](planning-horizons.md#^admission) corrects.
+- **A deadline does not cancel a checkpoint.** An exploration under a deadline keeps its appetite, which is part of the demand that the test checks.
+- **Repeated suspension of the floors is a deviation.** It shows that the commitments accepted exceed the capacity, which the [admission](planning-horizons.md#^admission) corrects.
 
 The steps are given in the [procedure for a deadline](../../procedures/deadline-feasibility.md).

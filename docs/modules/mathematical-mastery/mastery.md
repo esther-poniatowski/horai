@@ -9,22 +9,22 @@ aliases:
 ---
 # Mastery
 
-> [!QUESTION] Goal: how is mathematical training organized, so that delegation to automated agents does not replace the understanding of the agent?
+> [!QUESTION] Goal: how is mathematical training organized, so that delegation to members does not replace the understanding of the agent?
 
 ## What to learn
 
 The concepts that the deliverables require form a small **competency graph**, ordered by prerequisite. Two tracks draw on it. ^competency-graph
 
-- **Just in time.** Items are derived from the proof obligations of the active deliverables and of their coming milestones.
-- **Foundational.** Items that several deliverables presuppose are studied in the minimum of the stream.
+- **Just in time.** Concepts are derived from the proof obligations of the active deliverables and of their coming work packages.
+- **Foundational.** Concepts that several deliverables presuppose are studied in the floor of the bucket on competence.
 
 ## How to practice
 
-The sessions exclude automated agents. Three activities fill them:
+The sessions exclude AI agents. Three activities fill them:
 
 - reproduction of a key result on a blank page;
 - exercises;
-- verification, line by line, of a derivation that an automated agent produced, with an explanation of each step. The verification turns delegated work into training material.
+- verification, line by line, of a derivation produced by a member, with an explanation of each step. The verification turns delegated work into training material.
 
 These activities apply retrieval practice, spacing and self-explanation, whose support the note on [learning science](../../references/learning-science.md) rates.
 

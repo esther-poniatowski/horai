@@ -15,12 +15,12 @@ aliases:
 The research workspace Geonexus holds 39 lists of open actions, one per folder: 858 lines, of which 500 are open. Its lines carry subtasks, dependencies across lists, importance markers set by hand, and due dates, which the records of horai did not admit.
 
 > [!WARNING] Partly replaced
-> The decision on [streams, allocation and loose tasks](streams-allocation-and-loose-tasks.md) replaces the standing parent that holds the loose actions of a folder.
+> The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the standing parent that holds the loose actions of a folder.
 
 ## Decision
 
 - **Placement.** A record of the hierarchy may sit in any folder under the roots that the configuration declares, and horai finds it by its key `_schema`. The records that describe the agent stay in one central folder: the configuration, the profile, the availability, the calendar, the capture files and the logs.
-- **Loose actions.** A folder ships its loose actions, such as housekeeping, fixes and one-off steps, in a [standing parent](../kernel/objects/work-hierarchy.md#^standing-parent) of its own, whose file declares its stream and is named by the slug of its title.
+- **Loose actions.** A folder ships its loose actions, such as housekeeping, fixes and one-off steps, in a [standing parent](../kernel/objects/work-hierarchy.md#^loose-tasks) of its own, whose file declares its stream and is named by the slug of its title.
 - **Steps.** A task may list steps, which record its decomposition. The task stays the unit of selection, of time and of commitment.
 - **Dependencies across parents.** A task may depend on any task of the plan, and it is a candidate only once its predecessors are done.
 - **Importance and urgency within a parent.** A task may carry an importance. Within its parent, the tasks that the order of dependencies leaves free are ordered by quadrant, after the matrix of Eisenhower: a task is *important* at the levels highest and high, and *urgent* once its scheduled date is reached. Across parents, the keys of the [selection rule](../kernel/processes/task-selection.md#^selection-rule) still decide.

@@ -83,7 +83,7 @@ While an item is marked non-negotiable, the candidates are its own tasks, and th
 
 ### `view week`
 
-The week view prints the calendar of the current week, which is the typical week changed by the departures of the week, then the committed tasks grouped by stream, with the remaining work of each item, the loose tasks and the marks of the day, the follow-ups due, the time spent against each reserve per week, and the task under way.
+The week view prints the calendar of the current week, which is the typical week changed by the departures of the week, then the committed tasks grouped by stream, with the remaining work of each item, the loose tasks, the marks of the day read from the log of days, and the state of each request, then the follow-ups and the fallbacks due, the time spent against each reserve per week, and the task under way.
 
 ```sh
 horai view week [--date DATE]
@@ -113,7 +113,7 @@ horai stop [--at MOMENT]
 
 ### `stages`
 
-The command creates the milestone of each stage that an active deliverable has reached and that no milestone holds, as the [cycle planning](../procedures/cycle-planning.md) requires at a change of phase. Each milestone is named `<deliverable>-<stage>`, takes the predictability of its stage, or else that of the type, and is appended to the store of actions of the folder of its deliverable.
+The command creates the milestone of each stage that an active deliverable has reached and that no milestone holds, as the [cycle planning](../procedures/cycle-planning.md) requires at a change of phase. Each milestone is named `<deliverable>-<stage>`, takes the predictability of its stage, or else that of the type, and is appended under its key to the milestones of the store of actions of the folder of its deliverable.
 
 ```sh
 horai stages [--deliverable ID] [--stream STREAM] [--into FOLDER] [--dry-run]

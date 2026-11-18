@@ -10,9 +10,12 @@ aliases:
 ---
 # Extensions of the kernel
 
-> [!QUESTION] Goal: how do reactive work, external collaborators, imposed deadlines and quantified cost enter a method that schedules one agent?
+> [!QUESTION] Goal: how do reactive work, external parties, imposed deadlines and quantified cost enter a method that schedules one agent?
 
 The research instance had little of each, and the first statement of the method ignored them. Other domains are dominated by one or several, as the [comparison of instances](../profiles/comparison.md) shows.
+
+> [!WARNING] Partly replaced
+> The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the stream within which a cost of delay orders the work. The decision on [members and delegation](members-and-delegation.md) admits the AI agent runs under the control of the agent as members, whose tasks enter the order of the work but never the allocation of time.
 
 ## Decision
 
@@ -20,14 +23,14 @@ The four features are [modulators](../kernel/foundations/problem-class.md#^modul
 
 | Extension | Principle adopted |
 | --- | --- |
-| Reactive work | a [reserve](../kernel/processes/reactive-work.md#^reserve) sized above the load, classes of service, and windows between the blocks |
+| Reactive work | a [reserve](../kernel/processes/reactive-work.md#^reserve) sized above the load, response modes, and windows between the blocks |
 | External parties | a party is [never scheduled](../kernel/foundations/commitments.md#^c-own-acts): each relation is reduced to acts of the agent, and a wait is an explicit condition |
 | Imposed deadlines | a deadline is the imposed counterpart of an appetite, with a [feasibility test](../kernel/processes/imposed-deadlines.md#^feasibility-test), one buffer and a fixed order of adjustments |
 | Quantified cost | a cost of delay [orders within a stream](../kernel/foundations/commitments.md#^c-valuation), bounds an appetite, and never moves capacity between streams |
 
 ## Constraints that decide the principles
 
-- **One agent.** The method allocates one attention. The assignment of work among several persons is a different problem, with its own literature, and stays outside.
+- **One agent.** The method allocates one attention. The assignment of work among several persons is a different problem, with its own literature, and stays outside; the tasks of members enter the order of the work only.
 - **Arrivals must not be ranked against plans,** or the last arrival wins, as the [diagnosis](../kernel/foundations/diagnosis.md) states.
 - **A latency is not work.** The time of a party runs in parallel with the work of the agent, so it is an edge of the graph and not an item of the plan.
 - **Deferred payoff has no observable price.** A comparison in a unit starves the roles sensing and capability, which is the failure that the method corrects.

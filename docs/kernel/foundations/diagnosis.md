@@ -24,8 +24,8 @@ Five structural defects follow. ^defects
 
 Each defect is corrected by one part of the kernel:
 
-- the [commitment states](../objects/commitment-state.md) separate what is recorded from what is committed for a horizon;
-- the [milestone](../objects/milestone.md) carries the dependencies, at a grain where a graph is legible;
-- the [streams](../objects/stream.md) receive their time by [allocation](../processes/capacity-allocation.md), so that no task of one stream is compared with a task of another;
+- the [commitment states](../objects/commitment-state.md) separate the recorded tasks from the tasks committed for a planning horizon;
+- the [work package](../objects/work-package.md) carries the dependencies, at a grain where a graph is legible;
+- the [buckets](../objects/bucket.md) receive their time by [allocation](../processes/capacity-allocation.md), so that no task of one bucket is ranked against a task of another;
 - the process of [reactive work](../processes/reactive-work.md) gives arrivals a reserve and request windows of their own;
-- the [waiting condition](../objects/external-party.md#^waiting) removes an item from the candidates and replaces it by a dated follow-up.
+- the [waiting condition](../objects/external-party.md#^waiting) removes a task from the candidates and replaces it by a dated follow-up.

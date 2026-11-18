@@ -11,6 +11,9 @@ aliases:
 
 > [!QUESTION] Goal: which rules of the core does the author fix before the first increment of the software, including the amendments of its documentation gate?
 
+> [!WARNING] Partly replaced
+> The decisions on [buckets and capacity allocation](buckets-and-capacity-allocation.md) and on [answers, decisions and outputs](answers-decisions-and-outputs.md) replace the rank of a standing parent within its stream, and the question counted as a milestone, and the decision on the [ratified ontology](ratified-ontology.md) retires the holding file of the orphan rule.
+
 ## Decision
 
 - **A checkpoint follows any consumed budget.** The [checkpoint](../kernel/objects/appetite.md#^checkpoint) applies to the estimate of a `routine` item as to the appetite of an `exploratory` one, and a renewal of a routine item is a new estimate. Until the decision, the tasks of the item are not candidates of the [selection](../kernel/processes/task-selection.md#^selection-rule).
@@ -21,7 +24,7 @@ aliases:
 
 The amendments drafted for the documentation gate of the first increment are ratified as the notes now state them:
 
-- **Remaining work** is the milestone budget less the time spent since that budget was set, and a task budget is optional ([level records](../specification/milestone-record.md)). The decision entry bears a date for this computation.
+- **Remaining work** is the milestone budget less the time spent since that budget was set, and a task budget is optional ([level records](../specification/level-records.md)). The decision entry bears a date for this computation.
 - **Selection:** the keys apply lexicographically, a question and a standing parent count as milestones, the task that releases a wait leads within its milestone, and the successor work is zero outside the graph ([selection rule](../kernel/processes/task-selection.md#^selection-rule)).
 - **Waiting:** a milestone is shown as waiting when it holds an open waiting task and none of its open tasks can be taken ([waiting](../kernel/objects/external-party.md#^waiting)).
 - **Waits:** the task holds the reference, and the tasks of a wait are computed. In the core, `waiting` holds a date of follow-up, and the weekly review always schedules the follow-ups ([party record](../specification/party-record.md)).

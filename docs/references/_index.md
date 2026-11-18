@@ -15,12 +15,31 @@ Gathers the external methodologies and findings on which the method of `horai` d
 - [Kanban and Lean pull](kanban-and-lean-pull.md): separates an inventory from a committed set, and limits the work in progress
 - [Critical path and theory of constraints](critical-path-and-constraints.md): orders a known network of activities, and directs effort to the constraint of a system
 - [Time-management course](time-management-course.md): gathers the operational methods of personal organization taught to doctoral students
-- [Portfolio and phase frameworks](portfolio-and-phase-frameworks.md): allocates resources by class of work, and types a situation by what is known of it
+- [Getting Things Done and PARA](getting-things-done-and-para.md): organizes the commitments of one person from the capture of an input to its next action, and the information that the person keeps
+- [Work decomposition](work-decomposition.md): fixes where the decomposition of work stops, and which unit is estimated, committed and tested
+- [PRINCE2](prince2.md): plans a project by the products required of it, and controls it by stages and tolerances
+
+## Aims, results and allocation
+
+- [Logical framework and results chains](logical-framework.md): measures each level of a chain of aims apart, from the activities to the outcome that they serve
+- [Capacity allocation by class](capacity-allocation-by-class.md): divides time or resources among classes of work, and accounts each hour by its activity and by its end
+- [Activity-based costing](activity-based-costing.md): assigns the cost of resources to activities, and of activities to the results that consume them
+- [Cost and financial accounting](cost-and-financial-accounting.md): holds each cost of production in a product, a capital asset or the period, and divides the costs shared by products
+
+## Models of production
+
+- [IDEF0 function modeling](idef0.md): models each function of a system by its inputs, controls, outputs and mechanisms
+
+## Typing of problems and uncertainty
+
+- [Problem typologies](problem-typologies.md): types a situation or a problem by what is known of it, and matches a mode of execution to each type
+- [Research taxonomies](research-taxonomies.md): classifies research by its aim, its maturity and the kind of knowledge gap that it fills
+- [Risk and uncertainty](risk-and-uncertainty.md): rates the risk of a piece of work, and types the uncertainty of a research gap
 
 ## Results on ordering and queues
 
 - [Cost of delay](cost-of-delay.md): orders the items of one queue by the value that their delay destroys
-- [Queueing and reactive work](queueing-and-reactive-work.md): relates the delay of a request to the utilization of the capacity that serves it
+- [Queueing and reactive work](queueing-and-reactive-work.md): grounds the reserve that serves requests, and its windows
 
 ## Findings on duration and attention
 

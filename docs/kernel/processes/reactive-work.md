@@ -4,7 +4,7 @@ tags:
 index: "[Processes](docs/kernel/processes/_index.md)"
 aliases:
   - Reactive work
-  - Class of service
+  - Response mode
   - Reserve
   - Triage
 ---
@@ -12,40 +12,44 @@ aliases:
 
 > [!QUESTION] Goal: how are unplanned requests served within their expected time of response, without displacing the planned work at the moment of their arrival?
 
-A **request** is a demand that an [external party](../objects/external-party.md) sends at a time that the plan did not fix, with an expected time of response. Requests are the work of the streams [triggered by arrival](../objects/regime.md#^regimes). Each request has a **kind**, which the profile declares, such as a defect report or a question. ^request
+A **request** is a demand that an [external party](../objects/external-party.md) sends at a time that the plan did not fix, with an expected time of response. The requests answered in request windows are served by the reserve that serves requests. That reserve is a [bucket](../objects/bucket.md) attached to no category, since the category of a request is unknown when its time is set aside. Each request has a **kind**, which the method profile declares, such as a defect report or a question. ^request
 
-## Classes of service
+## Response modes
 
-A profile declares the class of service of each kind of request, optionally per party, and the time of response of each class. Three classes are distinguished. ^classes-of-service
+The **response mode** of a kind of request states how fast the agent answers a request of that kind. The record of the parties, `parties.yml`, may state a response mode per kind of request for each party. The decision on [parties, derived deliverables and the lifetimes of the profile](../../adr/parties-and-derived-deliverables.md) records this field. Three response modes are distinguished. ^response-modes
 
-| Class | Served | Effect on the plan |
+| Response mode | Served | Effect on the plan |
 | --- | --- | --- |
 | `immediate` | at once | interrupts the current block; the interruption is logged and counted in the reactive load |
 | `windowed` | in the next [request window](../objects/horizon.md#^window) | none on the blocks |
 | `scheduled` | as planned work | enters the inbox, then a plan through the weekly review |
 
-The class `immediate` is the one exception to the seventh [commitment](../foundations/commitments.md#^c-reserve). It is kept for the requests whose delay harms a party beyond repair within a day.
+The response mode `immediate` is the one exception to the seventh [commitment](../foundations/commitments.md#^c-reserve). That response mode is kept for the requests whose delay harms a party beyond repair within a day. Two placements remain open: the response mode of a kind of request that no party states, and the response times of the response modes. The decision on [settings, profiles and records](../../adr/settings-and-profiles.md) leaves the placement of the response times open.
+
+A response mode differs from a class of service. The class of service of a task is one of the four classes of Kanban, computed from the fields of the task, as the decision on [classes of service](../../adr/classes-of-service.md) states.
 
 ## Reserve
 
-The reserve is the time of the request windows. The profile states it as a duration per day or per week. That duration is a prior, which the logged load replaces. A person who serves requests only in request windows is not a queue with continuous service: the time of response is dominated by the gap between two request windows, and the question is how often the load of one request window exceeds its length. ^reserve
+The reserve that serves requests is spent in the request windows, placed between blocks. The agent settings state it as a duration per day or per week. That duration is a prior, which the logged load replaces. A person who serves requests only in request windows is not a queue with continuous service. The time of response is dominated by the gap between two request windows. The question is therefore how often the load of one request window exceeds its length. ^reserve
 
 - **Length of a request window.** A request window lasts the quantile `window_quantile` of the logged reactive load per request window, so that the load of a request window exceeds its length on a known fraction of days. *Example*: with five requests a day of ten minutes each, arriving at random, a daily request window sized on the mean (50 minutes) overflows on about half of the days, and one sized on the 0.9 quantile (80 minutes) on about 7%.
-- **Placement.** The request windows are placed so that the gap between two request windows is shorter than the time of response of the class `windowed`.
+- **Placement.** The request windows are placed so that the gap between two request windows is shorter than the time of response of the response mode `windowed`.
 - **Stability.** The weekly reserve $r$ exceeds the mean weekly load $\ell$, so that $\rho = \ell / r < 1$. Above it, the backlog of requests grows without bound, as [queueing theory](../../references/queueing-and-reactive-work.md) shows. This is a necessary condition, not a rule of sizing.
-- **An unused request window returns to the plan.** The reserve is therefore a bound and not a cost. Its time also serves the tasks that [hand off to a party](task-selection.md#^release-key).
+- **An unused request window returns to the plan.** The reserve is therefore a bound and not a cost. Its time also serves the tasks whose request is not sent yet, as the [key of the hand-off](task-selection.md#^hand-off-key) states.
+- **Protected from deadlines.** A deadline never takes the time of the reserve that serves requests, as the [allocation of capacity](capacity-allocation.md) states.
 - **Discretion.** When the reserve and the blocks of the appointments leave less than `discretion_min` of the capacity, the method degrades as the [boundaries of the class](../foundations/problem-class.md) state.
 
 ## Triage
 
 Each request receives exactly one of four outcomes. ^triage
 
-1. **Respond**, within its class of service, when the response fits in a request window.
-2. **Convert**, when the response exceeds a request window: the request becomes a task or a milestone of the stream that the profile declares for its kind, and enters a plan with the origin `request`. Its time is drawn from that stream. Conversions that persist over a cycle are a deviation for the strategic review, which may change the allocation.
+1. **Respond**, within its response mode, when the response fits in a request window.
+2. **Convert**, when the response exceeds a request window: the request becomes a task or a work package, and enters a plan with the origin `request`. Its hours count in the buckets of its categories, as the hours of any task do. Conversions that persist over a cycle are a deviation for the strategic review, which may change the allocation.
 3. **Redirect**, to the party that can serve it.
 4. **Decline**, with the reason stated to the requester.
 
-- **No request is served at once for its brevity.** The rule 2-20-2-2 of the [time-management course](../../references/time-management-course.md) serves a request of two minutes at once. The triage departs from that first step, since each interruption restarts the build-up of concentration that the course itself states; only the class `immediate` interrupts a block. The later steps of the rule, to negotiate a deadline or a priority, are the conversion and its feasibility test.
+- **No request is served at once for its brevity.** The rule 2-20-2-2 of the [time-management course](../../references/time-management-course.md) serves a request of two minutes at once. The triage departs from that first step, since each interruption restarts the build-up of concentration that the course itself states; only the response mode `immediate` interrupts a block. The later steps of the rule, to negotiate a deadline or a priority, are the conversion and its feasibility test.
+- **The count of the hours served from a reserve remains open,** as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) lists among its amendments.
 
 ## Recurrence
 

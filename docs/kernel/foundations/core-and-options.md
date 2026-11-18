@@ -20,12 +20,16 @@ The core holds what is needed to answer the control questions of classification,
 | Element | Objects and rules |
 | --- | --- |
 | Separation of inventory and commitment | the states `backlog`, `cycle` and `week`, with a hidden backlog |
-| Allocation by stream | streams triggered by selection, by the calendar, by appointment and by accumulation, placed in blocks |
-| Results | milestones with a definition of done, questions in exploration |
-| Termination | appetites for exploratory items, estimates for routine ones, a checkpoint at any consumed budget, and the stop by default |
-| Waits | a date of follow-up, `follow_up`, on each waiting task |
+| Classification | the roles with their aims, the output class of each final output, and the activity and the task class of each task |
+| Allocation by bucket | the shares of the outer side, the floors and ceilings of the inner side, and the reserves of the overhead and of the work without a final output |
+| Placement | the appointments, removed from the plannable time, and the blocks |
+| Results | work packages with their outputs and optional acceptance criteria, explorations with their questions, and question tasks |
+| Termination | appetites for exploratory work, estimates for routine work, the time box of a question task, a checkpoint at any consumed budget, and the stop by default |
+| Waits | the request of each task that awaits a party, with its dates sent, of follow-up and received |
 | Observation | the clock entries on tasks, from which the time spent is computed, the decision entries, and the deviation entries |
 | Rituals | strategic review, cycle planning, weekly review, daily planning |
+
+The categories that receive a floor remain open, as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) states.
 
 ## Options
 
@@ -33,24 +37,24 @@ Each option adds objects, fields, a procedure and at most one metric. A profile 
 
 | Option | Turned on when | Adds |
 | --- | --- | --- |
-| Tooling control | the agent builds its means | the trigger by demand, the tooling register, the [tooling request](../../procedures/tooling-request.md) |
-| Milestone graph | dependencies between milestones matter | the graph, the unblocking key of the selection rule |
+| Tooling control | the agent builds its means | the [pull rule](../processes/tooling.md#^pull-rule), the tooling register, the [tooling request](../../procedures/tooling-request.md) |
+| Graph of work packages | dependencies between work packages matter | the graph, the unblocking key of the selection rule |
 | Calibration | a reference class has enough entries | estimates of ratios, the predictability by threshold |
-| Reactive work | requests arrive with an expected time of response | the reserve, request windows, the [triage](../../procedures/request-triage.md), the request log |
-| External parties | the work waits on parties | party and wait records, latencies, the [external request](../../procedures/external-request.md) |
-| Delegation | the agent hands its own work to others | the relation `delegates`, the logged verification |
+| Reactive work | requests arrive with an expected time of response | the reserve that serves requests, the response modes of the parties, request windows, the [triage](../../procedures/request-triage.md), the request log |
+| External parties | the work waits on parties | party records, latencies from the requests of the tasks, the [external request](../../procedures/external-request.md) |
+| Delegation | the agent hands its own work to members of its team or to parties | the [members](../objects/member.md) of the team, the relation `delegates` of a party, the review of each delegated output, the logged verification |
 | Imposed deadlines | dates are fixed from outside | the [feasibility test](../processes/imposed-deadlines.md), buffers |
 | Quantified valuation | worths can be stated in a unit | values, costs of delay, the stop by value |
 | Availability model | the time is fragmented or variable | the distribution of capacity, slots shorter than a block |
-| Modules | the streams of one yield need a process of their own | the procedures of the module |
+| Modules | one kind of work needs a process of its own | the procedures of the module |
 
 ## Overhead
 
 The core costs about $45 + 5 \times 5 + 60/6 + 120/13 + 5 \times 3 \approx 105$ minutes a week: the weekly review, five daily plannings, the cycle planning and the strategic review spread over their periods, and the close of each day. ^overhead
 
 - **Options add their own time.** The feasibility test, the review of waits and the reading of buffers add about 10 to 20 minutes a week each when their option is on. A full configuration, such as the [consultant profile](../../profiles/consultant.md) as an example, reaches about 2.5 hours a week.
-- **Work is not overhead.** The triage of a request is reactive work and is charged to the reserve. The checkpoint of an item is charged to the item.
+- **Work is not overhead.** The triage of a request is reactive work and is charged to the reserve that serves requests. The checkpoint of a work package is charged to the work package.
 - **Tooling removes the rest.** The computation of the views, the metrics, the percentiles, the timestamps of requests and the feasibility test is done by `horai`, and not by hand.
-- **The overhead is measured.** The planning acts are loose tasks of a stream `planning`, triggered by the calendar, to which the typical week gives blocks. Their time is clocked like any work.
-- **The overhead is bounded by a reserve.** The stream `planning` receives a reserve per week, at most `PT1H45M` by default, the cost of the core stated above. A profile that turns on options may raise it by the time that they add.
-- **An overrun of the reserve is a deviation.** When the planning acts exceed the reserve of the stream `planning` over a cycle, an option is turned off or a ritual shortened.
+- **The overhead is measured.** The planning rituals are loose tasks of the [overhead](../../adr/stores-of-actions-and-task-life.md), and the typical week gives the overhead its blocks. The time of the rituals is clocked like any work.
+- **The overhead is bounded by a reserve.** The overhead receives a reserve per week, bounded `at_most`, with the amount `PT1H45M` by default, as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) states. This default is the cost of the core computed above. When a profile turns on options, the agent may raise the reserve, in its agent settings, by the time added by those options.
+- **An overrun of the reserve is a deviation.** When the tasks of the overhead exceed its reserve over a cycle, an option is turned off or a ritual shortened.

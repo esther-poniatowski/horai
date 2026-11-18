@@ -13,29 +13,36 @@ aliases:
 > [!WARNING] Sketch
 > This profile tests the generality of the kernel. No use has validated its values.
 
-## Streams
+## Roles and aims
 
-| Stream | Yields | Triggered by | Allocation |
-| --- | --- | --- | --- |
-| Features | results | `selection` | an exact share |
-| Build and infrastructure | means | `demand` | a share at most |
-| Ecosystem watch | knowledge | `calendar` | a share at least |
-| Techniques | competence | `calendar` | a share at least |
-| Releases and community | coordination | `appointment` | a reserve per event, at most, for each release that a task prepares |
-| Dependencies and debt | integrity | `accumulation` | none: the positions of low energy, and the cool-down |
-| Issues and contributions | integrity | `arrival` | a reserve, the largest of the profiles |
-| Planning | organization | `calendar` | a reserve per week, of at most `PT1H45M` by default |
+- **Maintainer.** The users of the software evaluate this role. The role holds one aim for each type of deliverable below: prototypes and releases.
+
+## Buckets
+
+Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) states.
+
+| Bucket | Attachment | Allocation |
+| --- | --- | --- |
+| `releases` | outer: the types of deliverable of the role of maintainer | a share, `exact` |
+| `infrastructure` | outer: the types of capability other than the competence of the agent, such as the build and the infrastructure | a share, `at_most` |
+| `techniques` | outer: the competence of the agent, a capability | a share, `at_least` |
+| `watch` | inner: the tasks of the activity *watching* | a share, `at_least` |
+| `debt` | inner: the tasks of the activities *fixing*, *refactoring* and *clearing* | no amount proposed; the blocks outside the hours of high energy, and the cool-down |
+| `requests` | the reserve that serves requests, without category | a reserve, the largest of the profiles |
+| `overhead` | the overhead | a reserve per week, of at most `PT1H45M` by default |
+
+The bucket `debt` filters by activity rather than by task class, since a filter on the task class maintenance would miss the work on the released software. That work on the dependencies and the debt of the released software has a deliverable as its final output, so its task class is production. The process assets have no bucket in this sketch, although the shares of the outer side must cover all of its categories. The preparation of a release is a work package of that release, under `releases`, and the meetings of the community are appointments, removed from the plannable time.
 
 ## Types of deliverable
 
-| Type | Description | Predictability | Starting phase | Review latency | Stages |
-| --- | --- | --- | --- | --- | --- |
-| `prototype` | tests a design before it enters a release | `exploratory` | exploration | — | spike · decision |
-| `release` | delivers a version of the software to its users | `routine` | validation | — | feature freeze · release candidate · release |
+| Type | Description | Predictability | Starting phase | Stages |
+| --- | --- | --- | --- | --- |
+| `prototype` | tests a design before it enters a release | `exploratory` | exploration | spike · decision |
+| `release` | delivers a version of the software to its users | `routine` | validation | feature freeze · release candidate · release |
 
 ## Cadences
 
-| Horizon | Independent developer |
+| Planning horizon | Independent developer |
 | --- | --- |
 | Cycle | the release cycle |
 
@@ -43,15 +50,15 @@ aliases:
 
 | Mechanism | Setting |
 | --- | --- |
-| Reactive work | on, heavy: kinds security report (`immediate`), defect and review of a contribution (`windowed`), feature request (`scheduled`, converted to the stream Features) |
+| Reactive work | on, heavy, by response mode: kinds security report (`immediate`), defect and review of a contribution (`windowed`), feature request (`scheduled`, converted to a task of a release) |
 | External parties | on: users (`requests`), contributors (`supplies`, and await a review), upstream projects (`supplies`, with a latency) |
 | Imposed deadlines | rare: the disclosure date of a vulnerability |
 | Worth | ordinal, unless a sponsor or a client pays for a result |
 
 ## Notes specific to the domain
 
-- **The queue is not the roadmap.** A feature request is of the class `scheduled`: it enters the backlog, and the [commitment states](../kernel/objects/commitment-state.md) keep it out of sight until a planning selects it.
+- **The queue is not the roadmap.** A feature request has the response mode `scheduled`: it enters the backlog, and the [commitment states](../kernel/objects/commitment-state.md) keep it out of sight until a planning selects it.
 - **A release date set by the maintainer is not a deadline,** by the [guard on self-set dates](../kernel/objects/deadline.md#^no-self-deadline), unless users rely on it once announced.
-- **A contribution inverts the wait.** The contributor awaits a review by the agent, so the review is a request under a class of service, and its delay is a latency that the agent imposes on a party.
+- **A contribution inverts the wait.** The contributor awaits a review by the agent, so the review is a request under a response mode, and its delay is a latency that the agent imposes on a party.
 - **Recurrent issues pull tooling:** documentation, a template of issue, an automated check.
-- **Degraded mode.** When the reserve leaves less than `discretion_min` of the week, the profile runs in the [degraded mode](../kernel/foundations/problem-class.md): minimums and request windows are kept, features are suspended, and the deviation goes to the strategic review, which may restrict what is accepted or seek co-maintainers.
+- **Degraded mode.** When the reserve leaves less than `discretion_min` of the week, the profile runs in the [degraded mode](../kernel/foundations/problem-class.md): floors and request windows are kept, the features are suspended, and the deviation goes to the strategic review, which may restrict what is accepted or seek co-maintainers.

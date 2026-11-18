@@ -15,7 +15,7 @@ The method was first stated for doctoral research. Its rules depend on the struc
 
 ## Decision
 
-The method is stated in three [layers](../kernel/foundations/layers.md#^layers): a kernel without the vocabulary of a domain, a profile that declares the values of one domain, and modules that hold the processes of one role in some domains.
+The method is stated in three [layers](../kernel/foundations/layers.md#^layers): a kernel without the vocabulary of a domain, a profile that declares the vocabulary and the values of one domain, and modules: examples that hold the processes of one kind of work in some domains, on which no rule of the kernel depends.
 
 ## Constraints that decide the layers
 
@@ -32,5 +32,5 @@ The method is stated in three [layers](../kernel/foundations/layers.md#^layers):
 ## Consequences
 
 - No note of the kernel uses a term of a domain, except in an example marked as such.
-- A [profile record](../specification/profile-record.md) is the only place where a domain is configured.
+- A [profile record](../specification/method-profile-record.md) is the only place where a domain is configured.
 - Only the research profile is tested. The other profiles are sketches, and the generality of the kernel is conceptual until one of them is used.

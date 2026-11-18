@@ -28,27 +28,34 @@ Records the choices of method that later work on `horai` must respect, so that a
 - [Typical week and types of deliverable](typical-week-and-deliverable-types.md): decides how the time of the agent and the kinds of its results are recorded
 - [Explicit names](explicit-names.md): decides the names of the fields of the records and of their values
 - [Appointments and stages](appointments-and-stages.md): decides how preparation, appointments without a slot, changes of one block and the stages of a deliverable are recorded
-- [Streams, allocation and loose tasks](streams-allocation-and-loose-tasks.md): decides how a stream receives its time, which records hold the tasks outside deliverables, and where parties and energy sit
+- [Buckets and capacity allocation](buckets-and-capacity-allocation.md): decides how each class of work receives its share of the time of the agent
 - [Properties apart from the trigger](properties-apart-from-the-trigger.md): decides which properties of a stream govern the checks of energy, the overrun and the appointments
 - [Dates, reviews and recurring tasks](dates-reviews-and-recurring-tasks.md): decides which records hold the departures of dates, the start of each week of commitment, and recurring work
 - [Request windows and stages](request-windows-and-stages.md): decides how request windows are placed, and how a stage of a deliverable becomes a milestone
 - [Stores of actions and life of a task](stores-of-actions-and-task-life.md): decides where a folder keeps its actions, and how a task states its wording, its life, its demand and its boundaries
 - [Strategic review and recurrence rules](strategic-review-and-recurrence-rules.md): decides the procedure of the strategic review, and the rules by which a task recurs
-- [Settings and yields](settings-and-yields.md): decides where the settings of a plan sit, and which outcomes a stream yields
+- [Keyed records, groups of fields and requests](keyed-records-groups-and-requests.md): decides how the records of a store are identified, and how a task states its dates, risk, dependencies, exchanges and marks of the day
+- [Answers, decisions and outputs](answers-decisions-and-outputs.md): decides how a task states the output that it produces and the fields that its activity calls for, and how a work package names its result
+- [Settings, profiles and records](settings-and-profiles.md): decides where the settings of a plan sit apart from its records, and which file declares the vocabulary of a domain
 - [Parties, derived deliverables and the lifetimes of the profile](parties-and-derived-deliverables.md): decides where a party is described, how a derived deliverable counts under the cap, and whether the situation carries a date
 - [Uniform selection and recurrence](uniform-selection-and-recurrence.md): decides the single rule by which a cycle selects its items, the time of every stream with committed work, and the periods of appointments
 - [Ratified core rules](ratified-core-rules.md): fixes the rules of the core before the first increment, and ratifies the amendments of its documentation gate
+- [Roles, outputs and activities](roles-outputs-and-activities.md): decides how a piece of work is classified by its role, its outputs and its activities
+- [Task classes and direction](task-classes-and-direction.md): decides how the relation of a task to the capacity of the agent follows from its final output and its direction
+- [Vocabulary of activities](activity-vocabulary.md): decides which activities the default method profile declares, with their signatures and default directions
+- [Aims and targets](aims-and-targets.md): decides what an aim states, and how the strategic review compares each role with its targets
+- [Classes of service](classes-of-service.md): decides what the class of service of a task names, and how the response to a request is named
+- [Members and delegation](members-and-delegation.md): decides how the AI agent runs to which the user delegates work enter a plan
 
 ## Architecture of the method
 
 - [Three-layer architecture](three-layer-architecture.md): decides how the general method is separated from the values and the processes of a domain
-- [Role and regime as independent dimensions](role-and-regime.md): decides how a kind of work is typed, once work arrives on demand
 - [Extensions of the kernel](kernel-extensions.md): decides how reactive work, external parties, imposed deadlines and quantified cost enter a method for one agent
 
 ## Decisions of the first review
 
 > [!NOTE] Vocabulary of these records
-> The five decisions below were taken on the research instance, before the generalization, and keep its vocabulary: the streams P, T, B and L are those of the [research profile](../profiles/research.md), now identified as `inquiry`, `tools`, `bibliography` and `training`, of the roles production, tooling, survey and training. Each decision holds for the kernel.
+> The five decisions below were taken on the research instance, before the generalization, and keep its vocabulary: the streams P, T, B and L are those of the [research profile](../profiles/research.md), now identified as `inquiry`, `tools`, `bibliography` and `training`, of the former stream roles production, tooling, survey and training. Each decision holds for the kernel.
 
 - [Variance classes in place of a Pareto law](variance-classes.md): decides on which work an appetite replaces an estimate
 - [Phase-dependent planning](phase-dependent-planning.md): decides where a plan states milestones and their graph

@@ -17,7 +17,7 @@ aliases:
 ## Bearing on `horai`
 
 - The findings support fewer changes between kinds of work. They do not support a particular length of block.
-- The decision on [day theming](../adr/day-theming.md) therefore assigns a stream to a half-day or a day, and fixes by the clock only the slots of the streams triggered by the calendar.
+- Therefore, the decision on [day theming](../adr/day-theming.md) makes a block a half-day or a day long. The decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) labels each block with one bucket of the outer side, with the overhead or with the reserve that serves requests, or leaves it general, and keeps the hour of a block only when the block states `fixed`.
 
 ## Sources
 

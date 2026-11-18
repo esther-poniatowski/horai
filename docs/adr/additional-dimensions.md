@@ -14,14 +14,17 @@ aliases:
 
 The second review found that the kernel assumed a constant and contiguous capacity, one principal, an agent who delegates nothing, time wholly at the disposal of the agent, and no obligation outside its purposes. A clinician on a rota, a researcher who teaches, a carer with fragmented time, a consultant who sells days and a researcher who hands work to automated agents each broke one assumption.
 
+> [!WARNING] Partly replaced
+> The decision on [roles, outputs and activities](roles-outputs-and-activities.md) retires the role of duty with the roles of the streams.
+
 ## Decision
 
 The kernel adds:
 
 - the object [availability](../kernel/objects/availability.md), with the amount, the predictability, the minimum block and the energy profile of the time of the agent;
-- the regime [`committed`](../kernel/objects/regime.md#^regimes), for time sold, rostered or owed, removed from the plannable capacity;
-- the role [duty](../kernel/objects/stream.md#^roles), for obligations owed to an affiliation, with a rule of exclusivity between roles;
-- the relation [`delegates`](../kernel/objects/external-party.md#^relations), with a brief and a review, and a [principal per deliverable](../kernel/objects/external-party.md#^principal);
+- the regime [`committed`](../kernel/objects/bucket.md), for time sold, rostered or owed, removed from the plannable capacity;
+- the role [duty](../kernel/objects/output.md#^output-class), for obligations owed to an affiliation, with a rule of exclusivity between roles;
+- the relation [`delegates`](../kernel/objects/external-party.md#^relations), with a brief and a review, and a [principal per deliverable](../kernel/objects/external-party.md#^accountable-party);
 - two [control questions](../kernel/foundations/control-questions.md): admission and placement;
 - two conditions of membership turned into modulators: endogenous means and structural uncertainty.
 

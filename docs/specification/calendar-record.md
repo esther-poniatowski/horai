@@ -12,6 +12,9 @@ aliases:
 
 > [!QUESTION] Goal: which fields state the cycles, and the departures of single dates from the typical week, so that the allocation can be checked and the views computed?
 
+> [!WARNING] Target of the implementation
+> This note specifies the formats that the software is to implement. The current software still implements the former formats, built on streams.
+
 ## Cycle
 
 | Field | When it is required | Kind | Values | Source |
@@ -19,7 +22,7 @@ aliases:
 | `id` | always | authored | an identifier, which names the file of the cycle | [file layout](file-layout.md) |
 | `start`, `end` | always | authored | dates | [cycle](../kernel/objects/horizon.md#^cycle) |
 | `cool_down` | always | authored | the dates of the cool-down | [cycle](../kernel/objects/horizon.md#^cycle) |
-| `capacity` | always | computed | the plannable capacity of the cycle: that of its weeks, less the reserves per cycle, per stream, at the low quantile of the availability | [plannable capacity](../kernel/objects/availability.md#^plannable-capacity) |
+| `capacity` | always | computed | the plannable capacity of the cycle: that of its weeks, less the reserves per cycle, at the low quantile of the availability; the fit of a cycle per bucket remains open | [plannable capacity](../kernel/objects/availability.md#^plannable-capacity), [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
 
 ## Dates of a month
 
@@ -37,14 +40,16 @@ A date takes only the fields of its departures. The calendar of the date is the 
 
 | Field | Values | Effect |
 | --- | --- | --- |
-| `blocks` | per block, a start, a length and one stream | the blocks of the date, in place of those of the typical day |
+| `blocks` | blocks in the form of the [typical week](typical-week-record.md) | the blocks of the date, in place of those of the typical day |
 | `removed_blocks` | the starts of typical blocks | those blocks are removed on this date |
-| `added_blocks` | per block, a start, a length and one stream | blocks added on this date |
-| `appointments` | per appointment, an identifier, a start, a length, the stream, the party, and optionally a title, and `places`, the identifier of the unplaced appointment that it places | appointments of this date only, added to the recurring ones |
+| `added_blocks` | blocks in the form of the typical week | blocks added on this date |
+| `appointments` | per appointment, an identifier, a start, a length, the party, and optionally a title, the type of the deliverable expected for it, the duration of its preparation, and `places`, the identifier of the unplaced appointment that it places | appointments of this date only, added to the recurring ones |
 | `cancelled` | identifiers of recurring appointments | the occurrences of this date are cancelled |
 | `moved` | per recurring appointment, its identifier, a new start, and optionally a new length | the occurrence of this date is held at another hour |
 
-The preparation of an appointment, when it calls for one, is a task that names it in `prepares`, with a budget, and an added block of its stream holds that budget.
+An appointment may state the type of the deliverable expected for it, such as slides or a report, and the duration of its preparation, independent of the length of the appointment, as the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) states. The names of these two fields are not yet fixed by a record. The preparation of a deliverable is a work package that names it, budgeted like any work package, and a preparation without a deliverable is a loose task with its budget. A task of the preparation names the appointment in `coordination.prepares`. The weekly review fills the duration of preparation by default from the allocation, and the agent may adjust it.
+
+The bucket of an appointment, which replaces its former stream, and the overrun, restated on buckets, remain open, as the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) lists.
 
 ## Checks
 
@@ -53,5 +58,7 @@ The preparation of an appointment, when it calls for one, is a task that names i
 - **Recurring appointments.** A cancelled or moved identifier names a recurring appointment of the weekday of the date.
 - **Blocks.** A removed start names a block of the date.
 - **Unplaced appointments.** Each unplaced appointment of the typical week is placed `times` in each of its periods. A period of one week is the seven dates that start at the last review held; a longer period is checked in the week in which it ends. A week whose dates are all unavailable is not checked, nor is an ended week; a shortfall is reported as a warning.
-- **Preparations.** Over the same dates, the blocks of a stream hold at least the budgets of the preparation tasks committed at that review, and each budget lies within the bound of the reserve per event of its stream; a deviation is reported as a warning.
-- **Streams.** A block and an appointment name a stream of the profile.
+- **Preparations.** The check reports a duration of preparation that departs from the default filled by the weekly review.
+- **Fixed blocks.** When a dated appointment overlaps a block of the typical week marked `fixed`, the check reports the overlap.
+- **Room on a dated week.** On each dated week, the planned blocks leave room, jointly for the buckets of each side, for the amounts of the buckets bounded `at_least` or `exact`. A shortfall is reported, unless a recorded adjustment suspends a bucket. A general block of 3 hours does not give room to two buckets that each lack 2 hours.
+- **Labels.** A block follows the labels of the [typical week](typical-week-record.md), where the label of the reserve that serves requests remains open.

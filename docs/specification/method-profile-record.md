@@ -1,0 +1,55 @@
+---
+tags:
+  - specification
+  - wip
+index: "[Specification](docs/specification/_index.md)"
+aliases:
+  - Method profile record
+  - Profile record
+---
+# Method profile record
+
+> [!QUESTION] Goal: which fields does a method profile state, so that the kernel is configured for a domain without any change of its rules?
+
+> [!WARNING] Target of the implementation
+> This note specifies the formats that the software is to implement. The current software still implements the former formats, built on streams.
+
+The method profile declares the vocabulary of a domain, which every agent of that domain may share, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) states. The situation of one agent, its roles, its aims and its buckets, belongs to the [agent settings](agent-settings-record.md). All fields of the method profile are authored.
+
+## Default method profile
+
+`horai` ships a default method profile, which declares the vocabulary of activities recorded by the decision on the [vocabulary of activities](../adr/activity-vocabulary.md). A plan may declare further activities, or override declared ones, and may add or override the groups of fields bound to them. The loader merges these additions and overrides into the default method profile, so that projects of research and of teaching share one vocabulary.
+
+The signatures of *fixing*, *refactoring*, *clearing*, *documenting*, *surveying*, *watching* and *training* remain to be stated in the default method profile.
+
+## Fields
+
+> [!IMPORTANT] Names left open
+> The records fix the content of the types of output, of the activities and of the groups of fields. Their field names remain open. A field written *open* below holds content that a record ratifies under no name yet.
+
+| Field | When it is required | Values | Source |
+| --- | --- | --- | --- |
+| `name` | always | the name of the domain | [layers](../kernel/foundations/layers.md) |
+| *open*: the types of output | always | one entry per [type of output](../kernel/objects/output.md), declared at the grain that a signature reads; a type carries no output class, and may list the output classes that its instances admit. The predefined types of asset are grouped by output class: types of capability, such as tools, and types of process asset, such as templates | [roles, outputs and activities](../adr/roles-outputs-and-activities.md) |
+| *open*: the activities | always | one entry per [activity](../kernel/objects/activity.md), a verb applied to a type of output, each with the fields of the next three rows | [roles, outputs and activities](../adr/roles-outputs-and-activities.md) |
+| *open*: the signature of an activity | per activity | the types of output consumed, each with its use on the edge, as an input, a control or a mechanism, and the one type produced; an activity whose signature does not fix the type produced is split until it does | [roles, outputs and activities](../adr/roles-outputs-and-activities.md) |
+| *open*: the complexity of an activity | per activity | `low` · `medium` · `high`: the default `complexity` of its tasks | [stores of actions and life of a task](../adr/stores-of-actions-and-task-life.md) |
+| *open*: the default direction of an activity | per activity | `restores` · `improves`: the default `direction` of its tasks | [task classes and direction](../adr/task-classes-and-direction.md) |
+| *open*: the bindings of groups of fields | optional | per activity, the groups of fields that the kernel defines and that its tasks admit beside the generic fields, such as the group of a decision, `options`, `chosen` and `rationale`, bound to *deciding* | [answers, decisions and outputs](../adr/answers-decisions-and-outputs.md) |
+| `deliverable_types` | always | one entry per type of deliverable, keyed by its identifier: a description, the `predictability` of its work, its `starting_phase`, and optionally its `prior_margin`, and its `stages`, in their order, each keyed by its identifier, with the phase from which it exists as a work package, `validation` or `delivery`, and optionally a `predictability` and a `prior_margin` that replace those of the type | [typical week and types of deliverable](../adr/typical-week-and-deliverable-types.md), [request windows and stages](../adr/request-windows-and-stages.md) |
+| `reactive` | option reactive work | the kinds of request, each with its default response mode, `immediate` · `windowed` · `scheduled`, which a party may override | [classes of service](../adr/classes-of-service.md), [reactive work](../kernel/processes/reactive-work.md) |
+| `deadlines` | option imposed deadlines | the kinds of deadline met in the domain | [deadline](../kernel/objects/deadline.md) |
+
+## Fields whose placement is open
+
+The decision on [settings, profiles and records](../adr/settings-and-profiles.md) leaves open whether the fields below belong to the method profile or to the agent settings. Each keeps the form that its own record states.
+
+| Field | Values | Source |
+| --- | --- | --- |
+| `recurrences` | the named rules of recurrence that tasks cite in `recurs`, each a period such as `P3M` or `P2C`; a name may not be a default rule, `daily`, `weekly` or `cycle` | [recurrence rules](../adr/strategic-review-and-recurrence-rules.md) |
+| the response times | the time of response of each response mode | [reactive work](../kernel/processes/reactive-work.md) |
+| `worth` | `scale: ordinal`, under which the work packages are ordered by their `rank`, or `scale: cardinal`, with the `unit` and the `worth_per_hour`, the worth of one hour of the agent in that unit | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
+| `energy.high` | the spans of high energy, as a list for every day or as a list per weekday | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
+| `parameters` | overrides of the [policies](../kernel/foundations/parameters.md#^parameter-table), each with its reason, among which the parameters of calibration, the lengths and the caps | [parameters](../kernel/foundations/parameters.md) |
+
+No record places the fields `enabled_mechanisms`, the [optional mechanisms](../kernel/foundations/core-and-options.md#^options) that run beside the core, and `modules`, the [modules](../modules/_index.md) in use.

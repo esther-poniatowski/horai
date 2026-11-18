@@ -15,7 +15,7 @@ aliases:
 The first typical week of the author exposed four defects. A weekly share of preparation overstated the weeks in which the author presents nowhere, and understated the others. A weekly meeting whose slot varies could not be stated in the typical week, so the plannable time of a typical week was overstated. A week could replace the blocks of a date, but could not add or remove one block. The stages of a type of deliverable were created as milestones at the creation of the deliverable, although an exploration is planned by questions and not by milestones.
 
 > [!WARNING] Partly replaced
-> The decision on [streams, allocation and loose tasks](streams-allocation-and-loose-tasks.md) replaces the weekly share of preparation and the field `default_budget`. The decision on [request windows and stages](request-windows-and-stages.md) replaces the title of a stage by its identifier, and the decision on [uniform selection and recurrence](uniform-selection-and-recurrence.md) replaces the number `per_week` of an unplaced appointment.
+> The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the weekly share of preparation and the field `default_budget`. The decision on [request windows and stages](request-windows-and-stages.md) replaces the title of a stage by its identifier, and the decision on [uniform selection and recurrence](uniform-selection-and-recurrence.md) replaces the number `per_week` of an unplaced appointment. The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the stream of an unplaced appointment, whose restatement on buckets remains open.
 
 ## Decision
 

@@ -15,15 +15,17 @@ aliases:
 
 The weekly review reads three core metrics, computed from the [log records](../../specification/log-record.md). ^core-metrics
 
-1. **Hours per stream against the allocation**, each compared with its amount according to its bound, as the [allocation of a stream](capacity-allocation.md#^forms) states, with the time spent verifying delegated output reported apart. ^verification-time
+1. **Hours per bucket**, each compared with its amount according to its bound, as the [form of a bucket](capacity-allocation.md#^bucket-form) states. The time of verification of a delegated output, reported apart, is the time of the sessions of the user on the delegated task after the delivery or the response. That time counts as *evaluating*, as the decision on [members and delegation](../../adr/members-and-delegation.md) states. ^verification-time
 2. **Ratio of time consumed to budget**, by class of predictability, with its median and its quantile.
-3. **Overhead of the method**, the time spent on the planning acts over the week, the hours of the stream `planning`, against its reserve.
+3. **Overhead of the method**, the hours of the tasks of the overhead over the week, against the reserve of the overhead.
 
-Each option that a profile turns on adds one metric. ^extension-metrics
+The weekly review also reports the hours of each task class as a view, as the decision on [task classes and direction](../../adr/task-classes-and-direction.md) states.
+
+Each option that the settings turn on adds one metric. ^extension-metrics
 
 | Option | Metric |
 | --- | --- |
-| Reactive work | the load per request window against its length, and the fraction of requests served within their class of service |
+| Reactive work | the load per request window against its length, and the fraction of requests served within the time of response of their response mode |
 | External parties | the latency of each party, with its median and its quantile |
 | Imposed deadlines | the buffer consumed of each deadline against its work done |
 
@@ -32,7 +34,7 @@ Each option that a profile turns on adds one metric. ^extension-metrics
 The observations are used differently according to the [kind of parameter](../foundations/parameters.md#^parameter-kinds) that they concern. ^two-revisions
 
 - **Estimates are revised at each cycle,** without a decision: the ratios, the latencies, the reactive load and the availability are recomputed from the logs.
-- **A deviation from a policy is recorded as a deviation entry,** listed for the strategic review. It is never corrected by changing the policy to match the logs: an under-spent minimum calls for its protection, or for a recorded decision to lower it. A deviation calls for no additional effort either.
+- **A deviation from a policy is recorded as a deviation entry,** listed for the strategic review. It is never corrected by changing the policy to match the logs: an under-spent floor calls for its protection, or for a recorded decision to lower it. A deviation calls for no additional effort either.
 
 ## Weekly report
 

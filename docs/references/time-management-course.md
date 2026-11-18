@@ -38,27 +38,27 @@ The methods enter `horai` in three ways: as a mechanism of the method, as a mech
 | Method | Mechanism of `horai` | Relation |
 | --- | --- | --- |
 | Eisenhower: urgency | the [deadline key](../kernel/processes/task-selection.md#^selection-rule), raised when the [buffer runs ahead](../kernel/objects/deadline.md#^buffer-consumption): the time left against the time needed | implemented, against an outside term |
-| Eisenhower: importance | the rank, or the cost of delay, of a milestone; within one parent, the importance of a task | implemented |
-| Eisenhower: do, plan, delegate, eliminate | the selection of the next task; the commitment of the cycle and of the week; [delegation](../kernel/objects/external-party.md#^relations) and the redirection of a request; the [ideas file](../kernel/objects/work-hierarchy.md#^ideas-file) and the stop at a checkpoint | implemented |
+| Eisenhower: importance | the rank, or the cost of delay, of a work package; within one work package, the importance of a task | implemented |
+| Eisenhower: do, plan, delegate, eliminate | the selection of the next task; the commitment of the cycle and of the week; [delegation](../adr/members-and-delegation.md) to a member, the hand-off to a party and the redirection of a request; the [ideas file](../kernel/objects/work-hierarchy.md#^ideas-file) and the stop at a checkpoint | implemented |
 | Margins of estimation | the [prior margins](../kernel/processes/uncertainty-control.md#^calibration) before calibration, then the ratios logged per type of deliverable and per class of predictability | implemented |
-| PERT | the three durations of a routine item, whose PERT value is its budget | implemented |
-| Retroplanning | the [retroplanning](../kernel/objects/deadline.md#^retroplanning) of a deadline: the latest start of each milestone, and on demand of each task | implemented |
+| PERT | the three durations of a routine work package, whose PERT value is its budget when it states none | implemented |
+| Retroplanning | the [retroplanning](../kernel/objects/deadline.md#^retroplanning) of a deadline: the latest start of each work package, and on demand of each task | implemented |
 | Parkinson | the [appetite](../kernel/objects/appetite.md#^appetite): the time of chosen work is fixed in advance, and a date set by the agent is not a deadline | implemented differently |
-| Carlson | blocks of one stream, the trigger by accumulation, and interruptions limited to the class `immediate` | implemented |
+| Carlson | [blocks](../adr/buckets-and-capacity-allocation.md) labelled with one bucket of the outer side, with the overhead or with the reserve for requests, or left general, requests served in the request windows between blocks, and interruptions limited to the response mode `immediate` | implemented |
 | Murphy | the reserve, the planning on the low quantile of the capacity, and the buffers | implemented |
 | Law of emergencies | the [reserve](../kernel/processes/reactive-work.md#^reserve) bounds the reactive load, and its excess is a deviation | implemented |
-| Laborit | the riskiest task first within its milestone, and the streams of high complexity placed at the hours of highest energy, and the tasks of high complexity offered last outside them | implemented |
+| Laborit | the riskier task first within its work package; the blocks of work of high [complexity](../adr/stores-of-actions-and-task-life.md) at the hours of high energy, and the tasks of high complexity offered last outside them | implemented |
 | 2-20-2-2 | the triage: a request served in a request window, or converted, with its feasibility tested | departs on the first step, as the note on [reactive work](../kernel/processes/reactive-work.md#^triage) states |
-| Audit of time | the clock entries, the hours per stream against the allocation, and the [overhead](../kernel/foundations/core-and-options.md#^overhead) of the method | implemented |
+| Audit of time | the clock entries, the hours of each bucket against its amount, and the hours of the [overhead](../adr/stores-of-actions-and-task-life.md) | implemented |
 | Focus and breaks | blocks of `block_length`, in place of short sessions; breaks are not planned | partly |
 
 The letters of SMARTER are carried by several records:
 
 | Letter | Mechanism of `horai` |
 | --- | --- |
-| Specific | the title and the scope of a milestone, and the open question of an exploration |
-| Measurable | the definition of done of a milestone: a test of completion, or the acceptance by a party |
-| Assignable, Accepted | the agent by default; a party under the relation `delegates`; the acceptance by the party to whom the agent is accountable |
+| Specific | the [output](../adr/answers-decisions-and-outputs.md) of a work package, and the question of an exploration |
+| Measurable | the acceptance criteria of a work package or of the [aim](../adr/aims-and-targets.md) of a deliverable, such as the acceptance by a party; the targets of an aim |
+| Assignable, Accepted | the agent by default; a member, as the assignee of a task; a party under the relation `delegates`; the acceptance by the party to whom the agent is accountable |
 | Realistic | the fit of the budgets of a cycle to its capacity, and the feasibility test of deadlines |
 | Temporal | the appetite or the budget of chosen work, and the deadline of imposed work |
 | Assessed | the decision entry at each checkpoint and at each completion |

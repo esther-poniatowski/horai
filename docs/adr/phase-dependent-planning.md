@@ -13,6 +13,9 @@ aliases:
 
 The first statement of the method required a graph of 20 to 40 milestones over all projects.
 
+> [!WARNING] Partly replaced
+> The decision on [answers, decisions and outputs](answers-decisions-and-outputs.md) replaces the questions of an exploration by an exploration, a work package that states a question in place of its output.
+
 ## Decision
 
 Each project bears a [phase](../kernel/objects/phase.md#^phases). Milestones, their graph and the critical path apply to the phases of understanding and of distillation. A project in exploration is planned by questions under time boxes, judged by the information gained.

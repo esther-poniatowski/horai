@@ -7,26 +7,31 @@ aliases:
 ---
 # Objects
 
-Defines the objects that a plan states. Each later note uses the notes listed before it.
+Defines the objects that a plan states
 
-## Kinds of work and the time of the agent
+## Classes of work and the time of the agent
 
-- [Stream and yield](stream.md): types each piece of work by what it yields, so that time is allocated before tasks are compared
-- [Trigger](regime.md): types each stream by what triggers its work and by the allocation that it usually receives
+The role, the output and the activity classify the work, and the bucket and the availability state its time.
+
+- [Role and aim](role-and-aim.md): names the missions of the agent, each with the deliverable types evaluated by its party
+- [Output](output.md): classes each output, so that the hours of every task are charged to one final output
+- [Activity](activity.md): classes each task by its verb and by its relation to the capacity of the agent
+- [Bucket](bucket.md): defines the named amount of time received by a class of work, apart from the rules dividing and placing it
 - [Availability](availability.md): states how much time the agent has, how predictably, and in which spans
 
-## Results and their structure
+## Results, their structure and their performers
 
-- [Hierarchy of work](work-hierarchy.md): places each task under the result or the stream that it serves, from the purpose to the task
-- [Milestone](milestone.md): defines the verifiable result that carries the budgets and the dependencies
+- [Hierarchy of charging](work-hierarchy.md): places each task under at most one parent, from the role to the task, so that its hours count once at each level
+- [Work package](work-package.md): defines the unit of work that carries a budget within one cycle
 - [Phase](phase.md): tells exploration from validation and from delivery, since each is planned differently
-- [Dependency](dependency.md): states on what a milestone depends, and why that is an artifact and not its generator
-- [External party](external-party.md): defines the persons outside the agent on whom the work waits, who wait on it, or to whom the agent delegates
+- [Dependency](dependency.md): names the outputs and the tasks required by a work package, rather than the tools generating them
+- [External party](external-party.md): defines the persons outside the plan on whom the work waits, who wait on it, or to whom the agent delegates
+- [Member](member.md): defines the agent runs that work on the tasks of the plan under the control of the user, and how their events reach the user
 
 ## Promises, time and value
 
-- [Commitment state](commitment-state.md): separates a recorded task from a task committed for a horizon
+- [Commitment state](commitment-state.md): separates a recorded task from a task committed for a planning horizon
 - [Deadline](deadline.md): defines a date that the agent cannot move alone, and the margin that protects it
 - [Appetite](appetite.md): fixes the time that a piece of work is worth, according to its predictability
 - [Value](value.md): states on which scale the worth of a result is stated, and what a cost of delay measures
-- [Horizon](horizon.md): defines the nested time scales at which plans are stated
+- [Planning horizon](horizon.md): defines the nested time scales at which plans are stated

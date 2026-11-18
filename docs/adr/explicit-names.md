@@ -15,12 +15,14 @@ aliases:
 The terms "theme", "enablement", "capability", "cycle", "role" and "regime" were each questioned by the author, and the first four were corrected one at a time. The defect is one class: a name that states a category of the method instead of the question that the field answers, such as `role`, `regime`, `kind` or `options`, or an everyday word given a meaning of its own, such as `floor`, `standing`, `held` or `releases`.
 
 > [!WARNING] Partly replaced
-> The decision on [streams, allocation and loose tasks](streams-allocation-and-loose-tasks.md) replaces the names `worth: {by}` and `permanent-area`, and the forms of allocation. The decision on [properties apart from the trigger](properties-apart-from-the-trigger.md) replaces the placement of energy by trigger, which justified the removal of `slots`. The decision on [dates, reviews and recurring tasks](dates-reviews-and-recurring-tasks.md) retires the record of the week and its field `starts_on`. The decision on [settings and yields](settings-and-yields.md) makes `yields` a list, and replaces the value `continuity`.
+> The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the names `worth: {by}` and `permanent-area`, and the forms of allocation. The decision on [properties apart from the trigger](properties-apart-from-the-trigger.md) replaces the placement of energy by trigger, which justified the removal of `slots`. The decision on [dates, reviews and recurring tasks](dates-reviews-and-recurring-tasks.md) retires the record of the week and its field `starts_on`. The decision on [settings, profiles and records](settings-and-profiles.md) retires `yields`. The decision on [keyed records, groups of fields and requests](keyed-records-groups-and-requests.md) replaces `marked_for`, `main_objective`, `follow_up`, `awaits`, `hands_off` and `riskiest`. The decisions on [roles, outputs and activities](roles-outputs-and-activities.md) and on [buckets and capacity allocation](buckets-and-capacity-allocation.md) retire the names of the stream, `yields` and `triggered_by` included.
 
 ## Decision
 
 - **Criterion.** A field name, read with its value in a record, states what the value means without the glossary. The criterion binds the keys and the values alike. It complements the rule of terms of the [alignment with the time-management course](time-management-alignment.md), which takes a term of the references where one exists.
 - **Renames.** The names of the tables below replace the current ones. A name absent from the tables is kept, such as `title`, `deadline`, `budget`, `importance`, `steps`, `scheduled`, `committed_week`, `depends_on`, `prepares`, `non_negotiable` and `overhead`.
+- **Instances, types and classes.** The names of outputs and of acts follow one scheme, an instance, its type and its class on each side, as the [table of outputs and activities](#outputs-and-activities) states.
+- **Two classes of a task.** The task class and the class of service are always written in full, and "class" alone names neither.
 - **Names kept after weighing.** The author kept `rank`, `appointed` and `predictable`, and the name of the procedure "weekly review", which is the term of Getting Things Done.
 
 ### Stream
@@ -53,6 +55,52 @@ The terms "theme", "enablement", "capability", "cycle", "role" and "regime" were
 | `principal` | `accountable_to` | to which party does the agent answer for the deliverable? |
 | `status: waiting-admission` | `status: awaiting-admission` | is the deliverable waiting for the strategic review to admit it? |
 | deadline `kind: hard` · `soft` | deadline `strictness: hard` · `soft` | does missing the date lose the result, or only decay its value? |
+
+### Work and aims
+
+The decisions on [aims and targets](aims-and-targets.md), on [answers, decisions and outputs](answers-decisions-and-outputs.md), on [stores of actions and the life of a task](stores-of-actions-and-task-life.md), on [classes of service](classes-of-service.md) and on the [alignment with the time-management course](time-management-alignment.md) adopt the conventional terms below.
+
+| Current | New | Question answered |
+| --- | --- | --- |
+| record type `purpose` | role and aim, in the agent settings | for which party, and toward which class of deliverables, is the work done? |
+| milestone | work package | which group of tasks, with one budget, is finished within one cycle? |
+| `objective` of a milestone | `output` of a work package | which result does the work package deliver? |
+| `success_criteria` | `acceptance_criteria` | which observable states judge the result done? |
+| `consumed_by` | retired: the parent of a task and `depends_on` | under which result are the hours of the task charged, and which outputs does it use? |
+| `class_of_service` of a kind of request | `response_mode` | how fast does the agent answer a request of that kind? |
+| horizon | planning horizon | at which time scale is a plan stated and reviewed? |
+
+### Outputs and activities
+
+The decisions on [roles, outputs and activities](roles-outputs-and-activities.md), on [task classes and direction](task-classes-and-direction.md), on the [vocabulary of activities](activity-vocabulary.md) and on [answers, decisions and outputs](answers-decisions-and-outputs.md) adopt the names below.
+
+| Level | Output side | Side of acts |
+| --- | --- | --- |
+| instance | output | task |
+| type | output type | activity, a verb applied to an output type |
+| class | output class | task class |
+
+The use of an output belongs to an edge of the graph of production, the signature to the activity, and the direction to the task.
+
+| Current | New | Question answered |
+| --- | --- | --- |
+| activity class | task class | how does the work of the task relate to the capacity of the agent? |
+| `produces: result` · `answer` · `decision` | retired: the activity, and `question` in place of `action` | which fields does the task admit? |
+| `record` | `output` of a task | which output does the task produce? |
+| assessment sheets | grade sheets | which output does grading produce? |
+| *planning*, applied to one deliverable | *decomposing* | which work packages build the final output? |
+
+### Members
+
+The decision on [members and delegation](members-and-delegation.md) adopts the names below.
+
+| Current | New | Question answered |
+| --- | --- | --- |
+| automated agent, as a party of the relation `delegates` | member, declared in `plan/team.yml` under `members` | which agent run works on the tasks of the plan under the control of the user? |
+| — | `name`, `description`, `joined`, `left` of a member | how is the member called, what is it for, and when did it join and leave the team? |
+| — | `author` · `assignee` of a task, with `user` reserved for the user | who recorded the task, and who acts on it next? |
+| — | `acknowledged` of a task and of the entry of a day | when did the user last see the events recorded on the task? |
+| key "Hand-off to a party" | key "Hand-off" | which act starts the work of a party or of a member? |
 
 ### Tasks
 

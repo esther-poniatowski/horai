@@ -11,38 +11,42 @@ aliases:
 
 > [!QUESTION] Goal: in which file is each record of a plan stored, and which conventions does every file follow?
 
+> [!WARNING] Target of the implementation
+> This note specifies the formats that the software is to implement. The current software still implements the former formats, built on streams.
+
 ## Layout
 
-A plan is a set of YAML files, whose fields are documented in the record notes. The records that describe the agent sit in one central folder, at the paths below. The records of the hierarchy may also sit beside what they concern, in any folder under the roots that the configuration declares, and are found by their key `_schema`, as the decision on [distributed records](../adr/distributed-records.md) states. The paths below are then their default places. The folder `settings/` holds the settings that the rules read as parameters; every other folder holds records, as the decision on [settings and yields](../adr/settings-and-yields.md) states.
+A plan is a set of YAML files, whose fields are documented in the record notes. The records that describe the agent sit in one central folder, at the paths below. The records of the hierarchy may also sit beside what they concern, in any folder under the roots that the configuration declares, and are found by their key `_schema`, as the decision on [distributed records](../adr/distributed-records.md) states. The paths below are then their default places. The folder `settings/` holds the settings of a plan, which are rewritten when the situation changes. The other folders hold records, which accumulate: `plan/`, `calendar/`, `capture/` and `log/`, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) states. A path or a schema written *open* below is not yet fixed by a record.
 
 | Path | Record | Schema |
 | --- | --- | --- |
 | `horai.yml`, by default | configuration of the tool: the central folder of the plan, the roots under which records are found, and the time zone | `horai:configuration@1` |
-| `settings/profile.yml` | [profile](profile-record.md) | `horai:profile@1` |
-| `settings/parties.yml` | the [parties](party-record.md): each declared party, with an identifier, a name, and optionally its relations and classes of service | `horai:parties@1` |
-| `plan/purposes/<id>.yml` | a [purpose](milestone-record.md) | `horai:purpose@1` |
-| `plan/deliverables/<id>.yml` | a [deliverable](milestone-record.md) | `horai:deliverable@1` |
-| `plan/TODO.yml` | the store of actions of the central folder: [milestones and questions](milestone-record.md) with their tasks, and [loose tasks](task-record.md), each with its `id` | `horai:actions@1` |
+| `settings/profile.yml` | the [method profile](method-profile-record.md) of the plan: its additions to the default method profile shipped with `horai`, and its overrides | *open* |
+| *open* | the [agent settings](agent-settings-record.md): the roles, the aims with their targets, and the buckets | *open* |
+| `settings/parties.yml` | the [parties](party-record.md): each declared party, with an identifier, a name, and optionally its relations and response modes | `horai:parties@1` |
+| `plan/team.yml` | the [team](team-record.md): the members of the plan | *open* |
+| `plan/deliverables/<id>.yml` | a [deliverable](level-records.md) | `horai:deliverable@1` |
+| *open* | an [asset](level-records.md) | *open* |
+| `plan/TODO.yml` | the store of actions of the central folder: [work packages and explorations](level-records.md) with their tasks, and [loose tasks](task-record.md), each keyed by its identifier | `horai:actions@1` |
 | `settings/typical-week.yml` | the [typical week](typical-week-record.md) | `horai:typical-week@1` |
 | `calendar/cycles/<id>.yml` | a [cycle](calendar-record.md) | `horai:cycle@1` |
 | `calendar/dates/<month>.yml` | the [dates](calendar-record.md) of a month: the departures of single dates from the typical week, and the absences that start in the month | `horai:dates@1` |
 | `capture/inbox.yml` | the [inbox](capture-record.md) | `horai:inbox@1` |
-| `capture/holding.yml` | the holding file | `horai:holding@1` |
 | `capture/ideas.yml` | the ideas file | `horai:ideas@1` |
 | `capture/archive.yml` | the archive | `horai:archive@1` |
 | `log/clock/<month>.yml` | the [clock entries](log-record.md) of one month | `horai:clock-log@1` |
 | `log/reviews/<month>.yml` | the [weekly reviews](log-record.md) held in one month | `horai:review-log@1` |
+| `log/days/<month>.yml` | the [plans of the days](log-record.md) of one month: the tasks marked for each day, its main task, its watermark of acknowledgement and the tasks that it admits | `horai:day-log@1` |
 | `log/decisions/<month>.yml` | the decision entries | `horai:decision-log@1` |
 | `log/deviations/<month>.yml` | the deviation entries | `horai:deviation-log@1` |
 | `log/requests/<month>.yml` | the request entries, under the option of reactive work | `horai:request-log@1` |
 | `log/adjustments/<month>.yml` | the adjustment entries, under the option of imposed deadlines | `horai:adjustment-log@1` |
-| `waits/<id>.yml` | a [wait](party-record.md), under the option of external parties | `horai:wait@1` |
 
 ## Conventions
 
 - **Configuration file.** The configuration of the tool is read from `horai.yml` at the root of the plan by default, or from `config/tools/horai.yml`, as the [conventions of the command line](../internals/cli-conventions.md) state; both at once is an error. Any other path is given by the option `--config`, or by the environment variable `HORAI_CONFIG`, which the plugin sets from its settings.
-- **One record per file, one store per folder.** Each file is a mapping whose first key is `_schema`, and a list of entries is the value of a key of that mapping. The form of each file in Ekphrasis is generated from the schema of its type. A folder keeps all its actions in one store, a file named by the configuration key `actions_file`, `TODO.yml` by default, the same in every folder; `check` reports a store under another name.
-- **Identifiers.** An identifier is a slug, fixed at creation and unique in the plan; `check` reports a duplicate. A purpose, a deliverable and a cycle are named by their file. An item and a task of a store state their identifier in their field `id`, so that the name of the store says nothing of its content.
+- **One record per file, one store per folder.** Each file is a mapping whose first key is `_schema`. The entries of a file are the value of a key of that mapping: a mapping keyed by identifier for the records that bear one, a list for the others, such as the entries of a log. The form of each file in Ekphrasis is generated from the schema of its type. A folder keeps all its actions in one store, a file named by the configuration key `actions_file`, `TODO.yml` by default, the same in every folder; `check` reports a store under another name.
+- **Identifiers.** An identifier is a slug, fixed at creation and unique in the plan; `check` reports a duplicate. A deliverable and a cycle are named by their file. The work packages and the tasks of a store, the tasks of the archive, the deliverable types, the stages, the parties and the members are keyed by their identifiers, so that the name of the store says nothing of its content and YAML refuses a duplicate key within one file. The appointments keep their field `id` in a list, since one appointment held on several weekdays repeats its identifier.
 - **References.** A field that refers to another record holds the identifier of that record, in the form of a logical target of [Anagraphe](https://github.com/esther-poniatowski/anagraphe), with the repository omitted inside one plan. Anagraphe checks these references and makes them navigable.
 - **Dates and durations.** Dates follow ISO 8601 (`2026-11-13`), timestamps carry their offset (`2026-11-13T09:02+01:00`), and durations follow ISO 8601 (`PT4H`, `PT1H30M`).
 - **Computed fields are not stored.** A field of the kind *computed* is derived on each read, and no file holds it. The time spent on each task is derived from the clock entries in this way.
@@ -52,33 +56,19 @@ A plan is a set of YAML files, whose fields are documented in the record notes. 
 
 ## Example
 
-A store of actions with one milestone and one loose task:
+A store of actions with one loose task, under the key `tasks` of the current store. The keys that hold the work packages of a store are not yet fixed by a record, so the example holds no work package.
 
 ```yaml
 _schema: horai:actions@1
-milestones:
-  - id: ctx-population-fit
-    title: Fit of the gating model to the recorded population
-    deliverable: ctx-geometry
-    stream: inquiry
-    success_criteria:
-      - the fitted model reproduces the three recorded geometries within the noise
-    status: open
-    cycle: 2026-c6
-    predictability: exploratory
-    budget: PT12H
-    rank: 1
-    tasks:
-      - id: fit-gating-model
-        action: Fit the gating model to the recordings
-        riskiest: true
-        committed_week: 2026-11-09
-        started: 2026-11-12
-      - id: compare-geometries
-        action: Compare fitted and recorded geometries
-        depends_on: [fit-gating-model]
 tasks:
-  - id: chapter-3-exercises
+  chapter-3-exercises:
     action: Work the exercises of chapter 3
-    stream: training
+    activity: training
+    author: user
+    assignee: user
+    risk: {level: medium, reason: the chapter may need a prerequisite}
+    planning: {committed_week: 2026-11-09}
+    lifecycle:
+      created: {at: 2026-11-06, by: user}
+      started: {at: 2026-11-12, by: user}
 ```

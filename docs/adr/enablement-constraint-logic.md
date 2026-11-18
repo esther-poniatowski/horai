@@ -13,6 +13,9 @@ aliases:
 
 The first statement of the method capped all tool work at 20% of the week.
 
+> [!WARNING] Partly replaced
+> The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the ceiling of the stream of tools: a tool is a capability, and the work that builds it is capability building, as the decision on [roles, outputs and activities](roles-outputs-and-activities.md) states.
+
 ## Decision
 
 Tool work is divided by its effect on the projects, under the [constraint rule](../kernel/processes/tooling.md#^constraint-rule). A tool that blocks the critical result of a project is driven to a thin slice under an appetite charged to the consuming milestone. The ceiling of the stream T applies to the other tool work. A tool that is a research contribution is planned in the stream P.

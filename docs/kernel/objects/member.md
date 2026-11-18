@@ -1,0 +1,48 @@
+---
+tags:
+  - definition
+index: "[Objects](docs/kernel/objects/_index.md)"
+aliases:
+  - Member
+  - Team file
+  - Acknowledgement
+  - Delegated task
+---
+# Member
+
+> [!QUESTION] Goal: how does an agent run to which the user delegates work enter the plan, so that the user sees each event recorded by the run?
+
+A **member** is an agent run that works only on tasks of the plan and writes its records, under the control of the user, the agent whom the plan serves. An [external party](external-party.md#^party) does neither: a supervisor, a co-author, a delegated student and a computing cluster remain parties. The hours of a member are never allocated, and members have no capacity. The rules are stated in the decision on [members and delegation](../../adr/members-and-delegation.md). ^member
+
+## Team file
+
+The record `plan/team.yml` declares the members, keyed by their short name, as the [team record](../../specification/team-record.md) documents. Each member states a `name`, an optional `description`, and the times `joined` and `left`, from which its status follows. After a member leaves, it stays declared, so that the tasks that name it stay valid. The identifier `user` is reserved for the user. ^team
+
+## Author, assignee and events
+
+- **Author and assignee.** Each task states its `author`, a member or `user`, and an optional `assignee`: `user`, a member, or none for future work.
+- **Events.** Each dated event of the life of a task records its time and its actor, as `{at, by}`.
+- **Acknowledgement.** A task states `acknowledged`, the time at which the user last acknowledged it. The entry of a day may hold a watermark `acknowledged`, which acknowledges every event recorded before its time. A task needs acknowledgement when a member recorded an event on it after both times. The daily planning reads a digest of these events, and the weekly review reads the events still unacknowledged. ^acknowledgement
+
+## Limits of a member
+
+A member carries out tasks without waiting for an acknowledgement. Two limits hold. ^limits
+
+- A member makes no promise for the user: it changes no [commitment](commitment-state.md#^states) and cancels no task of the user.
+- When a member writes a task for the user to perform, the task is not committed for the user until the user acknowledges it.
+
+## Delegated task
+
+A task assigned to a member keeps its [request](external-party.md#^waiting), without `party`, and the `follow_up` of the request states the expected delivery. A delegated task passes through two states of the work of the user. ^delegated-task
+
+- **Before the delivery,** the sessions of the user on the task count as *delegating*.
+- **After the delivery,** they count as *evaluating*, the time of verification that the log records, and the task is completed once the review of the request accepts the output.
+
+The hours of the member do not consume the capacity of the user, and the task stays charged to the final output of its work package. The tasks of members enter the order of the work, and never the allocation of time.
+
+## Open questions
+
+The decision on members leaves open, among other questions:
+
+- whether the actor of the event `created` replaces the field `author`;
+- which tasks a member completes, and which tasks it only delivers to the acceptance of the user.

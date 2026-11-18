@@ -44,4 +44,4 @@ The loose tasks showed two further defects. A recurring act, such as the weekly 
 
 - The schema of the week is replaced by the schema of the dates, and a schema of the review log is added. The task schema gains `recurs`, admitted only on a loose task, and exclusive of `committed_week`.
 - The state rule, the calendar of a date, the checks of the current week and the week view read the review log and the calendar of dates.
-- This decision replaces the records of future weeks and the exceptions held by the record of a week, as decided on the [typical week and the types of deliverable](typical-week-and-deliverable-types.md), and the state `cycle` of loose tasks, as decided on [streams, allocation and loose tasks](streams-allocation-and-loose-tasks.md).
+- This decision replaces the records of future weeks and the exceptions held by the record of a week, as decided on the [typical week and the types of deliverable](typical-week-and-deliverable-types.md), and the state `cycle` of loose tasks, as decided on [buckets and capacity allocation](buckets-and-capacity-allocation.md).

@@ -17,7 +17,7 @@ A review of the framework found four last defects. A party was described in thre
 
 ## Decision
 
-- **One parties file.** `parties.yml` is the single record of a party: its `id`, its `name`, and optionally its `relations` and its `class_of_service` per kind of request. The file per party and the field `parties` of the profile are retired. The principal of a deliverable is the party that its field `accountable_to` names. A wait keeps its own record. The `party` of a deadline names a declared party, or an occasional one, and is checked like the others.
+- **One parties file.** `parties.yml` is the single record of a party: its `id`, its `name`, and optionally its `relations` and its `response_mode` per kind of request. The file per party and the field `parties` of the profile are retired. The principal of a deliverable is the party that its field `accountable_to` names. A wait keeps its own record. The `party` of a deadline names a declared party, or an occasional one, and is checked like the others.
 - **No latency on a type.** The field `review_latency` is retired. The latency of a party is logged per party, and below `latency_min_samples` the wait states its expected date.
 - **Derived deliverables.** A deliverable may state `derived_from`, the deliverable that it presents, such as the article of a talk. It shares the place of its source under `active_deliverables_max`. Its source is derived from no other deliverable.
 - **No date of validity.** The profile and the typical week describe the current situation, without a date. A change of situation rewrites them, and the checks of past dates read the new values.
@@ -37,6 +37,6 @@ A review of the framework found four last defects. A party was described in thre
 
 ## Consequences
 
-- The schema of the parties gains the relations and the classes of service; the deadline names a party; the deliverable gains `derived_from`; the profile loses `review_latency`.
+- The schema of the parties gains the relations and the response modes; the deadline names a party; the deliverable gains `derived_from`; the profile loses `review_latency`.
 - The specification of the party record describes the entries of `parties.yml` and the wait.
 - A change of situation that must not rewrite the judgement of past weeks would reopen this decision.

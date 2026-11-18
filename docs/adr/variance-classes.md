@@ -15,7 +15,7 @@ The first statement of the method assumed that durations follow a Pareto law, fo
 
 ## Decision
 
-Work is assigned to one of two [classes of variance](../kernel/objects/appetite.md#^variance-classes). Work of the class `routine`, named `production` before the second review, is estimated and corrected by the logs. Work of the class `exploratory` receives an appetite and a checkpoint, whose default outcome at the second overrun is the stop.
+Work is assigned to one of two [classes of variance](../kernel/objects/appetite.md#^predictability-classes). Work of the class `routine`, named `production` before the second review, is estimated and corrected by the logs. Work of the class `exploratory` receives an appetite and a checkpoint, whose default outcome at the second overrun is the stop.
 
 ## Constraints that decide the classes
 

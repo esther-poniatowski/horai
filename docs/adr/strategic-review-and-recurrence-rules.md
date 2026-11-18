@@ -14,6 +14,9 @@ aliases:
 
 The kernel assigns the strategic review the admission of deliverables, their stop, the answers to the deviation entries and the reading of the ideas file, but no procedure stated its steps, and nothing fixed its cadence. The task that holds it could not recur, since `recurs` offered only a day, a week or a cycle.
 
+> [!WARNING] Partly replaced
+> The decision on [aims and targets](aims-and-targets.md) replaces the step on purposes by the assessment of the admission criteria on the aims.
+
 ## Decision
 
 - **Procedure.** The [strategic review](../procedures/strategic-review.md) is held in a cool-down, before the cycle planning, in seven steps: purposes, close, policies, situation, ideas, admission, record.

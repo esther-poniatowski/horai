@@ -13,6 +13,9 @@ aliases:
 
 The first statement of the method assigned a stream to each span of 90 minutes, with a change of task allowed only at the end of a span.
 
+> [!WARNING] Partly replaced
+> The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) labels a block with one bucket of the outer side or with the overhead, or leaves it general, in place of one stream, and lets a block of the typical week be fixed.
+
 ## Decision
 
 A stream is assigned to a [block](../kernel/objects/horizon.md#^block) of a half-day or a day. Only the slots of the streams L and B are fixed by the clock. A block may overrun when the work is in flow.

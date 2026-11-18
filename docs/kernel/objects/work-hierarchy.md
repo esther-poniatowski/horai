@@ -3,30 +3,74 @@ tags:
   - definition
 index: "[Objects](docs/kernel/objects/_index.md)"
 aliases:
+  - Hierarchy of charging
   - Hierarchy of work
-  - Orphan task
+  - Charging parent
+  - Overhead
   - Loose task
-  - Task list
+  - Orphan task
+  - Store of actions
 ---
-# Hierarchy of work
+# Hierarchy of charging
 
-> [!QUESTION] Goal: under which result or which stream is each task placed, so that no task competes for attention on its own account?
+> [!QUESTION] Goal: under which parent is each task charged, so that its hours count once at each level above it?
 
-Work is ordered on four levels, which every profile names in the terms of the method. ^levels
+## Levels
 
-1. the **purpose**, which spans the strategic horizon;
-2. the **deliverable**, a result handed to the world or to a party;
-3. the [milestone](milestone.md), in the phases that admit one, or the **question** of an [exploration](phase.md);
-4. the **task**.
+Work is ordered on six levels, as the decision on the [ratified ontology](../../adr/ratified-ontology.md) states. ^levels
 
-A task has no independent existence: it serves one parent of level 3, from which it takes its stream, or it is a loose task, which names its stream directly. ^parent-rule
+| Level | Object | Parent | Declared in |
+| --- | --- | --- | --- |
+| Role | a mission evaluated by a party, as defined in the note on [roles and aims](role-and-aim.md#^role) | none | agent settings |
+| Aim | a deliverable type bound to a role | the role | agent settings |
+| Deliverable | one instance of an aim, yielded to a party | the aim, named by its role and its deliverable type | plan record |
+| Asset | a capability or a process asset, such as a library or a grading template | none: a root beside the roles | plan record |
+| [Work package](work-package.md) | a group of tasks with one budget and one output, finished within one cycle | the deliverable, the asset or the overhead served, or none | store of actions |
+| Task | one action, stating its activity and possibly its output | a work package, the overhead, or none | store of actions |
 
-- **An orphan task is not a commitment.** A task that names neither a parent nor a stream is placed in a holding file. The task is archived at the `orphan_cycles`-th cycle planning held since its entry into that file, unless that planning selects it. ^orphan-rule
-- **An idea is not a task.** An idea of a possible deliverable is recorded in an ideas file, which is reviewed at the strategic horizon and never archived, since an idea can mature over years. ^ideas-file
-- **Recurring work and loose actions are loose tasks.** A **loose task** serves no milestone and no question, and names its stream directly, so that the rule above holds without invented milestones. A loose task that recurs states its rule, a default one, daily, weekly or per cycle, or a period such as every two cycles, and opens again once that many periods have begun since its last completion; a one-off loose task waits in the backlog until a weekly review commits it. Every folder keeps its actions, its milestones, its questions and its loose tasks, in one **store of actions**, placed beside the files that they touch, under the same file name in every folder. Recurring work, such as a practice of mathematics, the housekeeping, the fixes and the one-off steps of a folder, and the register of debt of a stream that yields means are loose tasks of their stream. ^standing-parent
-- **Finite work outside a deliverable is a milestone without a deliverable.** A group of tasks around one event, such as the follow-up of a conference, closes, so it is held by a milestone that omits its deliverable. That milestone serves its stream directly, and closes by its [definition of done](milestone.md#^definition-of-done), the closure of its tasks when it states no criterion.
-- **Boundaries of the levels.** A level is told from the next by what is committed at it, after the project and the next action of Getting Things Done, the scope and the task of Shape Up, and the work package of a breakdown structure. ^boundaries
-  - A **milestone**, or a question, is a result with a test of done, budgeted and finished within one cycle; it is split when it exceeds the capacity of its stream in a cycle.
-  - A **task** is one action, committed for a week and offered by the selection, startable without further planning, and done in one block or a few; a task that needs a plan of its own is a milestone.
-  - A **step** is a check inside one task, never selected, committed or budgeted on its own, and steps hold no steps; a step that needs its own date, dependency or selection becomes a task.
-- **A deadline can attach at any level.** A purpose, a deliverable or a milestone can bear a [deadline](deadline.md). The work that the deadline covers is the remaining work of the items below it.
+The **overhead** is a root beside the roles. The overhead holds the tasks whose final output is a management output, such as a plan of a week. Among them are the planning rituals that plan every role at once: the daily planning, the weekly review, the cycle planning and the strategic review. The overhead receives a [reserve](bucket.md#^reserves) and no share, and its hours are never attributed to the roles. Likewise, the hours of an asset are charged to the asset, and never attributed to a role.
+
+## Parent rule
+
+A task names at most one parent, so that its hours count once at each level above it. The rules are stated in the decision on [stores of actions and the life of a task](../../adr/stores-of-actions-and-task-life.md). ^parent-rule
+
+- A task of a work package names that work package.
+- A loose task of an activity of the overhead, such as a planning ritual, names the overhead.
+- Any other loose task names no parent, and its hours count only in the [buckets](bucket.md#^sides) of its categories.
+
+A work package that names no parent holds finite work outside any deliverable, such as the follow-up of a conference.
+
+## Charging of outputs
+
+The parent of a work package decides where the hours of its tasks are charged, whatever the activity of each task. ^charging
+
+- **Intermediate output of one work package.** The work that produces it is a task of that work package, such as the simulation that produces the data of an article.
+- **Intermediate output reused across deliverables.** A figure used in an article, then in a poster and slides, is produced and charged once. Its work package is the work package of the deliverable that first requires the figure. The later work packages state it by its key in `depends_on`, and charge only their own work on it.
+- **Asset.** An asset is produced by the work packages that name it, and the work packages that use it state it in `depends_on`.
+- **Output shared between roles.** An intermediate output is charged to the role of the deliverable that first requires it, and an asset to itself, under no role.
+
+## Loose tasks
+
+A **loose task** serves no work package, so that recurring work and loose actions need no invented work package. ^loose-tasks
+
+- **Recurring loose task.** A loose task may state its rule of recurrence in `recurs`. The rule is a default rule, `daily`, `weekly` or `cycle`, a rule named in the field `recurrences`, or a period such as `P2C`. The task opens again once its rule counts that many periods begun since its last completion, as the decision on the [strategic review and the recurrence rules](../../adr/strategic-review-and-recurrence-rules.md) states.
+- **One-off loose task.** A loose task that does not recur enters a week only by the commitment of a weekly review, as the [state rule](commitment-state.md#^state-rule) states.
+- **Store of actions.** Every folder keeps its work packages and its loose tasks in one store of actions, placed beside the files that they touch. The store bears the file name set by the key `actions_file`, `TODO.yml` by default. The central folder keeps its own store in `plan/`. ^store-of-actions
+
+## Capture
+
+The work not yet placed in the hierarchy is held in three files: the inbox, the ideas file and the archive, as the [capture record](../../specification/capture-record.md) states.
+
+- **The inbox is emptied weekly.** The weekly review turns each entry of the inbox into a task or into an entry of the ideas file, or discards the entry.
+- **An idea is not a task.** The ideas file holds the deliverables and the work packages not yet admitted, and the readings not yet committed. The ideas file is reviewed at the strategic review and never archived, since an idea may wait years before it becomes a deliverable. ^ideas-file
+- **An uncommitted loose task expires.** At each cycle planning, a one-off loose task goes to the archive when no weekly review has committed it for `orphan_cycles` cycle plannings. The rule spares a task that waits on a party, and a task on which another open task depends. Whether the rule spares a task assigned to a [member](member.md), or waiting on one, remains open. ^orphan-rule
+
+## Boundaries of the levels
+
+Two adjacent levels differ by the unit committed at each of them. The boundaries follow the project and the next action of Getting Things Done, the scope and the task of Shape Up, and the work package of a breakdown structure. ^boundaries
+
+- A **work package** is budgeted and finished within one cycle, so a milestone toward a parent that lasts longer than one cycle is cut into several work packages.
+- A **task** is one action, committed for a week and offered by the selection, startable without further planning, and done in one block or a few. When a task needs a plan of its own, the task is a work package.
+- A **step** is a check inside one task, never selected, committed or budgeted on its own, and steps hold no steps. When a step needs its own date, dependency or selection, the step becomes a task.
+
+A [deadline](deadline.md) can attach to a deliverable or to a work package. The work that the deadline covers is the remaining work of the levels below it.

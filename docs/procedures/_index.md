@@ -11,14 +11,14 @@ Guides the performance of each recurring act of the kernel, once the [rule](../k
 
 ## Installation
 
-- [Bootstrap](bootstrap.md): installs the method on an existing inventory of tasks, from the choice of a profile to the first cycle
+- [Bootstrap](bootstrap.md): installs the method on an existing inventory of tasks
 
 ## Planning
 
 - [Strategic review](strategic-review.md): decides the active deliverables and the policies for the coming cycles
-- [Cycle planning](cycle-planning.md): selects the milestones and the questions of a cycle, and assigns their budgets
+- [Cycle planning](cycle-planning.md): selects the work packages and the explorations of a cycle, and assigns their budgets
 - [Weekly review](weekly-review.md): closes a week and commits the next one
-- [Daily planning](daily-planning.md): fixes the objectives of a day from the committed week
+- [Daily planning](daily-planning.md): marks the tasks of a day from the committed week, and admits the urgent tasks
 
 ## Decisions during the work
 
@@ -28,5 +28,5 @@ Guides the performance of each recurring act of the kernel, once the [rule](../k
 ## Coordination
 
 - [Request triage](request-triage.md): decides the outcome of an unplanned request at its arrival
-- [External request](external-request.md): states a request to an external party, with its follow-up and its fallback
+- [External request](external-request.md): states a request to an external party or to a member, with its follow-up and its fallback
 - [Deadline feasibility](deadline-feasibility.md): tests a date fixed from outside before it is accepted, and at each cycle

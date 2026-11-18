@@ -13,6 +13,9 @@ aliases:
 
 The first statement of the extension computed the slack of one deadline against the whole capacity of its stream. Three deadlines in one stream, each needing 60% of it, all passed, although the plan was infeasible.
 
+> [!WARNING] Partly replaced
+> The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the capacity per stream, whose replacement remains open.
+
 ## Decision
 
 The deadlines are tested together. Sorted by date, the demand of every deadline up to the $k$-th, with its buffer, must fit in the capacity available until the $k$-th date, per stream and then over the plan, as the [slack](../kernel/objects/deadline.md#^slack) and the [feasibility test](../kernel/processes/imposed-deadlines.md#^feasibility-test) state. The demand is planned at the median ratio, and the buffer pools the margin up to the quantile.

@@ -14,6 +14,9 @@ aliases:
 
 A review of the framework found that a milestone without a deliverable, such as the follow-up of a conference, fits no step of the cycle planning. The planning selected up to `milestones_per_cycle` milestones per deliverable in a structured phase, and the questions of each deliverable in exploration, so three cases were distinguished and the third had no rule. The stream of such a milestone had no allocation, so its capacity in a cycle was zero and the fit removed the milestone. The same review found that a recurring appointment could only repeat every week, so a supervision every two weeks or a monthly meeting misstated the plannable time.
 
+> [!WARNING] Partly replaced
+> The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) retires the fit of a cycle per stream, the class of calibration by stream and the time of a stream that holds committed work, whose replacements remain open; the recorded adjustment under a deadline, which may take time from a bucket bounded `exact` or `at_most`, differs from the routine transfer of time between streams that this decision rejected.
+
 ## Decision
 
 - **One rule of selection.** The cycle planning lists the open items, milestones and questions, with or without a deliverable, whose dependencies are done or will be within the cycle. It budgets each item, ranks the items of each stream, and removes the lowest-ranked items of a stream until the budgets fit its capacity. The phase of a deliverable decides only which items exist. The parameter `milestones_per_cycle` is retired.
