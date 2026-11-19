@@ -12,9 +12,9 @@ aliases:
 
 The week is a default [cycle](../kernel/objects/cycle.md#^default-cycles) of one week, and its planning commits tasks. The time of the week planning is covered by the reserve of the overhead per week.
 
-The week planning follows the seven steps of the [common policy](../kernel/processes/plannings.md#^common-policy). The week planning runs the five operations declared by the week, [assess](operations/assess.md), [take in](operations/take-in.md), [allocate](operations/allocate.md) on the inner side, [distribute](operations/distribute.md) and [acknowledge](operations/acknowledge.md), at the steps below.
+The week planning follows the seven steps of the [common policy](../kernel/processes/plannings.md#^common-policy). The week declares six operations. The week planning runs five of them, [assess](operations/assess.md), [take in](operations/take-in.md), [allocate](operations/allocate.md) on the inner side, [distribute](operations/distribute.md) and [acknowledge](operations/acknowledge.md), at the steps below. The sixth, [adjust](operations/adjust.md), runs in an [unscheduled planning](../kernel/processes/plannings.md#^unscheduled-planning) of the week, when an event breaks one of its commitments.
 
-1. **Read.** Read the work packages and the explorations committed for the round, and the logs written since the last week planning. Then [acknowledge](operations/acknowledge.md) the events of [members](../kernel/objects/member.md) still unacknowledged.
+1. **Read.** Read the work packages and the explorations committed for the round, and the logs written since the last week planning. Then read the events of [members](../kernel/objects/member.md) still unacknowledged, the first step of the operation [acknowledge](operations/acknowledge.md). Reading the events acknowledges no task.
 2. **Review.** Review the ending week on the records below:
    - **Metrics.** Read the [metrics](../kernel/processes/feedback.md#^core-metrics), and the metric of each option turned on.
    - **Buckets.** For each [bucket](../kernel/objects/bucket.md), compare the hours logged over the ending week with its amount, and check each floor of the inner side. Read the hours of each task class. The surplus or the shortfall of each bucket is carried over to the next week. A bucket bounded `exact` is checked over an iteration of the round.
@@ -28,6 +28,7 @@ The week planning follows the seven steps of the [common policy](../kernel/proce
    - [Allocate](operations/allocate.md) the committed tasks on the inner side.
    - Each committed task must serve a work package or an exploration of the round, or be a [loose task](../kernel/objects/work-hierarchy.md#^loose-tasks). A recurring task is always in the state `week`, and no planning commits it.
    - Clear the `proposed_for` of each refused proposal. The refused task stays in its store.
+   - Each commitment or refusal of a task of a member [acknowledges](operations/acknowledge.md) that task: record the time of the decision in the field `acknowledged` of the task. A task of a member left undecided stays unacknowledged until a planning commits or refuses it, at the week planning at the latest.
    - [Distribute](operations/distribute.md) the work of the week: confirm the calendar of the week, and place the appointments and their preparations.
 6. **Log.** Write the entry of this planning in the [log of plannings](../specification/log-record.md), keyed by the date and the cycle `week`. The entry lists under `committed` the tasks committed at step 5, and under `refused` the refused proposals. The entry starts the new week.
 7. **Commitments.** Each committed task adds the entry to its `committed_in`, such as `committed_in: [2026-11-18/week]`.

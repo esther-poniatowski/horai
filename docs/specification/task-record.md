@@ -41,7 +41,7 @@ The field `serves` is named by the decision on [explicit names](../adr/explicit-
 | `details` | optional | authored | the context, the links and the remarks that the action needs, in Markdown, so that condensed views keep the action alone | [task wording](../adr/stores-of-actions-and-task-life.md) |
 | `author` | always | authored | the member that recorded the task, or `user` | [members and delegation](../adr/members-and-delegation.md) |
 | `assignee` | optional | authored | `user` or a member, the performer who acts on the task next; absent for future work | [members and delegation](../adr/members-and-delegation.md) |
-| `acknowledged` | once the user acknowledges the task | authored | a timestamp with its offset, at which the user last acknowledged the task, for an acknowledgement made out of the order of the watermark of the day | [members and delegation](../adr/members-and-delegation.md) |
+| `acknowledged` | once a planning acknowledges the task | authored | a timestamp with its offset, at which a planning last committed or refused the task of a member, by the [acknowledgement](../kernel/objects/member.md#^acknowledgement) | [members and delegation](../adr/members-and-delegation.md) |
 | final output | always | computed | the deliverable or the asset that the work package of the task names; for the overhead, the output of the work package, or of the loose task, a management output; none for a task without a parent or in a work package without one | [task classes and direction](../adr/task-classes-and-direction.md) |
 | task class | always | computed | production for a deliverable · maintenance for an asset when the task restores · capability building for an asset when the task improves · overhead for a management output · none without a final output | [task classes and direction](../adr/task-classes-and-direction.md) |
 | class of service | always | computed | `expedite` · `fixed_date` · `standard` · `intangible`, in the sense of Kanban; the test that assigns each class remains open | [classes of service](../adr/classes-of-service.md) |
@@ -71,10 +71,10 @@ The field `serves` is named by the decision on [explicit names](../adr/explicit-
 
 Each dated event of the life of a task records its time and its actor, as `{at, by}`, where `by` names a member or `user`. The events of a member hold a timestamp with its offset, in the form of ISO 8601, as the clock log does; the events of the user hold a date or a timestamp. The records do not state whether the dates of a request take the same form.
 
-A task needs acknowledgement when a member recorded an event on it after two times. The first is the time `acknowledged` of the task, and the second is the latest watermark `acknowledged` of a day planning, in the [log of plannings](log-record.md). A member carries out tasks without waiting for an acknowledgement, under two limits stated by the decision on [members and delegation](../adr/members-and-delegation.md):
+A task needs acknowledgement when a member recorded an event on it after its time `acknowledged`. A planning sets that time when it commits or refuses the task, as the [acknowledgement](../kernel/objects/member.md#^acknowledgement) states. Reading the events of the task does not set that time. A member carries out tasks without waiting for an acknowledgement, under two limits stated by the decision on [members and delegation](../adr/members-and-delegation.md):
 
 - a member changes no commitment and cancels no task of the user;
-- a task that a member writes for the user to perform is not committed for the user until the user acknowledges it.
+- a task that a member writes for the user to perform is committed for the user only by a planning, which acknowledges the task when it commits it.
 
 A delegated task keeps its request without `party`. The sessions of the user on the task count as *delegating* before the delivery, and as *evaluating* after it, as the [log record](log-record.md) states. The hours of the member do not consume the capacity of the user, and the charge to the final output of the work package is unchanged. When a question blocks a member, the question is answered in the conversation of the member, or recorded as a question task assigned to the user, on which the task of the member depends.
 

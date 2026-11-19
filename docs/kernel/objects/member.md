@@ -6,6 +6,7 @@ aliases:
   - Member
   - Team file
   - Acknowledgement
+  - Digest
   - Delegated task
 ---
 # Member
@@ -23,14 +24,15 @@ The record `plan/team.yml` declares the members, keyed by their short name, as t
 - **Author and assignee.** Each task states its `author`, a member or `user`, and an optional `assignee`: `user`, a member, or none for future work.
 - **Proposal.** A member, like the user, may propose a task for a planning by `proposed_for`, as the [proposal](../processes/plannings.md#^proposal) states. Only a planning commits the task.
 - **Events.** Each dated event of the life of a task records its time and its actor, as `{at, by}`.
-- **Acknowledgement.** A task states `acknowledged`, the time at which the user last acknowledged it. The log entry of a day planning may hold a watermark `acknowledged`, which acknowledges every event recorded before its time. A task needs acknowledgement when a member recorded an event on it after both times. The day planning reads the **digest**, the list of the events recorded by members since the watermark, and the week planning reads the events still unacknowledged. Every planning may read the events of members to plan the coming iterations, as the decision on [cycles, horizons and operations](../../adr/cycles-horizons-and-operations.md) states. ^acknowledgement
+- **Acknowledgement.** A planning gives a task of a member its **acknowledgement** when the planning commits or refuses the task. The planning records the time of the acknowledgement in the field `acknowledged` of the task. That field holds a timestamp with its offset, and stays empty until the first acknowledgement. Reading the events of a task does not acknowledge the task. A task needs acknowledgement when a member recorded an event on it after its time `acknowledged`. The acknowledgement of a task differs from the evaluation of a delegated output. The review of the request of the task states that evaluation. ^acknowledgement
+- **Digest.** The day planning reads the **digest**: the events that members recorded since the last day planning. The week planning reads the events still unacknowledged. When the day planning leaves a task of a member undecided, the task stays unacknowledged until a planning commits or refuses it, at the week planning at the latest. Every planning may read the events of members to plan the coming iterations, as the decision on [cycles, horizons and operations](../../adr/cycles-horizons-and-operations.md) states. ^digest
 
 ## Limits of a member
 
 A member carries out tasks without waiting for an acknowledgement. Two limits hold. ^limits
 
 - A member makes no promise for the user: it changes no [commitment](commitment-state.md#^states) and cancels no task of the user.
-- When a member writes a task for the user to perform, the task is not committed for the user until the user acknowledges it.
+- When a member writes a task for the user to perform, only a planning commits the task for the user, and that commitment acknowledges the task.
 
 ## Delegated task
 
@@ -46,4 +48,6 @@ The hours of the member do not consume the capacity of the user, and the task st
 The decision on members leaves open, among other questions:
 
 - whether the actor of the event `created` replaces the field `author`;
-- which tasks a member completes, and which tasks it only delivers to the acceptance of the user.
+- which tasks a member completes, and which tasks it only delivers to the acceptance of the user;
+- how a planning acknowledges the events of a task that it neither commits nor refuses, such as a task that a member performs and closes;
+- the time from which the digest of a day planning starts, since the log of plannings dates its entries without a time.

@@ -33,5 +33,5 @@ Guides each [operation](../../kernel/processes/plannings.md#^operations) of a pl
 ## Unplanned events
 
 - [Take in](take-in.md): decides the unexpected tasks that enter a plan
-- [Readjust](readjust.md): restores a plan whose commitments no longer fit
-- [Acknowledge](acknowledge.md): reads and acknowledges the events recorded by members
+- [Adjust](adjust.md): restores a plan whose commitments no longer fit
+- [Acknowledge](acknowledge.md): reads the events recorded by members and acknowledges their tasks

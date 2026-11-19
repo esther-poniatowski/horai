@@ -32,7 +32,7 @@ The **period** of a cycle is the length of one iteration, such as one week or fo
 - **Parent.** A cycle contained in a longer declared cycle names that cycle as its parent. The parent is the **cycle above** its child, and the longest declared cycle has no cycle above it. The period of a parent holds a whole number of the periods of its child. ^parent
 - **Key.** The **key** of a cycle is the identifier by which the records name the cycle, such as `week` in `proposed_for` or in an entry of the log of plannings. The name of the field that states it remains open. ^key
 - **Plan of a cycle.** The **plan** of a cycle is the set of records that the plannings of that cycle commit, as the entries of the [log of plannings](../processes/plannings.md#^planning-log) list them. ^plan
-- **Failure passed upward.** A failure that a cycle cannot absorb passes to its parent, as the [planning process](../processes/plannings.md#^readjustment) states for a readjustment.
+- **Failure passed upward.** A failure that a cycle cannot absorb passes to its parent, as the [planning process](../processes/plannings.md#^unscheduled-planning) states for an unscheduled planning.
 - **Record of an iteration.** The calendar records an iteration of any declared cycle in a record of type `horai:iteration@1` under `calendar/iterations/`. The record names its cycle, and its other fields remain open.
 
 ## Horizon

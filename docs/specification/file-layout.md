@@ -35,7 +35,7 @@ A plan is a set of YAML files, whose fields are documented in the record notes. 
 | `capture/ideas.yml` | the ideas file | `horai:ideas@1` |
 | `capture/archive.yml` | the archive | `horai:archive@1` |
 | `log/clock/<month>.yml` | the [clock entries](log-record.md) of one month | `horai:clock-log@1` |
-| `log/plannings/<month>.yml` | the [log of plannings](log-record.md) of one month: the records that each planning commits, the proposals that it refuses, and, for a day planning, the tasks marked for the day, its main task and its watermark of acknowledgement | `horai:planning-log@1` |
+| `log/plannings/<month>.yml` | the [log of plannings](log-record.md) of one month: the records that each planning commits, the proposals that it refuses, and, for a day planning, the tasks marked for the day and its main task | `horai:planning-log@1` |
 | `log/decisions/<month>.yml` | the decision entries | `horai:decision-log@1` |
 | `log/deviations/<month>.yml` | the deviation entries | `horai:deviation-log@1` |
 | `log/requests/<month>.yml` | the request entries, under the option of reactive work | `horai:request-log@1` |
