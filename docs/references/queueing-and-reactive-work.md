@@ -35,7 +35,7 @@ A server that attends a queue only at set times is a *polling* or *vacation* sys
 
 - A person who serves requests only within request windows is a polling system. The [reserve](../kernel/processes/reactive-work.md#^reserve) is therefore sized on a quantile of the load per request window, and the condition $\rho < 1$ is kept only as the condition of stability.
 - The [class of service](../adr/classes-of-service.md) of a task takes the four classes of Kanban, and is computed from the recorded fields of the task. A response mode, stated optionally per party, sets the speed of the agent's answer to a kind of request.
-- The [request windows](../kernel/objects/horizon.md#^window) between blocks apply the maker's schedule to requests: arrivals are batched so that a block is not cut.
+- The [request windows](../kernel/objects/cycle.md#^window) between blocks apply the maker's schedule to requests: arrivals are batched so that a block is not cut.
 - The request windows apply the separation of the SRE book and the reactive blocks of Newport: the requests are served in spans of their own, and an unused request window returns to the plan, as the fallback task of Newport does.
 - The reserve that serves requests matches neither reserve of the PMBOK exactly. Its load is identified and estimated from the logs, as for a contingency reserve. The reserve is held for the whole plan, as a management reserve is, since the category of a request is unknown when its time is set aside.
 - The assumptions of the model are rough for one person: the service is not exponential, and the arrivals are not independent. The result is used for its direction, not for its values.

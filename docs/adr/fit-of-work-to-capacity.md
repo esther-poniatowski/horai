@@ -49,9 +49,9 @@ The class of calibration also remained open, since its former definition named t
 
 ## Options weighed
 
-- **A fit in total, with a report per bucket.** Rejected: it ranks work packages across buckets, whereas the [ninth commitment](../kernel/foundations/commitments.md#^c-valuation) lets worth order them within a bucket, and between buckets only through a recorded trade-off at the strategic planning. A fit in total may also cut work under a floor while another bucket exceeds its share.
+- **A fit in total, with a report per bucket.** Rejected: it ranks work packages across buckets, whereas the [ninth commitment](../kernel/foundations/commitments.md#^c-valuation) lets worth order them within a bucket, and between buckets only through a recorded trade-off at the season planning. A fit in total may also cut work under a floor while another bucket exceeds its share.
 - **A recorded transfer of spare time to another bucket.** Rejected by the author: the amount of a bucket would depend on the work at hand.
-- **The inner side fitted only at the week.** Rejected by the author in favour of a check of the floors at the cycle.
+- **The inner side fitted only at the week.** Rejected by the author in favour of a check of the floors at the round.
 - **A preparation paid from the shares.** Rejected: a week with two talks overruns the share of the talks, and a week without a talk leaves a debt that no policy caused.
 - **A preparation removed from the plannable time without a charge.** Rejected: its hours had no parent, and a preparation spread over two weeks was reserved only in the week of the appointment.
 - **A budget recorded already corrected.** Rejected: each change of the ratio would rewrite the budgets.
@@ -60,7 +60,7 @@ The class of calibration also remained open, since its former definition named t
 
 ## Consequences
 
-- This decision amends in place the decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md): it settles the preparation of an appointment, the fit of a cycle per bucket and the class of calibration of that decision.
+- This decision amends in place the decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md): it settles the preparation of an appointment, the fit of a round per bucket and the class of calibration of that decision.
 - This decision also replaces points of other decisions, and each of them names it in a callout:
   - the removal of the budget of a preparation from the plannable time, of the decision on [appointments and stages](appointments-and-stages.md);
   - the class of calibration of the decisions on [request windows and stages](request-windows-and-stages.md) and on the [typical week and the types of deliverable](typical-week-and-deliverable-types.md).

@@ -45,9 +45,9 @@ The engagements sold by time and the meetings with clients are appointments, rem
 
 ## Cadences
 
-| Planning horizon | Consultant |
+| [Cycle](../kernel/objects/cycle.md) | Consultant |
 | --- | --- |
-| Cycle | the cadence of the consultant, with the steering meetings of each client as appointments |
+| Round | the cadence of the consultant, with the steering meetings of each client as appointments |
 
 ## Enabled mechanisms
 

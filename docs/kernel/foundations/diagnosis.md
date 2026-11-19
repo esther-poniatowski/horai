@@ -24,7 +24,7 @@ Five structural defects follow. ^defects
 
 Each defect is corrected by one part of the kernel:
 
-- the [commitment states](../objects/commitment-state.md) separate the recorded tasks from the tasks committed for a planning horizon;
+- the [commitment states](../objects/commitment-state.md) separate the recorded tasks from the tasks committed for a period of a [cycle](../objects/cycle.md);
 - the [work package](../objects/work-package.md) carries the dependencies, at a grain where a graph is legible;
 - the [buckets](../objects/bucket.md) receive their time by [allocation](../processes/capacity-allocation.md), so that no task of one bucket is ranked against a task of another;
 - the process of [reactive work](../processes/reactive-work.md) gives arrivals a reserve and request windows of their own;

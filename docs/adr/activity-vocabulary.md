@@ -30,7 +30,7 @@ An [activity](roles-outputs-and-activities.md) is a verb applied to a type of ou
 - **Grading.** *Grading* is the declared name of the activity *evaluating* applied to copies, whose verdicts are grade sheets: copies, template and grading scale → grade sheets. A filter on *evaluating* therefore includes grading.
 - **Delegating.** *Delegating* turns a task and its context into a brief for a member. The decision on [members and delegation](members-and-delegation.md) states when the sessions of the user on a delegated task count as *delegating*.
 - **Activities of the overhead.**
-  - *planning*: settings, records, logs and calendar → plan of a period, a day, a week or a cycle;
+  - *planning*: settings, records, logs and calendar → plan of a period, a day, a week or a round;
   - *reviewing*: plan of a period and logs → review of that period;
   - *triaging*: entries of the inbox → tasks, entries of the ideas file, or discarded entries;
   - *configuring*: situation of the agent → settings.

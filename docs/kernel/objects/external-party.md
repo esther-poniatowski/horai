@@ -37,8 +37,8 @@ A party bears one or several relations to the work. ^relations
 
 The **party to whom the agent is accountable** for a deliverable is the party that the field `accountable_to` of the deliverable names: it usually reviews, imposes, and fixes dates of synchronization. Each deliverable names at most one such party, and the agent may be accountable to several parties across its deliverables. ^accountable-party
 
-- **With one party to whom the agent is accountable,** the dates of synchronization of that party bound the [cycle](horizon.md#^cycle).
-- **With several such parties,** the cycle follows the cadence of the agent, and the meetings of each party enter the plan as appointments. The [weekly report](../processes/feedback.md#^weekly-report) can be restricted to the deliverables for which the agent is accountable to one party.
+- **With one party to whom the agent is accountable,** the dates of synchronization of that party bound the [round](cycle.md#^round).
+- **With several such parties,** the round follows the cadence of the agent, and the meetings of each party enter the plan as appointments. The [weekly report](../processes/feedback.md#^weekly-report) can be restricted to the deliverables for which the agent is accountable to one party.
 
 ## Waiting
 

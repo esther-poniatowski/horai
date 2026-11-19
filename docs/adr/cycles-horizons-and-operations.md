@@ -18,7 +18,7 @@ aliases:
 
 > [!QUESTION] Goal: how does a user declare the recurring periods at which a plan is redone, so that one procedure of planning serves every period and reproduces the default day, week, round and season?
 
-The decision on [plannings across horizons](plannings-across-horizons.md) made one policy common to the four plannings of the method, and first listed six parameters by which the plannings differ. The author found five defects that remained:
+The decision on [plannings across horizons](plannings-across-cycles.md) made one policy common to the four plannings of the method, and first listed six parameters by which the plannings differ. The author found five defects that remained:
 
 - **Fixed levels.** The method fixed four levels, the day, the week, the cycle and the strategic level. A user could neither add a level, such as a teaching semester, nor declare the period of one. The cadence of the strategic level was stated twice: the research profile stated a strategic horizon of a quarter, and the task of the strategic planning recurred by its own rule.
 - **Two meanings of "horizon".** The term named both how often a plan is redone and how far ahead a planning looks. A strategic planning held every two cycles tests deadlines further ahead than its period.
@@ -95,11 +95,12 @@ The decision on [plannings across horizons](plannings-across-horizons.md) made o
 ## Consequences
 
 - This decision amends in place:
-  - the decision on [plannings across horizons](plannings-across-horizons.md): the names of the plannings, the review step, the candidates of a commitment, the values of a proposal, the events of members, and the declaration of a cycle in place of the parameters of a horizon;
+  - the decision on [plannings across cycles](plannings-across-cycles.md): the names of the plannings, the review step, the candidates of a commitment, the values of a proposal, the events of members, and the declaration of a cycle in place of the parameters of a horizon;
   - the decision on the [fit of work to capacity](fit-of-work-to-capacity.md): the round, and the cool-down that absorbs overrun;
   - the decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md): a reserve may be placed in a cool-down, and the time of a planning longer than the week is reserved in its week;
   - the decision on [members and delegation](members-and-delegation.md): every planning may read the events of members;
-  - the [explicit names](explicit-names.md).
+  - the [explicit names](explicit-names.md);
+  - the names of the round and of the season planning in the decisions on the [ratified ontology](ratified-ontology.md), on [aims and targets](aims-and-targets.md), on the [vocabulary of activities](activity-vocabulary.md), on [stores of actions and the life of a task](stores-of-actions-and-task-life.md) and on [settings, profiles and records](settings-and-profiles.md).
 - This decision replaces the placement of the strategic review in a cool-down, stated by the decision on [strategic review and recurrence rules](strategic-review-and-recurrence-rules.md), which names it in a callout.
 - The value of `proposed_for`, the key of an entry of the log of plannings and the period `per` of a bucket become the key of a declared cycle: `day`, `week`, `round` or `season` by default.
 - In the records written before this decision, "cycle" names the round, such as a work package "finished within one cycle".
@@ -108,22 +109,24 @@ The decision on [plannings across horizons](plannings-across-horizons.md) made o
   | Cycle | Period | Records committed | Operations |
   | --- | --- | --- | --- |
   | Season | two rounds | deliverables | assess, admit |
-  | Round | `cycle_length`, whose last week is the cool-down | work packages | assess the deadlines, allocate on the outer side |
+  | Round | `cycle_length`, whose last week is the cool-down | work packages | assess the deadlines, allocate on the outer side, distribute the request windows |
   | Week | one week | tasks | take in, allocate on the inner side, distribute, acknowledge |
   | Day | one day | tasks admitted into the week | take in, acknowledge, focus |
 
 - The kernel notes, the procedures, the specification and the profiles adopt the cycles, the horizon, the operations and the new names when they are restated. At that restatement, the procedures on the cycle planning and the strategic planning are renamed.
 - The merge of the phase and the stages of a deliverable awaits an assessment, and may change the rule that stops a deliverable on its phase.
-- Thirteen questions remain open:
+- Fifteen questions remain open:
   - the names of the fields of a declaration of a cycle, and the identifiers of the operations;
   - the file that holds the declarations of the cycles, the domain profile or the agent settings, since the decision on [settings, profiles and records](settings-and-profiles.md) leaves the place of the lengths open;
   - whether the cycles form one chain, or whether two cycles may share a parent, and whether the periods of a child must start with the period of its parent;
   - whether a cycle may commit no kind of record, and the check of the declarations that leave a kind of record uncommitted;
   - the default horizon of each cycle, such as a horizon equal to the period, and the horizon of the season;
-  - the names of the parameters that bear the former cycle, `cycle_length`, `stall_cycles` and the designator `C` of the rules of recurrence, the name of `ritual_durations`, and how a rule of recurrence counts the periods of a declared cycle;
+  - the names of the parameters that bear the former cycle, `cycle_length`, `stall_cycles`, `orphan_cycles`, the designator `C` and the default rule `cycle` of the rules of recurrence, the commitment state `cycle`, the name of `ritual_durations`, and how a rule of recurrence counts the periods of a declared cycle;
   - whether the cadence of a planning is the period of its cycle or the rule of recurrence of its task of the overhead, which the decision on [strategic review and recurrence rules](strategic-review-and-recurrence-rules.md) chose for the strategic review;
   - the form in which a cycle states the placement of its planning, and the field by which a reserve is placed in a cool-down;
-  - the steps of the common policy that a readjustment follows, since no period ends at a readjustment;
+  - the steps of the common policy that a readjustment follows, since no period ends at a readjustment, and the key of its log entry when it falls on the date of a scheduled planning of its cycle;
+  - the candidates of the longest cycle, which has no plan above it to draw from;
+  - whether the default declaration of the day examines any record in its review;
   - how an overrun drawn on a cool-down counts against the reserves placed there;
   - the fields of the log entry of a cycle that declares the operations *focus* or *acknowledge*, which the explicit names state only for the entry of a day planning;
   - the form of the procedure of an operation, and the field by which the settings assign a performer;

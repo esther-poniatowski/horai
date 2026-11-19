@@ -22,7 +22,7 @@ The typical week states the [availability](../kernel/objects/availability.md#^av
 | --- | --- | --- | --- | --- |
 | `predictable` | always | authored | whether the free time of the coming week is known at the week planning | [availability](../kernel/objects/availability.md#^availability) |
 | `poor_week` | always | authored | a duration: the working time of a poor week, on which an unpredictable week is planned | [availability](../kernel/objects/availability.md#^availability) |
-| `days` | unless `weekly_hours` is stated | authored | for each weekday, the fields of the next table | [block](../kernel/objects/horizon.md#^block) |
+| `days` | unless `weekly_hours` is stated | authored | for each weekday, the fields of the next table | [block](../kernel/objects/cycle.md#^block) |
 | `weekly_hours` | unless `days` is stated | authored | a duration: the working time of a typical week, for an agent without fixed spans | [availability](../kernel/objects/availability.md#^availability) |
 | `unplaced` | optional | authored | the appointments held without a fixed slot, each with an identifier, a length, the party, optionally a title, a number `times` per period (1 when absent), and a period `every`: a number of weeks such as `P2W`, counted from the date `from`, or a calendar month, `P1M`, one week when absent; the calendar of dates places them | [recurrence](../adr/uniform-selection-and-recurrence.md) |
 | `capacity` | always | computed | the working time of a typical week: `weekly_hours`, or else the sum of the spans | [plannable capacity](../kernel/objects/availability.md#^plannable-capacity) |
@@ -37,7 +37,7 @@ A span is written as its start and its end, such as `08:30-12:30`, and the end m
 | --- | --- | --- | --- | --- |
 | `spans` | always | authored | the spans available on the weekday, disjoint | [availability](../kernel/objects/availability.md#^availability) |
 | `appointed` | optional | authored | the recurring appointments of the weekday, each with an identifier, a start, a length, the party, optionally a title, optionally `deliverable_type`, the type of the deliverable expected for it, and `preparation`, the duration of its preparation, as the [calendar record](calendar-record.md) states, optionally `from`, the date of its first occurrence, and either `every`, a number of weeks such as `P2W` counted from `from`, or `occurrences_in_month`, such as `[1, -1]` for the first and the last of the month; every week when neither is stated | [recurrence](../adr/uniform-selection-and-recurrence.md) |
-| `blocks` | optional | authored | per block, a start, a length, optionally `serves`, its label, and optionally `fixed`, by which the block keeps its hour when a week departs from the typical week | [block](../kernel/objects/horizon.md#^block), [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
+| `blocks` | optional | authored | per block, a start, a length, optionally `serves`, its label, and optionally `fixed`, by which the block keeps its hour when a week departs from the typical week | [block](../kernel/objects/cycle.md#^block), [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
 
 The identifier of a recurring appointment is unique in the plan, and an appointment held on several weekdays keeps one identifier on all of them. A week cancels or moves one occurrence of it by that identifier.
 

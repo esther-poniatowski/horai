@@ -33,6 +33,6 @@ The test of the first row therefore has two parts: no vocabulary of a domain, an
 - **A profile depends on the kernel, and never the converse.** No note of the kernel links to a profile except as an example, marked as such.
 - **A module depends on the kernel and names the kind of work that it serves.** A profile lists the modules that it uses.
 - **A profile turns options on, and adds no rule.** The [options](core-and-options.md#^options) are defined in the kernel, and a profile declares which apply.
-- **Policies and estimates are revised differently.** A policy changes only by a decision at the strategic planning, and an estimate is revised from the logs, as the [parameters](parameters.md#^parameter-kinds) state.
+- **Policies and estimates are revised differently.** A policy changes only by a decision at the season planning, and an estimate is revised from the logs, as the [parameters](parameters.md#^parameter-kinds) state.
 
 The fields of a profile are documented in the [domain profile record](../../specification/domain-profile-record.md) and in the [agent settings record](../../specification/agent-settings-record.md).

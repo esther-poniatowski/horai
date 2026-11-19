@@ -18,7 +18,7 @@ The first statement of the method assigned a stream to each span of 90 minutes, 
 
 ## Decision
 
-A stream is assigned to a [block](../kernel/objects/horizon.md#^block) of a half-day or a day. Only the slots of the streams L and B are fixed by the clock. A block may overrun when the work is in flow.
+A stream is assigned to a [block](../kernel/objects/cycle.md#^block) of a half-day or a day. Only the slots of the streams L and B are fixed by the clock. A block may overrun when the work is in flow.
 
 ## Constraints that decide the unit
 

@@ -34,7 +34,7 @@ Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision
 | `requests` | the reserve that serves requests, without category | a reserve, `exact`, `PT1H30M` per week, a prior that the logged load replaces | one request window a day |
 | `overhead` | the overhead | a reserve, `at_most`, `PT1H45M` per week | the blocks of the week planning and of the day plannings |
 
-The reserves of `requests` and of `overhead` are removed before the shares divide the plannable time. The reserve of a preparation is removed in the same way, in the weeks in which its tasks are committed. The tasks without a final output are served by a further reserve, calibrated from the logged load, and the profile proposes no prior for it. The values are [policies](../kernel/foundations/parameters.md#^parameter-kinds): the logs report deviations from them, and only the strategic planning changes them.
+The reserves of `requests` and of `overhead` are removed before the shares divide the plannable time. The reserve of a preparation is removed in the same way, in the weeks in which its tasks are committed. The tasks without a final output are served by a further reserve, calibrated from the logged load, and the profile proposes no prior for it. The values are [policies](../kernel/foundations/parameters.md#^parameter-kinds): the logs report deviations from them, and only the season planning changes them.
 
 - **Base of the floor on reading.** The floor of `reading` counts every task of surveying and of watching, the reading of a deliverable included. The former stream `bibliography` held only the reading tied to no work package. The value of 10% is kept as a proposal on the new base.
 - **Coverage of the outer side.** The shares of the outer side must cover all of its categories. The profile proposes no amount for `teaching` and no bucket for the process assets, such as templates, and it does not state how the plannable time left above the three proposed shares is divided. These amounts await the author.
@@ -61,10 +61,12 @@ Each stage becomes a [work package](../kernel/objects/work-package.md) when its 
 
 ## Cadences
 
-| Planning horizon | Research |
+| [Cycle](../kernel/objects/cycle.md) | Research |
 | --- | --- |
-| Strategic horizon | quarter |
-| Cycle | `cycle_length`, synchronized with the meetings with the supervisor |
+| Season | two rounds |
+| Round | `cycle_length`, synchronized with the meetings with the supervisor; its last week is the cool-down |
+
+The period of the season takes the default of two rounds, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states. The task of the season planning recurs by the rule `P2C` by default, as the decision on [strategic review and recurrence rules](../adr/strategic-review-and-recurrence-rules.md) states. The decision on cycles leaves open whether the cadence of a planning is the period of its cycle or the rule of recurrence of its task. The parameter `cycle_length` and the designator `C` count rounds, and the same decision leaves their renames open.
 
 ## Enabled mechanisms
 
@@ -92,4 +94,4 @@ The profile proposes three latencies: a few weeks for the supervisor on a chapte
 - **Delegation to agents.** AI agent runs are [members](../adr/members-and-delegation.md) of the team of the plan: each delegated task has a brief with a test of acceptance, and the time spent verifying the output is [logged apart](../kernel/processes/feedback.md#^verification-time).
 - **Margins before calibration.** The prior margin of exploratory work is raised to 4, after the range of 4 to 10 that the [time-management course](../references/time-management-course.md) gives for research.
 - **Review loops.** A submission and its revision are two work packages separated by the latency of the reviewers, as [external coordination](../kernel/processes/external-coordination.md) states. The latency is used for another article.
-- **Choice of problems.** The kernel does not address the choice of a problem. The strategic planning reads the ideas file and is the place of that choice, with the sources that the [phases of research](../references/research-phases.md) cite.
+- **Choice of problems.** The kernel does not address the choice of a problem. The season planning reads the ideas file and is the place of that choice, with the sources that the [phases of research](../references/research-phases.md) cite.

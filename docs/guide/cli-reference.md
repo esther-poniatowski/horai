@@ -113,7 +113,7 @@ horai stop [--at MOMENT]
 
 ### `stages`
 
-The command creates the milestone of each stage that an active deliverable has reached and that no milestone holds, as the [cycle planning](../procedures/cycle-planning.md) requires at a change of phase. Each milestone is named `<deliverable>-<stage>`, takes the predictability of its stage, or else that of the type, and is appended under its key to the milestones of the store of actions of the folder of its deliverable.
+The command creates the milestone of each stage that an active deliverable has reached and that no milestone holds, as the [cycle planning](../procedures/round-planning.md) requires at a change of phase. Each milestone is named `<deliverable>-<stage>`, takes the predictability of its stage, or else that of the type, and is appended under its key to the milestones of the store of actions of the folder of its deliverable.
 
 ```sh
 horai stages [--deliverable ID] [--stream STREAM] [--into FOLDER] [--dry-run]

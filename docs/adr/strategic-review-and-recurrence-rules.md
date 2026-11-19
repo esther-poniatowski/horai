@@ -19,7 +19,7 @@ The kernel assigns the strategic review the admission of deliverables, their sto
 
 ## Decision
 
-- **Procedure.** The [strategic review](../procedures/strategic-planning.md) is held in a cool-down, before the cycle planning, in seven steps: purposes, close, policies, situation, ideas, admission, record.
+- **Procedure.** The [strategic review](../procedures/season-planning.md) is held in a cool-down, before the cycle planning, in seven steps: purposes, close, policies, situation, ideas, admission, record.
 - **Cadence.** The cadence of the review is the rule of recurrence of its task, `P2C` by default, about the 13 weeks that the estimate of the overhead assumes.
 - **Rules of recurrence.** `recurs` takes a default rule, `daily`, `weekly` or `cycle`, a rule named in the field `recurrences` of the profile, or a period: `P<n>` followed by `D` (days), `W` (weeks of commitment), `M` (months) or `C` (cycles), the one designator that horai adds to ISO 8601. A named rule may not take the name of a default rule.
 - **Reopening.** A recurring task is open again once its rule counts that many periods begun since its last completion. A period begins at each date, at each weekly review held, on the first of each month, or at the start of each cycle. With one period, the rule reproduces the default rules.

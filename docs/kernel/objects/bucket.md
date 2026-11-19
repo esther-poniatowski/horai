@@ -35,6 +35,6 @@ A bucket states its `mode`, a share or a reserve, its `bound`, its `amount` and 
 
 ## Policies
 
-The **allocation** policy fixes the amount of each bucket. The **distribution** policy places that amount in the [blocks](horizon.md#^block) and the [request windows](horizon.md#^window) of the calendar. A bucket states no property beside its attachment and its form. The speed at which the agent answers a party is the response mode of that party, stated in the [file of the parties](external-party.md#^party). ^policies
+The **allocation** policy fixes the amount of each bucket. The **distribution** policy places that amount in the [blocks](cycle.md#^block) and the [request windows](cycle.md#^window) of the calendar. A bucket states no property beside its attachment and its form. The speed at which the agent answers a party is the response mode of that party, stated in the [file of the parties](external-party.md#^party). ^policies
 
 The questions left open on buckets, such as the categories that receive a lower bound, are listed in the [allocation of capacity](../processes/capacity-allocation.md).

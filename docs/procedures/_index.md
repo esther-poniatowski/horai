@@ -16,10 +16,10 @@ Guides the performance of each recurring act of the kernel, once the [rule](../k
 ## Planning
 
 > [!IMPORTANT] One policy for every planning
-> Each planning applies the [common policy](../kernel/processes/planning-horizons.md#^common-policy) at its own planning horizon, as the decision on [plannings across horizons](../adr/plannings-across-horizons.md) states. Each planning held logs one entry in the log of plannings.
+> Each planning applies the [common policy](../kernel/processes/plannings.md#^common-policy) at its own cycle, as the decision on [plannings across cycles](../adr/plannings-across-cycles.md) states. Each planning held logs one entry in the log of plannings.
 
-- [Strategic planning](strategic-planning.md): decides the active deliverables and the policies for the coming cycles
-- [Cycle planning](cycle-planning.md): selects the work packages and the explorations of a cycle, and fits their budgets to the buckets
+- [Season planning](season-planning.md): decides the active deliverables and the policies for the coming rounds
+- [Round planning](round-planning.md): selects the work packages and the explorations of a round, and fits their budgets to the buckets
 - [Week planning](week-planning.md): closes a week and commits the next one
 - [Day planning](day-planning.md): marks the tasks of a day, and admits into the week the tasks proposed for the day
 
@@ -32,4 +32,4 @@ Guides the performance of each recurring act of the kernel, once the [rule](../k
 
 - [Request triage](request-triage.md): decides the outcome of an unplanned request at its arrival
 - [External request](external-request.md): states a request to an external party or to a member, with its follow-up and its fallback
-- [Deadline feasibility](deadline-feasibility.md): tests a date fixed from outside before it is accepted, and at each cycle planning
+- [Deadline feasibility](deadline-feasibility.md): tests a date fixed from outside before it is accepted, and at each round planning

@@ -46,13 +46,13 @@ The review of the first plan of the author exposed five defects. A share of the 
   *Example.* A week gives 14 hours to articles and 4 to tools. Articles have logged 4 hours and hold two dedicated blocks of 4 hours ahead; tools have logged 3 hours and hold none. The cover of articles is (4 + 8) / 14 = 0.86, and that of tools 3 / 4 = 0.75, so a general block serves tools first, and the week ends at 14 and 4 hours. When no dedicated block remains ahead, the cover reduces to the share of the amount already logged.
 - **Fallback.** Once the bucket of a dedicated block has logged its amount for the period, the rest of the block serves the bucket with the lowest cover among the buckets whose logged hours are still below their amounts.
 - **Within a bucket.** During the hours of high energy, the complexity of a task orders the tasks within the bucket chosen by the cover, and does not override the cover. Between tasks of equal rank, the task of the work package served last in the block comes first, so that the agent switches less.
-- **Floors of the inner side.** A floor of the inner side is protected by step 2 of the selection and by the check of the weekly review; a block fixed for it is an option.
+- **Floors of the inner side.** A floor of the inner side is protected by step 2 of the selection and by the check of the week planning; a block fixed for it is an option.
 - **Pooled blocks of the inner side.** A block may serve one bucket of the inner side across the types of final output, such as one block of maintenance. Such blocks are an option, and their committed tasks count against the dedicated blocks of their types of final output.
 - **Tolerance.** The parameter `allocation_tolerance` is the fraction of the plannable time by which the hours of a bucket bounded `exact` may depart from its amount. A week cannot hold whole sessions within that tolerance. The bounds below hold in the pooled blocks of a period, when every bucket keeps admitted tasks and none enters the pooled blocks above its amount. Let n be the number of buckets compared, M the longest session, A the amount of a bucket and ΣA the sum of the amounts.
   - A bucket ends at most M above its amount, unless its dedicated blocks alone exceed the amount.
   - A bucket ends at most (n − 1) · M · A / ΣA below its amount. A bucket of 70 % among three may thus end 1.4 sessions short.
 
-  The surplus or the shortfall of a week is carried over to the next week, and a bucket bounded `exact` is checked over the cycle.
+  The surplus or the shortfall of a week is carried over to the next week, and a bucket bounded `exact` is checked over the round.
 - **Form of a bucket.** A bucket states four properties:
   - `mode`: `share`, a fraction of the plannable time, or `reserve`, a duration;
   - `bound`: `at_least`, `exact` or `at_most`;
@@ -71,10 +71,10 @@ The review of the first plan of the author exposed five defects. A share of the 
 - **Borrowing under a deadline.** An imposed deadline may take time, as a recorded adjustment, from a bucket bounded `exact` or `at_most` at the second adjustment, and from a bucket bounded `at_least` only at the last. A deadline never takes the time of the reserve that serves requests or of the overhead.
 - **Preparation of an appointment.** An appointment may state the type of the deliverable expected for it, such as slides or a report, and the duration of its preparation, independent of the length of the appointment.
   - The charge and the reserve of a preparation follow the decision on the [fit of work to capacity](fit-of-work-to-capacity.md).
-  - The weekly review fills the duration of preparation by default from the allocation, and the agent may adjust it; the check reports a duration that departs from the default.
+  - The week planning fills the duration of preparation by default from the allocation, and the agent may adjust it; the check reports a duration that departs from the default.
 - **Worth.** The settings state `worth: {scale}`, where `scale` is `ordinal` or `cardinal`. A cardinal worth also states its `unit` and its `worth_per_hour`. Under an ordinal worth, the field `rank` of an item carries the order.
 - **Parties.** A file `parties.yml` declares each party with an identifier and a name. A field `party` or `accountable_to` names a declared party by its identifier, or an occasional party by a mapping `{name: ...}`. An undeclared identifier is an error.
-- **Loose tasks.** A loose task names its parent as the decision on [stores of actions and the life of a task](stores-of-actions-and-task-life.md) states. A folder keeps its loose tasks in its store of actions, beside the files that they touch. Captured work without a parent stays in the inbox until the weekly review, as the decision on the [ratified ontology](ratified-ontology.md) states.
+- **Loose tasks.** A loose task names its parent as the decision on [stores of actions and the life of a task](stores-of-actions-and-task-life.md) states. A folder keeps its loose tasks in its store of actions, beside the files that they touch. Captured work without a parent stays in the inbox until the week planning, as the decision on the [ratified ontology](ratified-ontology.md) states.
 - **Finite work outside a deliverable.** A work package that names no parent, such as the follow-up of a conference, closes by its acceptance criteria, or by the closure of its tasks when it states none.
 - **Order of loose tasks.** Within a block, a loose task that is important and urgent precedes the work packages of the block. The other loose tasks follow the ranked work packages, in the order of their quadrant and of their importance.
 - **Planning.** The planning rituals are tasks of the overhead, whose reserve per week, at most `PT1H45M` by default, replaces the parameter `overhead_budget`. The duration of the planning of a cycle longer than the week is reserved in the week in which the planning is placed, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states. The typical week gives the overhead its blocks.
@@ -113,7 +113,7 @@ The review of the first plan of the author exposed five defects. A share of the 
   - the names `worth: {by}`, `permanent-area` and the forms of allocation of the decision on [explicit names](explicit-names.md);
   - the standing parent of a folder of the decision on [distributed records](distributed-records.md).
 - The schemas of the agent settings, the work package, the typical week and the parties follow.
-- The decision on the [fit of work to capacity](fit-of-work-to-capacity.md) settles the fit of a cycle per bucket, the class of calibration and the reserve of a preparation, and the decision on [cumulative feasibility](cumulative-feasibility.md) settles the feasibility of deadlines per bucket.
+- The decision on the [fit of work to capacity](fit-of-work-to-capacity.md) settles the fit of a round per bucket, the class of calibration and the reserve of a preparation, and the decision on [cumulative feasibility](cumulative-feasibility.md) settles the feasibility of deadlines per bucket.
 - The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) amends this decision in place: the period `per` takes the key of a declared cycle, and a reserve may be placed in a cool-down.
 - Three questions remain open:
   - the categories that receive a lower bound, and the check of the settings that replaces the minimums on knowledge and competence;

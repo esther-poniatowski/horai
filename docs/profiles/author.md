@@ -45,9 +45,9 @@ The meetings with the editor and the events of publicity are appointments, remov
 
 ## Cadences
 
-| Planning horizon | Author |
+| [Cycle](../kernel/objects/cycle.md) | Author |
 | --- | --- |
-| Cycle | synchronized with the deliveries to the editor |
+| Round | synchronized with the deliveries to the editor |
 
 ## Enabled mechanisms
 
@@ -63,5 +63,5 @@ The latency of the editor on a chapter is a few weeks, and each publication has 
 ## Notes specific to the domain
 
 - **One buffer for the manuscript.** The deadline of the manuscript lies over every chapter, so its [buffer](../kernel/objects/deadline.md#^buffer) pools the margins of all chapters, and the deliveries of parts are tested with it in the [cumulative test](../kernel/processes/imposed-deadlines.md#^feasibility-test). This deadline lay on a purpose, whose record is retired, and the records do not yet state the object that carries it.
-- **Reading has no natural end.** The passage from exploration to validation is a [transition of phase](../kernel/objects/phase.md) decided at a cycle planning. Afterwards, the reading that a chapter needs is a task of a work package of the chapter, charged to `book`. That task also counts toward the floor of `reading`, since that floor holds every task of surveying. The former minimum on the reading of sources held only the reading tied to no chapter.
+- **Reading has no natural end.** The passage from exploration to validation is a [transition of phase](../kernel/objects/phase.md) decided at a round planning. Afterwards, the reading that a chapter needs is a task of a work package of the chapter, charged to `book`. That task also counts toward the floor of `reading`, since that floor holds every task of surveying. The former minimum on the reading of sources held only the reading tied to no chapter.
 - **Interviews are handed off first.** A request for an interview is made before the drafting that could run in parallel, by the [key of the hand-off](../kernel/processes/task-selection.md#^hand-off-key).

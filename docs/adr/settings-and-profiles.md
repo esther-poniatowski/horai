@@ -18,7 +18,7 @@ The tree of a plan mixed settings with records: `calendar/` held the typical wee
 ## Decision
 
 - **Rule of placement.** A setting is rewritten when the situation changes, and a record accumulates.
-- **Settings folder.** The folder `settings/` holds the settings of a plan. The other folders hold records: `plan/`, `calendar/` (cycles and dates), `capture/` and `log/`.
+- **Settings folder.** The folder `settings/` holds the settings of a plan. The other folders hold records: `plan/`, `calendar/` (rounds and dates), `capture/` and `log/`.
 - **Domain profile.** The domain profile, formerly the method profile, declares the vocabulary of a domain, which every agent of that domain may share, such as the types of output, the activities with their signatures, their complexities, their default directions and the groups of fields bound to them, the types of deliverable with their stages, and the kinds of request and of deadline.
 - **Default domain profile.** `horai` ships a default domain profile. A plan may declare further activities or override declared ones, so that projects of research and of teaching share one vocabulary.
 - **Agent settings.** The agent settings declare the roles of one agent, their [aims](aims-and-targets.md) with their targets, and the buckets.

@@ -62,11 +62,11 @@ A plan is planned at four planning horizons: the day, the week, the cycle and th
 - **Commitments recorded by fields per horizon.** Rejected: four forms of commitment would remain, and a task admitted at the day would keep two records.
 - **The log of plannings without a reference on the committed record.** Rejected by the author: the form of a record would no longer show its commitment.
 - **A proposal written in `scheduled`.** Rejected: a proposal and a commitment would look the same.
-- **A proposed date without a planning horizon.** Rejected by the author in favour of a date or a horizon.
-- **Proposals limited to the object that each horizon commits.** Rejected by the author: a task may be proposed for every horizon.
+- **A proposed date without a planning horizon.** Rejected by the author in favour of a date or a cycle.
+- **Proposals limited to the object that each horizon commits.** Rejected by the author: a task may be proposed for every cycle.
 - **A refused proposal listed again at every planning, or dropped without a record.** Rejected: the first lists one decision again at each planning, and the second loses the decision.
 - **`consider_at` or `bring_to` for the proposal.** Rejected in favour of `proposed_for`, whose name states that an author proposes the task.
-- **"Review" in the names of the procedures.** Rejected by the author: "review" also names the check of an output, and the names of the procedures follow the planning horizons.
+- **"Review" in the names of the procedures.** Rejected by the author: "review" also names the check of an output, and the names of the procedures follow the cycles.
 
 ## Consequences
 

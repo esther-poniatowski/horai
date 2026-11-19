@@ -35,14 +35,14 @@ Each dimension is represented by one or two objects of the kernel. The domain pr
 | Origin of a commitment | who fixes a promise of result and its date | chosen · imposed · request | [commitment state](../objects/commitment-state.md), [deadline](../objects/deadline.md) |
 | Response mode | how fast the agent answers a kind of request of a party | `immediate` · `windowed` · `scheduled`, stated optionally per party | [external party](../objects/external-party.md), [reactive work](../processes/reactive-work.md) |
 | Origin of capacity | who fixes the use of a span of time | the agent · a party, which fixes, buys or rosters it | [appointment](../objects/availability.md#^plannable-capacity) |
-| Time scale | the span of a plan | strategic · cycle · week · day · block | [planning horizon](../objects/horizon.md) |
+| Time scale | the period at which a plan is redone, and the span in which work is placed within a day | the declared cycles, by default season · round · week · day; the block within a day | [cycle](../objects/cycle.md), [block](../objects/cycle.md#^block) |
 
 ## Independence of the dimensions
 
 - **The role and the task class are distinct.** A deliverable names its role, whereas an asset and the overhead are roots beside the roles. Therefore, the hours of maintenance, of capability building and of the overhead count under no role, as the decision on [stores of actions and the life of a task](../../adr/stores-of-actions-and-task-life.md) states.
 - **The activity does not decide the task class.** One activity serves deliverables and assets, so the task class belongs to the task, as the decision on [task classes and direction](../../adr/task-classes-and-direction.md) states. *Example*: fixing the script of an article is production, and fixing a library is maintenance.
 - **The two uncertainties are independent.** The phase is borne by a deliverable, and the predictability by a work package: a delivery phase contains exploratory work packages, and conversely.
-- **Level and time scale are distinct.** The level is the grain of a result, and the time scale is the span of a plan. A deliverable may take one week or several cycles, whereas each of its work packages is finished within one cycle.
+- **Level and time scale are distinct.** The level is the grain of a result, and the time scale is the period at which a plan is redone. A deliverable may take one week or several rounds, whereas each of its work packages is finished within one round.
 - **The two origins are distinct.** An imposed commitment fixes a result and its date, and leaves the time of the work to the agent. An appointment fixes the time, and may fix no result.
 
 ## Rules that are not dimensions

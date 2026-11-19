@@ -21,14 +21,14 @@ A purpose stated a title, a description read by no rule, and a deadline. A first
   - peer-reviewed articles, presentations at conferences and reports to the supervisor, for the role of researcher;
   - courses, teaching materials and assessments of students, for the role of teacher;
   - features, security and migrations of the platform of a team, for the role of administrator.
-- **Target.** An aim may state quantitative targets, each over a period, such as two articles per year. A target is read at the planning that closes its period: the week planning, the cycle planning or the strategic planning. A target counts the deliverables of its aim done within its period.
-- **Missed target.** A target missed at the close of its period records a deviation. The strategic planning answers the deviation by protecting the aim or by revising the target in a recorded decision.
+- **Target.** An aim may state quantitative targets, each over a period, such as two articles per year. A target is read at the planning that closes its period: the week planning, the round planning or the season planning. A target counts the deliverables of its aim done within its period.
+- **Missed target.** A target missed at the close of its period records a deviation. The season planning answers the deviation by protecting the aim or by revising the target in a recorded decision.
 - **No state.** An aim carries no state: it exists by its declaration in the agent settings, and is removed when the agent drops it.
 - **Check of an aim.** The check of the settings rejects an aim whose deliverable type falls in no bucket of the outer side with a positive amount.
 - **Admission criteria.** An aim may state criteria that its deliverables must meet to be admitted, beside the cap `active_deliverables_max` and the test of feasibility:
   - a criterion of readiness names a recorded fact that must hold, such as an existing result for an article, or an accepted abstract for a talk;
   - a criterion of fit names a period within which a deliverable of the aim may be active, such as the term of a course.
-- **Order of admission.** When the candidates outnumber the free places at the strategic planning, the candidates of a bucket of the outer side that holds no active work come first, then the candidates with the earliest deadline, then the choice of the agent, recorded in the log entry of the planning.
+- **Order of admission.** When the candidates outnumber the free places at the season planning, the candidates of a bucket of the outer side that holds no active work come first, then the candidates with the earliest deadline, then the choice of the agent, recorded in the log entry of the planning.
 - **Deadlines.** An aim states targets, not deadlines. A deadline is recorded on the deliverable or the work package that it concerns.
 - **Deliverable.** A deliverable is one instance of an aim, such as one article. A deliverable names its role and its deliverable type, which together identify its aim, and takes the typical acceptance criteria of that aim. When the deliverable is handed to a party, one criterion is the acceptance by that party. A deliverable records the date at which it becomes `done`.
 - **Placement.** The deliverable types are declared in the domain profile, as vocabulary shared by every agent of a domain. The aims, with their targets, are declared in the agent settings, with the roles. The deliverables are plan records.
@@ -54,6 +54,6 @@ A purpose stated a title, a description read by no rule, and a deadline. A first
 ## Consequences
 
 - This decision, amended in place, replaces the objective with its outcome, its indicators and its assumptions.
-- The record of a purpose is retired. The strategic planning replaces its step on purposes by the targets of the aims and by the admission criteria of each aim, read when its deliverables are admitted.
+- The record of a purpose is retired. The season planning replaces its step on purposes by the targets of the aims and by the admission criteria of each aim, read when its deliverables are admitted.
 - The [explicit names](explicit-names.md) name the admission criteria `admission`, with `ready_when` and `active_during`, and the date of completion of a deliverable `completed`.
 - Two questions remain open: the form of a criterion of readiness, and the field of the log entry that records the choice of the agent among the candidates.

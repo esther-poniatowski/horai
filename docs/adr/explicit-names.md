@@ -23,7 +23,7 @@ The terms "theme", "enablement", "capability", "cycle", "role" and "regime" were
 - **Renames.** The names of the tables below replace the current ones. A name absent from the tables is kept, such as `title`, `deadline`, `budget`, `importance`, `steps`, `scheduled`, `depends_on`, `prepares`, `non_negotiable` and `overhead`.
 - **Instances, types and classes.** The names of outputs and of acts follow one scheme, an instance, its type and its class on each side, as the [table of outputs and activities](#outputs-and-activities) states.
 - **Two classes of a task.** The task class and the class of service are always written in full, and "class" alone names neither.
-- **Names kept after weighing.** The author kept `rank`, `appointed` and `predictable`. The author first kept the name "weekly review", the term of Getting Things Done, then named each planning by its cycle, as the decisions on [plannings across horizons](plannings-across-horizons.md) and on [cycles, horizons and operations](cycles-horizons-and-operations.md) state.
+- **Names kept after weighing.** The author kept `rank`, `appointed` and `predictable`. The author first kept the name "weekly review", the term of Getting Things Done, then named each planning by its cycle, as the decisions on [plannings across cycles](plannings-across-cycles.md) and on [cycles, horizons and operations](cycles-horizons-and-operations.md) state.
 
 ### Stream
 
@@ -104,7 +104,7 @@ The decision on [members and delegation](members-and-delegation.md) adopts the n
 
 ### Plannings, profiles, waits and logs
 
-The decisions on [plannings across horizons](plannings-across-horizons.md), on [settings, profiles and records](settings-and-profiles.md), on [wait records](wait-records.md) and on the [fit of work to capacity](fit-of-work-to-capacity.md) adopt the names below. The renames of the request field `class` and of the decision field `milestone` are decided in this record.
+The decisions on [plannings across cycles](plannings-across-cycles.md), on [settings, profiles and records](settings-and-profiles.md), on [wait records](wait-records.md) and on the [fit of work to capacity](fit-of-work-to-capacity.md) adopt the names below. The renames of the request field `class` and of the decision field `milestone` are decided in this record.
 
 | Current | New | Question answered |
 | --- | --- | --- |

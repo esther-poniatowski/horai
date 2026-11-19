@@ -21,9 +21,9 @@ The record `plan/team.yml` declares the members, keyed by their short name, as t
 ## Author, assignee and events
 
 - **Author and assignee.** Each task states its `author`, a member or `user`, and an optional `assignee`: `user`, a member, or none for future work.
-- **Proposal.** A member, like the user, may propose a task for a planning by `proposed_for`, as the [proposal](../processes/planning-horizons.md#^proposal) states. Only a planning commits the task.
+- **Proposal.** A member, like the user, may propose a task for a planning by `proposed_for`, as the [proposal](../processes/plannings.md#^proposal) states. Only a planning commits the task.
 - **Events.** Each dated event of the life of a task records its time and its actor, as `{at, by}`.
-- **Acknowledgement.** A task states `acknowledged`, the time at which the user last acknowledged it. The log entry of a day planning may hold a watermark `acknowledged`, which acknowledges every event recorded before its time. A task needs acknowledgement when a member recorded an event on it after both times. The day planning reads a digest of these events, and the week planning reads the events still unacknowledged. ^acknowledgement
+- **Acknowledgement.** A task states `acknowledged`, the time at which the user last acknowledged it. The log entry of a day planning may hold a watermark `acknowledged`, which acknowledges every event recorded before its time. A task needs acknowledgement when a member recorded an event on it after both times. The day planning reads a digest of these events, and the week planning reads the events still unacknowledged. Every planning may read the events of members to plan the coming periods, as the decision on [cycles, horizons and operations](../../adr/cycles-horizons-and-operations.md) states. ^acknowledgement
 
 ## Limits of a member
 

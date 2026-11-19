@@ -45,9 +45,9 @@ The meetings with investors and partners are appointments, removed from the plan
 
 ## Cadences
 
-| Planning horizon | Solo founder |
+| [Cycle](../kernel/objects/cycle.md) | Solo founder |
 | --- | --- |
-| Cycle | the cadence of the founder, with the updates to investors as deliverables of the role of founder, of a type given as an example value |
+| Round | the cadence of the founder, with the updates to investors as deliverables of the role of founder, of a type given as an example value |
 
 ## Enabled mechanisms
 
@@ -60,7 +60,7 @@ The meetings with investors and partners are appointments, removed from the plan
 
 ## Notes specific to the domain
 
-- **The runway is a hard deadline.** Its date is the funds divided by the burn rate, revised by the agent at each cycle planning. When the test fails, the third [adjustment](../kernel/objects/deadline.md#^adjustment-order) is to cut the burn or raise funds, levers that lie outside the allocation of attention and are recorded as such. This deadline lay on a purpose, whose record is retired, and the records do not yet state the object that carries it.
+- **The runway is a hard deadline.** Its date is the funds divided by the burn rate, revised by the agent at each round planning. When the test fails, the third [adjustment](../kernel/objects/deadline.md#^adjustment-order) is to cut the burn or raise funds, levers that lie outside the allocation of attention and are recorded as such. This deadline lay on a purpose, whose record is retired, and the records do not yet state the object that carries it.
 - **The phase governs the tooling.** Tooling built during exploration serves a product that may not be wanted. The [pull rule](../kernel/processes/tooling.md#^pull-rule) admits only the tools that an experiment of discovery consumes.
 - **Discovery is a floor, not a phase that ends.** The sessions with customers continue during delivery, since building displaces the time of discovery first.
 - **The stop by value applies fully.** The [checkpoint](../kernel/processes/uncertainty-control.md#^stop-by-value) compares the expected worth of one more interval with its cost at the current worth per hour.

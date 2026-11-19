@@ -21,7 +21,7 @@ The **response mode** of a kind of request states how fast the agent answers a r
 | Response mode | Served | Effect on the plan |
 | --- | --- | --- |
 | `immediate` | at once | interrupts the current block; the interruption is logged and counted in the reactive load |
-| `windowed` | in the next [request window](../objects/horizon.md#^window) | none on the blocks |
+| `windowed` | in the next [request window](../objects/cycle.md#^window) | none on the blocks |
 | `scheduled` | as planned work | enters the inbox, then a plan through the week planning |
 
 The response mode `immediate` is the one exception to the seventh [commitment](../foundations/commitments.md#^c-reserve). That response mode is kept for the requests whose delay harms a party beyond repair within a day. The response times of the response modes remain open, since the decision on [settings, profiles and records](../../adr/settings-and-profiles.md) leaves their placement open.
@@ -44,7 +44,7 @@ The reserve that serves requests is spent in the request windows, placed between
 Each request receives exactly one of four outcomes. ^triage
 
 1. **Respond**, within its response mode, when the response fits in a request window.
-2. **Convert**, when the response exceeds a request window: the request becomes a task or a work package, and enters a plan with the origin `request`. Its hours count in the buckets of its categories, as the hours of any task do. Conversions that persist over a cycle are a deviation for the strategic planning, which may change the allocation.
+2. **Convert**, when the response exceeds a request window: the request becomes a task or a work package, and enters a plan with the origin `request`. Its hours count in the buckets of its categories, as the hours of any task do. Conversions that persist over a round are a deviation for the season planning, which may change the allocation.
 3. **Redirect**, to the party that can serve it.
 4. **Decline**, with the reason stated to the requester.
 

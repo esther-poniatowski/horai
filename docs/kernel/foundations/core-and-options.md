@@ -27,13 +27,13 @@ The core holds what is needed to answer the control questions of classification,
 | Termination | appetites for exploratory work, estimates for routine work, the time box of a question task, a checkpoint at any consumed budget, and the stop by default |
 | Waits | the waits of each store of actions, with their expected responses and their dates; the requests that open them |
 | Observation | the clock entries on tasks, from which the time spent is computed, the decision entries, and the deviation entries |
-| Plannings | the strategic planning, the cycle planning, the week planning and the day planning, each writing one entry in the log of plannings |
+| Plannings | the season planning, the round planning, the week planning and the day planning, one for each default [cycle](../objects/cycle.md), each writing one entry in the log of plannings |
 
 The categories that receive a floor remain open, as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) states.
 
 ## Options
 
-Each option adds objects, fields, a procedure and at most one metric. A profile turns it on when a [modulator](problem-class.md#^modulators) is present, or later, when a decision of the last cycle lacked the information that the option gives. ^options
+Each option adds objects, fields, a procedure and at most one metric. A profile turns it on when a [modulator](problem-class.md#^modulators) is present, or later, when a decision of the last round lacked the information that the option gives. ^options
 
 | Option | Turned on when | Adds |
 | --- | --- | --- |
@@ -50,11 +50,11 @@ Each option adds objects, fields, a procedure and at most one metric. A profile 
 
 ## Overhead
 
-The core costs about $45 + 5 \times 5 + 60/6 + 120/13 + 5 \times 3 \approx 105$ minutes a week: the week planning, five day plannings, the cycle planning and the strategic planning spread over their periods, and the close of each day. ^overhead
+The core costs about 105 minutes a week, as the sum $45 + 5 \times 5 + 60/6 + 120/12 + 5 \times 3$. The terms are the week planning, five day plannings, the round planning over a round of six weeks, the season planning over a season of two such rounds, and the close of each day. ^overhead
 
 - **Options add their own time.** The feasibility test, the review of waits and the reading of buffers add about 10 to 20 minutes a week each when their option is on. A full configuration, such as the [consultant profile](../../profiles/consultant.md) as an example, reaches about 2.5 hours a week.
 - **Work is not overhead.** The triage of a request is reactive work and is charged to the reserve that serves requests. The checkpoint of a work package is charged to the work package.
 - **Tooling removes the rest.** The computation of the views, the metrics, the percentiles, the timestamps of requests and the feasibility test is done by `horai`, and not by hand.
-- **The overhead is measured.** The plannings are the recurring loose tasks `day-planning`, `week-planning`, `cycle-planning` and `strategic-planning` of the [overhead](../../adr/stores-of-actions-and-task-life.md), and the typical week gives the overhead its blocks. The time of the plannings is clocked like any work.
-- **The overhead is bounded by a reserve.** The overhead receives a reserve per week, bounded `at_most`, with the amount `PT1H45M` by default, as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) states. This default is the cost of the core computed above. When a profile turns on options, the agent may raise the reserve, in its agent settings, by the time added by those options.
-- **An overrun of the reserve is a deviation.** When the tasks of the overhead exceed its reserve over a cycle, an option is turned off or a planning shortened.
+- **The overhead is measured.** The plannings are the recurring loose tasks `day-planning`, `week-planning`, `round-planning` and `season-planning` of the [overhead](../../adr/stores-of-actions-and-task-life.md), and the typical week gives the overhead its blocks. The time of the plannings is clocked like any work.
+- **The overhead is bounded by a reserve.** The overhead receives a reserve per week, bounded `at_most`, with the amount `PT1H45M` by default, as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) states. This default was computed as the cost of the core above. The reserve covers the day plannings and the week planning, and the duration of the round planning or of the season planning is reserved in the week that holds it. When a profile turns on options, the agent may raise the reserve, in its agent settings, by the time added by those options.
+- **An overrun of the reserve is a deviation.** When the tasks of the overhead exceed its reserve over a round, an option is turned off or a planning shortened.

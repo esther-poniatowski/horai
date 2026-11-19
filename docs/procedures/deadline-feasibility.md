@@ -7,7 +7,7 @@ aliases:
 ---
 # Deadline feasibility
 
-> [!QUESTION] Goal: how are the dates that the agent cannot move tested together, before a new deadline is accepted or proposed, and at each cycle planning?
+> [!QUESTION] Goal: how are the dates that the agent cannot move tested together, before a new deadline is accepted or proposed, and at each round planning?
 
 The procedure applies the [test of imposed deadlines](../kernel/processes/imposed-deadlines.md). The computations of steps 3 to 5 are done by the tool.
 

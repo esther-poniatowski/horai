@@ -34,11 +34,11 @@ The kernel counted an automated agent to which work is handed as an [external pa
   - a member makes no promise for the user: it changes no commitment and cancels no task of the user;
   - a task that a member writes for the user to perform is not committed for the user until the user acknowledges it.
 - **Digest.** The day planning reads a digest of the events recorded by members since the watermark, and the week planning reads the events still unacknowledged. Every planning may read the events of members to plan the coming periods, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states.
-- **Urgent tasks.** A task recorded after the weekly commitment, by the user or by a member, enters the week at the day planning when it passes a test of importance, of date or dependency, and of room. The test defines the eighth lateral entry of the [planning horizons](../kernel/processes/planning-horizons.md).
-  - The day planning lists first the candidates: the tasks proposed for the day, as the decision on [plannings across horizons](plannings-across-horizons.md) states.
+- **Urgent tasks.** A task recorded after the weekly commitment, by the user or by a member, enters the week at the day planning when it passes a test of importance, of date or dependency, and of room. The test defines the eighth [lateral entry](../kernel/processes/plannings.md#^lateral-entries).
+  - The day planning lists first the candidates: the tasks proposed for the day, as the decision on [plannings across cycles](plannings-across-cycles.md) states.
   - Admitting or refusing a candidate acknowledges it. The other tasks of members wait in the digest, to be acknowledged at the latest at the week planning.
   - Urgency is read on recorded facts. A member signals it by the importance of a task and by `proposed_for`, not by a label.
-  - The log entry of the day planning lists the admitted tasks, and the strategic planning counts them.
+  - The log entry of the day planning lists the admitted tasks, and the season planning counts them.
 - **Delegated task.** A task assigned to a member keeps its request, without `party`, and the `follow_up` of its wait states the expected delivery, as the decision on [wait records](wait-records.md) states.
   - The sessions of the user on the task count as *delegating* before the delivery, and as *evaluating* after it; the time of *evaluating* is the time of verification that the log records.
   - The hours of the member do not consume the capacity of the user, and the charge to the final output of the work package is unchanged.
@@ -84,7 +84,7 @@ The kernel counted an automated agent to which work is handed as an [external pa
   - the [research profile](../profiles/research.md).
 - The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) amends this decision in place: every planning may read the events of members.
 - Eight notes remain to be restated with the kernel on the new objects:
-  - the notes on task selection, the planning horizons, the views, the log, the file layout and the task record;
+  - the notes on task selection, the plannings, the views, the log, the file layout and the task record;
   - the procedures of the day planning and of the week planning.
 - Eleven questions remain open:
   - whether the actor of the event `created` replaces the field `author`;

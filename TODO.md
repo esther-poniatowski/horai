@@ -41,6 +41,7 @@ The roadmap of horai lists the steps of each increment, with the state of each s
 - [x] **Strategic review and recurrence rules**: write the procedure of the strategic review, and implement the periods and the named rules of `recurs`. (2026-11-14)
 - [x] **Stores of actions and life of a task**: implement the decision on [stores of actions and the life of a task](docs/adr/stores-of-actions-and-task-life.md) in the schemas, the loader, the rules, the command `stages`, the fixture plan, the notes, and the plan of the author. (2026-11-15)
 - [x] **Redesign of the method**: record the decisions on outputs, activities, task classes, members, plannings across horizons, the fit of work to capacity, waits and cumulative feasibility, name their fields, and restate the notes on them. (2026-11-18)
+- [x] **Cycles, horizons and operations**: record the declared cycles, the horizon, the round and the season, the operations of a planning and the cool-down, and restate the notes on them. (2026-11-19)
 - [ ] **Implementation of the redesign**: restate the schemas, the loader, the rules, the tests, the [CLI reference](docs/guide/cli-reference.md) and the pilot in Geonexus on the redesign, as the [design overview](docs/design-overview.md) states it.
 - [ ] **Suggested blocks**: compute the blocks of a typical week from the allocation of the streams, the spans, the appointments and the energy hours, as a proposal that the author edits.
 - [ ] **Forms**: publish the schemas of horai as a registry of Kleisis, and pin horai in the schema resources of Geonexus, so that Ekphrasis renders the records.
@@ -64,9 +65,9 @@ The roadmap of horai lists the steps of each increment, with the state of each s
 - [ ] **Forms**: bind the schemas of horai to Ekphrasis, so that each record is filled through a form.
 - [ ] **Plugin**: the live views of the week and of the roadmap, over the protocol.
 
-## Increment 4: cycle loop
+## Increment 4: round loop
 
-- [ ] **Procedures**: cycle planning, checkpoint decisions, admission and stall, deviation entries.
+- [ ] **Procedures**: round planning, checkpoint decisions, admission and stall, deviation entries.
 - [ ] **Views**: the weekly report and the roadmap.
 
 ## Later increments

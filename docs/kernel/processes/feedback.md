@@ -33,8 +33,8 @@ Each option that the settings turn on adds one metric. ^extension-metrics
 
 The observations are used differently according to the [kind of parameter](../foundations/parameters.md#^parameter-kinds) that they concern. ^two-revisions
 
-- **Estimates are revised at each cycle,** without a decision: the ratios, the latencies, the reactive load and the availability are recomputed from the logs.
-- **A deviation from a policy is recorded as a deviation entry,** listed for the strategic planning. It is never corrected by changing the policy to match the logs: an under-spent floor calls for its protection, or for a recorded decision to lower it. A deviation calls for no additional effort either.
+- **Estimates are revised at each round,** without a decision: the ratios, the latencies, the reactive load and the availability are recomputed from the logs.
+- **A deviation from a policy is recorded as a deviation entry,** listed for the season planning. It is never corrected by changing the policy to match the logs: an under-spent floor calls for its protection, or for a recorded decision to lower it. A deviation calls for no additional effort either.
 
 ## Weekly report
 

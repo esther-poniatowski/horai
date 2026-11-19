@@ -26,10 +26,10 @@ The inbox is emptied at each [week planning](../procedures/week-planning.md). Ea
 
 ## Ideas file
 
-The [ideas file](../kernel/objects/work-hierarchy.md#^ideas-file) keeps the deliverables and the work packages not yet admitted, and the readings not yet committed. The strategic planning reads it. Each entry is one line of authored text, and is never archived.
+The [ideas file](../kernel/objects/work-hierarchy.md#^ideas-file) keeps the deliverables and the work packages not yet admitted, and the readings not yet committed. The season planning reads it. Each entry is one line of authored text, and is never archived.
 
 ## Archive
 
-The archive keeps, unchanged, the task records that the [orphan rule](../kernel/objects/work-hierarchy.md#^orphan-rule) removes from a store of actions, keyed by their identifiers. At each cycle planning, a one-off loose task goes to the archive once no week planning has committed it for `orphan_cycles` cycle plannings. Two kinds of task are spared: a task that waits on a party, and a task on which another open task depends.
+The archive keeps, unchanged, the task records that the [orphan rule](../kernel/objects/work-hierarchy.md#^orphan-rule) removes from a store of actions, keyed by their identifiers. At each round planning, a one-off loose task goes to the archive once no week planning has committed it for `orphan_cycles` round plannings. The parameter `orphan_cycles` counts round plannings, and its rename is open in the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md). Two kinds of task are spared: a task that waits on a party, and a task on which another open task depends.
 
 Whether the orphan rule also spares a task assigned to a member, or a task that waits on one, is open, as the decision on [members and delegation](../adr/members-and-delegation.md) lists.

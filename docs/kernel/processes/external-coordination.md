@@ -26,7 +26,7 @@ An [external dependency](../objects/dependency.md#^external-dependency) is manag
 - **Hand off first.** The request is made as soon as its content can be stated, and before the work of the agent that could run in parallel, as the [key of the hand-off](task-selection.md#^hand-off-key) states. It may be made in the next request window.
 - **Latest date of a request.** For a work package under a deadline $D$, the request is sent no later than a latest date. That date is $D$, minus the remaining work of the user after the artifact arrives, minus the latency of the party at `calibration_quantile`.
 - **A fallback is required under a deadline,** and for a work package with the largest successor work of its deliverable.
-- **Work on an assumption is marked.** A result produced on an assumed response is revised when the response arrives, and the revision is a [lateral entry](planning-horizons.md#^lateral-entries).
+- **Work on an assumption is marked.** A result produced on an assumed response is revised when the response arrives, and the revision is a [lateral entry](plannings.md#^lateral-entries).
 
 ## Delegation
 
@@ -44,6 +44,6 @@ A *delegation* is the relation in which the user assigns work to a member and ke
 
 ## Synchronization
 
-The recurring meetings with each [party to whom the agent is accountable](../objects/external-party.md) are appointments, whose preparation has its own reserve, as the [allocation of capacity](capacity-allocation.md#^preparation) states. The meetings with a single such party bound the cycles, as the [planning process](planning-horizons.md) states. Between two meetings, the questions for that party are batched, unless one of them hands off to a party under a deadline.
+The recurring meetings with each [party to whom the agent is accountable](../objects/external-party.md) are appointments, whose preparation has its own reserve, as the [allocation of capacity](capacity-allocation.md#^preparation) states. The meetings with a single such party bound the rounds, as the [planning process](plannings.md) states. Between two meetings, the questions for that party are batched, unless one of them hands off to a party under a deadline.
 
 The steps are given in the [procedure for an external request](../../procedures/external-request.md).

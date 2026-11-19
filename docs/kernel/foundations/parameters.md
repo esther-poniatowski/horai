@@ -16,11 +16,11 @@ Every parameter is of one of three kinds, which are revised by different acts. ^
 
 | Kind | Meaning | Revised by |
 | --- | --- | --- |
-| Policy | a rule of conduct that the agent sets for itself | a decision at the strategic planning, recorded with its reason |
-| Estimate | a quantity of the world, measured from the logs | the [feedback process](../processes/feedback.md), at each cycle |
+| Policy | a rule of conduct that the agent sets for itself | a decision at the season planning, recorded with its reason |
+| Estimate | a quantity of the world, measured from the logs | the [feedback process](../processes/feedback.md), at each round |
 | Authored | a judgment on one unit of work | the agent, with its basis, when the unit is planned |
 
-**A log never revises a policy.** When a floor is under-spent over a cycle, the shortfall is a deviation. The strategic planning answers the deviation by protecting the floor or by deciding to lower it, and never by an automatic adjustment. Otherwise the logs would ratify the drift that the policy exists to prevent. ^policy-not-from-logs
+**A log never revises a policy.** When a floor is under-spent over a round, the shortfall is a deviation. The season planning answers the deviation by protecting the floor or by deciding to lower it, and never by an automatic adjustment. Otherwise the logs would ratify the drift that the policy exists to prevent. ^policy-not-from-logs
 
 ## Policies
 
@@ -29,14 +29,14 @@ All values are defaults without a source, unless a reference is named. A profile
 | Parameter | Default | Values | Used in |
 | --- | --- | --- | --- |
 | `discretion_min` | 1/3 | a fraction of the weekly capacity, between 0 and 1 | [conditions](problem-class.md#^discretion) |
-| `mode`, `bound`, `amount` and `per` of each bucket | none: the agent settings state them | `share` or `reserve`; `at_least`, `exact` or `at_most`; a fraction for a share and a duration for a reserve; `day`, `week` or `cycle`, `week` when absent | [bucket](../objects/bucket.md) |
+| `mode`, `bound`, `amount` and `per` of each bucket | none: the agent settings state them | `share` or `reserve`; `at_least`, `exact` or `at_most`; a fraction for a share and a duration for a reserve; the key of a declared [cycle](../objects/cycle.md#^cycle), such as `day`, `week` or `round`, `week` when absent | [bucket](../objects/bucket.md) |
 | reserve of the overhead | `PT1H45M` per week, bounded `at_most` | a duration per week | [overhead](core-and-options.md#^overhead) |
-| `active_deliverables_max` | 3 | an integer of at least 1; a derived deliverable shares the place of its source | [admission](../processes/planning-horizons.md#^admission) |
-| `stall_cycles` | 2 | an integer of at least 1 | [admission](../processes/planning-horizons.md#^admission) |
-| `cycle_length` | 4 to 6 | an interval of weeks, the last week being the cool-down | [planning horizon](../objects/horizon.md#^cycle) |
-| `block_length` | 0.5 | a fraction of a working day; when the minimum block of the [availability](../objects/availability.md) is shorter, slots replace the blocks | [block](../objects/horizon.md#^block) |
+| `active_deliverables_max` | 3 | an integer of at least 1; a derived deliverable shares the place of its source | [admission](../processes/plannings.md#^admission) |
+| `stall_cycles` | 2 | an integer of at least 1, in rounds | [admission](../processes/plannings.md#^admission) |
+| `cycle_length` | 4 to 6 | an interval of weeks, the length of a round, whose last week is the cool-down | [round](../objects/cycle.md#^round) |
+| `block_length` | 0.5 | a fraction of a working day; when the minimum block of the [availability](../objects/availability.md) is shorter, slots replace the blocks | [block](../objects/cycle.md#^block) |
 | `daily_marks` | 3 | an integer of at least 1 | [commitment states](../objects/commitment-state.md) |
-| `orphan_cycles` | 2 | an integer of at least 1, in cycle plannings | [orphan rule](../objects/work-hierarchy.md#^orphan-rule) |
+| `orphan_cycles` | 2 | an integer of at least 1, in round plannings | [orphan rule](../objects/work-hierarchy.md#^orphan-rule) |
 | `recurrence_threshold` | 3 | an integer of at least 1 | [recurrence of requests](../processes/reactive-work.md) |
 | `stop_overruns` | 2 | an integer of at least 1 | [stop by default](../processes/uncertainty-control.md#^stop-default) |
 | `variance_threshold` | 0.7 | a positive dispersion $\hat\sigma$ of the logarithm of the ratios | [classes of predictability](../objects/appetite.md#^predictability-classes) |
@@ -45,9 +45,11 @@ All values are defaults without a source, unless a reference is named. A profile
 | `prior_margin` | `routine` 2, `exploratory` 3 | a ratio of at least 1 per class of predictability, used as the quantile ratio before calibration | [calibration](../processes/uncertainty-control.md#^calibration) |
 | `calibration_min_samples` | 8 | an integer of at least 1, in entries per class | [calibration](../processes/uncertainty-control.md#^calibration) |
 | `latency_min_samples` | 5 | an integer of at least 1, in responses per party | [latency](../objects/external-party.md#^latency) |
-| `ritual_durations` | `strategic_planning` 120 min, `cycle_planning` 60 min, `week_planning` 45 min, `day_planning` 5 min | a duration per planning: per strategic planning horizon, per cycle, per week and per day | [planning](../processes/planning-horizons.md) |
+| `ritual_durations` | `season_planning` 120 min, `round_planning` 60 min, `week_planning` 45 min, `day_planning` 5 min | a duration per planning: per season, per round, per week and per day | [planning](../processes/plannings.md) |
 | `allocation_tolerance` | 0.02 | a fraction of the plannable time, by which the hours of a bucket bounded `exact` may depart from its amount | [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) |
 | `bootstrap_appetite` | 4 h | a duration | [bootstrap](../../procedures/bootstrap.md) |
+
+The parameters `cycle_length`, `stall_cycles` and `orphan_cycles` keep the former name of the round, and count rounds or round plannings. The renames of `cycle_length`, `stall_cycles`, `orphan_cycles` and `ritual_durations` remain open in the decision on [cycles, horizons and operations](../../adr/cycles-horizons-and-operations.md).
 
 An optional limit bounds the deliveries of members that await an evaluation, as the decision on [members and delegation](../../adr/members-and-delegation.md) admits. The decision states no default for the limit, and its effect remains open.
 
