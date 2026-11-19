@@ -52,7 +52,7 @@ The review of the first plan of the author exposed five defects. A share of the 
   - A bucket ends at most M above its amount, unless its dedicated blocks alone exceed the amount.
   - A bucket ends at most (n − 1) · M · A / ΣA below its amount. A bucket of 70 % among three may thus end 1.4 sessions short.
 
-  The surplus or the shortfall of a week is carried over to the next week, and a bucket bounded `exact` is checked over the period of the cycle that allocates on the outer side, the round by default.
+  The surplus or the shortfall of a week is carried over to the next week, and a bucket bounded `exact` is checked over an iteration of the cycle that allocates on the outer side, the round by default.
 - **Form of a bucket.** A bucket states four properties:
   - `mode`: `share`, a fraction of the plannable time, or `reserve`, a duration;
   - `bound`: `at_least`, `exact` or `at_most`;
@@ -114,7 +114,7 @@ The review of the first plan of the author exposed five defects. A share of the 
   - the standing parent of a folder of the decision on [distributed records](distributed-records.md).
 - The schemas of the agent settings, the work package, the typical week and the parties follow.
 - The decision on the [fit of work to capacity](fit-of-work-to-capacity.md) settles the fit of a round per bucket, the class of calibration and the reserve of a preparation, and the decision on [cumulative feasibility](cumulative-feasibility.md) settles the feasibility of deadlines per bucket.
-- The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) amends this decision in place: the period `per` takes the key of a declared cycle, and a reserve may be placed in a cool-down.
+- The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) amends this decision in place: the field `per` takes the key of a declared cycle, whose iteration bounds the amount, and a reserve may be placed in a cool-down.
 - Three questions remain open:
   - the categories that receive a lower bound, and the check of the settings that replaces the minimums on knowledge and competence;
   - the stream of an appointment and the overrun, restated on buckets;

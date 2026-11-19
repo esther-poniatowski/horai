@@ -29,7 +29,7 @@ A plan is planned at four planning horizons: the day, the week, the cycle and th
 - **Names.** Each planning takes the name of its [cycle](cycles-horizons-and-operations.md): the *day planning*, formerly the daily planning; the *week planning*, formerly the weekly review; the *round planning*, formerly the cycle planning; and the *season planning*, formerly the strategic review and then the strategic planning. The activity *reviewing* and its management output, the review of a period, keep their names, since they name the retrospective step of a planning.
 - **Common policy.** Every planning follows seven steps:
   1. Read the records of the cycle above, and the logs written since the last planning of the same cycle.
-  2. Review the ending period, on the records that the cycle declares.
+  2. Review the ending iteration, on the records that the cycle declares.
   3. Take in the candidates: the proposals for the cycle, then the records drawn from the plan of the cycle above, by rank and dependencies.
   4. List the proposals first.
   5. Commit or refuse each candidate. The decision on a proposal recorded by a member acknowledges that proposal.

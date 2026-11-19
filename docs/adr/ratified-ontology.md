@@ -22,7 +22,7 @@ The author ratifies the objects below, with the changes stated for each.
 - **Capture.** The inbox, the ideas file and the archive, as the [capture record](../specification/capture-record.md) states.
   - The week planning empties the inbox: each entry becomes a task, an entry of the ideas file, or nothing. The holding file and the field `held_since` are retired.
   - The ideas file holds the deliverables and work packages not yet admitted, and the readings not yet committed, reviewed at the season planning and never archived.
-  - The orphan rule counts periods of the cycle that commits the work packages, the round by default. At each planning of that cycle, a one-off loose task that no planning has committed for `orphan_periods` periods goes to the archive, unless it waits on a party, or another open task depends on it.
+  - The orphan rule counts iterations of the cycle that commits the work packages, the round by default. At each planning of that cycle, a one-off loose task that no planning has committed for `orphan_iterations` iterations goes to the archive, unless it waits on a party, or another open task depends on it.
 - **Observation.** Three entries of the [log record](../specification/log-record.md):
   - the *clock entry*, which replaces the time entry: the tool writes one when the agent marks the start or the stop of a task. The *time spent* per task and per day is computed from the clock entries and stored nowhere, and the close of the day prompts for the spans left unmarked;
   - the *decision entry*, formerly the outcome entry, whose rationale is required except for `done`;

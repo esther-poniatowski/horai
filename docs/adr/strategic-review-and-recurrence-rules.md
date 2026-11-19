@@ -15,7 +15,7 @@ aliases:
 The kernel assigns the strategic review the admission of deliverables, their stop, the answers to the deviation entries and the reading of the ideas file, but no procedure stated its steps, and nothing fixed its cadence. The task that holds it could not recur, since `recurs` offered only a day, a week or a cycle.
 
 > [!WARNING] Partly replaced
-> The decision on [aims and targets](aims-and-targets.md) replaces the step on purposes by the assessment of the admission criteria on the aims. The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) renames the strategic review the season planning. Each cycle now declares where its planning sits, so the strategic review is no longer held in a cool-down by rule. Whether the cadence of a planning is the period of its cycle or the rule of recurrence of its task is open in that decision. The same decision retires the designator `C` and the default rule `cycle`: a rule of recurrence counts the periods of a named cycle.
+> The decision on [aims and targets](aims-and-targets.md) replaces the step on purposes by the assessment of the admission criteria on the aims. The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) renames the strategic review the season planning. Each cycle now declares where its planning sits, so the strategic review is no longer held in a cool-down by rule. Whether the cadence of a planning is the period of its cycle or the rule of recurrence of its task is open in that decision. The same decision retires the designator `C` and the default rule `cycle`: a rule of recurrence counts the iterations of a named cycle.
 
 ## Decision
 

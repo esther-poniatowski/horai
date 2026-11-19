@@ -156,16 +156,16 @@ The decision on [cycles, horizons and operations](cycles-horizons-and-operations
 
 | Current | New | Question answered |
 | --- | --- | --- |
-| planning horizon, as a level at which a plan is redone | cycle; each occurrence is a period of the cycle | at which recurring period is a plan redone? |
+| planning horizon, as a level at which a plan is redone | cycle; each occurrence is an iteration, whose length is the period of the cycle | at which recurring period is a plan redone? |
 | — | horizon | how far ahead does a planning look? |
 | cycle, the level of four to six weeks · cycle planning | round · round planning | which default cycle fits the work packages to the buckets? |
 | strategic level · strategic planning | season · season planning | which default cycle admits the deliverables? |
 | `proposed_for`: `cycle` · `strategic`; `per: cycle` of a bucket | the key of a declared cycle: `round` · `season` by default | for which cycle is the task proposed, and over which period is the amount of a bucket counted? |
 | — | operation | which act does a planning perform? |
-| record of a cycle `horai:cycle@1`, under `calendar/cycles/` | record of a period `horai:period@1`, under `calendar/periods/` | which period of which declared cycle does the record date? |
+| record of a cycle `horai:cycle@1`, under `calendar/cycles/` | record of an iteration `horai:iteration@1`, under `calendar/iterations/` | which iteration of which declared cycle does the record date? |
 | `cycle_length` | retired: the period stated in the declaration of the round | how long is a round? |
-| `stall_cycles` · `orphan_cycles` | `stall_periods` · `orphan_periods` | over how many periods of the cycle that commits the work packages does a deliverable stall, or a loose task stay uncommitted? |
-| `recurs`: `daily` · `weekly` · `cycle`; the designator `C`, as in `P2C` | the key of a declared cycle, or a count of the periods of a named cycle | how often does the task come back? |
+| `stall_cycles` · `orphan_cycles` | `stall_iterations` · `orphan_iterations` | over how many iterations of the cycle that commits the work packages does a deliverable stall, or a loose task stay uncommitted? |
+| `recurs`: `daily` · `weekly` · `cycle`; the designator `C`, as in `P2C` | the key of a declared cycle, or a count of the iterations of a named cycle | how often does the task come back? |
 | commitment state `cycle` | the key of the cycle that commits the record: `round` by default | to which cycle is the record committed? |
 | `ritual_durations` with `day_planning`, `week_planning`, `round_planning` and `season_planning` | retired: the duration stated in the declaration of each cycle | how long may each planning last? |
 

@@ -12,7 +12,7 @@ aliases:
 > [!QUESTION] Goal: which rules of the core does the author fix before the first increment of the software, including the amendments of its documentation gate?
 
 > [!WARNING] Partly replaced
-> The decisions on [buckets and capacity allocation](buckets-and-capacity-allocation.md) and on [answers, decisions and outputs](answers-decisions-and-outputs.md) replace the rank of a standing parent within its stream, and the question counted as a milestone, and the decision on the [ratified ontology](ratified-ontology.md) retires the holding file of the orphan rule. The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) retires `ritual_durations` in favour of the duration that each cycle declares, and counts the orphan rule in `orphan_periods`, periods of the cycle that commits the work packages.
+> The decisions on [buckets and capacity allocation](buckets-and-capacity-allocation.md) and on [answers, decisions and outputs](answers-decisions-and-outputs.md) replace the rank of a standing parent within its stream, and the question counted as a milestone, and the decision on the [ratified ontology](ratified-ontology.md) retires the holding file of the orphan rule. The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) retires `ritual_durations` in favour of the duration that each cycle declares, and counts the orphan rule in `orphan_iterations`, iterations of the cycle that commits the work packages.
 
 ## Decision
 
