@@ -52,7 +52,7 @@ The review of the first plan of the author exposed five defects. A share of the 
   - A bucket ends at most M above its amount, unless its dedicated blocks alone exceed the amount.
   - A bucket ends at most (n − 1) · M · A / ΣA below its amount. A bucket of 70 % among three may thus end 1.4 sessions short.
 
-  The surplus or the shortfall of a week is carried over to the next week, and a bucket bounded `exact` is checked over the round.
+  The surplus or the shortfall of a week is carried over to the next week, and a bucket bounded `exact` is checked over the period of the cycle that allocates on the outer side, the round by default.
 - **Form of a bucket.** A bucket states four properties:
   - `mode`: `share`, a fraction of the plannable time, or `reserve`, a duration;
   - `bound`: `at_least`, `exact` or `at_most`;
@@ -77,7 +77,7 @@ The review of the first plan of the author exposed five defects. A share of the 
 - **Loose tasks.** A loose task names its parent as the decision on [stores of actions and the life of a task](stores-of-actions-and-task-life.md) states. A folder keeps its loose tasks in its store of actions, beside the files that they touch. Captured work without a parent stays in the inbox until the week planning, as the decision on the [ratified ontology](ratified-ontology.md) states.
 - **Finite work outside a deliverable.** A work package that names no parent, such as the follow-up of a conference, closes by its acceptance criteria, or by the closure of its tasks when it states none.
 - **Order of loose tasks.** Within a block, a loose task that is important and urgent precedes the work packages of the block. The other loose tasks follow the ranked work packages, in the order of their quadrant and of their importance.
-- **Planning.** The planning rituals are tasks of the overhead, whose reserve per week, at most `PT1H45M` by default, replaces the parameter `overhead_budget`. The duration of the planning of a cycle longer than the week is reserved in the week in which the planning is placed, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states. The typical week gives the overhead its blocks.
+- **Planning.** The planning rituals are tasks of the overhead, whose reserve per week, at most `PT1H25M` by default, replaces the parameter `overhead_budget`. A cycle longer than the week reserves the duration of its planning in the week that holds the planning. That reserve belongs to the overhead, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states. The typical week gives the overhead its blocks.
 - **Energy.** The settings state the hours of high energy, `energy: {high}`, for every day or per weekday. The complexity of a block is computed from the complexity of its committed tasks, weighted by their budgets. The distribution policy places the blocks of high complexity in the hours of high energy, and within any block, the selection offers the tasks of high complexity first during those hours.
 
 ## Constraints that decide the formats

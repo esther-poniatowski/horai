@@ -148,12 +148,11 @@ The author ratified the names below for content that the decisions had ratified 
 | preparation of an appointment | `deliverable_type`, and `preparation`, a duration | which deliverable does the appointment expect, and how long is its preparation? |
 | entry of the log of plannings | `<date>: {<cycle>: {committed, refused}}`; the entry of a day planning also holds `marked`, `main` and `acknowledged` | what did a planning commit and refuse? |
 | reference of a committed record | `committed_in`, a list of entries, such as `committed_in: [2026-11-18/week]`, formerly `committed_by` | which plannings committed the record? |
-| durations of the rituals | `ritual_durations` with `day_planning`, `week_planning`, `round_planning` and `season_planning`, formerly `cycle_planning` and `strategic_planning` | how long may each planning last? |
-| recurring tasks of the overhead | `day-planning`, `week-planning`, `round-planning`, `season-planning`, formerly `cycle-planning` and `strategic-planning` | which task holds each planning? |
+| recurring tasks of the overhead | `<key>-planning` after the key of the cycle: `day-planning`, `week-planning`, `round-planning`, `season-planning` by default | which task holds each planning? |
 
 ### Cycles, horizons and operations
 
-The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) adopts the names below. The [fields named after the ratification of their content](#fields-named-after-the-ratification-of-their-content) state the current names of the reference to the commitments, of the durations of the plannings and of their tasks.
+The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) adopts the names below. The [fields named after the ratification of their content](#fields-named-after-the-ratification-of-their-content) state the current names of the reference to the commitments and of the tasks of the plannings.
 
 | Current | New | Question answered |
 | --- | --- | --- |
@@ -163,6 +162,12 @@ The decision on [cycles, horizons and operations](cycles-horizons-and-operations
 | strategic level · strategic planning | season · season planning | which default cycle admits the deliverables? |
 | `proposed_for`: `cycle` · `strategic`; `per: cycle` of a bucket | the key of a declared cycle: `round` · `season` by default | for which cycle is the task proposed, and over which period is the amount of a bucket counted? |
 | — | operation | which act does a planning perform? |
+| record of a cycle `horai:cycle@1`, under `calendar/cycles/` | record of a period `horai:period@1`, under `calendar/periods/` | which period of which declared cycle does the record date? |
+| `cycle_length` | retired: the period stated in the declaration of the round | how long is a round? |
+| `stall_cycles` · `orphan_cycles` | `stall_periods` · `orphan_periods` | over how many periods of the cycle that commits the work packages does a deliverable stall, or a loose task stay uncommitted? |
+| `recurs`: `daily` · `weekly` · `cycle`; the designator `C`, as in `P2C` | the key of a declared cycle, or a count of the periods of a named cycle | how often does the task come back? |
+| commitment state `cycle` | the key of the cycle that commits the record: `round` by default | to which cycle is the record committed? |
+| `ritual_durations` with `day_planning`, `week_planning`, `round_planning` and `season_planning` | retired: the duration stated in the declaration of each cycle | how long may each planning last? |
 
 ### Tasks
 

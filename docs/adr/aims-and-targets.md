@@ -21,8 +21,8 @@ A purpose stated a title, a description read by no rule, and a deadline. A first
   - peer-reviewed articles, presentations at conferences and reports to the supervisor, for the role of researcher;
   - courses, teaching materials and assessments of students, for the role of teacher;
   - features, security and migrations of the platform of a team, for the role of administrator.
-- **Target.** An aim may state quantitative targets, each over a period, such as two articles per year. A target is read at the planning that closes its period: the week planning, the round planning or the season planning. A target counts the deliverables of its aim done within its period.
-- **Missed target.** A target missed at the close of its period records a deviation. The season planning answers the deviation by protecting the aim or by revising the target in a recorded decision.
+- **Target.** An aim may state quantitative targets, each over a period, such as two articles per year. A target is read at the planning of a cycle that declares the operation *assess*, held when the period of the target closes: the week planning, the round planning or the season planning by default. A target counts the deliverables of its aim done within its period.
+- **Missed target.** A target missed at the close of its period records a deviation. The planning of the cycle that admits the deliverables, the season planning by default, answers the deviation by protecting the aim or by revising the target in a recorded decision.
 - **No state.** An aim carries no state: it exists by its declaration in the agent settings, and is removed when the agent drops it.
 - **Check of an aim.** The check of the settings rejects an aim whose deliverable type falls in no bucket of the outer side with a positive amount.
 - **Admission criteria.** An aim may state criteria that its deliverables must meet to be admitted, beside the cap `active_deliverables_max` and the test of feasibility:
