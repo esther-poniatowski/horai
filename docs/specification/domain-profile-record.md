@@ -46,7 +46,7 @@ The decision on [settings, profiles and records](../adr/settings-and-profiles.md
 
 | Field | Values | Source |
 | --- | --- | --- |
-| `recurrences` | the named rules of recurrence that tasks cite in `recurs`, each a period such as `P3M` or `P2C`; a name may not be a default rule, `daily`, `weekly` or `cycle`; the rule `cycle` and the designator `C` count rounds | [recurrence rules](../adr/strategic-review-and-recurrence-rules.md) |
+| `recurrences` | the named rules of recurrence that tasks cite in `recurs`, each a period such as `P3M`, or a count of the periods of a named cycle, such as two periods of the round, whose notation is open; a name may not be a default rule, `day`, `week` or `round`, each the key of a declared cycle | [recurrence rules](../adr/strategic-review-and-recurrence-rules.md) |
 | the response times | the time of response of each response mode | [reactive work](../kernel/processes/reactive-work.md) |
 | `worth` | `scale: ordinal`, under which the work packages are ordered by their `rank`, or `scale: cardinal`, with the `unit` and the `worth_per_hour`, the worth of one hour of the agent in that unit | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
 | `energy.high` | the spans of high energy, as a list for every day or as a list per weekday | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |

@@ -120,7 +120,7 @@ The decision on [plannings across horizons](plannings-across-cycles.md) made one
   | Cycle | Period | Records committed | Operations |
   | --- | --- | --- | --- |
   | Season | two rounds | deliverables | assess, admit |
-  | Round | four to six weeks, whose last week is the cool-down | work packages | assess the deadlines, allocate on the outer side, distribute the request windows |
+  | Round | four to six weeks, whose last week is the cool-down | work packages | assess, allocate on the outer side, distribute the request windows |
   | Week | one week | tasks | assess, take in, allocate on the inner side, distribute, acknowledge |
   | Day | one day | tasks admitted into the week | take in, acknowledge, focus |
 

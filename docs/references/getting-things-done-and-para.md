@@ -29,7 +29,7 @@ PARA sorts information into projects, areas, resources and archives [forte-para]
 
 ## Bearing on `horai`
 
-- The [capture](../adr/ratified-ontology.md) of `horai` follows the weekly review of Getting Things Done. The week planning empties the inbox, the ideas file plays the part of the Someday Maybe list, and an uncommitted one-off loose task goes to the archive after `orphan_cycles` round plannings, where Getting Things Done deletes the items no longer of interest.
+- The [capture](../adr/ratified-ontology.md) of `horai` follows the weekly review of Getting Things Done. The week planning empties the inbox, and the ideas file plays the part of the Someday Maybe list. Where Getting Things Done deletes the items no longer of interest, `horai` moves an uncommitted one-off loose task to the archive. The task goes there after `orphan_periods` periods of the cycle that commits the work packages, the round by default.
 - A [role](../adr/roles-outputs-and-activities.md) of `horai` is a line of accountability to a party, as the areas of focus and accountability of Getting Things Done are. Unlike them, a role of `horai` holds the work charged to it.
 - The cycles of `horai`, declared as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states, are recurring periods at which a plan is redone. The horizon of a planning is the span ahead that the planning examines. Both are kept apart from the horizons of focus of Getting Things Done, the levels of ends.
 

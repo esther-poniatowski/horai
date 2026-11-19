@@ -8,7 +8,7 @@ aliases:
 ---
 # Day planning
 
-> [!QUESTION] Goal: how are the tasks of a day marked, and which tasks proposed for the day enter the week, within `ritual_durations.day_planning`?
+> [!QUESTION] Goal: how are the tasks of a day marked, and which tasks proposed for the day enter the week, within the duration stated by the declaration of the day?
 
 The day planning commits only the tasks admitted into the week. The marks of the operation *focus* are not commitments. The time of the day planning is covered by the reserve of the overhead per week.
 

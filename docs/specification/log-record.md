@@ -56,7 +56,7 @@ Each planning held writes one entry in the log of plannings of its month, `log/p
 
 Each committed record lists in `committed_in` the entries that commit it, each written `<date>/<cycle>`, such as `committed_in: [2026-11-18/week]`. A week of commitment runs from a week planning held to the next one held, as the [state rule](../kernel/objects/commitment-state.md#^state-rule) states. The check reports a last week planning held more than seven days before the current date, since its commitments stay in force until the next week planning. The check carries over from the former review log of the decision on [dates, reviews and recurring tasks](../adr/dates-reviews-and-recurring-tasks.md). A recurring task is always in the state `week`, and no planning commits it.
 
-A refused proposal is listed under `refused`, and its field `proposed_for` is cleared; the task stays in its store. The `status` of a deliverable remains beside the log, since the admission of a deliverable at the season planning holds until the deliverable is stopped or done.
+A refused proposal is listed under `refused`, and its field `proposed_for` is cleared; the task stays in its store. The `status` of a deliverable remains beside the log, since an admission holds until the deliverable is stopped or done. The planning of the cycle that admits the deliverables, the season planning by default, admits each deliverable.
 
 The operation *focus* chooses the marks of a day, and the marks commit nothing. The marks belong to the day, so the [day planning](../procedures/day-planning.md) edits no store of actions to record them. `check` reports a day that marks more than `daily_marks` tasks, a marked task that the plan does not hold, and a main task that is not among the marked tasks.
 
@@ -97,6 +97,6 @@ Where deadlines are on, one entry is written for each adjustment of a [deadline 
 
 ## Deviation entry
 
-One entry is written when the week planning finds a deviation from a [policy](../kernel/foundations/parameters.md#^parameter-kinds): the policy, the deviation, and the round. The season planning closes each deviation entry, by protecting the policy or by changing it with a recorded reason. A target missed at the close of its period also records a deviation, as the decision on [aims and targets](../adr/aims-and-targets.md) states. The season planning answers that deviation by protecting the aim or by revising the target in a recorded decision.
+One entry is written when the week planning finds a deviation from a [policy](../kernel/foundations/parameters.md#^parameter-kinds): the policy, the deviation, and the round. The season planning closes each deviation entry, by protecting the policy or by changing it with a recorded reason. A target missed at the close of its period also records a deviation, as the decision on [aims and targets](../adr/aims-and-targets.md) states. The planning of the cycle that admits the deliverables, the season planning by default, answers that deviation by protecting the aim or by revising the target in a recorded decision.
 
 The latency of a party is read from the date `sent` of each [request](party-record.md) and the date `received` of its wait, and needs no entry of its own.

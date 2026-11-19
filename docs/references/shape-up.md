@@ -23,7 +23,7 @@ Shape Up is the product-development method of Basecamp, described by Singer [sin
 - `horai` departs from it on four points:
   - the length of a round follows the dates of the party to whom the agent is accountable;
   - appetites apply to [exploratory work only](../adr/variance-classes.md);
-  - the cool-down lies at the end of the period of a cycle, not after it, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states;
+  - the cool-down lies at the end of the period of a cycle, not after it, and is optional at every cycle, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states;
   - every work package under a budget may draw on the cool-down when it overruns, whereas the circuit breaker extends no project. An exploration never draws on the cool-down, and stops at its appetite.
 
 ## Sources

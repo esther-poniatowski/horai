@@ -42,7 +42,7 @@ Each dimension is represented by one or two objects of the kernel. The domain pr
 - **The role and the task class are distinct.** A deliverable names its role, whereas an asset and the overhead are roots beside the roles. Therefore, the hours of maintenance, of capability building and of the overhead count under no role, as the decision on [stores of actions and the life of a task](../../adr/stores-of-actions-and-task-life.md) states.
 - **The activity does not decide the task class.** One activity serves deliverables and assets, so the task class belongs to the task, as the decision on [task classes and direction](../../adr/task-classes-and-direction.md) states. *Example*: fixing the script of an article is production, and fixing a library is maintenance.
 - **The two uncertainties are independent.** The phase is borne by a deliverable, and the predictability by a work package: a delivery phase contains exploratory work packages, and conversely.
-- **Level and time scale are distinct.** The level is the grain of a result, and the time scale is the period at which a plan is redone. A deliverable may take one week or several rounds, whereas each of its work packages is finished within one round.
+- **Level and time scale are distinct.** The level is the grain of a result, and the time scale is the period at which a plan is redone. A deliverable may take one week or several rounds, whereas each of its work packages is finished within one period of the cycle that commits it, the round by default.
 - **The two origins are distinct.** An imposed commitment fixes a result and its date, and leaves the time of the work to the agent. An appointment fixes the time, and may fix no result.
 
 ## Rules that are not dimensions

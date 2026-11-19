@@ -15,14 +15,14 @@ aliases:
 
 > [!QUESTION] Goal: by which acts are the plans of the declared cycles produced and kept consistent?
 
-Each [cycle](../objects/cycle.md) has one planning, named after its cycle. A planning draws its candidates from its proposals and from the plan of the cycle above it. The plannings differ by the [declaration](../objects/cycle.md#^declaration) of their cycle, as the decision on [cycles, horizons and operations](../../adr/cycles-horizons-and-operations.md) states. The plannings of the [default cycles](../objects/cycle.md#^default-cycles) are listed below from the longest cycle to the shortest. The durations of the plannings are [policies](../foundations/parameters.md#^parameter-table).
+Each [cycle](../objects/cycle.md) has one planning, named after its cycle. A planning draws its candidates from its proposals and from the plan of the cycle above it. The plannings differ by the [declaration](../objects/cycle.md#^declaration) of their cycle, as the decision on [cycles, horizons and operations](../../adr/cycles-horizons-and-operations.md) states. The plannings of the [default cycles](../objects/cycle.md#^default-cycles) are listed below from the longest cycle to the shortest. The declaration of each cycle states the duration of its planning, and the default durations are [policies](../foundations/parameters.md#^parameter-table).
 
-| Cycle | Planning | Duration | Operations |
-| --- | --- | --- | --- |
-| Season | [season planning](../../procedures/season-planning.md) | `ritual_durations.season_planning` | assess, admit |
-| Round | [round planning](../../procedures/round-planning.md) | `ritual_durations.round_planning` | assess the deadlines, allocate on the outer side |
-| Week | [week planning](../../procedures/week-planning.md) | `ritual_durations.week_planning` | take in, allocate on the inner side, distribute, acknowledge |
-| Day | [day planning](../../procedures/day-planning.md) | `ritual_durations.day_planning` | take in, acknowledge, focus |
+| Cycle | Planning | Operations |
+| --- | --- | --- |
+| Season | [season planning](../../procedures/season-planning.md) | assess, admit |
+| Round | [round planning](../../procedures/round-planning.md) | assess the deadlines, allocate on the outer side, distribute the request windows |
+| Week | [week planning](../../procedures/week-planning.md) | assess, take in, allocate on the inner side, distribute, acknowledge |
+| Day | [day planning](../../procedures/day-planning.md) | take in, acknowledge, focus |
 
 ## Common policy
 
@@ -65,7 +65,7 @@ The steps of the common policy followed by a readjustment remain open, since no 
 
 ## Time of a planning
 
-Each planning is a recurring task of the overhead: `day-planning`, `week-planning`, `round-planning` or `season-planning`. The order of the plannings held on one date, and the reserve of their time, are stated with the [placement](../objects/cycle.md#^placement) of a planning.
+Each planning is a recurring task of the overhead, named `<key>-planning` after the key of its cycle: `day-planning`, `week-planning`, `round-planning` or `season-planning` by default. The order of the plannings held on one date, and the reserve of their time, are stated with the [placement](../objects/cycle.md#^placement) of a planning.
 
 ## Events of members
 
@@ -74,10 +74,10 @@ Every planning may read the events of members to plan the coming periods, as the
 ## Records of a planning
 
 - **Log of plannings.** Each planning held writes one entry in the log of plannings, keyed by its date and its cycle, since two plannings of different cycles may fall on one date. The entry lists the records that the planning commits and the proposals that it refuses. Each committed record lists in `committed_in` the entries that commit it, so that the form of the record shows its commitment. A task committed by a declared fortnight and by the week states, for example, `committed_in: [2026-11-09/fortnight, 2026-11-16/week]`. The log is kept in one file per month, `log/plannings/<month>.yml`, of type `horai:planning-log@1`. An entry takes the form `<date>: {<cycle>: {committed, refused}}`. The entry of a day planning also holds the marks of the day in `marked`, the main task in `main`, and the watermark `acknowledged`. ^planning-log
-- **Proposal.** Any author, the user or a member, may state `proposed_for` on a task. Its value is a date or the key of a declared cycle. The default keys are `day`, `week`, `round` and `season`. A task may be proposed for every cycle. At the round planning, a proposed task prompts the creation or the choice of a work package. ^proposal
+- **Proposal.** Any author, the user or a member, may state `proposed_for` on a task. Its value is a date or the key of a declared cycle. The default keys are `day`, `week`, `round` and `season`. A task may be proposed for every cycle. At the planning of the cycle that commits the work packages, the round planning by default, a proposed task prompts the creation or the choice of a work package. ^proposal
 - **Only a planning commits.** Only a planning commits a task, and only a planning sets `scheduled`.
 - **Refusal.** A refused proposal is recorded in the log entry of the planning, and its field `proposed_for` is cleared. The task stays in its store.
-- **Rules of the kind of record committed.** Two rules follow the kind of record that a planning commits, not the length of its period. A recurring task is always in the state `week`, and no planning commits it. The admission of a deliverable at the season planning holds until the deliverable is stopped or done, so the `status` of the deliverable records it.
+- **Rules of the kind of record committed.** Two rules follow the kind of record that a planning commits, not the length of its period. A recurring task is always in the state `week`, and no planning commits it. The admission of a deliverable holds until the deliverable is stopped or done, so the `status` of the deliverable records it.
 
 ## Admission
 
@@ -89,12 +89,12 @@ The operation *admit* decides which deliverables are active, at the season plann
 
 When the candidates outnumber the free places, the order of admission is fixed, as the decision on [aims and targets](../../adr/aims-and-targets.md) states. First come the candidates of a bucket of the outer side that holds no active work. Next come the candidates with the earliest deadline. Last comes the choice of the agent, recorded in the log entry of the planning.
 
-A deliverable is stopped when its phase has not advanced over `stall_cycles` rounds without a recorded reason, or when its deadlines cannot be met by any adjustment. The parameter `stall_cycles` keeps its name while its rename remains open. Admission is the act that keeps the plan small enough for the other rules to work.
+A deliverable is stopped in two cases. First, its phase has not advanced over `stall_periods` periods of the cycle that commits the work packages, the round by default, and no reason is recorded. Second, its deadlines cannot be met by any adjustment. Admission is the act that keeps the plan small enough for the other rules to work.
 
 ## Rules of consistency
 
-- **Downward by default.** A chosen task enters the week only from the round, and the round only from the season plan. Work that arises during a block goes to the inbox, which the week planning empties. A run of a [member](../objects/member.md) records in the store only deferred work and work that another performer must do.
-- **Lateral entries are listed.** Eight kinds of task enter a week without passing through the round, each generated by a rule of the kernel: ^lateral-entries
+- **Downward by default.** A chosen record enters the plan of a cycle only from the plan of the cycle above. By default, a task enters the week only from the round, and the round only from the season plan. Work that arises during a block goes to the inbox, which the week planning empties. A run of a [member](../objects/member.md) records in the store only deferred work and work that another performer must do.
+- **Lateral entries are listed.** Eight kinds of task enter a plan without passing through the plan of the cycle above, and the operation *take in* decides them. By default, these tasks enter the week without passing through the round. Each of them is generated by a rule of the kernel: ^lateral-entries
   1. an [imposed commitment](../objects/commitment-state.md#^origin), through the feasibility test;
   2. a request converted by the [triage](reactive-work.md#^triage);
   3. a slice of blocking tooling, under the [constraint rule](tooling.md#^constraint-rule);
@@ -122,8 +122,11 @@ The decision on [plannings across cycles](../../adr/plannings-across-cycles.md) 
 - the order, at the week planning, of the proposals and of the unfinished tasks of the ending week;
 - the group of fields of a task that holds `proposed_for`.
 
-The decision on [cycles, horizons and operations](../../adr/cycles-horizons-and-operations.md) leaves three further questions of this process open:
+The decision on [cycles, horizons and operations](../../adr/cycles-horizons-and-operations.md) leaves six further questions of this process open:
 
+- the candidates of the longest cycle, which has no plan above it to draw from;
+- whether the default declaration of the day examines any record in its review;
+- the key of the log entry of a readjustment that falls on the date of a scheduled planning of its cycle;
 - the identifiers of the operations;
 - the form of the procedure of an operation, and the field by which the settings assign a performer;
 - the fields of the log entry of a cycle that declares the operations *focus* or *acknowledge*; the [explicit names](../../adr/explicit-names.md) state these fields only for the entry of a day planning.

@@ -22,7 +22,7 @@ The **availability** of the agent describes its working time by four features. T
 
 ## Plannable capacity
 
-The **plannable capacity** of a week is the available time less the appointments and less the reserves. The appointments are the times fixed by others: the recurring appointments, the appointments without a fixed slot, listed as unplaced in the typical week, and the appointments of one date. The reserves are the amounts of the [buckets](bucket.md#^form) stated as durations, and the budgets of the preparations whose tasks are committed in the week, as the [allocation of capacity](../processes/capacity-allocation.md#^preparation) states. The shares of the buckets divide the plannable capacity, and not the whole time. The plannable capacity of a round is that of its weeks, less the reserves per round. ^plannable-capacity
+The **plannable capacity** of a week is the available time less the appointments and less the reserves. The appointments are the times fixed by others: the recurring appointments, the appointments without a fixed slot, listed as unplaced in the typical week, and the appointments of one date. The reserves are the amounts of the [buckets](bucket.md#^form) stated as durations, and the budgets of the preparations whose tasks are committed in the week, as the [allocation of capacity](../processes/capacity-allocation.md#^preparation) states. The shares of the buckets divide the plannable capacity, and not the whole time. The plannable capacity of a period of a cycle longer than the week, such as the round, is that of its weeks, less the reserves stated per that cycle. ^plannable-capacity
 
 ## Fragmented time
 

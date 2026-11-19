@@ -18,7 +18,7 @@ The installation is a work package of the overhead, and receives the appetite `b
    - the roles of the agent;
    - the [aims](../kernel/objects/role-and-aim.md) of each role, with their optional targets and their optional `admission` criteria;
    - the [buckets](../kernel/objects/bucket.md), whose shares on the outer side cover every category of that side that holds a final output, with a positive amount on a bucket that holds the deliverable type of each aim;
-   - the reserve of the overhead, `PT1H45M` per week by default, and, where reactive work is on, the reserve that serves requests;
+   - the reserve of the overhead, `PT1H25M` per week by default, and, where reactive work is on, the reserve that serves requests;
    - the hours of high energy, whose place among the settings remains open.
 4. **Typical week.** Fill the [typical week](../specification/typical-week-record.md):
    - the spans available on each weekday;

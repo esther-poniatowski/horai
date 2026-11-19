@@ -22,7 +22,7 @@ The role, the output and the activity classify the work, and the bucket and the 
 ## Results, their structure and their performers
 
 - [Hierarchy of charging](work-hierarchy.md): places each task under at most one parent, from the role to the task, so that its hours count once at each level
-- [Work package](work-package.md): defines the unit of work that carries a budget within one round
+- [Work package](work-package.md): defines the unit of work that carries a budget within one period of the cycle that commits it
 - [Phase](phase.md): tells exploration from validation and from delivery, since each is planned differently
 - [Dependency](dependency.md): names the outputs and the tasks required by a work package, rather than the tools generating them
 - [External party](external-party.md): defines the persons outside the plan on whom the work waits, who wait on it, or to whom the agent delegates

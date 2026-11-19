@@ -15,7 +15,7 @@ The [root question](overview.md#^root-question) divides into nine control questi
 | Function | Question | Mechanism of the kernel |
 | --- | --- | --- |
 | Classification | of which kind is this work? | the [role](../objects/role-and-aim.md), the [output class](../objects/output.md) of the final output and the [task class](../objects/activity.md); [phase](../objects/phase.md); [predictability](../objects/appetite.md#^predictability-classes) |
-| Admission | which deliverables are active, which start, and which are stopped? | the season planning of the [planning process](../processes/plannings.md#^admission), under the limit `active_deliverables_max` |
+| Admission | which deliverables are active, which start, and which are stopped? | the operation *admit* of the [planning process](../processes/plannings.md#^admission), at the season planning by default, under the limit `active_deliverables_max` |
 | Allocation | how much capacity does each kind receive? | the [buckets](../objects/bucket.md) and the [allocation of capacity](../processes/capacity-allocation.md) |
 | Placement | when, within the week, does each kind receive its allocation? | [blocks and request windows](../objects/cycle.md#^block), under the [availability](../objects/availability.md) of the agent |
 | Commitment | which subset is promised, for which period of which cycle, and to whom? | [commitment states](../objects/commitment-state.md), the [plannings of the cycles](../processes/plannings.md), [deadlines](../objects/deadline.md) |

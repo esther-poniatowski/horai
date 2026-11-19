@@ -38,7 +38,7 @@ A bucket states four properties, whose values are [policies](../foundations/para
 The order of computation fixes the base of each share. The appointments and the reserves are removed from the available time first, and the shares divide the remainder. `check` rejects an incoherent combination, such as a share stated as a duration.
 
 - **A share fits only time that the agent divides.** Time whose amount a party sets, such as the requests of others, or that one event calls for, is a duration.
-- **Any duration is a reserve,** whatever the category or the overhead that it serves. Two reserves differ from the others. The reserve of the overhead per week serves the day plannings and the week planning, at most `PT1H45M` by default. The time of the planning of a cycle longer than the week is reserved as the [placement](../objects/cycle.md#^placement) of a planning states. The reserve that serves requests holds time for work whose category is unknown when the time is set aside. Its amount is a prior, which the logged load replaces, as the [reserve](reactive-work.md#^reserve) of reactive work states.
+- **Any duration is a reserve,** whatever the category or the overhead that it serves. Two reserves differ from the others. The reserve of the overhead per week serves the day plannings, the week planning and the close of each day, at most `PT1H25M` by default. The time of the planning of a cycle longer than the week is reserved in the week that holds that planning, and belongs to the overhead, as the [placement](../objects/cycle.md#^placement) of a planning states. The reserve that serves requests holds time for work whose category is unknown when the time is set aside. Its amount is a prior, which the logged load replaces, as the [reserve](reactive-work.md#^reserve) of reactive work states.
 - **A reserve may be placed in a cool-down,** the span at the end of the period of a cycle, as the [cool-down](../objects/cycle.md#^cool-down) states.
 - **The bound has one meaning in every rule that reads it.** A floor, `at_least`, holds against unrecorded departures, such as an overrun, and against every recorded adjustment until the last. A fixed amount, `exact`, holds against unrecorded departures and yields to a recorded adjustment. A ceiling, `at_most`, bounds the hours of its bucket and yields to a recorded adjustment.
 - **A bucket states no further property.** The request windows, the protection of an amount and the borrowing under a deadline follow from the attachment and the bound of the bucket. The field `triggered_by` is retired.
@@ -54,16 +54,16 @@ The check of the settings on buckets remains open, as the open questions below l
 
 The allocation policy is checked on the hours logged for a bucket over its period, wherever those hours were spent. The hours of a bucket are compared with its amount according to its bound.
 
-## Fit of a round
+## Fit of the work packages
 
-The round planning fits the work that it selects to the amount of each bucket, so that the bounds hold in the plan and not only in the logs. The rules of the fit are stated in the decision on the [fit of work to capacity](../../adr/fit-of-work-to-capacity.md). ^round-fit
+The fit runs at the planning of the cycle that allocates on the outer side, the round planning by default. That planning fits the work that it selects to the amount of each bucket, so that the bounds hold in the plan and not only in the logs. The rules of the fit are stated in the decision on the [fit of work to capacity](../../adr/fit-of-work-to-capacity.md). ^round-fit
 
 - **Fit per bucket.** The budgets of the selected work packages of each bucket of the outer side are fitted against the amount of that bucket. When the budgets exceed the amount, the planning cuts the work packages of lowest rank within the bucket, never a non-negotiable one, and splits a work package larger than the amount.
 - **Spare time.** When the budgets fall short of the amount of a bucket, the planning reports the shortfall, and may select further work packages of that bucket. The spare time is not moved to another bucket.
-- **Inner side.** The week planning commits tasks to meet the floors of the inner side, and reports a shortfall. The round planning checks only that the budgets of the work packages that name an asset reach the sum of the floors on maintenance and on capability building.
-- **Cool-down.** The amounts of the buckets on types of deliverable are computed on the round less its [cool-down](../objects/cycle.md#^cool-down). The capacity of the cool-down serves the work on assets and the overhead.
+- **Inner side.** The planning of the cycle that allocates on the inner side, the week planning by default, commits tasks to meet the floors of the inner side, and reports a shortfall. The planning of the cycle that allocates on the outer side checks only that the budgets of the work packages that name an asset reach the sum of the floors on maintenance and on capability building.
+- **Cool-down.** The amounts of the buckets on types of deliverable are computed on the period of the cycle that allocates on the outer side, less its [cool-down](../objects/cycle.md#^cool-down) when the cycle holds one. The capacity of the cool-down serves the work on debt.
 - **Overrun.** The cool-down also absorbs the overrun of the work packages under a budget, as the [cool-down](../objects/cycle.md#^cool-down) states.
-- **Budgets.** A recorded budget is the raw estimate of the agent. The fit reads each budget corrected once by the current median ratio of its [class of calibration](uncertainty-control.md#^calibration).
+- **Budgets.** A recorded budget is the raw estimate of the agent. The fit reads each budget corrected once by the current median ratio of its [class of calibration](uncertainty-control.md#^calibration). A work package carried over without a checkpoint decision keeps counting from the budget set by the planning that first committed it, the earliest entry of its `committed_in`.
 
 ## Distribution policy
 
@@ -73,7 +73,7 @@ The distribution policy is independent of the allocation policy. A bucket of mai
 - **Fixed hour.** A block of the typical week may state `fixed`. Such a block keeps its hour when a week departs from the typical week, and a dated appointment that overlaps it is reported.
 - **Request windows.** The reserve that serves requests is placed in request windows between blocks, as the seventh [commitment](../foundations/commitments.md#^c-reserve) states.
 - **Energy.** The settings state the hours of high energy, `energy: {high}`, for every day or per weekday. The placement of these hours among the settings remains open, as the decision on [settings, profiles and records](../../adr/settings-and-profiles.md) states. The complexity of a block is computed from the complexity of its committed tasks, weighted by their budgets. The distribution policy places the blocks of high complexity in the hours of high energy.
-- **Floors of the inner side.** A floor of the inner side is protected by the second step of the selection below and by the commitments of the week planning. A block fixed for that floor is an option.
+- **Floors of the inner side.** A floor of the inner side is protected by the second step of the selection below. The floor is also protected by the commitments of the planning of the cycle that allocates on the inner side, the week planning by default. A block fixed for that floor is an option.
 - **Pooled blocks of the inner side.** A block may serve one bucket of the inner side across the types of final output, such as one block of maintenance. Such blocks are an option, and their committed tasks count against the dedicated blocks of their types of final output.
 
 The **cover** of a bucket is the hours logged for it in the period, plus the hours of its own dedicated blocks still ahead in the period, divided by its amount. In a block that serves several buckets, the bucket from which the next task comes is chosen in five steps: ^block-selection
@@ -93,15 +93,15 @@ Three further rules bound the result of the distribution policy:
 - **Tolerance.** The parameter `allocation_tolerance` is the fraction of the plannable time by which the hours of a bucket bounded `exact` may depart from its amount. A week cannot hold whole sessions within that tolerance. Let n be the number of buckets compared, M the longest session, A the amount of a bucket and ΣA the sum of the amounts. In the pooled blocks of a period, when every bucket keeps admitted tasks and none enters the pooled blocks above its amount, two bounds hold:
   - a bucket ends at most M above its amount, unless its dedicated blocks alone exceed the amount;
   - a bucket ends at most (n − 1) · M · A / ΣA below its amount. A bucket of 70 % among three may thus end 1.4 sessions short.
-- **Carry-over.** The surplus or the shortfall of a week is carried over to the next week, and a bucket bounded `exact` is checked over the round.
+- **Carry-over.** The surplus or the shortfall of a week is carried over to the next week. A bucket bounded `exact` is checked over the period of the cycle that allocates on the outer side, the round by default.
 - **Room on a dated week.** On each dated week, the planned blocks leave room, jointly for the buckets of each side, for the amounts of the buckets bounded `at_least` or `exact`. A shortfall is reported, unless a recorded adjustment suspends a bucket. A general block of 3 hours does not give room to two buckets that each lack 2 hours.
 
 ## Rules
 
 - **Floors are protected.** A floor is never traded for time on another bucket. Its suspension is the last [adjustment](../objects/deadline.md#^adjustment-order) under a deadline, and is recorded. While a work package is marked [non-negotiable](../foundations/commitments.md#^c-non-negotiable), the floors serve that work package. ^bound-protection
 - **A deadline borrows by the bound.** An imposed deadline may take time, as a recorded adjustment, from a bucket bounded `exact` or `at_most` at the second adjustment, and from a bucket bounded `at_least` only at the last. A deadline never takes the time of the reserve that serves requests or of the overhead.
-- **Blocking tooling is charged to its consumer.** A means that blocks a work package of the round is built under the budget of the consuming work package, as the [constraint rule](tooling.md#^constraint-rule) requires. Its hours therefore count in the buckets of that work package.
-- **Estimates are revised from the logs, policies by decision.** A deviation of the hours from an allocation is a deviation for the season planning, as the [parameters](../foundations/parameters.md#^policy-not-from-logs) state.
+- **Blocking tooling is charged to its consumer.** A means that blocks a committed work package is built under the budget of the consuming work package, as the [constraint rule](tooling.md#^constraint-rule) requires. Its hours therefore count in the buckets of that work package.
+- **Estimates are revised from the logs, policies by decision.** A deviation of the hours from an allocation is a deviation for the planning of the cycle that admits the deliverables, the season planning by default, as the [parameters](../foundations/parameters.md#^policy-not-from-logs) state.
 - **Worth never reduces a floor or the reserve that serves requests,** by the ninth [commitment](../foundations/commitments.md#^c-valuation).
 
 *Example*: the [research profile](../../profiles/research.md#^shares) states the buckets of one researcher.

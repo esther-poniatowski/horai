@@ -12,7 +12,7 @@ aliases:
 
 ## Feasibility test
 
-At the acceptance or the proposal of a [deadline](../objects/deadline.md), and at each round planning, the [cumulative slack](../objects/deadline.md#^slack) is computed for every deadline of the plan. All deadlines are tested together against the capacity $C(D)$ that their work receives until each date. The test runs first in the bucket of the outer side that holds the final output of each deadline, then over the plan. ^feasibility-test
+The [cumulative slack](../objects/deadline.md#^slack) of every deadline of the plan is computed at two moments. The first is the acceptance or the proposal of a [deadline](../objects/deadline.md). The second is each planning of the cycle that allocates on the outer side, the round planning by default. All deadlines are tested together against the capacity $C(D)$ that their work receives until each date. The test runs first in the bucket of the outer side that holds the final output of each deadline, then over the plan. ^feasibility-test
 
 A failure of the test opens the adjustments in their fixed order. The adjustments draw on the [buckets](../objects/bucket.md) by their bound:
 
@@ -35,7 +35,7 @@ Each adjustment is recorded with what it displaces, so that the cost of the dead
 ## Particular cases
 
 - **Exploration gives no estimate.** A deliverable in [exploration](../objects/phase.md) has no estimate of its remaining work. Its demand is the appetite of its explorations, and the plan states the date at which it must have left that phase. The test reports the deadline as a risk until then.
-- **A deadline set by a resource is re-estimated.** The exhaustion of a resource, such as funds, is a `hard` deadline. The agent re-estimates its date, which no party can move, at each round planning, from the quantity left and its rate of consumption.
+- **A deadline set by a resource is re-estimated.** The exhaustion of a resource, such as funds, is a `hard` deadline. The agent re-estimates its date, which no party can move, at each planning of the cycle that allocates on the outer side, from the quantity left and its rate of consumption.
 - **External dependencies give latest dates.** The [latest date of each request](external-coordination.md#^three-acts) is computed with the test, and a request whose latest date has passed opens its fallback.
 
 ## Guards

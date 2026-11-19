@@ -27,7 +27,7 @@ These methods fix where the decomposition of work stops, and which unit is estim
 ## Bearing on `horai`
 
 - The [boundaries of the levels of work](../kernel/objects/work-hierarchy.md#^boundaries) follow the project and the next action of Getting Things Done, the scope and the task of Shape Up, and the work package of a breakdown structure.
-- The decision on [explicit names](../adr/explicit-names.md) names the budgeted unit of a round a work package. The decision on [stores of actions and the life of a task](../adr/stores-of-actions-and-task-life.md) gives it `acceptance_criteria`, and charges each task to one parent, as the 100 % rule requires.
+- The decision on [explicit names](../adr/explicit-names.md) names the budgeted unit of work a work package. A work package is finished within one period of the cycle that commits it, the round by default. The decision on [stores of actions and the life of a task](../adr/stores-of-actions-and-task-life.md) gives it `acceptance_criteria`, and charges each task to one parent, as the 100 % rule requires.
 - The decision on [answers, decisions and outputs](../adr/answers-decisions-and-outputs.md) keeps the exploration as a work package, and rejects the name "spike", since a spike reduces the risk of a result already named.
 
 ## Sources

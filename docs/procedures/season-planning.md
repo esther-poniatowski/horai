@@ -9,11 +9,11 @@ aliases:
 ---
 # Season planning
 
-> [!QUESTION] Goal: which deliverables are active, and which policies hold, for the coming rounds, within `ritual_durations.season_planning`?
+> [!QUESTION] Goal: which deliverables are active, and which policies hold, for the coming rounds, within the duration stated by the declaration of the season?
 
-The season is the default [cycle](../kernel/objects/cycle.md#^default-cycles) of two rounds, and no default cycle lies above it. The season planning commits deliverables.
+The season is the default [cycle](../kernel/objects/cycle.md#^default-cycles) of two rounds, and no default cycle lies above it. The season planning commits deliverables. The season reserves the duration of its planning in the week that holds the planning, and that reserve belongs to the overhead.
 
-The season planning is held when the task `season-planning` of the overhead reopens. By default, that task recurs by the rule `P2C`: every two rounds, since the designator `C` counts rounds. Whether the cadence of the planning is the period of the season or that rule of recurrence remains open, as the [cycle](../kernel/objects/cycle.md) states. The season planning sits in its period as the season declares, before a [round planning](round-planning.md) held on the same date, by the [placement](../kernel/objects/cycle.md#^placement) of a planning.
+The season planning is held when the task `season-planning` of the overhead reopens. By default, that task recurs every two periods of the round. The decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) leaves open the notation of a rule of recurrence that counts the periods of a named cycle. Whether the cadence of the planning is the period of the season or that rule of recurrence remains open, as the [cycle](../kernel/objects/cycle.md) states. The season planning sits in its period as the season declares, before a [round planning](round-planning.md) held on the same date, by the [placement](../kernel/objects/cycle.md#^placement) of a planning.
 
 The steps below carry out the [common policy](../kernel/processes/plannings.md#^common-policy) of every planning:
 
@@ -31,7 +31,7 @@ The season planning performs two [operations](../kernel/processes/plannings.md#^
 The season planning may read the events of [members](../kernel/objects/member.md) to plan the coming periods, as the decision on [members and delegation](../adr/members-and-delegation.md) states.
 
 1. **Aims.** Read each target of an [aim](../kernel/objects/role-and-aim.md) whose period closes with this planning. A missed target records a deviation. Step 3 answers that deviation, as the decision on [aims and targets](../adr/aims-and-targets.md) states.
-2. **Close.** Mark as done each deliverable that was delivered, with the date `completed`. Stop each deliverable whose phase has not advanced over `stall_cycles` rounds without a recorded reason, or whose deadlines no [adjustment](../kernel/objects/deadline.md#^adjustment-order) can meet.
+2. **Close.** Mark as done each deliverable that was delivered, with the date `completed`. Stop each deliverable whose phase has not advanced over `stall_periods` periods of the round without a recorded reason, or whose deadlines no [adjustment](../kernel/objects/deadline.md#^adjustment-order) can meet.
 3. **Policies.** Read the deviation entries logged since the last season planning. Count the urgent tasks admitted by the day plannings, listed under `committed` in their entries of the [log of plannings](../specification/log-record.md).
    - For each deviation from a policy, either protect the policy, or change it in the settings with its reason. A policy is never changed to match the logs, as the [two kinds of revision](../kernel/processes/feedback.md#^two-revisions) state.
    - For each missed target, either protect the aim, or revise the target in a recorded decision.

@@ -33,9 +33,9 @@ A [role](../kernel/objects/role-and-aim.md) is a mission assigned to the agent a
 
 The form of the roles is `roles: {<id>: {aims: {<deliverable type>: {targets}}}}`. An aim carries no state: it exists by its declaration, and is removed when the agent drops it. An aim states targets, not deadlines.
 
-A target is read at the planning that closes its period: the week planning, the round planning or the season planning. A target counts the deliverables of its aim whose `completed` date falls within its period. A target missed at the close of its period records a deviation, as the [log record](log-record.md) states.
+A target is read when its period closes, at the planning of a cycle that declares the operation *assess*. By default, that planning is the week planning, the round planning or the season planning. A target counts the deliverables of its aim whose `completed` date falls within its period. A target missed at the close of its period records a deviation, as the [log record](log-record.md) states.
 
-The season planning reads the admission criteria of an aim when it admits the deliverables of that aim, beside the cap `active_deliverables_max` and the test of feasibility. When the candidates outnumber the free places, three keys order them. The candidates of a bucket of the outer side that holds no active work come first, and then the candidates with the earliest deadline. Last, the agent chooses, and the entry of the season planning in the [log of plannings](log-record.md) records the choice. The form of a criterion of readiness remains open, as the decision on [aims and targets](../adr/aims-and-targets.md) lists.
+The planning of the cycle that admits the deliverables reads the admission criteria of an aim when it admits the deliverables of that aim. That planning, the season planning by default, also applies the cap `active_deliverables_max` and the test of feasibility. When the candidates outnumber the free places, three keys order them. The candidates of a bucket of the outer side that holds no active work come first, and then the candidates with the earliest deadline. Last, the agent chooses, and the entry of that planning in the [log of plannings](log-record.md) records the choice. The form of a criterion of readiness remains open, as the decision on [aims and targets](../adr/aims-and-targets.md) lists.
 
 ## Buckets
 
@@ -57,8 +57,8 @@ A [bucket](../kernel/objects/bucket.md) is a named amount of time, as the decisi
 
 The buckets of the outer side receive the shares, and the buckets of the inner side receive only floors and ceilings, such as maintenance between 10 % and 20 % of the plannable time. Any bucket may state its amount as a reserve, and the records name four reserves:
 
-- the reserve of the overhead serves the planning rituals, at most `PT1H45M` per week by default. That reserve covers the day plannings and the week planning;
-- the duration of the planning of a cycle longer than the week is reserved in the week that holds that planning. That reserve is set aside before the shares are divided, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states;
+- the reserve of the overhead, at most `PT1H25M` per week by default, covers the week planning, the day plannings and the close of each day;
+- a cycle longer than the week reserves the duration of its planning in the week that holds that planning. That reserve is set aside before the shares are divided, and belongs to the overhead, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states;
 - the reserve that serves requests holds time for work whose category is unknown when the time is set aside. Its amount is a prior, which the logged load replaces;
 - the hours of the category without final output are served by a reserve, calibrated from the logged load in the same way.
 

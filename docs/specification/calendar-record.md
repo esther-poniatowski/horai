@@ -5,31 +5,34 @@ tags:
 index: "[Specification](docs/specification/_index.md)"
 aliases:
   - Calendar record
+  - Period record
   - Round record
   - Cycle record
   - Calendar of dates
 ---
 # Calendar record
 
-> [!QUESTION] Goal: which fields state the rounds, and the departures of single dates from the typical week, so that the allocation can be checked and the views computed?
+> [!QUESTION] Goal: which fields state the periods of the cycles, and the departures of single dates from the typical week, so that the allocation can be checked and the views computed?
 
 > [!WARNING] Target of the implementation
 > This note specifies the formats that the software is to implement. The current software still implements the former formats, built on streams.
 
-## Round
+## Period
 
-The record of a round states one period of the round, the default [cycle](../kernel/objects/cycle.md) of four to six weeks. The planning of the round fits the work packages to the buckets. The file and the schema of a round keep the name `cycle`, since no record renames them. The decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) leaves open the file that holds the declarations of the cycles, and the names of their fields.
+The record of a period states one period of a declared [cycle](../kernel/objects/cycle.md#^cycle), and names that cycle. Its type is `horai:period@1`, and its file lies under `calendar/periods/`, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states. That decision retires the record of a cycle, `horai:cycle@1` under `calendar/cycles/`.
+
+The same decision leaves open the fields of the record of a period, including the field that names its cycle. It also leaves open the file that holds the declarations of the cycles, and the names of their fields. Therefore, the table below keeps only the fields of the former record of a round that still describe a period of the [round](../kernel/objects/cycle.md#^round). The records leave open whether these fields describe the period of every cycle.
 
 | Field | When it is required | Kind | Values | Source |
 | --- | --- | --- | --- | --- |
-| `id` | always | authored | an identifier, which names the file of the round | [file layout](file-layout.md) |
+| `id` | always | authored | an identifier, which names the file of the period | [file layout](file-layout.md) |
 | `start`, `end` | always | authored | dates | [round](../kernel/objects/cycle.md#^round) |
-| `cool_down` | always | authored | the dates of the cool-down, the last week of the round by default: the span at the end of the round served by the reserves placed there | [cool-down](../kernel/objects/cycle.md#^cool-down), [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) |
-| `capacity` | always | computed | the plannable capacity of the round: that of its weeks, less the reserves per round, at the low quantile of the availability; the amounts of the buckets on types of deliverable are computed on the round less its cool-down. The capacity of the cool-down serves the work on debt, the work on assets and the overhead, and absorbs overrun | [plannable capacity](../kernel/objects/availability.md#^plannable-capacity), [fit of work to capacity](../adr/fit-of-work-to-capacity.md) |
+| `cool_down` | when the round declares one, as the default round does | authored | the dates of the cool-down, the last week of the round by default: the span at the end of the round served by the reserves placed there | [cool-down](../kernel/objects/cycle.md#^cool-down), [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) |
+| `capacity` | always | computed | the plannable capacity of the round: that of its weeks, less the reserves per round, at the low quantile of the availability; the amounts of the buckets on types of deliverable are computed on the round, the cycle that allocates on the outer side by default, less its cool-down. The capacity of the cool-down serves the work on debt, and absorbs overrun | [plannable capacity](../kernel/objects/availability.md#^plannable-capacity), [fit of work to capacity](../adr/fit-of-work-to-capacity.md) |
 
-The round planning fits the budgets of the selected work packages of each bucket of the outer side against the amount of that bucket, as the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) states.
+The fit runs at the planning of the cycle that allocates on the outer side, the round by default. That planning fits the budgets of the selected work packages of each bucket of the outer side against the amount of that bucket, as the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) states.
 
-Every work package under a budget may draw on the cool-down of its round when it overruns. An exploration never draws on the cool-down, since it stops at its appetite. Any cycle may hold a cool-down, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states. That decision leaves two questions open: the field that places a reserve in a cool-down, and how an overrun drawn on a cool-down counts against the reserves placed there.
+A cool-down is optional at every cycle, the round included. The default round declares one, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states. Every work package under a budget may draw on the cool-down of its cycle when it overruns. An exploration never draws on the cool-down, since it stops at its appetite. That decision leaves two questions open: the field that places a reserve in a cool-down, and how an overrun drawn on a cool-down counts against the reserves placed there.
 
 ## Dates of a month
 

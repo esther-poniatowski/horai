@@ -24,6 +24,7 @@ A **cycle** is a recurring period at which a plan is redone, and the user declar
 
 - **Parent.** A cycle contained in a longer declared cycle names that cycle as its parent. The period of a parent holds a whole number of the periods of its child.
 - **Failure passed upward.** A failure that a cycle cannot absorb passes to its parent, as the [planning process](../processes/plannings.md#^readjustment) states for a readjustment.
+- **Record of a period.** The calendar records a period of any declared cycle in a record of type `horai:period@1` under `calendar/periods/`. The record names its cycle, and its other fields remain open.
 
 ## Horizon
 
@@ -40,7 +41,9 @@ A cycle states the properties below. The [plannings](../processes/plannings.md) 
 
 Two cycles may commit the same kind of record. Deliverables, work packages and tasks are each committed by at least one declared cycle.
 
-Each cycle declares where its planning sits in its period, independently of any cool-down. When plannings of several cycles fall on one date, they are held from the longest cycle to the shortest. A cycle longer than the week reserves the duration of its planning in the week that holds the planning, as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) states. That reserve is set aside before the shares are divided, as the budget of a preparation is. The reserve of the overhead per week covers the day plannings and the week planning. ^placement
+A rule designates a cycle by an operation or a kind of record of its declaration. For example, a rule names "the cycle that allocates on the outer side", which is the round by default. The keys of the default cycles appear only in the default declarations and in the default procedures.
+
+Each cycle declares where its planning sits in its period, independently of any cool-down. When plannings of several cycles fall on one date, they are held from the longest cycle to the shortest. A cycle longer than the week reserves the duration of its planning in the week that holds the planning, as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) states. That reserve is set aside before the shares are divided, as the budget of a preparation is, and belongs to the overhead. The reserve of the overhead per week covers the day plannings, the week planning and the close of each day, `PT1H25M` by default, as the [overhead](../foundations/core-and-options.md#^overhead) states. ^placement
 
 ## Default cycles
 
@@ -49,21 +52,21 @@ The default profile declares four cycles, from the longest to the shortest. ^def
 | Cycle | Period | Records committed | Limit |
 | --- | --- | --- | --- |
 | Season | two rounds | deliverables | the cap `active_deliverables_max` and the feasibility test, by the [admission](../processes/plannings.md#^admission) |
-| Round | `cycle_length`, whose last week is the cool-down | work packages with budgets, explorations with appetites | the amount of each bucket of the outer side, by the [fit of a round](../processes/capacity-allocation.md#^round-fit) |
+| Round | four to six weeks, whose last week is the cool-down | work packages with budgets, explorations with appetites | the amount of each bucket of the outer side, by the [fit of the work packages](../processes/capacity-allocation.md#^round-fit) |
 | Week | one week | tasks | the [plannable capacity](availability.md#^plannable-capacity) of the week, divided among the buckets |
 | Day | one day | the tasks admitted into the week | the [test of urgency](../processes/plannings.md#^urgency-test) |
 
-- **Round.** The **round** is the default cycle of four to six weeks, formerly called the cycle. The parameter `cycle_length` counts its weeks. The boundaries of a round follow the dates of the [party to whom the agent is accountable](external-party.md#^accountable-party) when there is one, and the cadence of the agent otherwise. In the records written before 2026-11-19, "cycle" names the round, such as a work package "finished within one cycle". ^round
+- **Round.** The **round** is the default cycle of four to six weeks, formerly called the cycle. The declaration of the round states its period, and the parameter `cycle_length` is retired. The boundaries of a round follow the dates of the [party to whom the agent is accountable](external-party.md#^accountable-party) when there is one, and the cadence of the agent otherwise. In the records written before 2026-11-19, "cycle" names the round, such as a work package "finished within one cycle". ^round
 - **Season.** The **season** is the default cycle that admits the deliverables, formerly called the strategic level.
 - **Marks of the day.** The operation *focus* of the day planning chooses a main task and other marks among the committed tasks, at most `daily_marks` in all. The marks order the work, and no mark is a commitment.
 
 ## Cool-down
 
-A **cool-down** is one span at the end of the period of a cycle, served by the reserves placed there. Each such reserve keeps the form of a [bucket](bucket.md#^form) and adds only its placement. Any cycle may hold a cool-down, and the last week of a round is its cool-down by default. ^cool-down
+A **cool-down** is one span at the end of the period of a cycle, served by the reserves placed there. Each such reserve keeps the form of a [bucket](bucket.md#^form) and adds only its placement. A cool-down is optional at every cycle, the round included. The default round declares one: its last week. ^cool-down
 
-- **Use.** A cool-down serves three kinds of work: the work on debt, such as the register of debt of the tools; the work on assets; and the overhead.
+- **Use.** A cool-down serves the work on debt, such as the register of debt of the tools.
 - **Overrun.** A cool-down absorbs overrun. Every work package under a budget may draw on the cool-down of its cycle when it overruns. An exploration never draws on it, since an exploration stops at its [appetite](appetite.md).
-- **Capacity of the round.** The amounts of the buckets on types of deliverable are computed on the round less its cool-down, as the decision on the [fit of work to capacity](../../adr/fit-of-work-to-capacity.md) states.
+- **Capacity of a period.** The amounts of the buckets on types of deliverable are computed on the period of the cycle that allocates on the outer side. When that cycle holds a cool-down, the cool-down is subtracted from the period, as the decision on the [fit of work to capacity](../../adr/fit-of-work-to-capacity.md) states.
 
 ## Blocks and request windows
 
@@ -82,8 +85,8 @@ The decision on [cycles, horizons and operations](../../adr/cycles-horizons-and-
 - whether two cycles may share a parent, and whether the periods of a child must start with the period of its parent;
 - whether a cycle may commit no kind of record, and the check of the declarations that leave a kind of record uncommitted;
 - the default horizon of each cycle, such as a horizon equal to the period, and the horizon of the season;
+- the notation of a rule of recurrence that counts the periods of a named cycle, and the fields of the record of a period;
 - whether the cadence of a planning is the period of its cycle or the rule of recurrence of its task of the overhead;
 - the form in which a cycle states the placement of its planning, and the field by which a reserve is placed in a cool-down;
 - how an overrun drawn on a cool-down counts against the reserves placed there;
-- the renames of `cycle_length` and of the other parameters that bear the former name of the round;
 - the expiry of the commitments of two cycles that commit the same record.

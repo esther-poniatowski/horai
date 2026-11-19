@@ -30,7 +30,7 @@ Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision
 | `administration` | outer: the types of deliverable of the role of administrator | no amount proposed; the blocks outside the hours of high energy |
 | `discovery` | inner: the tasks that produce the notes of an interview of customers, a type of output given as an example value | a share, `at_least`, in fixed blocks of interviews |
 | `requests` | the reserve that serves requests, without category | a reserve; kinds outage (`immediate`) and question (`windowed`), by response mode |
-| `overhead` | the overhead | a reserve per week, of at most `PT1H45M` by default |
+| `overhead` | the overhead | a reserve per week, of at most `PT1H25M` by default |
 
 The process assets have no bucket in this sketch, although the shares of the outer side must cover all of its categories.
 

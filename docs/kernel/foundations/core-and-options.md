@@ -19,7 +19,7 @@ The core holds what is needed to answer the control questions of classification,
 
 | Element | Objects and rules |
 | --- | --- |
-| Separation of inventory and commitment | the states `backlog`, `cycle` and `week`, with a hidden backlog |
+| Separation of inventory and commitment | the states `backlog`, `round` and `week` by default, with a hidden backlog |
 | Classification | the roles with their aims, the output class of each final output, and the activity and the task class of each task |
 | Allocation by bucket | the shares of the outer side, the floors and ceilings of the inner side, and the reserves of the overhead and of the work without a final output |
 | Placement | the appointments and the reserves of their preparations, removed from the plannable time, and the blocks |
@@ -50,11 +50,11 @@ Each option adds objects, fields, a procedure and at most one metric. A profile 
 
 ## Overhead
 
-The core costs about 105 minutes a week, as the sum $45 + 5 \times 5 + 60/6 + 120/12 + 5 \times 3$. The terms are the week planning, five day plannings, the round planning over a round of six weeks, the season planning over a season of two such rounds, and the close of each day. ^overhead
+The core costs 85 minutes in a week that holds no planning of a longer cycle, as the sum $45 + 5 \times 5 + 5 \times 3$. The terms are the week planning, five day plannings and the close of each day. When a week holds the planning of a cycle longer than the week, the cost of that week adds the duration of that planning. ^overhead
 
-- **Options add their own time.** The feasibility test, the review of waits and the reading of buffers add about 10 to 20 minutes a week each when their option is on. A full configuration, such as the [consultant profile](../../profiles/consultant.md) as an example, reaches about 2.5 hours a week.
+- **Options add their own time.** The feasibility test, the review of waits and the reading of buffers add about 10 to 20 minutes a week each when their option is on. A full configuration, such as the [consultant profile](../../profiles/consultant.md) as an example, reaches about 2.5 hours a week on average. The average spreads the round planning and the season planning over their periods, $60/6 + 120/12 = 20$ minutes a week, over the core of 85 minutes.
 - **Work is not overhead.** The triage of a request is reactive work and is charged to the reserve that serves requests. The checkpoint of a work package is charged to the work package.
 - **Tooling removes the rest.** The computation of the views, the metrics, the percentiles, the timestamps of requests and the feasibility test is done by `horai`, and not by hand.
 - **The overhead is measured.** The plannings are the recurring loose tasks `day-planning`, `week-planning`, `round-planning` and `season-planning` of the [overhead](../../adr/stores-of-actions-and-task-life.md), and the typical week gives the overhead its blocks. The time of the plannings is clocked like any work.
-- **The overhead is bounded by a reserve.** The overhead receives a reserve per week, bounded `at_most`, with the amount `PT1H45M` by default, as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) states. This default was computed as the cost of the core above. The reserve covers the day plannings and the week planning, and the duration of the round planning or of the season planning is reserved in the week that holds it. When a profile turns on options, the agent may raise the reserve, in its agent settings, by the time added by those options.
-- **An overrun of the reserve is a deviation.** When the tasks of the overhead exceed its reserve over a round, an option is turned off or a planning shortened.
+- **The overhead is bounded by a reserve.** The overhead receives a reserve per week, bounded `at_most`, with the amount `PT1H25M` by default, as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) states. This default is the cost of the core above, in a week that holds no planning of a longer cycle. A cycle longer than the week reserves the duration of its planning in the week that holds the planning, and that reserve belongs to the overhead, as the [placement](../objects/cycle.md#^placement) of a planning states. When a profile turns on options, the agent may raise the reserve, in its agent settings, by the time added by those options.
+- **An overrun of the reserve is a deviation.** When the tasks of the overhead exceed its reserve over a period of the cycle that allocates on the outer side, the round by default, an option is turned off or a planning shortened.

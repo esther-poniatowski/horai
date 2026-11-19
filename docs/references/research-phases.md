@@ -22,7 +22,7 @@ Two further sources address the choice of a problem, which precedes these phases
 
 - The three [phases](../kernel/objects/phase.md#^phases) of the kernel generalize this account. The decision on [phase-dependent planning](../adr/phase-dependent-planning.md) restricts the work packages that state an output, and their graph, to the last two phases. A project in exploration is planned by [explorations](../adr/answers-decisions-and-outputs.md), work packages that state a question in place of their output.
 - The weight given to tooling in exploration supports the [constraint rule](../kernel/processes/tooling.md#^constraint-rule) for a blocking tool.
-- The method does not address the choice of a problem. The season planning reads the ideas file. Therefore, the two further sources would apply at that planning.
+- The method does not address the choice of a problem. The planning of the cycle that admits the deliverables, the season planning by default, reads the ideas file. Therefore, the two further sources would apply at that planning.
 
 ## Sources
 

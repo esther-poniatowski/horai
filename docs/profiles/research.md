@@ -32,7 +32,7 @@ Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision
 | `reading` | inner: the tasks of the activities *surveying* and *watching* | a share, `at_least`, 10% | two fixed blocks a week |
 | `maintenance` | inner: the tasks of the task class maintenance | no amount proposed; the band from 10% to 20% of the decision on buckets is an example value | the blocks outside the hours of high energy |
 | `requests` | the reserve that serves requests, without category | a reserve, `exact`, `PT1H30M` per week, a prior that the logged load replaces | one request window a day |
-| `overhead` | the overhead | a reserve, `at_most`, `PT1H45M` per week | the blocks of the week planning and of the day plannings |
+| `overhead` | the overhead | a reserve, `at_most`, `PT1H25M` per week | the blocks of the week planning and of the day plannings |
 
 The reserves of `requests` and of `overhead` are removed before the shares divide the plannable time. The reserve of a preparation is removed in the same way, in the weeks in which its tasks are committed. The tasks without a final output are served by a further reserve, calibrated from the logged load, and the profile proposes no prior for it. The values are [policies](../kernel/foundations/parameters.md#^parameter-kinds): the logs report deviations from them, and only the season planning changes them.
 
@@ -64,9 +64,9 @@ Each stage becomes a [work package](../kernel/objects/work-package.md) when its 
 | [Cycle](../kernel/objects/cycle.md) | Research |
 | --- | --- |
 | Season | two rounds |
-| Round | `cycle_length`, synchronized with the meetings with the supervisor; its last week is the cool-down |
+| Round | four to six weeks, synchronized with the meetings with the supervisor; its last week is the cool-down |
 
-The period of the season takes the default of two rounds, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states. The task of the season planning recurs by the rule `P2C` by default, as the decision on [strategic review and recurrence rules](../adr/strategic-review-and-recurrence-rules.md) states. The decision on cycles leaves open whether the cadence of a planning is the period of its cycle or the rule of recurrence of its task. The parameter `cycle_length` and the designator `C` count rounds, and the same decision leaves their renames open.
+The period of the season takes the default of two rounds, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states. The task of the season planning recurs every two periods of the round by default, as the decision on [strategic review and recurrence rules](../adr/strategic-review-and-recurrence-rules.md) states. The decision on cycles leaves the notation of such a rule open. The same decision leaves open whether the cadence of a planning is the period of its cycle or the rule of recurrence of its task. That decision retires the parameter `cycle_length`, since the declaration of the round states its period.
 
 ## Enabled mechanisms
 

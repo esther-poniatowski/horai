@@ -8,7 +8,7 @@ aliases:
 ---
 # Week planning
 
-> [!QUESTION] Goal: how is a week closed and the next week committed, within `ritual_durations.week_planning`?
+> [!QUESTION] Goal: how is a week closed and the next week committed, within the duration stated by the declaration of the week?
 
 The week planning commits tasks. The time of the week planning is covered by the reserve of the overhead per week.
 
@@ -19,10 +19,11 @@ The steps below carry out the [common policy](../kernel/processes/plannings.md#^
 - commitment: step 10 commits or refuses each candidate, and step 11 commits the loose tasks of preparation;
 - log: step 12 writes the entry of the log of plannings, and records each commitment against it.
 
-The week planning performs four [operations](../kernel/processes/plannings.md#^operations) of the catalog:
+The week planning performs five [operations](../kernel/processes/plannings.md#^operations) of the catalog:
 
 - step 1 takes in the unexpected tasks of the inbox;
 - step 2 acknowledges the events of members;
+- step 4 assesses the targets of the aims, and step 9 assesses the deadlines;
 - step 10 allocates the committed tasks on the inner side;
 - step 11 distributes the work of the week in time.
 

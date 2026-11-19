@@ -15,7 +15,7 @@ A work package depends on an [artifact, not on its generator](../objects/depende
 
 1. **Pull rule.** No task of tooling exists without a named work package that consumes its output. The task is done when that work package is unblocked, not when the means is complete. ^pull-rule
 2. **Thin slice.** The work implements the smallest end-to-end path that serves the consumer. Generalizations go to the register of debt, a set of [loose tasks](../objects/work-hierarchy.md), processed in a [cool-down](../objects/cycle.md#^cool-down).
-3. **Constraint rule.** A means that blocks a work package of the round is the constraint of the system. The means is driven without interruption to a thin slice, under a fixed [appetite](../objects/appetite.md) charged to the consuming work package. A ceiling on the [bucket](../objects/bucket.md) that holds the means, such as a ceiling on capability building, applies only to the work that blocks nothing. ^constraint-rule
+3. **Constraint rule.** A means that blocks a committed work package is the constraint of the system. The means is driven without interruption to a thin slice, under a fixed [appetite](../objects/appetite.md) charged to the consuming work package. A ceiling on the [bucket](../objects/bucket.md) that holds the means, such as a ceiling on capability building, applies only to the work that blocks nothing. ^constraint-rule
 4. **No overrun outward.** The former rule forbade a block of a stream of means to extend into the block of another stream, since work on means absorbed whole days by that route. Its restatement on buckets remains [open](capacity-allocation.md#^overrun).
 
 ## Limits of the rules
