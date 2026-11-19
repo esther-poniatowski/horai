@@ -29,14 +29,14 @@ The kernel counted an automated agent to which work is handed as an [external pa
 - **Option.** Members belong to the option Delegation of the kernel: a plan that does not enable it declares no team file, and the `author` of its tasks is `user` by default.
 - **Author and assignee.** Each task states its `author`, a member or `user`, and an optional `assignee`: `user`, a member, or none for future work.
 - **Events.** Each dated event of the life of a task records its time and its actor, as `{at, by}`. The events of a member hold a timestamp with its offset, in the form of ISO 8601, as the clock log does; the events of the user hold a date or a timestamp.
-- **Acknowledgement.** A task states `acknowledged`, a timestamp with its offset at which the user last acknowledged the task, empty until the first acknowledgement. The log entry of a day planning may hold a watermark `acknowledged`, which acknowledges every event recorded before its time; the field of the task records an acknowledgement made out of order. A task needs acknowledgement when a member recorded an event on it after both times. The acknowledgement of a record differs from the evaluation of a delegated output, which the review of its request states.
+- **Acknowledgement.** A task states `acknowledged`, a timestamp with its offset at which the user last acknowledged the task, empty until the first acknowledgement. A planning acknowledges a task of a member when it commits or refuses the task, and records the time in the field `acknowledged` of the task. Reading the events acknowledges nothing. A task needs acknowledgement when a member recorded an event on it after its `acknowledged`. The acknowledgement of a record differs from the evaluation of a delegated output, which the review of its request states.
 - **No gate.** A member carries out tasks without waiting for an acknowledgement, and filters the tasks by their assignee, whereas the user filters them by acknowledgement. Two limits hold:
   - a member makes no promise for the user: it changes no commitment and cancels no task of the user;
-  - a task that a member writes for the user to perform is not committed for the user until the user acknowledges it.
-- **Digest.** The day planning reads a digest of the events recorded by members since the watermark, and the week planning reads the events still unacknowledged. Every planning may read the events of members to plan the coming iterations, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states.
+  - a task that a member writes for the user to perform is committed for the user only by a planning, which acknowledges the task when it commits it.
+- **Digest.** The day planning reads a digest of the events recorded by members since the last day planning, and the week planning reads the events still unacknowledged. Every planning may read the events of members to plan the coming iterations, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states.
 - **Urgent tasks.** A task recorded after the weekly commitment, by the user or by a member, enters the week at the day planning when it passes a test of importance, of date or dependency, and of room. The test defines the eighth [lateral entry](../kernel/processes/plannings.md#^lateral-entries).
   - The day planning lists first the candidates: the tasks proposed for the day, as the decision on [plannings across cycles](plannings-across-cycles.md) states.
-  - Admitting or refusing a candidate acknowledges it. The other tasks of members wait in the digest, to be acknowledged at the latest at the week planning.
+  - Admitting or refusing a candidate acknowledges it. The other tasks of members stay unacknowledged until a planning commits or refuses them, at the week planning at the latest.
   - Urgency is read on recorded facts. A member signals it by the importance of a task and by `proposed_for`, not by a label.
   - The log entry of the day planning lists the admitted tasks, and the season planning counts them.
 - **Delegated task.** A task assigned to a member keeps its request, without `party`, and the `follow_up` of its wait states the expected delivery, as the decision on [wait records](wait-records.md) states.
@@ -86,7 +86,8 @@ The kernel counted an automated agent to which work is handed as an [external pa
 - Eight notes remain to be restated with the kernel on the new objects:
   - the notes on task selection, the plannings, the views, the log, the file layout and the task record;
   - the procedures of the day planning and of the week planning.
-- Eleven questions remain open:
+- The author replaced the watermark `acknowledged` of the entry of a day planning by the acknowledgement of each task that a planning commits or refuses, so that the acknowledgement of an event follows a decision and not a reading.
+- Thirteen questions remain open:
   - whether the actor of the event `created` replaces the field `author`;
   - a claim of a task by its assignee, after a fresh read of the store;
   - which tasks a member completes, and which it only delivers to the acceptance of the user;
@@ -97,4 +98,6 @@ The kernel counted an automated agent to which work is handed as an [external pa
   - a generic note of rules for agents, shipped with `horai` and linked by each project, with a fresh read before every write;
   - concurrent writes by parallel members to one store;
   - whether the orphan rule spares a task assigned to a member, or waiting on one;
-  - the effect of the limit on the deliveries awaiting an evaluation.
+  - the effect of the limit on the deliveries awaiting an evaluation;
+  - how a planning acknowledges the events of a task that it neither commits nor refuses, such as a task that a member performs and closes;
+  - the time from which the digest of a day planning starts, since the log of plannings dates its entries without a time.

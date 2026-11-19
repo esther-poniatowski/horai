@@ -99,7 +99,7 @@ The decision on [members and delegation](members-and-delegation.md) adopts the n
 | automated agent, as a party of the relation `delegates` | member, declared in `plan/team.yml` under `members` | which agent run works on the tasks of the plan under the control of the user? |
 | — | `name`, `description`, `joined`, `left` of a member | how is the member called, what is it for, and when did it join and leave the team? |
 | — | `author` · `assignee` of a task, with `user` reserved for the user | who recorded the task, and who acts on it next? |
-| — | `acknowledged` of a task and of the entry of a day | when did the user last see the events recorded on the task? |
+| — | `acknowledged` of a task | when did a planning last commit or refuse the task of a member? |
 | key "Hand-off to a party" | key "Hand-off" | which act starts the work of a party or of a member? |
 
 ### Plannings, profiles, waits and logs
@@ -146,7 +146,7 @@ The author ratified the names below for content that the decisions had ratified 
 | party of a wait that no request opens | `party`, on the wait | from whom is the event awaited? |
 | label of a block | `serves`: a bucket or `overhead` | which bucket does the block serve? |
 | preparation of an appointment | `deliverable_type`, and `preparation`, a duration | which deliverable does the appointment expect, and how long is its preparation? |
-| entry of the log of plannings | `<date>: {<cycle>: {committed, refused}}`; the entry of a day planning also holds `marked`, `main` and `acknowledged` | what did a planning commit and refuse? |
+| entry of the log of plannings | `<date>: {<cycle>: {committed, refused}}`; the entry of a day planning also holds `marked` and `main` | what did a planning commit and refuse? |
 | reference of a committed record | `committed_in`, a list of entries, such as `committed_in: [2026-11-18/week]`, formerly `committed_by` | which plannings committed the record? |
 | recurring tasks of the overhead | `<key>-planning` after the key of the cycle: `day-planning`, `week-planning`, `round-planning`, `season-planning` by default | which task holds each planning? |
 
@@ -162,6 +162,7 @@ The decision on [cycles, horizons and operations](cycles-horizons-and-operations
 | strategic level · strategic planning | season · season planning | which default cycle admits the deliverables? |
 | `proposed_for`: `cycle` · `strategic`; `per: cycle` of a bucket | the key of a declared cycle: `round` · `season` by default | for which cycle is the task proposed, and over which period is the amount of a bucket counted? |
 | — | operation | which act does a planning perform? |
+| readjust · readjustment | *adjust* · unscheduled planning | which operation restores a plan, and which planning does an event trigger? |
 | record of a cycle `horai:cycle@1`, under `calendar/cycles/` | record of an iteration `horai:iteration@1`, under `calendar/iterations/` | which iteration of which declared cycle does the record date? |
 | `cycle_length` | retired: the period stated in the declaration of the round | how long is a round? |
 | `stall_cycles` · `orphan_cycles` | `stall_iterations` · `orphan_iterations` | over how many iterations of the cycle that commits the work packages does a deliverable stall, or a loose task stay uncommitted? |

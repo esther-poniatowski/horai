@@ -12,7 +12,8 @@ aliases:
   - Round
   - Season
   - Cool-down
-  - Readjustment
+  - Adjust
+  - Unscheduled planning
 ---
 # Cycles, horizons and operations
 
@@ -48,14 +49,15 @@ The decision on [plannings across horizons](plannings-across-cycles.md) made one
   - **Allocate:** fit the work to the amounts of the buckets.
   - **Distribute:** place the work in time, in blocks, request windows and appointments.
   - **Take in:** decide the unexpected tasks, from the inbox, the lateral entries and the test of urgency.
-  - **Readjust:** restore a plan whose commitments no longer fit, by the order of adjustments.
-  - **Acknowledge:** read and acknowledge the events of members.
+  - **Adjust:** restore a plan whose commitments no longer fit, by the order of adjustments.
+  - **Acknowledge:** read the events of members, and record the acknowledgement of each task of a member that the planning commits or refuses.
   - **Focus:** choose a main task and other marks among the committed tasks. The marks order the work and commit nothing.
 - **Procedure of an operation.** Each operation declares a procedure of steps. Each step names its performer, the user, a member or a tool, and the records that it reads and writes. horai ships a default procedure for each operation, and the settings assign the performers.
-- **Readjustment.** A readjustment is triggered by an event, not by the calendar, such as a failed feasibility test, an unexpected task that does not fit, or an overrun.
-  - Each cycle readjusts its own plan when one of its commitments breaks.
+- **Unscheduled planning.** An **unscheduled planning** is a planning triggered by an event, not by the calendar, such as a failed feasibility test, an unexpected task that does not fit, or an overrun. It performs the operation *adjust*.
+  - A cycle adjusts its plan only when it declares *adjust*. A cycle that declares *adjust* holds an unscheduled planning when one of its commitments breaks.
+  - Every default cycle declares *adjust*.
   - A failure that a cycle cannot absorb passes to its parent.
-  - A readjustment is an unscheduled planning of its cycle, and writes its own entry in the log of plannings.
+  - An unscheduled planning writes its own entry in the log of plannings.
 - **Events of members.** Every planning may read the events of members to plan the coming iterations.
 - **Placement of a planning.** Each cycle declares where its planning sits in its iteration, independently of any cool-down. Plannings that fall on one date are held from the longest cycle to the shortest.
 - **Time of a planning.** A cycle longer than the week reserves the duration of its planning in the week that holds the planning. The reserve is set aside before the shares are divided, as the budget of a preparation is, and belongs to the overhead. The reserve of the overhead per week covers the day plannings, the week planning and the close of each day, `PT1H25M` by default.
@@ -91,7 +93,9 @@ The decision on [plannings across horizons](plannings-across-cycles.md) made one
 - **A mandatory cool-down that holds the planning of its cycle.** Rejected by the author: at the day, the cool-down would shrink to the planning and serve neither debt nor overrun, and a cycle without slack would have to hold one.
 - **A cool-down as a mechanism of its own.** Rejected by the author: it would restate the form of a bucket.
 - **A cool-down only at a cycle that allocates.** Rejected: a placed reserve is available at any cycle over which reserves are stated.
-- **Readjustment only at the round.** Rejected by the author: a readjustment is triggered by an event at any cycle.
+- **Adjustment only at the round.** Rejected by the author: an unscheduled planning is triggered by an event at any cycle.
+- **"Readjust" and "readjustment".** Rejected by the author in favour of *adjust*, which applies the order of adjustments and records the adjustment entries. The planning that an event triggers is named an unscheduled planning, since "an adjustment" already names one recorded change of that order.
+- **Adjustment without a declared operation.** Rejected by the author: a cycle adjusts its plan only when it declares *adjust*.
 - **An operation *select* or *pull* that draws the candidates from the plan above.** Rejected by the author: every cycle that commits records draws its candidates in the same way, so the draw belongs to the common policy. Moreover, "selection" already names the choice of the next task inside a block.
 - **The time of a planning drawn from the cool-down, or a larger reserve of the overhead per week.** Rejected by the author: the first draws on two sources depending on the placement, and a week that holds a season planning would exceed the second.
 - **Overrun drawn only by non-negotiable work packages.** Rejected by the author: non-negotiable work packages are rare.
@@ -121,10 +125,10 @@ The decision on [plannings across horizons](plannings-across-cycles.md) made one
 
   | Cycle | Period | Records committed | Operations |
   | --- | --- | --- | --- |
-  | Season | two rounds | deliverables | assess, admit |
-  | Round | four to six weeks, whose last week is the cool-down | work packages | assess, allocate on the outer side, distribute the request windows |
-  | Week | one week | tasks | assess, take in, allocate on the inner side, distribute, acknowledge |
-  | Day | one day | tasks admitted into the week | take in, acknowledge, focus |
+  | Season | two rounds | deliverables | assess, admit, adjust |
+  | Round | four to six weeks, whose last week is the cool-down | work packages | assess, allocate on the outer side, distribute the request windows, adjust |
+  | Week | one week | tasks | assess, take in, allocate on the inner side, distribute, acknowledge, adjust |
+  | Day | one day | tasks admitted into the week | take in, acknowledge, focus, adjust |
 
 - The kernel notes, the procedures, the specification and the profiles adopt the cycles, the horizon, the operations and the new names when they are restated. At that restatement, the procedures on the cycle planning and the strategic planning are renamed.
 - The merge of the phase and the stages of a deliverable awaits an assessment, and may change the rule that stops a deliverable on its phase.
@@ -137,9 +141,9 @@ The decision on [plannings across horizons](plannings-across-cycles.md) made one
   - the notation of a rule of recurrence that counts the iterations of a named cycle, and the fields of the record of an iteration;
   - whether the cadence of a planning is the period of its cycle or the rule of recurrence of its task of the overhead, which the decision on [strategic review and recurrence rules](strategic-review-and-recurrence-rules.md) chose for the strategic review;
   - the form in which a cycle states the placement of its planning, and the field by which a reserve is placed in a cool-down;
-  - the steps of the common policy that a readjustment follows, since no iteration ends at a readjustment, and the key of its log entry when it falls on the date of a scheduled planning of its cycle;
+  - the steps of the common policy that an unscheduled planning follows, since no iteration ends at it, and the key of its log entry when it falls on the date of a scheduled planning of its cycle;
   - the candidates of the longest cycle, which has no plan above it to draw from;
-  - whether a cycle must declare the operation *readjust* to readjust its plan, since no default declaration lists it;
+  - a failure passed to a parent that does not declare *adjust*;
   - whether the default declaration of the day examines any record in its review;
   - how an overrun drawn on a cool-down counts against the reserves placed there;
   - the fields of the log entry of a cycle that declares the operations *focus* or *acknowledge*, which the explicit names state only for the entry of a day planning;
