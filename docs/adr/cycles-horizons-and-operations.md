@@ -1,0 +1,130 @@
+---
+tags:
+  - decision
+status: accepted
+created: 2026-11-19
+index: "[Architecture decisions](docs/adr/_index.md)"
+aliases:
+  - Cycles, horizons and operations
+  - Cycle
+  - Horizon of a planning
+  - Operation of a planning
+  - Round
+  - Season
+  - Cool-down
+  - Readjustment
+---
+# Cycles, horizons and operations
+
+> [!QUESTION] Goal: how does a user declare the recurring periods at which a plan is redone, so that one procedure of planning serves every period and reproduces the default day, week, round and season?
+
+The decision on [plannings across horizons](plannings-across-horizons.md) made one policy common to the four plannings of the method, and first listed six parameters by which the plannings differ. The author found five defects that remained:
+
+- **Fixed levels.** The method fixed four levels, the day, the week, the cycle and the strategic level. A user could neither add a level, such as a teaching semester, nor declare the period of one. The cadence of the strategic level was stated twice: the research profile stated a strategic horizon of a quarter, and the task of the strategic planning recurred by its own rule.
+- **Two meanings of "horizon".** The term named both how often a plan is redone and how far ahead a planning looks. A strategic planning held every two cycles tests deadlines further ahead than its period.
+- **"Cycle" for one level.** Every level recurs, yet only the level of four to six weeks was called a cycle.
+- **A cool-down of one level.** Only the cycle had a cool-down, and the cool-down also held the strategic planning and the cycle planning. Therefore, the placement of a planning depended on a cool-down.
+- **No retrospective step.** The common policy held no step that reviews the ending period, although the activity *reviewing* names the retrospective step of a planning.
+
+## Decision
+
+- **Cycle.** A **cycle** is a recurring period at which a plan is redone. The user declares the cycles. Each occurrence of a cycle is one period of that cycle.
+  - A cycle contained in a longer declared cycle names that cycle as its parent.
+  - The period of a parent holds a whole number of the periods of its child.
+- **Horizon.** The **horizon** of a planning is the span ahead that the planning examines. The horizon is distinct from the period of the cycle, and may exceed it, so that a plan is redone before its horizon ends.
+- **Default cycles.** The default profile declares four cycles: the day, the week, the **round**, formerly the cycle, and the **season**, formerly the strategic level. Their plannings are the day planning, the week planning, the **round planning**, formerly the cycle planning, and the **season planning**, formerly the strategic planning.
+- **Declaration of a cycle.** A cycle states the properties below:
+  - its key, its period, its parent and its horizon;
+  - the kind of record that its planning commits: deliverables, work packages or tasks;
+  - the operations of its planning, and the records that its review examines;
+  - the placement and the duration of its planning.
+- **Records committed.** Two cycles may commit the same kind of record. Deliverables, work packages and tasks are each committed by at least one declared cycle.
+- **Reference to the commitments.** A committed record lists in `committed_in` the entries of the log of plannings that commit it, such as `committed_in: [2026-11-09/fortnight, 2026-11-16/week]` for a task committed by a declared fortnight and by the week. The field `committed_in` replaces `committed_by`.
+- **Review.** Every planning reviews the ending period before it takes in the proposals. Each cycle declares the records that its review examines.
+- **Candidates of a commitment.** The step of the common policy that commits records takes its candidates from two sources: the proposals first, then the records drawn from the plan of the cycle above, by rank and dependencies. No operation selects them; the operations *admit* and *allocate* bound the commitment.
+- **Operations.** A planning performs operations drawn from one catalog, and each cycle declares the operations of its planning.
+  - **Assess:** compare the targets of the aims, and the hard and soft deadlines, with the recorded work.
+  - **Admit:** admit deliverables under the cap and the feasibility test.
+  - **Allocate:** fit the work to the amounts of the buckets.
+  - **Distribute:** place the work in time, in blocks, request windows and appointments.
+  - **Take in:** decide the unexpected tasks, from the inbox, the lateral entries and the test of urgency.
+  - **Readjust:** restore a plan whose commitments no longer fit, by the order of adjustments.
+  - **Acknowledge:** read and acknowledge the events of members.
+  - **Focus:** choose a main task and other marks among the committed tasks. The marks order the work and commit nothing.
+- **Procedure of an operation.** Each operation declares a procedure of steps. Each step names its performer, the user, a member or a tool, and the records that it reads and writes. horai ships a default procedure for each operation, and the settings assign the performers.
+- **Readjustment.** A readjustment is triggered by an event, not by the calendar, such as a failed feasibility test, an unexpected task that does not fit, or an overrun.
+  - Each cycle readjusts its own plan when one of its commitments breaks.
+  - A failure that a cycle cannot absorb passes to its parent.
+  - A readjustment is an unscheduled planning of its cycle, and writes its own entry in the log of plannings.
+- **Events of members.** Every planning may read the events of members to plan the coming periods.
+- **Placement of a planning.** Each cycle declares where its planning sits in its period, independently of any cool-down. Plannings that fall on one date are held from the longest cycle to the shortest.
+- **Time of a planning.** A cycle longer than the week reserves the duration of its planning in the week that holds the planning. The reserve is set aside before the shares are divided, as the budget of a preparation is. The reserve of the overhead per week covers the day plannings and the week planning.
+- **Cool-down.** A **cool-down** is one span at the end of the period of a cycle, served by the reserves placed there. Each such reserve keeps the form of a bucket and adds only its placement. Any cycle may hold a cool-down.
+  - A cool-down serves the work on debt, and absorbs overrun.
+  - Every work package under a budget may draw on the cool-down of its cycle when it overruns. An exploration never draws on it, since an exploration stops at its appetite.
+
+## Constraints that decide the design
+
+- **One process at every cycle.** The author requires a process as uniform as possible across the agents, the users and the cycles.
+- **The log of plannings already names the cycle.** The entry of the log of plannings is keyed by its date and its cycle, and a committed record names that entry. Therefore, a declared cycle changes neither the form of a log entry nor that of a committed record.
+- **A rule follows the kind of record committed, not the length of the period.** The marks of the day commit nothing, an admitted deliverable stays admitted until it is stopped or done, and a recurring task is always in the state `week`. Moreover, two default cycles already commit tasks: the week planning commits the tasks of the week, and the day planning commits the urgent tasks that it admits into the week.
+- **A property is stated once.** A cool-down that restated an amount, a bound and buckets would duplicate the form of a bucket.
+- **The method stays separate from the values of a domain,** as the decision on the [three-layer architecture](three-layer-architecture.md) states, so the cycles of a domain are declared, not built into the method.
+- **A term of the references is kept where one exists,** as the [explicit names](explicit-names.md) state. In operations research, the planning horizon is the span that a plan covers, and a plan redone at each period over a longer horizon is a rolling horizon. Outside the reference notes, see Sethi and Sorger, "A theory of rolling horizon decision making", *Annals of Operations Research* 29 (1991), pages 387 to 415.
+
+## Options weighed
+
+- **Four fixed levels, with configurable periods, cool-downs and reviews, and extra levels that only review.** Rejected: no level that commits work could be added or removed, such as a teaching semester that admits courses.
+- **"Ritual" or "iteration" for the recurring period.** Rejected by the author in favour of "cycle". "Ritual" names the meeting, and the method already calls that meeting a planning.
+- **"Role" for the acts of a planning.** Rejected by the author: the agent settings name the roles of the agent, and the term merged the kind of record committed with the operations of a planning.
+- **"Activity" for an operation.** Rejected by the author: an activity is the verb of a task, with a signature and a complexity, and a planning is itself a task of the activity *planning*.
+- **A fixed role per level, among them "mark the day".** Rejected by the author: marking became the operation *focus*, available to any cycle.
+- **One cycle per kind of record committed.** Rejected by the author.
+- **A kind of record committed by no cycle.** Rejected by the author: the kind would not be operational.
+- **Periods that need not nest.** Rejected by the author: a week that lies across two calendar months has no single plan above it to read.
+- **A mandatory cool-down that holds the planning of its cycle.** Rejected by the author: at the day, the cool-down would shrink to the planning and serve neither debt nor overrun, and a cycle without slack would have to hold one.
+- **A cool-down as a mechanism of its own.** Rejected by the author: it would restate the form of a bucket.
+- **A cool-down only at a cycle that allocates.** Rejected: a placed reserve is available at any cycle over which reserves are stated.
+- **Readjustment only at the round.** Rejected by the author: a readjustment is triggered by an event at any cycle.
+- **An operation *select* or *pull* that draws the candidates from the plan above.** Rejected by the author: every cycle that commits records draws its candidates in the same way, so the draw belongs to the common policy. Moreover, "selection" already names the choice of the next task inside a block.
+- **The time of a planning drawn from the cool-down, or a larger reserve of the overhead per week.** Rejected by the author: the first draws on two sources depending on the placement, and a week that holds a season planning would exceed the second.
+- **Overrun drawn only by non-negotiable work packages.** Rejected by the author: non-negotiable work packages are rare.
+- **`committed_by`.** Rejected by the author: the name evokes a person, whereas the value names an entry of the log. `committed_at` was rejected as well, since it suggests a timestamp.
+- **"Phase", "stage", "sprint" or "increment" for the round.** Rejected: a phase and a stage belong to a deliverable, and a sprint carries the meaning of Scrum.
+
+## Consequences
+
+- This decision amends in place:
+  - the decision on [plannings across horizons](plannings-across-horizons.md): the names of the plannings, the review step, the candidates of a commitment, the values of a proposal, the events of members, and the declaration of a cycle in place of the parameters of a horizon;
+  - the decision on the [fit of work to capacity](fit-of-work-to-capacity.md): the round, and the cool-down that absorbs overrun;
+  - the decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md): a reserve may be placed in a cool-down, and the time of a planning longer than the week is reserved in its week;
+  - the decision on [members and delegation](members-and-delegation.md): every planning may read the events of members;
+  - the [explicit names](explicit-names.md).
+- This decision replaces the placement of the strategic review in a cool-down, stated by the decision on [strategic review and recurrence rules](strategic-review-and-recurrence-rules.md), which names it in a callout.
+- The value of `proposed_for`, the key of an entry of the log of plannings and the period `per` of a bucket become the key of a declared cycle: `day`, `week`, `round` or `season` by default.
+- In the records written before this decision, "cycle" names the round, such as a work package "finished within one cycle".
+- The current plannings correspond to the default declarations below. The restated procedures will state these declarations.
+
+  | Cycle | Period | Records committed | Operations |
+  | --- | --- | --- | --- |
+  | Season | two rounds | deliverables | assess, admit |
+  | Round | `cycle_length`, whose last week is the cool-down | work packages | assess the deadlines, allocate on the outer side |
+  | Week | one week | tasks | take in, allocate on the inner side, distribute, acknowledge |
+  | Day | one day | tasks admitted into the week | take in, acknowledge, focus |
+
+- The kernel notes, the procedures, the specification and the profiles adopt the cycles, the horizon, the operations and the new names when they are restated. At that restatement, the procedures on the cycle planning and the strategic planning are renamed.
+- The merge of the phase and the stages of a deliverable awaits an assessment, and may change the rule that stops a deliverable on its phase.
+- Thirteen questions remain open:
+  - the names of the fields of a declaration of a cycle, and the identifiers of the operations;
+  - the file that holds the declarations of the cycles, the domain profile or the agent settings, since the decision on [settings, profiles and records](settings-and-profiles.md) leaves the place of the lengths open;
+  - whether the cycles form one chain, or whether two cycles may share a parent, and whether the periods of a child must start with the period of its parent;
+  - whether a cycle may commit no kind of record, and the check of the declarations that leave a kind of record uncommitted;
+  - the default horizon of each cycle, such as a horizon equal to the period, and the horizon of the season;
+  - the names of the parameters that bear the former cycle, `cycle_length`, `stall_cycles` and the designator `C` of the rules of recurrence, the name of `ritual_durations`, and how a rule of recurrence counts the periods of a declared cycle;
+  - whether the cadence of a planning is the period of its cycle or the rule of recurrence of its task of the overhead, which the decision on [strategic review and recurrence rules](strategic-review-and-recurrence-rules.md) chose for the strategic review;
+  - the form in which a cycle states the placement of its planning, and the field by which a reserve is placed in a cool-down;
+  - the steps of the common policy that a readjustment follows, since no period ends at a readjustment;
+  - how an overrun drawn on a cool-down counts against the reserves placed there;
+  - the fields of the log entry of a cycle that declares the operations *focus* or *acknowledge*, which the explicit names state only for the entry of a day planning;
+  - the form of the procedure of an operation, and the field by which the settings assign a performer;
+  - the expiry of the commitments of two cycles that commit the same record.

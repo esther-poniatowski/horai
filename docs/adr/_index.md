@@ -46,9 +46,10 @@ Records the choices of method that later work on `horai` must respect, so that a
 - [Aims and targets](aims-and-targets.md): decides what an aim states, and how the strategic planning compares each role with its targets and admits its deliverables
 - [Classes of service](classes-of-service.md): decides what the class of service of a task names, and how the response to a request is named
 - [Members and delegation](members-and-delegation.md): decides how the AI agent runs to which the user delegates work enter a plan
-- [Plannings across horizons](plannings-across-horizons.md): decides how each planning takes in the proposals of every author and records its commitments
+- [Plannings across cycles](plannings-across-horizons.md): decides how each planning takes in the proposals of every author and records its commitments
 - [Fit of work to capacity](fit-of-work-to-capacity.md): decides how a planning fits the work that it commits to the time of each bucket
 - [Wait records](wait-records.md): decides how an awaited response or event is recorded for the tasks that depend on it
+- [Cycles, horizons and operations](cycles-horizons-and-operations.md): decides how a user declares the recurring periods of a plan, and the operations performed at the planning of each period
 
 ## Architecture of the method
 

@@ -23,7 +23,7 @@ The terms "theme", "enablement", "capability", "cycle", "role" and "regime" were
 - **Renames.** The names of the tables below replace the current ones. A name absent from the tables is kept, such as `title`, `deadline`, `budget`, `importance`, `steps`, `scheduled`, `depends_on`, `prepares`, `non_negotiable` and `overhead`.
 - **Instances, types and classes.** The names of outputs and of acts follow one scheme, an instance, its type and its class on each side, as the [table of outputs and activities](#outputs-and-activities) states.
 - **Two classes of a task.** The task class and the class of service are always written in full, and "class" alone names neither.
-- **Names kept after weighing.** The author kept `rank`, `appointed` and `predictable`. The author first kept the name "weekly review", the term of Getting Things Done, then named each planning by its planning horizon, as the decision on [plannings across horizons](plannings-across-horizons.md) states.
+- **Names kept after weighing.** The author kept `rank`, `appointed` and `predictable`. The author first kept the name "weekly review", the term of Getting Things Done, then named each planning by its cycle, as the decisions on [plannings across horizons](plannings-across-horizons.md) and on [cycles, horizons and operations](cycles-horizons-and-operations.md) state.
 
 ### Stream
 
@@ -146,10 +146,23 @@ The author ratified the names below for content that the decisions had ratified 
 | party of a wait that no request opens | `party`, on the wait | from whom is the event awaited? |
 | label of a block | `serves`: a bucket or `overhead` | which bucket does the block serve? |
 | preparation of an appointment | `deliverable_type`, and `preparation`, a duration | which deliverable does the appointment expect, and how long is its preparation? |
-| entry of the log of plannings | `<date>: {<horizon>: {committed, refused}}`; the entry of a day planning also holds `marked`, `main` and `acknowledged` | what did a planning commit and refuse? |
-| reference of a committed record | `committed_by`, such as `committed_by: 2026-11-18/week` | which planning committed the record? |
-| durations of the rituals | `ritual_durations` with `day_planning`, `week_planning`, `cycle_planning` and `strategic_planning` | how long may each planning last? |
-| recurring tasks of the overhead | `day-planning`, `week-planning`, `cycle-planning`, `strategic-planning` | which task holds each planning? |
+| entry of the log of plannings | `<date>: {<cycle>: {committed, refused}}`; the entry of a day planning also holds `marked`, `main` and `acknowledged` | what did a planning commit and refuse? |
+| reference of a committed record | `committed_in`, a list of entries, such as `committed_in: [2026-11-18/week]`, formerly `committed_by` | which plannings committed the record? |
+| durations of the rituals | `ritual_durations` with `day_planning`, `week_planning`, `round_planning` and `season_planning`, formerly `cycle_planning` and `strategic_planning` | how long may each planning last? |
+| recurring tasks of the overhead | `day-planning`, `week-planning`, `round-planning`, `season-planning`, formerly `cycle-planning` and `strategic-planning` | which task holds each planning? |
+
+### Cycles, horizons and operations
+
+The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) adopts the names below. The [fields named after the ratification of their content](#fields-named-after-the-ratification-of-their-content) state the current names of the reference to the commitments, of the durations of the plannings and of their tasks.
+
+| Current | New | Question answered |
+| --- | --- | --- |
+| planning horizon, as a level at which a plan is redone | cycle; each occurrence is a period of the cycle | at which recurring period is a plan redone? |
+| — | horizon | how far ahead does a planning look? |
+| cycle, the level of four to six weeks · cycle planning | round · round planning | which default cycle fits the work packages to the buckets? |
+| strategic level · strategic planning | season · season planning | which default cycle admits the deliverables? |
+| `proposed_for`: `cycle` · `strategic`; `per: cycle` of a bucket | the key of a declared cycle: `round` · `season` by default | for which cycle is the task proposed, and over which period is the amount of a bucket counted? |
+| — | operation | which act does a planning perform? |
 
 ### Tasks
 

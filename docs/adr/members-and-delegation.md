@@ -33,7 +33,7 @@ The kernel counted an automated agent to which work is handed as an [external pa
 - **No gate.** A member carries out tasks without waiting for an acknowledgement, and filters the tasks by their assignee, whereas the user filters them by acknowledgement. Two limits hold:
   - a member makes no promise for the user: it changes no commitment and cancels no task of the user;
   - a task that a member writes for the user to perform is not committed for the user until the user acknowledges it.
-- **Digest.** The day planning reads a digest of the events recorded by members since the watermark, and the week planning reads the events still unacknowledged.
+- **Digest.** The day planning reads a digest of the events recorded by members since the watermark, and the week planning reads the events still unacknowledged. Every planning may read the events of members to plan the coming periods, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states.
 - **Urgent tasks.** A task recorded after the weekly commitment, by the user or by a member, enters the week at the day planning when it passes a test of importance, of date or dependency, and of room. The test defines the eighth lateral entry of the [planning horizons](../kernel/processes/planning-horizons.md).
   - The day planning lists first the candidates: the tasks proposed for the day, as the decision on [plannings across horizons](plannings-across-horizons.md) states.
   - Admitting or refusing a candidate acknowledges it. The other tasks of members wait in the digest, to be acknowledged at the latest at the week planning.
@@ -82,6 +82,7 @@ The kernel counted an automated agent to which work is handed as an [external pa
   - the [vocabulary of activities](activity-vocabulary.md), which gains *delegating*;
   - the kernel notes on the [external party](../kernel/objects/external-party.md), the [commitments](../kernel/foundations/commitments.md) and the [class of problems](../kernel/foundations/problem-class.md);
   - the [research profile](../profiles/research.md).
+- The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) amends this decision in place: every planning may read the events of members.
 - Eight notes remain to be restated with the kernel on the new objects:
   - the notes on task selection, the planning horizons, the views, the log, the file layout and the task record;
   - the procedures of the day planning and of the week planning.

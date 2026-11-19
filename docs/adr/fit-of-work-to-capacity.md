@@ -25,10 +25,12 @@ The class of calibration also remained open, since its former definition named t
 
 ## Decision
 
-- **Fit per bucket.** The cycle planning fits the budgets of the selected work packages of each bucket of the outer side against the amount of that bucket. When the budgets exceed the amount, the planning cuts the work packages of lowest rank within the bucket, never a non-negotiable one, and splits a work package larger than the amount.
+- **Fit per bucket.** The round planning fits the budgets of the selected work packages of each bucket of the outer side against the amount of that bucket. When the budgets exceed the amount, the planning cuts the work packages of lowest rank within the bucket, never a non-negotiable one, and splits a work package larger than the amount.
 - **Spare time.** When the budgets fall short of the amount of a bucket, the planning reports the shortfall, and may select further work packages of that bucket. The spare time is not moved to another bucket.
-- **Inner side.** The week planning commits tasks to meet the floors of the inner side, and reports a shortfall. The cycle planning checks only that the budgets of the work packages that name an asset reach the sum of the floors on maintenance and on capability building.
-- **Cool-down.** The amounts of the buckets on types of deliverable are computed on the cycle less its cool-down. The capacity of the cool-down serves the work on assets and the overhead.
+- **Inner side.** The week planning commits tasks to meet the floors of the inner side, and reports a shortfall. The round planning checks only that the budgets of the work packages that name an asset reach the sum of the floors on maintenance and on capability building.
+- **Cool-down.** The amounts of the buckets on types of deliverable are computed on the round less its cool-down. The capacity of the cool-down serves the work on assets and the overhead.
+  - The cool-down is the span at the end of the round served by the reserves placed there, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states.
+  - The cool-down also absorbs overrun: every work package under a budget may draw on it when it overruns, and an exploration never does.
 - **Budgets.** A recorded budget is the estimate of the agent. A rule applies the current median ratio of the class of calibration once, when it reads a budget.
 - **Class of calibration.** The class of calibration of a work package is the type of its output and its predictability.
 - **Preparation of an appointment.**
@@ -62,7 +64,8 @@ The class of calibration also remained open, since its former definition named t
 - This decision also replaces points of other decisions, and each of them names it in a callout:
   - the removal of the budget of a preparation from the plannable time, of the decision on [appointments and stages](appointments-and-stages.md);
   - the class of calibration of the decisions on [request windows and stages](request-windows-and-stages.md) and on the [typical week and the types of deliverable](typical-week-and-deliverable-types.md).
-- The procedures of the cycle planning and of the week planning, the notes on capacity allocation and on uncertainty control, and the parameters adopt these rules when they are restated.
+- The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) amends this decision in place: the round in place of the cycle, and the cool-down that absorbs overrun.
+- The procedures of the round planning and of the week planning, the notes on capacity allocation and on uncertainty control, and the parameters adopt these rules when they are restated.
 - The decision on [cumulative feasibility](cumulative-feasibility.md) tests the deadlines per bucket, then over the plan.
 - Five questions remain open:
   - the fit of the work packages without a final output and of the overhead against their reserves;

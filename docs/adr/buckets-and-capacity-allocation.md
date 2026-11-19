@@ -57,9 +57,9 @@ The review of the first plan of the author exposed five defects. A share of the 
   - `mode`: `share`, a fraction of the plannable time, or `reserve`, a duration;
   - `bound`: `at_least`, `exact` or `at_most`;
   - `amount`: a fraction for a share, a duration for a reserve;
-  - `per`: `day`, `week` or `cycle`, `week` when absent.
+  - `per`: the key of a declared cycle, such as `day`, `week` or `round`, `week` when absent.
 
-  The plannable time of a week is the available time, less the appointments, less the reserves. The shares divide that remainder. A reserve is any amount stated as a duration, whatever the category or the [overhead](stores-of-actions-and-task-life.md) that it serves. The reserve that serves requests is a prior, which the logged load replaces. The check rejects an incoherent combination, such as a share stated as a duration.
+  The plannable time of a week is the available time, less the appointments, less the reserves. The shares divide that remainder. A reserve is any amount stated as a duration, whatever the category or the [overhead](stores-of-actions-and-task-life.md) that it serves. A reserve may be placed in a cool-down, the span at the end of the period of a cycle, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states. The reserve that serves requests is a prior, which the logged load replaces. The check rejects an incoherent combination, such as a share stated as a duration.
 - **Bound.** The bound has one meaning in every rule that reads it.
   - `at_least` is a floor: its amount holds against unrecorded departures, such as an overrun, and against every recorded adjustment until the last one.
   - `exact` fixes an amount: its amount holds against unrecorded departures, and yields to a recorded adjustment.
@@ -77,7 +77,7 @@ The review of the first plan of the author exposed five defects. A share of the 
 - **Loose tasks.** A loose task names its parent as the decision on [stores of actions and the life of a task](stores-of-actions-and-task-life.md) states. A folder keeps its loose tasks in its store of actions, beside the files that they touch. Captured work without a parent stays in the inbox until the weekly review, as the decision on the [ratified ontology](ratified-ontology.md) states.
 - **Finite work outside a deliverable.** A work package that names no parent, such as the follow-up of a conference, closes by its acceptance criteria, or by the closure of its tasks when it states none.
 - **Order of loose tasks.** Within a block, a loose task that is important and urgent precedes the work packages of the block. The other loose tasks follow the ranked work packages, in the order of their quadrant and of their importance.
-- **Planning.** The planning rituals are tasks of the overhead, whose reserve per week, at most `PT1H45M` by default, replaces the parameter `overhead_budget`. The typical week gives the overhead its blocks.
+- **Planning.** The planning rituals are tasks of the overhead, whose reserve per week, at most `PT1H45M` by default, replaces the parameter `overhead_budget`. The duration of the planning of a cycle longer than the week is reserved in the week in which the planning is placed, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states. The typical week gives the overhead its blocks.
 - **Energy.** The settings state the hours of high energy, `energy: {high}`, for every day or per weekday. The complexity of a block is computed from the complexity of its committed tasks, weighted by their budgets. The distribution policy places the blocks of high complexity in the hours of high energy, and within any block, the selection offers the tasks of high complexity first during those hours.
 
 ## Constraints that decide the formats
@@ -114,6 +114,7 @@ The review of the first plan of the author exposed five defects. A share of the 
   - the standing parent of a folder of the decision on [distributed records](distributed-records.md).
 - The schemas of the agent settings, the work package, the typical week and the parties follow.
 - The decision on the [fit of work to capacity](fit-of-work-to-capacity.md) settles the fit of a cycle per bucket, the class of calibration and the reserve of a preparation, and the decision on [cumulative feasibility](cumulative-feasibility.md) settles the feasibility of deadlines per bucket.
+- The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) amends this decision in place: the period `per` takes the key of a declared cycle, and a reserve may be placed in a cool-down.
 - Three questions remain open:
   - the categories that receive a lower bound, and the check of the settings that replaces the minimums on knowledge and competence;
   - the stream of an appointment and the overrun, restated on buckets;
