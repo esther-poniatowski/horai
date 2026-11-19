@@ -33,13 +33,13 @@ A bucket states four properties, whose values are [policies](../foundations/para
 | `mode` | `share` · `reserve` | a share is a fraction of the plannable time; a reserve is a duration |
 | `bound` | `at_least` · `exact` · `at_most` | the amount is a floor, a fixed amount or a ceiling |
 | `amount` | a fraction, or a duration | the fraction of a share, or the duration of a reserve |
-| `per` | the key of a declared [cycle](../objects/cycle.md); `week` when absent | the period of the amount |
+| `per` | the key of a declared [cycle](../objects/cycle.md); `week` when absent | the cycle whose iteration bounds the amount |
 
 The order of computation fixes the base of each share. The appointments and the reserves are removed from the available time first, and the shares divide the remainder. `check` rejects an incoherent combination, such as a share stated as a duration.
 
 - **A share fits only time that the agent divides.** Time whose amount a party sets, such as the requests of others, or that one event calls for, is a duration.
 - **Any duration is a reserve,** whatever the category or the overhead that it serves. Two reserves differ from the others. The reserve of the overhead per week serves the day plannings, the week planning and the close of each day, at most `PT1H25M` by default. The time of the planning of a cycle longer than the week is reserved in the week that holds that planning, and belongs to the overhead, as the [placement](../objects/cycle.md#^placement) of a planning states. The reserve that serves requests holds time for work whose category is unknown when the time is set aside. Its amount is a prior, which the logged load replaces, as the [reserve](reactive-work.md#^reserve) of reactive work states.
-- **A reserve may be placed in a cool-down,** the span at the end of the period of a cycle, as the [cool-down](../objects/cycle.md#^cool-down) states.
+- **A reserve may be placed in a cool-down,** as the [cool-down](../objects/cycle.md#^cool-down) states.
 - **The bound has one meaning in every rule that reads it.** A floor, `at_least`, holds against unrecorded departures, such as an overrun, and against every recorded adjustment until the last. A fixed amount, `exact`, holds against unrecorded departures and yields to a recorded adjustment. A ceiling, `at_most`, bounds the hours of its bucket and yields to a recorded adjustment.
 - **A bucket states no further property.** The request windows, the protection of an amount and the borrowing under a deadline follow from the attachment and the bound of the bucket. The field `triggered_by` is retired.
 - **The preparation of an appointment has its own reserve.** An appointment may state the type of deliverable expected for it, `deliverable_type`, and the duration of its preparation, `preparation`, independent of the length of the appointment. The rules of the preparation are stated in the decision on the [fit of work to capacity](../../adr/fit-of-work-to-capacity.md). ^preparation
@@ -52,7 +52,7 @@ The check of the settings on buckets remains open, as the open questions below l
 
 ## Allocation policy
 
-The allocation policy is checked on the hours logged for a bucket over its period, wherever those hours were spent. The hours of a bucket are compared with its amount according to its bound.
+The allocation policy is checked on the hours logged for a bucket over each iteration of the cycle named by its field `per`, wherever those hours were spent. The hours of a bucket are compared with its amount according to its bound.
 
 ## Fit of the work packages
 
@@ -61,7 +61,7 @@ The fit runs at the planning of the cycle that allocates on the outer side, the 
 - **Fit per bucket.** The budgets of the selected work packages of each bucket of the outer side are fitted against the amount of that bucket. When the budgets exceed the amount, the planning cuts the work packages of lowest rank within the bucket, never a non-negotiable one, and splits a work package larger than the amount.
 - **Spare time.** When the budgets fall short of the amount of a bucket, the planning reports the shortfall, and may select further work packages of that bucket. The spare time is not moved to another bucket.
 - **Inner side.** The planning of the cycle that allocates on the inner side, the week planning by default, commits tasks to meet the floors of the inner side, and reports a shortfall. The planning of the cycle that allocates on the outer side checks only that the budgets of the work packages that name an asset reach the sum of the floors on maintenance and on capability building.
-- **Cool-down.** The amounts of the buckets on types of deliverable are computed on the period of the cycle that allocates on the outer side, less its [cool-down](../objects/cycle.md#^cool-down) when the cycle holds one. The capacity of the cool-down serves the work on debt.
+- **Cool-down.** The amounts of the buckets on types of deliverable are computed on an iteration of the cycle that allocates on the outer side, less its [cool-down](../objects/cycle.md#^cool-down) when the cycle holds one. The capacity of the cool-down serves the work on debt.
 - **Overrun.** The cool-down also absorbs the overrun of the work packages under a budget, as the [cool-down](../objects/cycle.md#^cool-down) states.
 - **Budgets.** A recorded budget is the raw estimate of the agent. The fit reads each budget corrected once by the current median ratio of its [class of calibration](uncertainty-control.md#^calibration). A work package carried over without a checkpoint decision keeps counting from the budget set by the planning that first committed it, the earliest entry of its `committed_in`.
 
@@ -76,7 +76,7 @@ The distribution policy is independent of the allocation policy. A bucket of mai
 - **Floors of the inner side.** A floor of the inner side is protected by the second step of the selection below. The floor is also protected by the commitments of the planning of the cycle that allocates on the inner side, the week planning by default. A block fixed for that floor is an option.
 - **Pooled blocks of the inner side.** A block may serve one bucket of the inner side across the types of final output, such as one block of maintenance. Such blocks are an option, and their committed tasks count against the dedicated blocks of their types of final output.
 
-The **cover** of a bucket is the hours logged for it in the period, plus the hours of its own dedicated blocks still ahead in the period, divided by its amount. In a block that serves several buckets, the bucket from which the next task comes is chosen in five steps: ^block-selection
+The **cover** of a bucket is the hours logged for it in the current iteration of the cycle named by its field `per`, plus the hours of its own dedicated blocks still ahead in that iteration, divided by its amount. In a block that serves several buckets, the bucket from which the next task comes is chosen in five steps: ^block-selection
 
 1. the buckets that have reached their ceiling are skipped;
 2. the tasks of a floor of the inner side whose cover is below 1 are offered first;
@@ -86,14 +86,14 @@ The **cover** of a bucket is the hours logged for it in the period, plus the hou
 
 *Example.* A week gives 14 hours to articles and 4 hours to tools. Articles have logged 4 hours and hold two dedicated blocks of 4 hours ahead; tools have logged 3 hours and hold none. The cover of articles is (4 + 8) / 14 = 0.86, and the cover of tools is 3 / 4 = 0.75. A general block therefore serves tools first, and the week ends at 14 and 4 hours. When no dedicated block remains ahead, the cover reduces to the fraction of the amount already logged.
 
-A dedicated block falls back once its bucket has logged its amount for the period. The rest of the block then serves the bucket with the lowest cover among the buckets whose logged hours are still below their amounts.
+A dedicated block falls back once its bucket has logged its amount for the iteration. The rest of the block then serves the bucket with the lowest cover among the buckets whose logged hours are still below their amounts.
 
 Three further rules bound the result of the distribution policy:
 
-- **Tolerance.** The parameter `allocation_tolerance` is the fraction of the plannable time by which the hours of a bucket bounded `exact` may depart from its amount. A week cannot hold whole sessions within that tolerance. Let n be the number of buckets compared, M the longest session, A the amount of a bucket and ΣA the sum of the amounts. In the pooled blocks of a period, when every bucket keeps admitted tasks and none enters the pooled blocks above its amount, two bounds hold:
+- **Tolerance.** The parameter `allocation_tolerance` is the fraction of the plannable time by which the hours of a bucket bounded `exact` may depart from its amount. A week cannot hold whole sessions within that tolerance. Let n be the number of buckets compared, M the longest session, A the amount of a bucket and ΣA the sum of the amounts. In the pooled blocks of an iteration, when every bucket keeps admitted tasks and none enters the pooled blocks above its amount, two bounds hold:
   - a bucket ends at most M above its amount, unless its dedicated blocks alone exceed the amount;
   - a bucket ends at most (n − 1) · M · A / ΣA below its amount. A bucket of 70 % among three may thus end 1.4 sessions short.
-- **Carry-over.** The surplus or the shortfall of a week is carried over to the next week. A bucket bounded `exact` is checked over the period of the cycle that allocates on the outer side, the round by default.
+- **Carry-over.** The surplus or the shortfall of a week is carried over to the next week. A bucket bounded `exact` is checked over an iteration of the cycle that allocates on the outer side, the round by default.
 - **Room on a dated week.** On each dated week, the planned blocks leave room, jointly for the buckets of each side, for the amounts of the buckets bounded `at_least` or `exact`. A shortfall is reported, unless a recorded adjustment suspends a bucket. A general block of 3 hours does not give room to two buckets that each lack 2 hours.
 
 ## Rules

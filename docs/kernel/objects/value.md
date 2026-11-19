@@ -28,7 +28,7 @@ Under a cardinal worth, three quantities are stated: a work package states the f
 
 - **Marginal value** $V$: the worth that the completion of the work package adds to its deliverable. For a work package without which the deliverable is worthless, $V$ is the value of the deliverable less the remaining cost of its other work packages.
 - **Cost of delay** $\gamma$: the value lost per unit of time while the work package is not done. For a `hard` [deadline](deadline.md), the loss is a step at the date instead of a rate.
-- **Worth per hour** $\kappa$: the worth of one hour of the time of the agent, in the unit of the settings. The worth per hour is authored in the field `worth_per_hour`, and may be revised at each period of the cycle that commits the work packages, the round by default. The worth per hour may also rise as a resource is exhausted, as the shadow price of time does when funds run out.
+- **Worth per hour** $\kappa$: the worth of one hour of the time of the agent, in the unit of the settings. The worth per hour is authored in the field `worth_per_hour`, and may be revised at each iteration of the cycle that commits the work packages, the round by default. The worth per hour may also rise as a resource is exhausted, as the shadow price of time does when funds run out.
 
 ## Uses
 

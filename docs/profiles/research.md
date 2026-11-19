@@ -66,7 +66,7 @@ Each stage becomes a [work package](../kernel/objects/work-package.md) when its 
 | Season | two rounds |
 | Round | four to six weeks, synchronized with the meetings with the supervisor; its last week is the cool-down |
 
-The period of the season takes the default of two rounds, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states. The task of the season planning recurs every two periods of the round by default, as the decision on [strategic review and recurrence rules](../adr/strategic-review-and-recurrence-rules.md) states. The decision on cycles leaves the notation of such a rule open. The same decision leaves open whether the cadence of a planning is the period of its cycle or the rule of recurrence of its task. That decision retires the parameter `cycle_length`, since the declaration of the round states its period.
+The period of the season takes the default of two rounds, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states. The task of the season planning recurs every two iterations of the round by default, as the decision on [strategic review and recurrence rules](../adr/strategic-review-and-recurrence-rules.md) states. The decision on cycles leaves the notation of such a rule open. The same decision leaves open whether the cadence of a planning is the period of its cycle or the rule of recurrence of its task. That decision retires the parameter `cycle_length`, since the declaration of the round states its period.
 
 ## Enabled mechanisms
 

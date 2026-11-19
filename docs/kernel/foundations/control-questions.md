@@ -18,7 +18,7 @@ The [root question](overview.md#^root-question) divides into nine control questi
 | Admission | which deliverables are active, which start, and which are stopped? | the operation *admit* of the [planning process](../processes/plannings.md#^admission), at the season planning by default, under the limit `active_deliverables_max` |
 | Allocation | how much capacity does each kind receive? | the [buckets](../objects/bucket.md) and the [allocation of capacity](../processes/capacity-allocation.md) |
 | Placement | when, within the week, does each kind receive its allocation? | [blocks and request windows](../objects/cycle.md#^block), under the [availability](../objects/availability.md) of the agent |
-| Commitment | which subset is promised, for which period of which cycle, and to whom? | [commitment states](../objects/commitment-state.md), the [plannings of the cycles](../processes/plannings.md), [deadlines](../objects/deadline.md) |
+| Commitment | which subset is promised, for which iteration of which cycle, and to whom? | [commitment states](../objects/commitment-state.md), the [plannings of the cycles](../processes/plannings.md), [deadlines](../objects/deadline.md) |
 | Ordering | which task comes next? | [selection rule](../processes/task-selection.md) |
 | Termination | when does a piece of work stop? | [appetite and checkpoint](../objects/appetite.md), [control of uncertainty](../processes/uncertainty-control.md) |
 | Coordination | on whom does the work wait, and who waits on it? | [external parties](../objects/external-party.md), [members](../objects/member.md), [coordination](../processes/external-coordination.md), [reactive work](../processes/reactive-work.md) |

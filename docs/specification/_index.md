@@ -34,7 +34,7 @@ Documents the fields of each record of a plan and the views computed from them.
 - [Task record](task-record.md): documents the fields of a task, and of the waits on which tasks depend
 - [Team record](team-record.md): documents the members to which the user delegates work
 - [Party record](party-record.md): documents the fields of an external party and of an exchange with it
-- [Calendar record](calendar-record.md): documents the periods of the cycles, and the departures of single dates from the typical week
+- [Calendar record](calendar-record.md): documents the iterations of the cycles, and the departures of single dates from the typical week
 - [Capture record](capture-record.md): documents the files that keep captured work outside the commitments
 
 ## Observation

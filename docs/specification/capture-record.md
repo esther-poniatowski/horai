@@ -30,6 +30,6 @@ The [ideas file](../kernel/objects/work-hierarchy.md#^ideas-file) keeps the deli
 
 ## Archive
 
-The archive keeps, unchanged, the task records that the [orphan rule](../kernel/objects/work-hierarchy.md#^orphan-rule) removes from a store of actions, keyed by their identifiers. The orphan rule counts periods of the cycle that commits the work packages, the round by default, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states. At each planning of that cycle, a one-off loose task goes to the archive once no planning has committed it for `orphan_periods` periods. Two kinds of task are spared: a task that waits on a party, and a task on which another open task depends.
+The archive keeps, unchanged, the task records that the [orphan rule](../kernel/objects/work-hierarchy.md#^orphan-rule) removes from a store of actions, keyed by their identifiers. The orphan rule counts iterations of the cycle that commits the work packages, the round by default, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states. At each planning of that cycle, a one-off loose task goes to the archive once no planning has committed it for `orphan_iterations` iterations. Two kinds of task are spared: a task that waits on a party, and a task on which another open task depends.
 
 Whether the orphan rule also spares a task assigned to a member, or a task that waits on one, is open, as the decision on [members and delegation](../adr/members-and-delegation.md) lists.

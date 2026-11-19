@@ -9,7 +9,7 @@ aliases:
 ---
 # Commitment state
 
-> [!QUESTION] Goal: how is a recorded task told from a task committed for a period of a cycle, and a promise chosen by the agent from a promise fixed from outside?
+> [!QUESTION] Goal: how is a recorded task told from a task committed for an iteration of a cycle, and a promise chosen by the agent from a promise fixed from outside?
 
 ## States
 
@@ -18,17 +18,17 @@ Each task bears one of three **commitment states** by default. ^states
 | State | Meaning | Entered at |
 | --- | --- | --- |
 | `backlog` | recorded, with no promise | capture |
-| `round` | serves a work package committed for the current period of the round | [round planning](../../procedures/round-planning.md) |
+| `round` | serves a work package committed for the current iteration of the round | [round planning](../../procedures/round-planning.md) |
 | `week` | committed for the current week | [week planning](../../procedures/week-planning.md), or one of the [lateral entries](../processes/plannings.md#^lateral-entries) |
 
 The state of a task is computed from its parent and from the planning that committed it. A week of commitment starts at a week planning held, as the [log of plannings](../processes/plannings.md#^planning-log) records it. A committed task lists the entries of the plannings that committed it in `committed_in`, such as `committed_in: [2026-11-18/week]`. A state that names a cycle is the key of the cycle that commits the record, as the decision on [cycles, horizons and operations](../../adr/cycles-horizons-and-operations.md) states. By default, the former state `cycle` is `round`, and the state `week` keeps its name. ^state-rule
 
 1. A task is in the state `week` when its `committed_in` lists the entry of the last week planning held, or when it recurs. A task admitted at a day planning lists the entry of that day planning in `committed_in`. The expiry of that commitment remains open.
-2. Otherwise, a task is in the state named after the cycle that commits its parent, `round` by default, when its parent is committed for the current period of that cycle.
+2. Otherwise, a task is in the state named after the cycle that commits its parent, `round` by default, when its parent is committed for the current iteration of that cycle.
 3. Any other task is in the state `backlog`, including a [loose task](work-hierarchy.md#^loose-tasks) that no planning has committed.
 
 - **A week ends at the next week planning.** A task left undone in the state `week` returns to the state `round` or `backlog` when the next week planning is held, unless that planning commits it again. A postponed week planning leaves the commitments of the week in force.
-- **A recurring task is never promised again.** It stays in the state `week`, and its completion closes it until its rule counts enough periods begun since then; only its cancellation closes it for good.
+- **A recurring task is never promised again.** It stays in the state `week`, and its completion closes it until its rule counts enough days, weeks, months or iterations begun since then; only its cancellation closes it for good.
 - **The backlog is hidden by default.** No view displays it outside a planning session, which removes the permanent competition among recorded tasks.
 - **Priority is derived.** The order of the tasks of a week follows from the [selection rule](../processes/task-selection.md#^selection-rule), so a priority assigned by hand has meaning only within its parent, as the importance of a task.
 - **The task of the day is a mark, not a state.** The [day planning](../../procedures/day-planning.md) marks at most `daily_marks` tasks of the week by the operation *focus*, and the marks commit nothing.

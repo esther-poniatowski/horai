@@ -68,7 +68,7 @@ The bound has one meaning in every rule that reads it:
 - an amount bounded `exact` holds against unrecorded departures, and yields to a recorded adjustment;
 - an amount bounded `at_most` bounds the hours of its bucket, and yields to a recorded adjustment.
 
-A bucket states no further property. The request windows, the protection of an amount and the borrowing under a deadline follow from the attachment and the bound of the bucket. A reserve may also be placed in a cool-down, the span at the end of the period of a cycle, and adds only that placement to the form of a bucket. The decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) leaves open the field that places a reserve there.
+A bucket states no further property. The request windows, the protection of an amount and the borrowing under a deadline follow from the attachment and the bound of the bucket. A reserve may also be placed in a [cool-down](../kernel/objects/cycle.md#^cool-down), and adds only that placement to the form of a bucket. The decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) leaves open the field that places a reserve there.
 
 ## Fields whose placement is open
 

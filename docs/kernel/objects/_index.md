@@ -22,7 +22,7 @@ The role, the output and the activity classify the work, and the bucket and the 
 ## Results, their structure and their performers
 
 - [Hierarchy of charging](work-hierarchy.md): places each task under at most one parent, from the role to the task, so that its hours count once at each level
-- [Work package](work-package.md): defines the unit of work that carries a budget within one period of the cycle that commits it
+- [Work package](work-package.md): defines the unit of work that carries a budget within one iteration of the cycle that commits it
 - [Phase](phase.md): tells exploration from validation and from delivery, since each is planned differently
 - [Dependency](dependency.md): names the outputs and the tasks required by a work package, rather than the tools generating them
 - [External party](external-party.md): defines the persons outside the plan on whom the work waits, who wait on it, or to whom the agent delegates
@@ -30,7 +30,7 @@ The role, the output and the activity classify the work, and the bucket and the 
 
 ## Promises, time and value
 
-- [Commitment state](commitment-state.md): separates a recorded task from a task committed for a period of a cycle
+- [Commitment state](commitment-state.md): separates a recorded task from a task committed for an iteration of a cycle
 - [Deadline](deadline.md): defines a date that the agent cannot move alone, and the margin that protects it
 - [Appetite](appetite.md): fixes the time that a piece of work is worth, according to its predictability
 - [Value](value.md): states on which scale the worth of a result is stated, and what a cost of delay measures

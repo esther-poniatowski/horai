@@ -44,7 +44,7 @@ The reserve that serves requests is spent in the request windows, placed between
 Each request receives exactly one of four outcomes. ^triage
 
 1. **Respond**, within its response mode, when the response fits in a request window.
-2. **Convert**, when the response exceeds a request window: the request becomes a task or a work package, and enters a plan with the origin `request`. Its hours count in the buckets of its categories, as the hours of any task do. When conversions persist over a period of the cycle that allocates on the outer side, the round by default, they are recorded as a deviation. That deviation goes to the planning of the cycle that admits the deliverables, the season planning by default, which may change the allocation.
+2. **Convert**, when the response exceeds a request window: the request becomes a task or a work package, and enters a plan with the origin `request`. Its hours count in the buckets of its categories, as the hours of any task do. When conversions persist over an iteration of the cycle that allocates on the outer side, the round by default, they are recorded as a deviation. That deviation goes to the planning of the cycle that admits the deliverables, the season planning by default, which may change the allocation.
 3. **Redirect**, to the party that can serve it.
 4. **Decline**, with the reason stated to the requester.
 

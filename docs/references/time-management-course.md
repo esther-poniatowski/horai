@@ -62,7 +62,7 @@ The letters of SMARTER are carried by several records:
 | Realistic | the fit of the budgets of the work packages to the amount of each bucket of the outer side, the floors of the inner side, met at the week by default, and the feasibility test of deadlines |
 | Temporal | the appetite or the budget of chosen work, and the deadline of imposed work |
 | Assessed | the decision entry at each checkpoint and at each completion |
-| Reviewed | the review of the ending period, a step of every planning |
+| Reviewed | the review of the ending iteration, a step of the [common policy](../kernel/processes/plannings.md#^common-policy) of every planning |
 
 Two letters are carried partly. A question of an exploration has no test of completion, since it is judged by the information gained. No record carries Ethics.
 

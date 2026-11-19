@@ -28,7 +28,7 @@ The buckets of the outer side receive shares, and the buckets of the inner side 
 
 ## Form
 
-A bucket states its `mode`, a share or a reserve, its `bound`, its `amount` and its period `per`, as the [form of a bucket](../processes/capacity-allocation.md#^bucket-form) tabulates. ^form
+A bucket states its `mode`, a share or a reserve, its `bound`, its `amount` and its field `per`, which names the cycle whose iteration bounds the amount, as the [form of a bucket](../processes/capacity-allocation.md#^bucket-form) tabulates. ^form
 
 - **Reserve.** A **reserve** is any amount stated as a duration, set aside before the shares divide the [plannable capacity](availability.md#^plannable-capacity). The reserve of the overhead and the reserve that serves requests differ from the others. The budget of a preparation is reserved in the same way, in the weeks in which its tasks are committed, as the [allocation of capacity](../processes/capacity-allocation.md#^preparation) states. ^reserves
 - **Bound.** The bound `at_least` makes a floor, `exact` fixes an amount, and `at_most` makes a ceiling. The bound also decides at which [adjustment](deadline.md#^adjustment-order) an imposed deadline may borrow the time of the bucket. ^bound
