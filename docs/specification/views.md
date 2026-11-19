@@ -23,7 +23,7 @@ Each view is computed from the records and is never authored. No view displays t
 | Tooling register | which work on assets is open, and which work uses each asset? | assets, their work packages, the work packages that state an asset in `depends_on` | each asset with its open work packages, and the work packages that use it |
 | Weekly report | what was decided and completed over the week? | decision entries, completed tasks, clock entries | per deliverable, the decisions of the week with their rationales, and the tasks completed, as the [feedback process](../kernel/processes/feedback.md#^weekly-report) states; the hours of each task class, production, maintenance, capability building, overhead and none |
 
-The digest and the waits on members follow the decision on [members and delegation](../adr/members-and-delegation.md), and the hours of each task class follow the decision on [task classes and direction](../adr/task-classes-and-direction.md). The week planning also reads the events of members still unacknowledged.
+The digest and the waits on members follow the decision on [members and delegation](../adr/members-and-delegation.md), and the hours of each task class follow the decision on [task classes and direction](../adr/task-classes-and-direction.md). The week planning also reads the events of the tasks of members that await a decision.
 
 > [!NOTE]
 > A view of the backlog is opened only during a planning session. The waits, the requests, the deviations and the digest are parts of the week view, and the hours per task class are part of the weekly report, so that the number of views stays at four. A further view is added only under the condition that the [feedback process](../kernel/processes/feedback.md) states.

@@ -50,7 +50,7 @@ The decision on [plannings across horizons](plannings-across-cycles.md) made one
   - **Distribute:** place the work in time, in blocks, request windows and appointments.
   - **Take in:** decide the unexpected tasks, from the inbox, the lateral entries and the test of urgency.
   - **Adjust:** restore a plan whose commitments no longer fit, by the order of adjustments.
-  - **Acknowledge:** read the events of members, and record the acknowledgement of each task of a member that the planning commits or refuses.
+  - **Acknowledge:** read the events of members, and decide each task of a member: accept that it must be carried out, or refuse it.
   - **Focus:** choose a main task and other marks among the committed tasks. The marks order the work and commit nothing.
 - **Procedure of an operation.** Each operation declares a procedure of steps. Each step names its performer, the user, a member or a tool, and the records that it reads and writes. horai ships a default procedure for each operation, and the settings assign the performers.
 - **Unscheduled planning.** An **unscheduled planning** is a planning triggered by an event, not by the calendar, such as a failed feasibility test, an unexpected task that does not fit, or an overrun. It performs the operation *adjust*.

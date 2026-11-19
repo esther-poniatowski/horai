@@ -29,14 +29,18 @@ The kernel counted an automated agent to which work is handed as an [external pa
 - **Option.** Members belong to the option Delegation of the kernel: a plan that does not enable it declares no team file, and the `author` of its tasks is `user` by default.
 - **Author and assignee.** Each task states its `author`, a member or `user`, and an optional `assignee`: `user`, a member, or none for future work.
 - **Events.** Each dated event of the life of a task records its time and its actor, as `{at, by}`. The events of a member hold a timestamp with its offset, in the form of ISO 8601, as the clock log does; the events of the user hold a date or a timestamp.
-- **Acknowledgement.** A task states `acknowledged`, a timestamp with its offset at which the user last acknowledged the task, empty until the first acknowledgement. A planning acknowledges a task of a member when it commits or refuses the task, and records the time in the field `acknowledged` of the task. Reading the events acknowledges nothing. A task needs acknowledgement when a member recorded an event on it after its `acknowledged`. The acknowledgement of a record differs from the evaluation of a delegated output, which the review of its request states.
+- **Acknowledgement.** To **acknowledge** a task is to accept that the task must be carried out, whoever its assignee. A planning decides each task of a member: it acknowledges the task, or it refuses the task.
+  - A task states `acknowledged`, a timestamp with its offset at which a planning last acknowledged the task, empty until the first acknowledgement. A refusal is recorded in the entry of the planning in the log of plannings.
+  - A planning acknowledges a task for the user when it commits the task. A planning acknowledges a task for a member without committing time of the user, since the tasks of members never enter the allocation of time. A task that a member has already performed and closed is acknowledged after the fact.
+  - Reading the events decides nothing. A task needs a decision when a member recorded an event on it after its last decision.
+  - The acknowledgement of a record differs from the evaluation of a delegated output, which the review of its request states.
 - **No gate.** A member carries out tasks without waiting for an acknowledgement, and filters the tasks by their assignee, whereas the user filters them by acknowledgement. Two limits hold:
   - a member makes no promise for the user: it changes no commitment and cancels no task of the user;
   - a task that a member writes for the user to perform is committed for the user only by a planning, which acknowledges the task when it commits it.
-- **Digest.** The day planning reads a digest of the events recorded by members since the last day planning, and the week planning reads the events still unacknowledged. Every planning may read the events of members to plan the coming iterations, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states.
+- **Digest.** The day planning reads a digest of the events recorded by members since the last day planning, and the week planning reads the events of the tasks that await a decision. Every planning may read the events of members to plan the coming iterations, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states.
 - **Urgent tasks.** A task recorded after the weekly commitment, by the user or by a member, enters the week at the day planning when it passes a test of importance, of date or dependency, and of room. The test defines the eighth [lateral entry](../kernel/processes/plannings.md#^lateral-entries).
   - The day planning lists first the candidates: the tasks proposed for the day, as the decision on [plannings across cycles](plannings-across-cycles.md) states.
-  - Admitting or refusing a candidate acknowledges it. The other tasks of members stay unacknowledged until a planning commits or refuses them, at the week planning at the latest.
+  - Admitting a candidate acknowledges it, and refusing it decides it. The other tasks of members wait for a decision of a planning, at the week planning at the latest.
   - Urgency is read on recorded facts. A member signals it by the importance of a task and by `proposed_for`, not by a label.
   - The log entry of the day planning lists the admitted tasks, and the season planning counts them.
 - **Delegated task.** A task assigned to a member keeps its request, without `party`, and the `follow_up` of its wait states the expected delivery, as the decision on [wait records](wait-records.md) states.
@@ -86,7 +90,7 @@ The kernel counted an automated agent to which work is handed as an [external pa
 - Eight notes remain to be restated with the kernel on the new objects:
   - the notes on task selection, the plannings, the views, the log, the file layout and the task record;
   - the procedures of the day planning and of the week planning.
-- The author replaced the watermark `acknowledged` of the entry of a day planning by the acknowledgement of each task that a planning commits or refuses, so that the acknowledgement of an event follows a decision and not a reading.
+- The author replaced the watermark `acknowledged` of the entry of a day planning by a decision of a planning on each task of a member, so that the acknowledgement follows a decision and not a reading. The author defined the acknowledgement of a task as the acceptance that the task must be carried out, whoever its assignee.
 - Thirteen questions remain open:
   - whether the actor of the event `created` replaces the field `author`;
   - a claim of a task by its assignee, after a fresh read of the store;
@@ -99,5 +103,5 @@ The kernel counted an automated agent to which work is handed as an [external pa
   - concurrent writes by parallel members to one store;
   - whether the orphan rule spares a task assigned to a member, or waiting on one;
   - the effect of the limit on the deliveries awaiting an evaluation;
-  - how a planning acknowledges the events of a task that it neither commits nor refuses, such as a task that a member performs and closes;
+  - which events of a member call for a new decision on a task already decided, such as a change of its scope or its closure;
   - the time from which the digest of a day planning starts, since the log of plannings dates its entries without a time.

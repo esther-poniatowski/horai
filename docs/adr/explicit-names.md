@@ -99,7 +99,7 @@ The decision on [members and delegation](members-and-delegation.md) adopts the n
 | automated agent, as a party of the relation `delegates` | member, declared in `plan/team.yml` under `members` | which agent run works on the tasks of the plan under the control of the user? |
 | — | `name`, `description`, `joined`, `left` of a member | how is the member called, what is it for, and when did it join and leave the team? |
 | — | `author` · `assignee` of a task, with `user` reserved for the user | who recorded the task, and who acts on it next? |
-| — | `acknowledged` of a task | when did a planning last commit or refuse the task of a member? |
+| — | `acknowledged` of a task | when did a planning last accept that the task must be carried out? |
 | key "Hand-off to a party" | key "Hand-off" | which act starts the work of a party or of a member? |
 
 ### Plannings, profiles, waits and logs

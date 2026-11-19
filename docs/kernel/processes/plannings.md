@@ -77,7 +77,7 @@ Each planning is a recurring task of the overhead, named `<key>-planning` after 
 
 ## Events of members
 
-Every planning may read the events of members to plan the coming iterations, as the decision on [members and delegation](../../adr/members-and-delegation.md) states. Two default cycles declare *acknowledge*: the day and the week. Their plannings read different sets of events. The day planning reads the [digest](../objects/member.md#^digest) of the events recorded by members since the last day planning. The week planning reads the events still unacknowledged. Reading the events acknowledges no task.
+Every planning may read the events of members to plan the coming iterations, as the decision on [members and delegation](../../adr/members-and-delegation.md) states. Two default cycles declare *acknowledge*: the day and the week. Their plannings read different sets of events. The day planning reads the [digest](../objects/member.md#^digest) of the events recorded by members since the last day planning. The week planning reads the events of the tasks that await a decision. Reading the events acknowledges no task.
 
 ## Records of a planning
 
@@ -116,7 +116,7 @@ A deliverable is stopped in two cases. First, its phase has not advanced over `s
   No other work enters a plan sideways.
 - **Test of urgency.** The eighth entry passes a test of importance, of date or dependency, and of room, as the decision on [members and delegation](../../adr/members-and-delegation.md) states. ^urgency-test
   - The day planning lists the candidates first: the tasks proposed for the day.
-  - Admitting or refusing a candidate acknowledges it. The other tasks of members stay unacknowledged until a planning commits or refuses them, at the week planning at the latest.
+  - Admitting a candidate acknowledges it, and refusing it decides it. The other tasks of members wait for a decision, at the week planning at the latest.
   - Urgency is read on recorded facts. A member signals it by the importance of a task and by `proposed_for`, not by a label.
   - The log entry of the day planning lists the admitted tasks under `committed`, and the season planning counts them.
 - **Synchronization as demonstration.** A meeting with a [party to whom the agent is accountable](../objects/external-party.md) closes a round or marks its middle. Its material is assembled from the outputs of the work packages, so that the meeting serves as the review of the round. The preparation of the appointment assembles it, as the [allocation of capacity](capacity-allocation.md) states.

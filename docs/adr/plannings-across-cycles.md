@@ -32,7 +32,7 @@ A plan is planned at four planning horizons: the day, the week, the cycle and th
   2. Review the ending iteration, on the records that the cycle declares.
   3. Take in the candidates: the proposals for the cycle, then the records drawn from the plan of the cycle above, by rank and dependencies.
   4. List the proposals first.
-  5. Commit or refuse each candidate. The decision on a proposal recorded by a member acknowledges that proposal.
+  5. Commit or refuse each candidate. A commitment of a task proposed by a member acknowledges that task.
   6. Write one entry in the log of plannings.
   7. Record each commitment against that entry.
 - **Declaration of a cycle.** The plannings differ by the declaration of their cycle. The declaration replaces the six parameters first stated here, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states.
