@@ -50,12 +50,13 @@ Records the choices of method that later work on `horai` must respect, so that a
 - [Fit of work to capacity](fit-of-work-to-capacity.md): decides how a planning fits the work that it commits to the time of each bucket
 - [Wait records](wait-records.md): decides how an awaited response or event is recorded for the tasks that depend on it
 - [Cycles, horizons and operations](cycles-horizons-and-operations.md): decides how a user declares the recurring periods of a plan, and the operations performed at the planning of each period
-- [Outputs, capital and investments](outputs-capital-and-investments.md): decides into which classes the outputs of the work fall, and which bounded effort serves an asset
+- [Outputs and capital](outputs-and-capital.md): decides into which classes the outputs of the work fall, and which bounded effort serves an asset
 - [Aims, criteria and thresholds](aims-criteria-and-thresholds.md): decides on which objects an aim bears, and which kinds of criterion it states
-- [Milestones and roadmaps](milestones-and-roadmaps.md): decides how the way of a deliverable or an investment to its end is recorded and planned
+- [Milestones and roadmaps](milestones-and-roadmaps.md): decides how the way of an endeavor to its completion is recorded and planned
 - [Allocation by target output and direction](allocation-by-target-output-and-direction.md): decides along which axes the capacity allocation divides and bounds the time of the agent
 - [Dates and urgency](dates-and-urgency.md): decides which records carry which dates, who sets each date, and which rule reads it
 - [Decisions and events](decisions-and-events.md): decides which decisions a planning takes on each record examined, and how each record keeps their history
+- [Standing outputs and endeavors](standing-outputs-and-endeavors.md): decides which outputs stand and which complete, and how a bounded effort names the output changed by it
 
 ## Architecture of the method
 

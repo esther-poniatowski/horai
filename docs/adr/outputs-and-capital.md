@@ -5,14 +5,15 @@ status: accepted
 created: 2026-11-19
 index: "[Architecture decisions](docs/adr/_index.md)"
 aliases:
+  - Outputs and capital
   - Outputs, capital and investments
   - Target output
   - Capital
   - Asset
-  - Investment
+  - Endeavor
   - Nature of an output
 ---
-# Outputs, capital and investments
+# Outputs and capital
 
 > [!QUESTION] Goal: into which classes do the outputs of the work fall, by which tests, and which bounded effort serves an output that has no final state?
 
@@ -42,24 +43,23 @@ The decision on [roles, outputs and activities](roles-outputs-and-activities.md)
   1. **Embedded.** An output used only inside another output, and charged to it, is an intermediate output, regardless of the class of that other output. The figure of the documentation of a library is an intermediate output of the library.
   2. **Purpose.** An output yielded to a party that evaluates a role is a deliverable. An output kept for the future work of the agent is an asset. An output charged to the overhead is a management output.
   3. **Standard.** Every asset states a standard. Work can maintain or raise that standard. The standard is stated by indicators with their levels, as the decision on [aims, criteria and thresholds](aims-criteria-and-thresholds.md) states.
-- **Capital.** The **capital** of the agent is the stock of its assets. An asset stays with the agent, so its level can be read at any date. A deliverable leaves the agent when it is handed over, so deliverables are counted over a period.
+- **Capital.** The **capital** of the agent is the stock of its assets. An asset stays with the agent, so its level can be read at any date. The endeavors form a flow, counted over a period, as the decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) states.
 - **Two axes.** The purpose and the nature of an output are two independent axes:
 
   | Purpose \ nature | artifact | attainment |
   | --- | --- | --- |
-  | deliverable, imposed by a role | an article, a course, a released framework | a migrated platform, a level of security required of an administrator |
+  | deliverable, imposed by a role | an article, a course, a released framework, the platform of a team | — |
   | asset, instrumental | a tool for the use of the agent, a template, notes on the literature | a competence, a network of contacts, the visibility of the agent |
 
-  The purpose decides the charge, the side of the allocation and the workstream. The nature decides how a criterion is checked: an artifact by inspection, possibly by the acceptance of a party; an attainment by indicators. An output type states its nature in its field `nature`, `artifact` or `attainment`. An artifact can be completed, and after its completion it receives only maintaining work. An attainment has no completion.
-- **Investment.** An **investment** is a bounded effort on one asset. An investment creates the asset when the asset is an artifact, such as a first version of a tool. When the asset is an attainment, such as a new domain of competence, the investment raises it. An investment states its acceptance criteria and its roadmap of [milestones](milestones-and-roadmaps.md), and is committed like a deliverable. An investment is a plan record, `plan/investments/<id>.yml`, of type `horai:investment@1`, which states its `title`, its `asset`, its `acceptance_criteria`, its `milestones` and its `events`. A work package of an investment names the investment in `serves`, as a work package of a deliverable names the deliverable. The hours of that work package are charged to the asset of the investment. A type of asset may give the template of the roadmap of its investments, in the field `milestones` of the type.
-- **Endeavor.** An **endeavor** is a deliverable or an investment: a bounded effort, committed, with acceptance criteria and a roadmap of milestones. The rules shared by deliverables and investments are stated on the endeavor: commitment, the cap of a bucket, the events, the milestones, the signal of a stalled roadmap and completion. An endeavor is completed when its acceptance criteria hold, and its record dates that completion by the event `completed`. A deliverable is its own target output, whereas an investment names its asset.
+  The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) places the platform of a team among the artifacts, as a standing deliverable whose standard holds its level of security. That decision names no deliverable of the nature attainment. The purpose decides the charge, the side of the allocation and the workstream. The nature decides how a criterion is checked: an artifact by inspection, possibly by the acceptance of a party; an attainment by indicators. An output type states its nature in its field `nature`, `artifact` or `attainment`. Whether an output completes is independent of its nature, as the decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) states.
+- **Endeavor.** An **endeavor** is a bounded effort, committed, with acceptance criteria, a roadmap of [milestones](milestones-and-roadmaps.md) and a completion. The rules shared by every endeavor are stated on the endeavor: commitment, the cap of a bucket, the events, the milestones, the signal of a stalled roadmap and completion. An endeavor is completed when its acceptance criteria hold, and its record dates that completion by the event `completed`. Every endeavor on a standing output is a record `plan/endeavors/<id>.yml`, as the decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) states. A one-shot deliverable stays a deliverable record, which fuses the output with its single endeavor and is its own target output. An endeavor on a standing output, a standing deliverable or an asset, names that output in `serves`, and the hours of its work packages are charged to that output. A work package of an endeavor names the endeavor in `serves`. An endeavor on an asset creates the asset when the asset is an artifact, such as a first version of a tool. When the asset is an attainment, such as a new domain of competence, the endeavor raises it. A type of asset may declare the types of the endeavors on its assets in its field `endeavors`, each type with the template of its roadmap in `milestones`, in the form `endeavors: {<type>: {milestones}}`.
 - **Work on an ensemble of assets.** Work whose standard belongs to several assets together, such as the modularity of the interactions between tools, is charged to an asset that represents their ensemble, such as the `tool-suite` of the agent. The tools remain assets of their own, since each serves work on its own. A task is charged whole to one target output, and its hours are never divided.
-- **Knowledge of a field.** Two assets of the nature attainment hold the knowledge of the agent about its field:
-  - the **knowledge of the state of the art**: the latest results, methods and tools. *Watching* maintains this knowledge, and *surveying* a new area improves it;
-  - the **knowledge of needs and open problems**: the needs of the parties served or the open problems of a field addressable by the deliverables of a role. *Discovering* improves this knowledge. The findings of *discovering* feed the ideas file, where candidate deliverables wait for commitment.
+- **Knowledge of a field.** One type of asset of the nature attainment, `field-knowledge`, holds the knowledge of the agent about its field. Its standard holds one indicator for each of its two parts:
+  - the **knowledge of the state of the art**: the latest results, methods and tools;
+  - the **knowledge of needs and open problems**: the needs of the parties served or the open problems of a field addressable by the deliverables of a role.
 
-  The published works of others remain external resources. One bucket of the outer side may hold both assets.
-- **Release of an asset.** When the agent hands an asset to a party, such as a tool released as a framework, the asset becomes the deliverable of a role from that release. The asset changes class through the parent declared for its work packages, by the second test of class.
+  *Watching* maintains this asset, and *surveying* and *discovering* improve it. The findings of *discovering* feed the ideas file, where candidate deliverables wait for commitment. The published works of others remain external resources.
+- **Release of an asset.** When the agent hands an asset to a party, such as a tool released as a framework, the asset becomes a standing deliverable of a role from that release. The asset changes class through the parent declared for its work packages, by the second test of class.
 
 ## Constraints that decide the design
 
@@ -78,20 +78,21 @@ The decision on [roles, outputs and activities](roles-outputs-and-activities.md)
 - **"State" for the second nature.** Rejected by the author: the term collides with the status of a record and with the commitment state of a task.
 - **"Condition" for the second nature.** Rejected by the author: the term suggests a criterion or an experimental condition.
 - **"Form" for the axis.** Rejected by the author: the term suggests a form to fill.
-- **"Undertaking", "initiative", "pursuit", "project" or "engagement" for the common kind of deliverables and investments.** Rejected by the author in favour of "endeavor". "Project" names the projects of the user and their folders, and "engagement" names a deliverable type of the consultant profile.
+- **"Undertaking", "initiative", "pursuit", "project" or "engagement" for the common kind of the bounded efforts.** Rejected by the author in favour of "endeavor". "Project" names the projects of the user and their folders, and "engagement" names a deliverable type of the consultant profile.
 - **"Tool architecture", "tool ecosystem" or "tool catalogue" for the ensemble of the tools.** Rejected by the author in favour of "tool suite": an architecture evokes the design of one tool, the ecosystem of the developer profile names the libraries and platforms that the agent watches, and a catalogue lists the tools without their interactions.
 - **The kinds of intellectual capital as classes: human, structural and relational capital.** Rejected: structural capital coincides with the nature artifact, and no rule distinguishes a human from a relational attainment. The kinds remain documented in the reference note.
 
 ## Consequences
 
-- Improving work on a completed artifact belongs to a new deliverable or investment, such as a new version. A work package before the completion may still mix maintaining and improving tasks.
+- Improving work on a completed artifact belongs to a new edition, a one-shot deliverable that names the former one in `derived_from`, or to an endeavor on a standing output. A work package before the completion may still mix maintaining and improving tasks.
 - The record of an asset, `plan/assets/<id>.yml`, keeps its name. An asset always states its standard.
 - The domain profile groups its predefined types of asset by nature, artifact or attainment, in place of the classes capability and process asset.
 - The decision on [roles, outputs and activities](roles-outputs-and-activities.md) keeps its graph of production, its activities and the use of an output on each edge. The output classes and the final output of that decision are replaced.
 - The decision on [explicit names](explicit-names.md) records the new names.
 - The decision on [decisions and events](decisions-and-events.md) amends this decision in place: an endeavor is committed, and its events replace the field `status` and the date `completed`.
+- The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) amends this decision in place: the endeavor record replaces the investment, a deliverable may stand, and completion is independent of the nature.
 - The questions left open by this decision are settled:
-  - the cap of the investments, by the decision on [allocation by target output and direction](allocation-by-target-output-and-direction.md);
+  - the cap of the endeavors on assets, by the decision on [allocation by target output and direction](allocation-by-target-output-and-direction.md);
   - the field of the nature;
   - the fields of the standard, by the decision on [aims, criteria and thresholds](aims-criteria-and-thresholds.md);
   - the literature read by the agent: the knowledge of that literature is an asset, while the published works remain external resources.

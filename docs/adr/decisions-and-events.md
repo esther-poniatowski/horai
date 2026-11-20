@@ -35,14 +35,14 @@ The records of a plan named similar acts with many terms. An endeavor was admitt
 - **One verb to enter the plan.** The verb **commit** applies to endeavors, work packages and tasks alike. The operation *admit* is retired: its rules, the cap of a bucket, the order of the candidates and the criteria, apply at the step of commitment of the planning whose cycle commits endeavors, the season by default. The criteria of an aim formerly named `admission` become `commitment_criteria`.
 - **One verb to end for good.** The verb **drop** replaces stop, cancel, refuse and decline. A dropped record keeps its history. The outcome "stop" of a checkpoint becomes "drop", and the parameter `stop_overruns` becomes `drop_overruns`. The outcomes of the signal of a stalled roadmap are to reconsider, to focus, to pause and to drop.
 - **Log of plannings.** The entry of a planning lists its decisions under `committed`, `deferred`, `delegated` and `dropped`, beside `selections`, the choice of the agent among tied candidates. These lists replace `not_committed` and `not_acknowledged`.
-- **Events of a record.** Every endeavor, work package and task keeps a list `events`. Each event states `event`, the past participle of its verb, and optionally:
+- **Events of a record.** Every endeavor, work package and task keeps a list `events`, and so does every standing output, deliverable or asset, as the decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) states. Each event states `event`, the past participle of its verb, and optionally:
   - `on`, the day of the event, or `at`, its moment with its offset, either of which the user may omit;
   - `by`, its actor;
   - `in`, the entry of the log of plannings that took the decision;
   - `reason`, its justification, which a rule may require, such as the drop of an endeavor;
   - `link`, a record that the event concerns, such as the record that replaces a dropped one.
 
-  The events are `created`, `acknowledged`, `committed`, `started`, `deferred`, `delegated`, `paused`, `reduced`, `dropped` and `completed`.
+  The events are `created`, `acknowledged`, `committed`, `started`, `deferred`, `delegated`, `paused`, `reduced`, `dropped`, `completed` and `retired`. When the service of a standing output ends, the output is `retired`, whereas `dropped` ends an effort, started or not.
 - **Status computed from the events.** The status of a record is the participle of its last event, such as `created` for an endeavor not yet committed, or `committed` and `started` for an endeavor under way, and no record stores a status. The cap of a bucket counts the endeavors whose last event is `committed` or `started`. A finished record is `completed`, and the outcome `done` of a checkpoint becomes `completed` as well. The list `events` replaces the field `status`, the field `committed_in`, the date `completed` and the events of the life of a task.
 
 ## Constraints that decide the design
@@ -73,3 +73,4 @@ The records of a plan named similar acts with many terms. An endeavor was admitt
   - in the decision on [stores of actions and the life of a task](stores-of-actions-and-task-life.md), the dates of the life of a task and its status;
   - the outcomes "stop" and `done` of a checkpoint, and the parameter `stop_overruns`.
 - The decision on [explicit names](explicit-names.md) records the new names.
+- The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) amends this decision in place: the event `retired`, and the events of the standing outputs.

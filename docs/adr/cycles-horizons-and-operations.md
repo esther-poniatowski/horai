@@ -36,10 +36,10 @@ The decision on [plannings across horizons](plannings-across-cycles.md) made one
 - **Default cycles.** The default profile declares four cycles: the day, the week, the **round**, formerly the cycle, and the **season**, formerly the strategic level. Their plannings are the day planning, the week planning, the **round planning**, formerly the cycle planning, and the **season planning**, formerly the strategic planning.
 - **Declaration of a cycle.** A cycle states the properties below:
   - its key, its period, its parent and its horizon;
-  - the kind of record that its planning commits: deliverables and investments, work packages or tasks;
+  - the kind of record that its planning commits: endeavors, work packages or tasks;
   - the operations of its planning, and the records that its review examines;
   - the placement and the duration of its planning.
-- **Records committed.** Two cycles may commit the same kind of record. Deliverables and investments, work packages and tasks are each committed by at least one declared cycle; investments are committed like deliverables, as the decision on [outputs, capital and investments](outputs-capital-and-investments.md) states.
+- **Records committed.** Two cycles may commit the same kind of record. Endeavors, work packages and tasks are each committed by at least one declared cycle; every endeavor is committed alike, as the decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) states.
 - **Reference to the commitments.** Each commitment of a record adds an event `committed` to the record, and the field `in` of the event names the entry of the log of plannings. For example, a task committed by a declared fortnight and by the week holds two events `committed`, in `2026-11-09/fortnight` and in `2026-11-16/week`. The events replace the field `committed_in`, formerly `committed_by`, as the decision on [decisions and events](decisions-and-events.md) states.
 - **Review.** Every planning reviews the ending iteration before it takes in the proposals. Each cycle declares the records that its review examines.
 - **Candidates of a commitment.** The step of the common policy that commits records takes its candidates from two sources: the proposals first, then the records drawn from the plan of the cycle above, by rank and dependencies. No operation selects them. The operation *allocate* bounds the commitment. At the planning whose cycle commits endeavors, the cap of a bucket, the order of the candidates and the commitment criteria also bound it.
@@ -126,14 +126,14 @@ The decision on [plannings across horizons](plannings-across-cycles.md) made one
 
   | Cycle | Period | Records committed | Operations |
   | --- | --- | --- | --- |
-  | Season | two rounds | deliverables and investments (endeavors) | assess, adjust |
+  | Season | two rounds | endeavors | assess, adjust |
   | Round | four to six weeks, whose last week is the cool-down | work packages | assess, allocate on the outer side, distribute the request windows, adjust |
   | Week | one week | tasks | assess, take in, allocate on the inner side, distribute, acknowledge, adjust |
   | Day | one day | tasks committed into the week | take in, acknowledge, focus, adjust |
 
 - The kernel notes, the procedures, the specification and the profiles adopt the cycles, the horizon, the operations and the new names when they are restated. At that restatement, the procedures on the cycle planning and the strategic planning are renamed.
 - The decision on [milestones and roadmaps](milestones-and-roadmaps.md) retires the phase and the stages of a deliverable, and replaces the rule that stopped a deliverable on its phase by a signal for a decision.
-- The decision on [decisions and events](decisions-and-events.md) amends this decision in place: it retires the operation *admit*, restates *acknowledge* as the understanding of a task, and replaces `committed_in` by the events. The decision on [dates and urgency](dates-and-urgency.md) amends it in place: the test of feasibility belongs to *assess*.
+- The decision on [decisions and events](decisions-and-events.md) amends this decision in place: it retires the operation *admit*, restates *acknowledge* as the understanding of a task, and replaces `committed_in` by the events. The decision on [dates and urgency](dates-and-urgency.md) amends it in place: the test of feasibility belongs to *assess*. The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) amends it in place: the endeavors replace the deliverables and investments among the records committed.
 - Sixteen questions remain open:
   - the names of the fields of a declaration of a cycle, and the identifiers of the operations;
   - the file that holds the declarations of the cycles, the domain profile or the agent settings, since the decision on [settings, profiles and records](settings-and-profiles.md) leaves the place of the lengths open;

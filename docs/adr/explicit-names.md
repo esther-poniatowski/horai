@@ -142,7 +142,7 @@ The author ratified the names below for content that the decisions had ratified 
 | role of a deliverable | `role` | which role requires the deliverable? |
 | completion of a deliverable | `completed`, replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | on which date did the deliverable become done? |
 | fields of an asset | `title`, `type`, and `indicators`, whose entries with a level form its standard | what is the asset, of which type, and which standard does it meet? |
-| parent of a work package or of a loose task | `serves`: a deliverable, an investment, an asset or `overhead` | which target output does the work serve? |
+| parent of a work package or of a loose task | `serves`: a deliverable, an investment, an asset or `overhead`; the investment is replaced by the names of [standing outputs and endeavors](#standing-outputs-and-endeavors) | which target output does the work serve? |
 | work packages of a store | `work_packages`, beside `tasks` and `waits` | which work packages does the store hold? |
 | party of a wait that no request opens | `party`, on the wait | from whom is the event awaited? |
 | label of a block | `serves`: a bucket or `overhead` | which bucket does the block serve? |
@@ -175,7 +175,7 @@ The decision on [cycles, horizons and operations](cycles-horizons-and-operations
 
 Five decisions adopt the names below:
 
-- the decision on [outputs, capital and investments](outputs-capital-and-investments.md);
+- the decision on [outputs and capital](outputs-and-capital.md);
 - the decision on [aims, criteria and thresholds](aims-criteria-and-thresholds.md);
 - the decision on [milestones and roadmaps](milestones-and-roadmaps.md);
 - the decision on [allocation by target output and direction](allocation-by-target-output-and-direction.md);
@@ -187,21 +187,21 @@ Five decisions adopt the names below:
 | task class | workstream | how does the work of the task relate to the capacity of the agent? |
 | output classes capability · process asset | asset; its type states its nature in `nature`: `artifact` · `attainment` | which output does the agent keep for its future work, and is it inspected or measured by indicators? |
 | — | capital | which stock do the assets of the agent form? |
-| — | investment, a plan record `plan/investments/<id>.yml` of type `horai:investment@1`, with `title`, `asset`, `acceptance_criteria`, `status`, `milestones` and `completed`; its work packages name it in `serves`; `status` and `completed` are replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | which bounded effort serves one asset? |
-| — | endeavor, a deliverable or an investment | which bounded, committed effort do the shared rules of commitment, cap, events and completion govern? |
+| — | investment, a plan record `plan/investments/<id>.yml` of type `horai:investment@1`, with `title`, `asset`, `acceptance_criteria`, `status`, `milestones` and `completed`; its work packages name it in `serves`; `status` and `completed` are replaced by the names of [dates, decisions and events](#dates-decisions-and-events); the investment and its record are replaced by the names of [standing outputs and endeavors](#standing-outputs-and-endeavors) | which bounded effort serves one asset? |
+| — | endeavor, a deliverable or an investment, replaced by the names of [standing outputs and endeavors](#standing-outputs-and-endeavors) | which bounded, committed effort do the shared rules of commitment, cap, events and completion govern? |
 | — | aims of the capital, `capital: {aims: {<type of asset>: {thresholds, admission}}}`, replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | toward which types of asset does the agent state aims? |
 | refusal of a task of a member, recorded in the log entry | `not_acknowledged`, replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | which tasks of members did the planning decide not to accept? |
 | choice of the agent among tied candidates | `selections`, records `{bucket, selected, over, reason}` | which endeavors did the agent select, over which, and why? |
 | target of an aim, `targets` | threshold, `thresholds`; a threshold on deliverables `{count, per, milestone}` | which level must a count or an indicator reach by the close of a period, and which milestone does a count read? |
 | — | indicator, declared in `indicators: {<key>: {description, bound, level, per}}` of an asset, where `bound`, `level` and `per` are optional; the indicators that state a bound and a level form the standard | which quantity is measured, and which level does the standard declare? |
 | — | level of alert of an indicator, `alert` | at which value does preventive work become due? |
-| — | log of indicators, `log/indicators/<year>.yml`, of type `horai:indicator-log@1`, entries `{on, asset, indicator, value}` or `{on, aim, indicator, value}` | which value did an indicator take, and when? |
-| — | milestone, `{id, criterion, reached_by, deadline, predictability, estimate, reached}`, whose `criterion` and `reached` are replaced by the names of [dates, decisions and events](#dates-decisions-and-events); the roadmap, the list `milestones` of a deliverable, an investment or a type; the field `milestone` of a work package | which checkable state comes next, who reaches it, and which milestone does the work package aim at? |
+| — | log of indicators, `log/indicators/<year>.yml`, of type `horai:indicator-log@1`, entries `{on, asset, indicator, value}` or `{on, aim, indicator, value}`; the field `asset` is replaced by the names of [standing outputs and endeavors](#standing-outputs-and-endeavors) | which value did an indicator take, and when? |
+| — | milestone, `{id, criterion, reached_by, deadline, predictability, estimate, reached}`, whose `criterion` and `reached` are replaced by the names of [dates, decisions and events](#dates-decisions-and-events); the roadmap, the list `milestones` of a deliverable, an investment or a type, where the investment is replaced by the names of [standing outputs and endeavors](#standing-outputs-and-endeavors); the field `milestone` of a work package | which checkable state comes next, who reaches it, and which milestone does the work package aim at? |
 | starting phase and template of stages of a type | template of a roadmap | with which milestones does a deliverable of the type start? |
 | phase · stage · exploration | retired: the milestone, and a work package that states a question | — |
 | `direction: restores` · `direction: improves` on a task | retired: the direction of the activity, `maintains` · `improves` | does the work retain or restore the standard, or raise it? |
 | `active_deliverables_max` | retired: the optional cap of a bucket of the outer side, `active_max` | how many endeavors of the bucket may be active at once? |
-| set aside | `paused`, a status of a deliverable or an investment, beside `awaiting-admission`, `active`, `stopped` and `done`; the statuses are replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | is the deliverable or the investment set aside, to be offered again? |
+| set aside | `paused`, a status of a deliverable or an investment, where the investment is replaced by the names of [standing outputs and endeavors](#standing-outputs-and-endeavors), beside `awaiting-admission`, `active`, `stopped` and `done`; the statuses are replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | is the deliverable or the investment set aside, to be offered again? |
 | view "Roadmap" | view "Milestones" | which view lists the milestones of the plan? |
 | `stall_iterations`, counted while the phase of a deliverable does not advance | `stall_iterations`, counted while a roadmap reaches no milestone, for a signal that calls for a decision | over how many iterations does a roadmap stall before a decision is called for? |
 | bucket of the outer side on types of final output; filter of the inner side on the task class, the activity and the type produced | bucket of the outer side on the deliverables of a role or on types of asset; bucket of the inner side on a direction, `maintains` or `improves`, optionally `within` a bucket of the outer side | which object does the bucket attach to? |
@@ -241,6 +241,29 @@ The decisions on [dates and urgency](dates-and-urgency.md) and on [decisions and
 | — | reserve for repairs | which reserve serves the unplanned maintaining work, the urgent repairs? |
 | `roles: {<id>: {aims}}` · `capital: {aims}` | `roles: {<id>: {description}}`, and `aims: {<id>: {type, roles, thresholds, commitment_criteria, acceptance_criteria, indicators}}` | which roles does the agent hold, and which aims, on which type, serve which roles? |
 | — | `aim` of a deliverable or an asset, from which its type follows | which aim does the output serve? |
+
+### Standing outputs and endeavors
+
+The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) adopts the names below.
+
+| Current | New | Question answered |
+| --- | --- | --- |
+| — | `completes` of a type of deliverable, `true` by default, overridable on a deliverable; `completes: false` makes the deliverables of the type standing | does a deliverable of the type complete, or does it stand and receive maintaining work? |
+| `milestones` of a type of asset, the template of the endeavors on its assets | `endeavors: {<type>: {milestones, predictability, ...}}` of a type of standing output, a type of asset or a standing type of deliverable; the type of a one-shot deliverable is the type of its endeavor | which types of endeavor change the outputs of the type, and with which template, predictability and defaults? |
+| — | `type` of an endeavor record, optional, the key of a type of endeavor among the `endeavors` of the type of the output named in `serves`; an endeavor record without a type states its own milestones | from which type does the endeavor read the template of its roadmap? |
+| entry `{on, asset, indicator, value}` of the log of indicators | `{on, output, indicator, value}`, where `output` names a standing deliverable or an asset, beside `{on, aim, indicator, value}` | which standing output does an observed value of an indicator measure? |
+| investment, a plan record `plan/investments/<id>.yml` | endeavor on a standing output, a plan record `plan/endeavors/<id>.yml` of type `horai:endeavor@1`, with `title`, `serves`, `acceptance_criteria`, `milestones` and `events`; `serves` replaces `asset`; a one-shot deliverable stays a deliverable record that carries the fields of an endeavor | which record holds one bounded effort? |
+| investment, for a bounded effort on an asset | retired: an endeavor on an asset, whose side follows from `serves` | — |
+| side of a role · side of the capital | side of the deliverables · side of the assets | is the output yielded to a party, or kept by the agent for its future work? |
+| — | flow · stock | does a rule count the endeavors over a period, or measure the standing outputs at a date? |
+| — | obligations | which stock do the standing deliverables form, owed by the agent to parties? |
+| — | event `retired` of a standing output | on which date did the service of a standing output end? |
+| knowledge of the state of the art · knowledge of needs and open problems, two assets | `field-knowledge`, one type of asset whose standard holds one indicator for each | which asset holds the knowledge of the agent about its field? |
+| a reserve attached to no category | `attaches_to: none` | which object does a reserve that serves no category attach to? |
+| — | `preparation_default`, a duration in the agent settings | how long does the preparation of an appointment take by default? |
+| — | `type` of a threshold on a count, `{count, per, milestone, type}`, optional | which type of endeavor does the count read? |
+| — | a kind of party in `reached_by` of a template, such as `co-authors` or `journal`, resolved on each deliverable | which kind of party reaches the milestone of a template? |
+| — | events of a standing output: `created`, `paused`, `retired` | which events may a standing output carry? |
 
 ### Tasks
 

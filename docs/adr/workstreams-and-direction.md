@@ -18,12 +18,12 @@ The first statement of the [graph of production](roles-outputs-and-activities.md
 
 ## Decision
 
-- **Target output of a task.** The [target output](outputs-capital-and-investments.md) of a task is read from its parent:
+- **Target output of a task.** The [target output](outputs-and-capital.md) of a task is read from its parent:
   - for a task of a work package that names a deliverable or an asset, it is that deliverable or that asset;
-  - for a task of a work package that names an investment, it is the asset of that investment, as the decision on [outputs, capital and investments](outputs-capital-and-investments.md) states;
+  - for a task of a work package that names an endeavor on a standing output, it is the output named by that endeavor in `serves`, as the decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) states;
   - for a task of a work package that names the overhead, it is the output of the work package, a management output;
   - for a loose task that names the overhead, it is the output of the task, a management output.
-  - for a loose task that names a deliverable, an investment or an asset, such as an entry of the register of debt, it is that deliverable, the asset of that investment, or that asset.
+  - for a loose task that names a deliverable, an endeavor on a standing output or an asset, such as an entry of the register of debt, it is that deliverable, the standing output named by that endeavor, or that asset.
 
   A task inside a work package takes the target output of its work package, even when the task produces another output, such as a figure. When a loose task names no parent, or when the work package of a task names no parent, the task has no target output.
 - **Direction.** Every task whose target output is a deliverable or an asset maintains or improves:
@@ -85,6 +85,7 @@ The first statement of the [graph of production](roles-outputs-and-activities.md
   - the task class is renamed workstream;
   - the direction is read on every deliverable and asset;
   - the target output is named in place of the final output.
+- The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) amends this decision in place: the target output of a task of an endeavor that names a standing output.
 - The workstreams are the cells of the grid of the [allocation by target output and direction](allocation-by-target-output-and-direction.md). In that grid, the outer side divides the time along the target output, and the inner side bounds it along the direction.
 - The schema of a task no longer admits the field `direction`, and the domain profile states the direction of each activity.
 - The week planning reports the hours of each workstream as a view.

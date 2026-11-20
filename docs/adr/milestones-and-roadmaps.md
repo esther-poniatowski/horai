@@ -14,7 +14,7 @@ aliases:
 ---
 # Milestones and roadmaps
 
-> [!QUESTION] Goal: how is the way of a deliverable or an investment to its end recorded, so that one mechanism plans every kind of work, and work packages are created only when their scope can be stated?
+> [!QUESTION] Goal: how is the way of an endeavor to its end recorded, so that one mechanism plans every kind of work, and work packages are created only when their scope can be stated?
 
 The decisions on [appointments and stages](appointments-and-stages.md) and on [request windows and stages](request-windows-and-stages.md) state the former design. A deliverable carried a [phase](phase-dependent-planning.md): exploration, validation or delivery. Its type listed stages, each with the phase from which the stage exists. A review of the proposals of the author found five defects:
 
@@ -26,20 +26,20 @@ The decisions on [appointments and stages](appointments-and-stages.md) and on [r
 
 ## Decision
 
-- **Milestone.** A **milestone** is a checkable state of a deliverable or of an [investment](outputs-capital-and-investments.md). A milestone states, under these field names:
+- **Milestone.** A **milestone** is a checkable state of an [endeavor](outputs-and-capital.md): a one-shot deliverable, or an endeavor on a standing output. A milestone states, under these field names:
   - `id`, its key within the roadmap;
   - `acceptance_criteria`, the state to check, written by the user, in the field that endeavors and work packages also use;
-  - `reached_by`: `agent` for the work of the agent, or the key of a party, such as a journal that decides on a submission;
+  - `reached_by`: `agent` for the work of the agent, or the key of a party, such as a journal that decides on a submission; in a template of a type, `reached_by` may name a kind of party, such as `co-authors` or `journal`, which each deliverable resolves to a declared party;
   - optionally, a `deadline`, a `scheduled_for` and an `intended_by`, as the decision on [dates and urgency](dates-and-urgency.md) states. The deadline of an endeavor is the deadline of its last milestone, and a work package derives the earliest deadline of its tasks;
   - optionally, a `predictability`, overriding the predictability of the type for the work packages that reach the milestone;
   - optionally, an `estimate`, the prior estimate of the work that reaches the milestone;
   - `reached_on`, the date at which the acceptance criteria hold, empty until then.
 - **A deadline across several endeavors** sits on an umbrella milestone. A thesis is a deliverable of its own, whose milestone `submitted` carries the date and depends on the milestones of its chapters through `depends_on`, so that the test of feasibility sums their remaining estimates. A runway, the date at which a resource is exhausted, sits on the milestone on which the survival of the work depends, such as the first sale of an offer.
-- **Roadmap.** The **roadmap** of a deliverable or of an investment is its ordered list of milestones, stated in its field `milestones`. The type gives a template of the list in the same field, and the instance holds its own list from its commitment. A loop, such as a second round of revision, appends a repeated milestone to the roadmap of the instance.
+- **Roadmap.** The **roadmap** of an endeavor is its ordered list of milestones, stated in its field `milestones`. The type gives a template of the list in the same field, and the instance holds its own list from its commitment. A loop, such as a second round of revision, appends a repeated milestone to the roadmap of the instance. Completion belongs to the endeavors: an endeavor completes when its acceptance criteria hold, whereas a standing output never completes, as the decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) states.
 - **Work package.** A **work package** is a set of tasks with one budget, aimed at the next milestone of its parent. The work package names that milestone in its field `milestone`. A work package is finished within one iteration of the cycle that commits it, the round by default. Its budget is an estimate or an [appetite](variance-classes.md), by its predictability. Its acceptance criteria name an output, or a question to answer. When a work package states a question, it takes an appetite.
-- **Charging through the milestone.** When a work package names a milestone, its hours add up under that milestone, which then reads the time spent reaching it, against its `estimate`, a duration in ISO 8601. A work package that names no milestone, such as maintaining work on an asset, charges its parent directly.
+- **Charging through the milestone.** When a work package names a milestone, its hours add up under that milestone, which then reads the time spent reaching it, against its `estimate`, a duration in ISO 8601. A work package that names no milestone, such as maintaining work on a standing output, charges its parent directly.
 - **Budget of preparatory work.** The budget of preparatory work follows its predictability, as any budget does: an estimate for routine work, which ends in a checkpoint when it is consumed, and an appetite for exploratory work. The early milestone on the product bounds the scope of the preparation, and the signal of a stalled roadmap catches a roadmap that stops advancing.
-- **Rolling-wave planning.** The work packages of a roadmap are created only for its next milestone. The roadmap lists the later milestones, with prior estimates of the work that reaches them. The test of feasibility of deadlines counts those estimates in the work that must be done before each deadline. The cycles that commit work packages commit the work packages of the investments as they commit those of the deliverables.
+- **Rolling-wave planning.** The work packages of a roadmap are created only for its next milestone. The roadmap lists the later milestones, with prior estimates of the work that reaches them. The test of feasibility of deadlines counts those estimates in the work that must be done before each deadline. The cycles that commit work packages commit the work packages of every endeavor alike.
 - **Wait.** A [wait](wait-records.md) is open while a party must reach the next milestone, such as between submission and decision.
 - **Retired.** Three objects are retired:
   - the phase of a deliverable, with the distinction between exploration and exploitation;
@@ -47,7 +47,7 @@ The decisions on [appointments and stages](appointments-and-stages.md) and on [r
   - the exploration as an object of its own, since it is a work package that states a question.
 
   The graph of work packages covers the work packages that exist, without a scope by phase.
-- **Signal of a stalled roadmap.** A deliverable or an investment is listed for a decision when it has reached no milestone over `stall_iterations` iterations and waits on no party. The planning of the cycle that commits the work packages, the round by default, draws this list. The planning records one of four outcomes:
+- **Signal of a stalled roadmap.** An endeavor is listed for a decision when it has reached no milestone over `stall_iterations` iterations and waits on no party. The planning of the cycle that commits the work packages, the round by default, draws this list. The planning records one of four outcomes:
   - reconsider the roadmap, or take a checkpoint;
   - focus, by committing work toward the next milestone;
   - pause the endeavor;
@@ -90,3 +90,4 @@ The decisions on [appointments and stages](appointments-and-stages.md) and on [r
 - The decisions on [dates and urgency](dates-and-urgency.md) and on [decisions and events](decisions-and-events.md) amend this decision in place: the dates of a milestone, the four outcomes of the signal of a stalled roadmap, and the events.
 - The commitment on [planning](../kernel/foundations/commitments.md) that depended on the phase becomes "planning follows the next milestone", as ratified by the author.
 - The view of the plan named "Roadmap" is renamed "Milestones", so that the term names one object.
+- The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) amends this decision in place: the milestones and the roadmap belong to the endeavor record, and completion to the endeavors.

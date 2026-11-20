@@ -37,6 +37,7 @@ The decision on [milestones and roadmaps](milestones-and-roadmaps.md) placed eve
 - **Deadline of a task.** A task may carry a deadline when its completion is what the party receives, such as grades returned to students or a check run for a supervisor. A work package states no deadline, and derives the earliest deadline of its tasks, which the selection of tasks reads. The deadline of an endeavor is the deadline of its last milestone.
 - **Deadline of a preparation.** A task that prepares an appointment reads the start of the appointment as a derived deadline.
 - **Ready date.** A task may state `ready_from`, the earliest date at which it can start, set by a fact of the world. Before that date, the task is not ready, and the selection skips it.
+- **Past proposal.** When `proposed_for` holds a past date, it reads as the next day planning, and `check` reports that date.
 - **Urgency.** A task becomes urgent when its `scheduled_for` is reached, or when its latest start is reached. The latest start is the deadline less the budget of the work before it, as the retroplanning computes it. `check` reports a `scheduled_for` later than the latest start.
 - **Feasibility at every planning.** The test of feasibility of deadlines belongs to the operation *assess*, which every cycle may declare. Each planning tests the deadlines within its own horizon, with the capacity counted at the grain of the cycle below it: the season by rounds, the round by weeks, the week by days, and the day by hours.
 - **Names of the date fields.** A field that holds a date is named by a participle and a preposition, and each preposition keeps one meaning. The rule covers every field that holds a date, on every record:
@@ -71,3 +72,4 @@ The decision on [milestones and roadmaps](milestones-and-roadmaps.md) placed eve
 - This decision replaces, in the decision on [milestones and roadmaps](milestones-and-roadmaps.md), the placement of deadlines on milestones only, and its rejection of a deadline on a task.
 - The decision on [explicit names](explicit-names.md) records the renamed fields.
 - The command of the deadlines and the selection of tasks read the latest start of each task that has a budget; the budget of a task under a deadline becomes required.
+- This decision is amended in place on 2026-11-20: a past date in `proposed_for` reads as the next day planning.

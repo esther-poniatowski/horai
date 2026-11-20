@@ -44,7 +44,7 @@ An [activity](roles-outputs-and-activities.md) is a verb applied to a type of ou
   - *recalling*: notes of a concept studied earlier, as input, and the criterion of closure stated by the agent, if any, as control → competence;
   - *reconnecting*, declared as `variant_of: corresponding`: the thread with a contact, as input, and the standard of the network, as control → message;
   - *discovering*: sources on the parties served or on the field, such as interviews, feedback, reviews and conversations, as input, and the deliverable types of the role, as control → open problems, each a statement of a need or an open problem with its source;
-  - *training*: material, exercises → competence.
+  - *training*: material, exercises → domain competence, the type of asset `domain-competence`.
 - **Complexities.** The default complexity of an activity is:
   - `high` for *deriving*, *writing*, *developing*, *decomposing*, *deciding* and *training*;
   - `medium` for *plotting*, *simulating*, *evaluating*, *delegating*, *fixing*, *refactoring*, *documenting*, *surveying*, *recalling*, *discovering*, *planning* and *reviewing*;

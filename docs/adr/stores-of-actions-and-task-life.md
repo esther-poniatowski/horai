@@ -18,7 +18,7 @@ The first records of the author, read as forms, exposed seven defects. Each mile
 
 > [!WARNING] Partly replaced
 > The decision on [keyed records, groups of fields and requests](keyed-records-groups-and-requests.md) keys the entries of a store by their identifiers, in place of the field `id`, and groups the dates of the life of a task under `lifecycle`.
-> The decision on [outputs, capital and investments](outputs-capital-and-investments.md) replaces the classes of an asset, and the decision on [milestones and roadmaps](milestones-and-roadmaps.md) retires the command `stages`.
+> The decision on [outputs and capital](outputs-and-capital.md) replaces the classes of an asset, and the decision on [milestones and roadmaps](milestones-and-roadmaps.md) retires the command `stages`.
 > The decision on [decisions and events](decisions-and-events.md) replaces the dates of the life of a task by the list `events`, computes the status from the last event, and replaces `cancelled` by `dropped`.
 
 ## Decision

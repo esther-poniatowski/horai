@@ -15,6 +15,9 @@ aliases:
 
 A review of the framework found four last defects. A party was described in three places: the file of the parties, a file per party specified without a schema, and a field of the profile that the profile schema rejected. The field `review_latency` of a type of deliverable was read by no rule. The cap on active deliverables counted an article, its abstract and its talk as three results. The profile held properties of three lifetimes, and neither the profile nor the typical week carried a date of validity.
 
+> [!WARNING] Partly replaced
+> The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) replaces the relation `derived_from` and the rule on chains. A deliverable states in `derived_from` the deliverable that it presents or revises, such as the second edition of a book, and chains of derived deliverables are admitted. A derived deliverable shares the place of its source under the cap of its bucket while its source is active, and takes its own place otherwise.
+
 ## Decision
 
 - **One parties file.** `parties.yml` is the single record of a party: its `id`, its `name`, and optionally its `relations` and its `response_mode` per kind of request. The file per party and the field `parties` of the profile are retired. The principal of a deliverable is the party that its field `accountable_to` names. A wait keeps its own record. The `party` of a deadline names a declared party, or an occasional one, and is checked like the others.

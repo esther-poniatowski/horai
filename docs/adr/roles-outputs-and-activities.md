@@ -25,7 +25,7 @@ The stream typed a kind of work by a role and a regime. A review of the framewor
 The author then modelled the work as production: an agent holds roles evaluated on deliverables, and activities transform inputs into outputs until the deliverables are yielded. A first statement of this model read the class of an output from its use by the consuming activity. That statement therefore classed the code of the simulation of an article as a capability, although that code serves one deliverable and may be shipped with it.
 
 > [!WARNING] Partly replaced
-> The decision on [outputs, capital and investments](outputs-capital-and-investments.md) replaces the output classes, the final output and the test of membership by the target output, five output classes and three tests of class; it retires the classes capability and process asset.
+> The decision on [outputs and capital](outputs-and-capital.md) replaces the output classes, the final output and the test of membership by the target output, five output classes and three tests of class; it retires the classes capability and process asset.
 
 ## Decision
 

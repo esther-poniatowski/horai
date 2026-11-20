@@ -68,9 +68,9 @@ The class of calibration also remained open, since its former definition named t
 - The procedures of the round planning and of the week planning, the notes on capacity allocation and on uncertainty control, and the parameters adopt these rules when they are restated.
 - The decision on [cumulative feasibility](cumulative-feasibility.md) tests the deadlines per bucket, then over the plan.
 - The decision on [decisions and events](decisions-and-events.md) amends this decision in place: the events `committed` replace `committed_in`.
-- Five questions remain open:
+- The author settled the default duration of a preparation on 2026-11-20: the agent settings state it in `preparation_default`, a duration, and the kernel gives no value.
+- Four questions remain open:
   - the fit of the work packages without a target output and of the overhead against their reserves;
-  - the default duration of a preparation, filled "from the allocation" under the decision on buckets;
   - whether a deadline may borrow the reserve of a preparation;
   - whether the hours served from the other reserves count against the shares;
   - whether the reserve of a preparation counts in the check of `discretion_min`.
