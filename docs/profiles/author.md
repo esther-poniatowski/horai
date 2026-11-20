@@ -17,7 +17,7 @@ aliases:
 
 The agent settings declare the roles apart and their aims in one list. Each aim on a type of deliverable lists its one role in `roles`, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
 
-- **Author.** The editor evaluates this role. The role holds one aim for each type of deliverable below: the chapters of the book and the articles drawn from it.
+- **Author.** The editor evaluates this role, and the role names that party in `evaluated_by`, a party of the kind `editor`. The role holds one aim for each type of deliverable below: the chapters of the book and the articles drawn from it.
 - **Administrator.** The bucket `administration` attaches to the types of deliverable of this role. The role and its aims are example values: contracts and invoices.
 
 ## Buckets
@@ -51,18 +51,26 @@ The meetings with the editor and the events of publicity are appointments, remov
 
 ## Types of deliverable
 
-Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), and a milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states.
+Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), and a milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. The domain profile declares these kinds in `party_kinds`: `editor` and `publication`.
 
 | Type | Description | Predictability | Proposed roadmap template |
 | --- | --- | --- | --- |
-| `chapter` | advances one part of the book to the text delivered to the editor | `exploratory` | plan of the chapter complete, with the argument of each section · draft complete · delivered to the editor · reviewed (editor) · revised |
-| `article` | publishes a piece drawn from the book, derived from one chapter | `routine` | plan of the piece complete · draft complete · submitted · decision received (publication) |
+| `chapter` | advances one part of the book to the text delivered to the editor | `exploratory` | plan of the chapter complete, with the argument of each section · draft complete · delivered to the editor · reviewed (`editor`) · revised |
+| `article` | publishes a piece drawn from the book, derived from one chapter | `routine` | plan of the piece complete · draft complete · submitted · decision received (`publication`) |
 
 ## Cadences
 
 | [Cycle](../kernel/objects/cycle.md) | Author |
 | --- | --- |
 | Round | synchronized with the deliveries to the editor |
+
+## Settings of a typical agent
+
+The profile proposes the values below for the [agent settings](../specification/agent-settings-record.md) of a typical agent, beside the enabled mechanisms of the next section:
+
+- **Worth.** `scale: ordinal`.
+- **Energy.** No span of `energy.high` is proposed, since the hours of high energy differ between agents.
+- **Parameters.** No override is proposed: the defaults of the [parameters](../kernel/foundations/parameters.md#^parameter-table) apply.
 
 ## Enabled mechanisms
 
@@ -71,7 +79,6 @@ Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, 
 | Reactive work | on, light |
 | External parties | on: the editor is the party to whom the agent is accountable (`reviews`, `imposes`); the publications of the articles (`reviews`); interviewees and archives (`supplies`, with a latency) |
 | Imposed deadlines | on: the delivery of the manuscript is a `hard` deadline on an umbrella milestone, dependent on the milestones of every chapter; a delivery of a part agreed with the editor is the deadline of the milestone `delivered to the editor` of its chapter |
-| Worth | ordinal |
 
 The latency of the editor on a chapter is a few weeks, and each publication has its own latency on an article. Each latency is logged per party, as the decision on [parties and derived deliverables](../adr/parties-and-derived-deliverables.md) states.
 

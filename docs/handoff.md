@@ -97,19 +97,31 @@ The rule `escalate-repeated-corrections` counts the corrections of each concept 
 
   A third pass carries six amendments ratified by the author into the kernel, the procedures, the specification, the profiles and the design overview:
   - a gate reached triggers an unscheduled planning of the cycle that commits endeavors, stated on the [gate](kernel/objects/milestone.md#^gate);
-  - a standing output admits only the events `created`, `paused` and `retired`, stated on the [events of a standing output](kernel/objects/milestone.md#^standing-output-events);
+  - the events of a standing output, stated on the [events of a standing output](kernel/objects/milestone.md#^standing-output-events);
   - a released asset keeps its record, which changes class, stated on the [release of an asset](kernel/objects/output.md#^release);
   - the optional field `type` of a count threshold, `{count, per, milestone, type}`, which names the type of endeavor counted;
   - a kind of party, such as `co-authors` or `journal`, in `reached_by` of a template, resolved on each deliverable;
   - `attaches_to: none` for the reserve that serves requests and the reserve for repairs, `preparation_default` in the agent settings, and the signature of *training*, which produces `domain-competence`.
 
-  The template of the type of endeavor `domain` of the research profile states its milestones as indicators at a level, with example values. The points below are decided by no record:
-  - the field that marks a gate, and whether the unscheduled planning triggered by a gate performs the operation *adjust*;
-  - the meaning of the event `paused` on a standing output;
-  - the file of a released asset, `plan/assets/<id>.yml`, and its field `aim`, once the record is a standing deliverable;
-  - where the kinds of party are declared, and the check that each deliverable resolves them;
-  - where the indicators read by the acceptance criteria of an endeavor on an attainment are declared, such as the indicators of one domain of the competence;
-  - the type of asset `competence` of the profiles, beside the type `domain-competence` produced by *training*.
+  The template of the type of endeavor `domain` of the research profile states its milestones as indicators at a level, with example values.
+
+  A fourth pass carries the amendments of the author into the kernel, the procedures, the specification, the profiles and the design overview:
+  - the pause of a standing output, which suspends its maintenance until the event `resumed`, and the event `released`, stated on the [events of a standing output](kernel/objects/milestone.md#^standing-output-events);
+  - the operation *adjust*, run by the planning that a gate triggers when its decision changes the plan, stated on the [gate](kernel/objects/milestone.md#^gate);
+  - the record of a released asset, which keeps its identifier and its events, moves to `plan/deliverables/` and names an aim on a type of standing deliverable, stated on the [release of an asset](kernel/objects/output.md#^release);
+  - the kinds of party in `party_kinds` of the domain profile, merged as every term of the vocabulary, and the `kind` of each party;
+  - the party that evaluates a role, in `evaluated_by`, and the indicators named by the acceptance criteria of an endeavor, stated on the [role](kernel/objects/role-and-aim.md#^role) and the [indicator](kernel/objects/role-and-aim.md#^indicator);
+  - the scale of worth, the hours of high energy, the overrides of the parameters and the enabled mechanisms in the [agent settings](specification/agent-settings-record.md), and the values that each profile proposes for them.
+
+  The points below are decided by no record:
+  - the field that marks a gate;
+  - the type of asset `competence` of the profiles, beside the type `domain-competence` produced by *training*;
+  - the planning that records the events `paused`, `resumed` and `released` of a standing output;
+  - the schema and the fields of a released record once it sits under `plan/deliverables/`;
+  - the field in which an endeavor declares its own indicators, and the entry of the log of indicators that records their values;
+  - whether `evaluated_by` names one party or several. The profiles name no evaluating party for a role evaluated by several parties: the principal investigator, the consultant, the founder and the platform administrator. The roles of administrator of the profiles name none either;
+  - the check that `evaluated_by` and `kind` name declared values, and that each deliverable resolves a kind of party to a declared party of that kind;
+  - the kinds of party of the default domain profile, and the kinds of the parties that no template names, such as the reviewers, the students or the contractors.
 
   The implementation debt is listed under the step "Implementation of the redesign" of the [plan of work](../TODO.md).
 - **Members and delegation.** The decision on [members and delegation](adr/members-and-delegation.md) lists twelve open questions.
@@ -121,7 +133,8 @@ The rule `escalate-repeated-corrections` counts the corrections of each concept 
   - the reserve `repairs` of each profile;
   - the dates on tasks, the `intended_by` and the triggers of the maintaining tasks of the profiles;
   - the four types of endeavor of the platform and their templates, and the direction `improves` of *provisioning*;
-  - the type of endeavor `release` of a library and of the type `software`, whose template opens on the gate "prototype running end to end", and the type of endeavor `domain` of the competence.
+  - the type of endeavor `release` of a library and of the type `software`, whose template opens on the gate "prototype running end to end", and the type of endeavor `domain` of the competence;
+  - the kinds of party of each profile, such as `team` and `team-lead` of the platform and `users` of the independent developer, and the worth and the parameters proposed for a typical agent. No profile proposes a span of high energy.
 
   The research profile no longer holds the aim on the tools, the buckets `tools` and `tools-maintenance`, or the asset `tool-suite`. The code of a researcher is an intermediate output of the articles, and the freed share of 15% stays free. The types of endeavor of the consultant are not yet keyed in `endeavors`.
 

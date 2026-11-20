@@ -11,7 +11,7 @@ aliases:
 
 > [!QUESTION] Goal: how much time does the agent have, how predictably, and in which spans, so that capacity is not assumed constant and contiguous?
 
-The **availability** of the agent describes its working time by four features. The energy hours follow the agent, and the [agent settings](../../specification/agent-settings-record.md) state them, although their place among the settings remains open. The other features follow the situation of the agent, and the [typical week record](../../specification/typical-week-record.md) states them. The logs estimate the amount. ^availability
+The **availability** of the agent describes its working time by four features. The energy hours follow the agent, and the [agent settings](../../specification/agent-settings-record.md) state them, as the decision on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) states. The other features follow the situation of the agent, and the [typical week record](../../specification/typical-week-record.md) states them. The logs estimate the amount. ^availability
 
 | Feature | Statement | Effect |
 | --- | --- | --- |

@@ -47,12 +47,12 @@ The engagements sold by time and the meetings with clients are appointments, rem
 
 ## Types of deliverable
 
-Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. Each template places near its start an [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), reached by the agent. These milestones are the outline of a proposal and the first version of the result of an engagement. A milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. Every other milestone is reached by the agent.
+Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. Each template places near its start an [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), reached by the agent. These milestones are the outline of a proposal and the first version of the result of an engagement. A milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. Every other milestone is reached by the agent. The domain profile declares that kind in `party_kinds`: `client`.
 
 | Type | Description | Predictability | Proposed roadmap template |
 | --- | --- | --- | --- |
-| `proposal` | answers a call for a new engagement | `routine` | outline of the approach and of the price written · draft complete · submitted · decision received (client) |
-| `engagement` | delivers the result that a contract sells | `exploratory` | scoping note written · scoping note agreed (client) · first version of the result complete · first version of the result reviewed (client) · result delivered · accepted (client) |
+| `proposal` | answers a call for a new engagement | `routine` | outline of the approach and of the price written · draft complete · submitted · decision received (`client`) |
+| `engagement` | delivers the result that a contract sells | `exploratory` | scoping note written · scoping note agreed (`client`) · first version of the result complete · first version of the result reviewed (`client`) · result delivered · accepted (`client`) |
 | `retainer` | advises one client on request over the term of a contract; standing, `completes: false` | `routine` | none: the standard proposed holds `answer-delay`, the time to answer a request of the client, `{bound: at_most, level: <the time stated by the contract>}` |
 
 ## Cadences
@@ -61,6 +61,14 @@ Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, 
 | --- | --- |
 | Round | the cadence of the consultant, with the steering meetings of each client as appointments |
 
+## Settings of a typical agent
+
+The profile proposes the values below for the [agent settings](../specification/agent-settings-record.md) of a typical agent, beside the enabled mechanisms of the next section:
+
+- **Worth.** `scale: cardinal`: the fees for the value, the penalties for the cost of delay, and the daily rate for the `worth_per_hour`.
+- **Energy.** No span of `energy.high` is proposed, since the hours of high energy differ between agents.
+- **Parameters.** No override is proposed: the defaults of the [parameters](../kernel/foundations/parameters.md#^parameter-table) apply.
+
 ## Enabled mechanisms
 
 | Mechanism | Setting |
@@ -68,7 +76,6 @@ Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, 
 | Reactive work | on, medium to heavy |
 | External parties | on: each client is the party to whom the agent is accountable for its engagement (`imposes`, `consumes`, `reviews`, `requests`), with its own latency on a proposal and on an engagement; subcontractors (`delegates`) |
 | Imposed deadlines | on, dominant: contractual dates, `hard` where a penalty applies, on the milestones of the engagements, whose party is the client |
-| Worth | cardinal: fees for the value, penalties for the cost of delay, the daily rate for the worth per hour |
 
 ## Notes specific to the domain
 

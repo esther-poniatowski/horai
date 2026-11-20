@@ -30,7 +30,7 @@ A cycle adjusts its plan only when it declares *adjust*. Every default cycle dec
 
 ## Steps
 
-1. **Event.** The user names the event that breaks a commitment of the cycle: a failed feasibility test, an unexpected task that does not fit, or an overrun.
+1. **Event.** The user names the event that breaks a commitment of the cycle: a failed feasibility test, an unexpected task that does not fit, or an overrun. A [gate](../../kernel/objects/milestone.md#^gate) reached also leads to this operation, when the decision of the planning on its endeavor changes the plan.
 2. **Adjustments.** The user applies the adjustments in their fixed order. For a failed feasibility test, the [deadline feasibility](../deadline-feasibility.md) states the adjustments step by step.
 3. **Record.** The user records each adjustment in an adjustment entry, with the work or the time that it displaces, as the [recorded adjustment](../../kernel/processes/imposed-deadlines.md#^recorded-adjustment) requires.
 4. **Parent.** When the cycle cannot absorb the failure, the user passes it to the parent of the cycle. When the parent declares *adjust*, the parent adjusts its own plan in turn.

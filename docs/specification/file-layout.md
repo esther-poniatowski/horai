@@ -22,11 +22,11 @@ A plan is a set of YAML files, whose fields are documented in the record notes. 
 | --- | --- | --- |
 | `horai.yml`, by default | configuration of the tool: the central folder of the plan, the roots under which records are found, and the time zone | `horai:configuration@1` |
 | `settings/domain-profile.yml` | the [domain profile](domain-profile-record.md) of the plan: its additions to the default domain profile shipped with `horai`, and its overrides | `horai:domain-profile@1` |
-| `settings/agent-settings.yml` | the [agent settings](agent-settings-record.md): the roles, the aims with their criteria, and the buckets | `horai:agent-settings@1` |
-| `settings/parties.yml` | the [parties](party-record.md): each declared party, with an identifier, a name, and optionally its relations and response modes | `horai:parties@1` |
+| `settings/agent-settings.yml` | the [agent settings](agent-settings-record.md): the roles, the aims with their criteria, the buckets, the worth, the energy, the overrides of the parameters and the enabled mechanisms | `horai:agent-settings@1` |
+| `settings/parties.yml` | the [parties](party-record.md): each declared party, with an identifier, a name, a kind, and optionally its relations and response modes | `horai:parties@1` |
 | `plan/team.yml` | the [team](team-record.md): the members of the plan | `horai:team@1` |
 | `plan/deliverables/<id>.yml` | a [deliverable](level-records.md) | `horai:deliverable@1` |
-| `plan/assets/<id>.yml` | an [asset](level-records.md) | `horai:asset@1` |
+| `plan/assets/<id>.yml` | an [asset](level-records.md); a released asset moves to `plan/deliverables/<id>.yml`, by the [release of an asset](../kernel/objects/output.md#^release) | `horai:asset@1` |
 | `plan/endeavors/<id>.yml` | an [endeavor record](level-records.md#^endeavor-record) on one standing output, a standing deliverable or an asset, in place of `plan/investments/<id>.yml` | `horai:endeavor@1` |
 | `plan/TODO.yml` | the store of actions of the central folder: the [work packages](level-records.md) with their tasks under `work_packages`, the [loose tasks](task-record.md) under `tasks`, and the [waits](task-record.md) under `waits`, each keyed by its identifier | `horai:actions@1` |
 | `settings/typical-week.yml` | the [typical week](typical-week-record.md) | `horai:typical-week@1` |

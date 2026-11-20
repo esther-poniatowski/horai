@@ -17,7 +17,7 @@ aliases:
 
 The agent settings declare the role apart and its aims in one list. Each aim on a type of deliverable lists its one role in `roles`, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
 
-- **Maintainer.** The users of the software evaluate this role. The role holds one aim on the type of deliverable below, the maintained library.
+- **Maintainer.** The users of the software evaluate this role, and the role names them in `evaluated_by`, as a party of the kind `users`. The domain profile declares that kind in `party_kinds`. The role holds one aim on the type of deliverable below, the maintained library.
 
 ## Buckets
 
@@ -63,6 +63,14 @@ The standard of the library holds indicators, such as `overdue-security-reports`
 | --- | --- |
 | Round | the release cycle |
 
+## Settings of a typical agent
+
+The profile proposes the values below for the [agent settings](../specification/agent-settings-record.md) of a typical agent, beside the enabled mechanisms of the next section:
+
+- **Worth.** `scale: ordinal`, unless a sponsor or a client pays for a result.
+- **Energy.** No span of `energy.high` is proposed, since the hours of high energy differ between agents.
+- **Parameters.** No override is proposed: the defaults of the [parameters](../kernel/foundations/parameters.md#^parameter-table) apply.
+
 ## Enabled mechanisms
 
 | Mechanism | Setting |
@@ -70,7 +78,6 @@ The standard of the library holds indicators, such as `overdue-security-reports`
 | Reactive work | on, heavy, by response mode: kinds security report (`immediate`), defect and review of a contribution (`windowed`), feature request (`scheduled`, converted to a task of a release) |
 | External parties | on: users (`requests`), contributors (`supplies`, and await a review), upstream projects (`supplies`, with a latency) |
 | Imposed deadlines | rare: the disclosure date of a vulnerability, on the *fixing* task, whose party is the person who reported the vulnerability |
-| Worth | ordinal, unless a sponsor or a client pays for a result |
 
 ## Notes specific to the domain
 

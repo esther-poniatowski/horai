@@ -137,7 +137,7 @@ The published works of others remain external resources.
 
 ## Release of an asset
 
-When the agent hands an asset to a party, such as a tool released as a framework, the record of the asset stays and changes class. From that release, the output is a standing deliverable of a role. The parent declared by the endeavors on the output marks the change, as the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) states. A change of class is no change of [kind](#^standing), since the kind separates one-shot outputs from standing outputs. The released output stands before and after its release. ^release
+When the agent hands an asset to a party, such as a tool released as a framework, the record of the asset stays and changes class. From that release, the output is a standing deliverable of a role, as the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) states. The record keeps its identifier and its events, and moves from `plan/assets/` to `plan/deliverables/`. After the move, its field `aim` names an aim on a type of standing deliverable, from which the role follows. The record adds the event `released`, among the [events of a standing output](milestone.md#^standing-output-events). A change of class is no change of [kind](#^standing), since the kind separates one-shot outputs from standing outputs. The released output stands before and after its release. ^release
 
 ## Open questions
 

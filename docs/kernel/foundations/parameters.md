@@ -24,7 +24,7 @@ Every parameter is of one of three kinds, which are revised by different acts. ^
 
 ## Policies
 
-All values are defaults without a source, unless a reference is named. A profile overrides any of them in its record. The unit and the admissible values of each parameter are stated in the column *Values*. A default written as two bounds is an interval: a plan should keep the bounded quantity between them, and a departure is a deviation. ^parameter-table
+All values are defaults without a source, unless a reference is named. The agent settings override any of them in their field `parameters`, as the decision on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) states. A profile proposes such overrides. The unit and the admissible values of each parameter are stated in the column *Values*. A default written as two bounds is an interval: a plan should keep the bounded quantity between them, and a departure is a deviation. ^parameter-table
 
 | Parameter | Default | Values | Used in |
 | --- | --- | --- | --- |

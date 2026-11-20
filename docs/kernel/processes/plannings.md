@@ -74,7 +74,7 @@ Each operation declares a procedure of steps. Each step names its performer: the
 
 ## Unscheduled planning
 
-An **unscheduled planning** is a planning triggered by an event, not by the calendar. Such an event is a failed feasibility test, an unexpected task that does not fit, or an overrun. An unscheduled planning performs the operation *adjust*. A [gate](../objects/milestone.md#^gate) reached also triggers an unscheduled planning, of the cycle that commits endeavors, which records whether the endeavor continues or is dropped. ^unscheduled-planning
+An **unscheduled planning** is a planning triggered by an event, not by the calendar. Such an event is a failed feasibility test, an unexpected task that does not fit, or an overrun. An unscheduled planning triggered by such an event performs the operation *adjust*. A [gate](../objects/milestone.md#^gate) reached also triggers an unscheduled planning, of the cycle that commits endeavors, which records whether the endeavor continues or is dropped. That planning performs *adjust* only when its decision changes the plan, as the gate states. ^unscheduled-planning
 
 - A cycle adjusts its plan only when it declares *adjust*. Every default cycle declares *adjust*.
 - A cycle holds an unscheduled planning when it declares *adjust* and one of its commitments breaks.

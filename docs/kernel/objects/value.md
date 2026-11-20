@@ -15,7 +15,7 @@ aliases:
 
 ## Two scales
 
-The worth of a result is stated on one of two scales. The settings declare the scale in `worth: {scale}`, as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) states, and its place among the settings remains open. Worth is stated at the [work package](work-package.md), the smallest unit whose completion delivers it. ^scales
+The worth of a result is stated on one of two scales. The agent settings declare the scale in `worth: {scale}`, as the decisions on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) and on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) state. Worth is stated at the [work package](work-package.md), the smallest unit whose completion delivers it. ^scales
 
 | Scale | Statement | Use |
 | --- | --- | --- |

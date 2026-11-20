@@ -76,7 +76,7 @@ A task keeps the history of its life and of the decisions taken on it in its lis
 
 | Field | When it is required | Values |
 | --- | --- | --- |
-| `event` | always | the past participle of the verb of the event: `created` · `acknowledged` · `committed` · `started` · `deferred` · `delegated` · `paused` · `reduced` · `dropped` · `completed`, and `retired` for a standing output only |
+| `event` | always | the past participle of the verb of the event: `created` · `acknowledged` · `committed` · `started` · `deferred` · `delegated` · `paused` · `reduced` · `dropped` · `completed`, and `resumed` · `released` · `retired` for a standing output only |
 | `on` | optional | the day of the event |
 | `at` | optional | the moment of the event with its offset, in the form of ISO 8601, such as the moment of an event recorded by a member |
 | `by` | optional | the actor of the event, a member or `user` |

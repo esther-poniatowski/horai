@@ -14,7 +14,7 @@ aliases:
 > [!WARNING] Target of the implementation
 > This note specifies the formats that the software is to implement. The current software still implements the former formats, built on streams.
 
-The agent settings describe the situation of one agent, whereas the [domain profile](domain-profile-record.md) declares the vocabulary of a domain, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) separates them. The agent settings declare the roles of the agent, its aims with their criteria, and the buckets. Their file is `settings/agent-settings.yml`, of type `horai:agent-settings@1`, as the decision on [explicit names](../adr/explicit-names.md) fixes. All their fields are authored. The agent rewrites them when its situation changes.
+The agent settings describe the situation of one agent, whereas the [domain profile](domain-profile-record.md) declares the vocabulary of a domain, as the decision on [settings, profiles and records](../adr/settings-and-profiles.md) separates them. The agent settings declare the roles of the agent, its aims with their criteria, and the buckets. The agent settings also hold the scale of worth, the hours of high energy, the overrides of the parameters and the enabled mechanisms, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) places them. Their file is `settings/agent-settings.yml`, of type `horai:agent-settings@1`, as the decision on [explicit names](../adr/explicit-names.md) fixes. All their fields are authored. The agent rewrites them when its situation changes.
 
 > [!IMPORTANT] Names left open
 > The records ratify the characteristic properties of an aim, but name no field for them. A field written *open* below holds content that a record ratifies under no name yet.
@@ -32,7 +32,8 @@ An aim bears on a type, never on one deliverable or one asset. The result intend
 
 | Field | When it is required | Values | Source |
 | --- | --- | --- | --- |
-| `roles` | always | one entry per role of the agent, keyed by its identifier, `{description}`; the field `description` states the mission of the role | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md), [roles, outputs and activities](../adr/roles-outputs-and-activities.md) |
+| `roles` | always | one entry per role of the agent, keyed by its identifier, `{description, evaluated_by}`; the field `description` states the mission of the role | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md), [roles, outputs and activities](../adr/roles-outputs-and-activities.md) |
+| `evaluated_by` | per role | the key of the [party](party-record.md) that evaluates the role, such as the supervisor of a doctoral researcher | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md), [explicit names](../adr/explicit-names.md) |
 | `aims` | for each aim of the agent | one entry per aim, keyed by the identifier of the aim, `{type, roles, thresholds, commitment_criteria, acceptance_criteria, indicators}` | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) |
 | `type` | per aim | a deliverable type or a type of asset of the domain profile, on which the aim bears | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) |
 | `roles` of an aim | per aim | the identifiers of roles: for an aim on a deliverable type, exactly one role, the parent through which the hours of its deliverables are charged; for an aim on a type of asset, the roles that its assets serve, which the review reads, whereas the hours of its assets stay with the capital and are never divided among those roles | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) |
@@ -46,8 +47,8 @@ The aims of both sides form one list, in the form below, whereas the roles are d
 
 ```yaml
 roles:
-  researcher: {description: ...}
-  teacher: {description: ...}
+  researcher: {description: ..., evaluated_by: ...}
+  teacher: {description: ..., evaluated_by: ...}
 aims:
   journal-articles: {type: article, roles: [researcher], thresholds: [...], commitment_criteria: {...}, acceptance_criteria: [...], indicators: {...}}
   analysis-tools: {type: tool, roles: [researcher, teacher], thresholds: [...]}
@@ -122,6 +123,17 @@ The agent settings state the default duration of the [preparation of an appointm
 | Field | When it is required | Values | Source |
 | --- | --- | --- | --- |
 | `preparation_default` | optional | a duration in ISO 8601, such as `PT3H`; the kernel gives no value | [fit of work to capacity](../adr/fit-of-work-to-capacity.md), [explicit names](../adr/explicit-names.md) |
+
+## Worth, energy, parameters and mechanisms
+
+The scale of worth, the hours of high energy, the overrides of the parameters and the enabled mechanisms describe one agent. Therefore, the agent settings hold them, and the domain profile no longer does, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states. Consequently, the profiles of several roles merge without a conflict on the situation of the agent.
+
+| Field | Values | Source |
+| --- | --- | --- |
+| `worth` | `scale: ordinal`, under which the work packages are ordered by their `rank`, or `scale: cardinal`, with the `unit` and the `worth_per_hour`, the worth of one hour of the agent in that unit | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md), [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) |
+| `energy.high` | the spans of high energy, as a list for every day or as a list per weekday | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md), [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) |
+| `parameters` | overrides of the [policies](../kernel/foundations/parameters.md#^parameter-table), each with its reason, among which the parameters of calibration and the lengths | [parameters](../kernel/foundations/parameters.md), [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) |
+| `enabled_mechanisms` | the [optional mechanisms](../kernel/foundations/core-and-options.md#^options) that run beside the core | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md), [explicit names](../adr/explicit-names.md) |
 
 ## Fields whose placement is open
 

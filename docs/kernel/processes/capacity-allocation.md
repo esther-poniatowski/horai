@@ -80,7 +80,7 @@ The distribution policy is independent of the allocation policy. A bucket of mai
 - **Blocks by default.** Each block is labelled with one bucket of the outer side or with the overhead, or is general. A block lasts a half-day or a day. A block that carries a floor of the outer side is fixed.
 - **Fixed hour.** A block of the typical week may state `fixed`. Such a block keeps its hour when a week departs from the typical week, and a dated appointment that overlaps it is reported.
 - **Request windows.** The reserve that serves requests is placed in request windows between blocks, as the seventh [commitment](../foundations/commitments.md#^c-reserve) states.
-- **Energy.** The settings state the hours of high energy, `energy: {high}`, for every day or per weekday. The placement of these hours among the settings remains open, as the decision on [settings, profiles and records](../../adr/settings-and-profiles.md) states. The complexity of a block is computed from the complexity of its committed tasks, weighted by their budgets. The distribution policy places the blocks of high complexity in the hours of high energy.
+- **Energy.** The agent settings state the hours of high energy, `energy: {high}`, for every day or per weekday, as the decision on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) states. The complexity of a block is computed from the complexity of its committed tasks, weighted by their budgets. The distribution policy places the blocks of high complexity in the hours of high energy.
 - **Floors of the inner side.** A floor of the inner side is protected by the second step of the selection below. The floor is also protected by the commitments of the planning of the cycle that allocates on the inner side, the week planning by default. A block fixed for that floor is an option.
 - **Pooled blocks of the inner side.** A block may serve one bucket of the inner side across the buckets of the outer side, such as one block of maintaining work. Such blocks are an option, and their committed tasks count against the dedicated blocks of the buckets of the outer side that hold their target outputs.
 
@@ -137,7 +137,4 @@ The decision on the [fit of work to capacity](../../adr/fit-of-work-to-capacity.
 - whether the hours served from the other reserves count against the shares;
 - whether the reserve of a preparation counts in the check of `discretion_min`.
 
-Two further questions come from other records:
-
-- the time of a bucket that holds committed work, which replaces the time of a stream that held it, as the decision on [uniform selection and recurrence](../../adr/uniform-selection-and-recurrence.md) states;
-- the place of the energy among the settings, as the decision on [settings, profiles and records](../../adr/settings-and-profiles.md) states.
+A further question comes from another record: the time of a bucket that holds committed work, which replaces the time of a stream that held it, as the decision on [uniform selection and recurrence](../../adr/uniform-selection-and-recurrence.md) states.

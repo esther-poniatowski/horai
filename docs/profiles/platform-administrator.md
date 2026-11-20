@@ -61,21 +61,21 @@ The profile uses the activities of the default domain profile, and proposes one 
 
 ## Types of deliverable
 
-A milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. Every other milestone is reached by the agent. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone).
+A milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. Every other milestone is reached by the agent. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone). The domain profile declares these kinds in `party_kinds`: `team`, the persons of the team taken together, and `team-lead`, the lead of the team.
 
 | Type | Description | Kind | Predictability | Proposed roadmap template |
 | --- | --- | --- | --- | --- |
 | `platform` | serves the team with its repositories, permissions, workflows and components, such as a component `meeting-framework` that organizes the meetings of the team | standing, `completes: false` | `routine` | none: its endeavors read their templates from the types of endeavor below |
-| `tutorial` | teaches the team a tool of the platform or a practice | one-shot | `routine` | worked example running end to end · draft complete · reviewed (team) · published |
+| `tutorial` | teaches the team a tool of the platform or a practice | one-shot | `routine` | worked example running end to end · draft complete · reviewed (`team`) · published |
 
 The type `platform` declares four [types of endeavor](../kernel/objects/milestone.md#^endeavor-type) in `endeavors`, since the changes of a platform differ. The profile proposes the predictability `routine` for each type of endeavor, and each template below is a proposal of the profile:
 
 | Type of endeavor | Changes | Proposed roadmap template |
 | --- | --- | --- |
-| `access-and-permissions` | changes the rules of access and of permissions of the team | rules applied to one repository · rules approved (lead of the team) · rules applied to every repository · guidance published |
-| `workflows-and-automation` | adds or replaces an automated workflow or a component of the platform | workflow or component running end to end on one case · approved (lead of the team) · in use by the team · guidance published |
-| `migration` | moves the repositories, the workflows or the components of the team from one service to another | target service running end to end on one repository · migration approved (lead of the team) · every repository migrated · former service disconnected |
-| `onboarding` | sets up the procedure that gives each new member of the team access, tools and guidance | procedure run end to end for one new member · procedure approved (lead of the team) · guidance published |
+| `access-and-permissions` | changes the rules of access and of permissions of the team | rules applied to one repository · rules approved (`team-lead`) · rules applied to every repository · guidance published |
+| `workflows-and-automation` | adds or replaces an automated workflow or a component of the platform | workflow or component running end to end on one case · approved (`team-lead`) · in use by the team · guidance published |
+| `migration` | moves the repositories, the workflows or the components of the team from one service to another | target service running end to end on one repository · migration approved (`team-lead`) · every repository migrated · former service disconnected |
+| `onboarding` | sets up the procedure that gives each new member of the team access, tools and guidance | procedure run end to end for one new member · procedure approved (`team-lead`) · guidance published |
 
 The standard of the platform holds indicators with their levels, such as:
 
@@ -91,6 +91,14 @@ A tutorial or a guidance on best practices is a one-shot deliverable of the type
 | --- | --- |
 | Round | two to four weeks, synchronized with the cycle of the team where the team declares one |
 
+## Settings of a typical agent
+
+The profile proposes the values below for the [agent settings](../specification/agent-settings-record.md) of a typical agent, beside the enabled mechanisms of the next section:
+
+- **Worth.** `scale: ordinal`.
+- **Energy.** No span of `energy.high` is proposed, since the hours of high energy differ between agents.
+- **Parameters.** No override is proposed: the defaults of the [parameters](../kernel/foundations/parameters.md#^parameter-table) apply.
+
 ## Enabled mechanisms
 
 | Mechanism | Setting |
@@ -99,7 +107,6 @@ A tutorial or a guidance on best practices is a one-shot deliverable of the type
 | External parties | on: the team (`requests`, `reviews`, `consumes`); the lead of the team (`imposes`, `reviews`); the providers of the services of the platform (`supplies`, with a latency, and `imposes` for the dates at which a service is withdrawn) |
 | Imposed deadlines | on, rare: the date at which a provider withdraws a service, on the last milestone of the endeavor that migrates away from it, whose party is the provider; a disclosure date of a vulnerability, on the *fixing* task, whose party is the reporter of the vulnerability |
 | Delegation | on where a second administrator exists, as a party (`delegates`) |
-| Worth | ordinal |
 
 ## Notes specific to the domain
 

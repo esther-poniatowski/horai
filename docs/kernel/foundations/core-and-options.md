@@ -33,7 +33,7 @@ The floors of the inner side bound a direction, as the decision on [allocation b
 
 ## Options
 
-Each option adds objects, fields, a procedure and at most one metric. A profile turns it on when a [modulator](problem-class.md#^modulators) is present, or later, when a decision of the last round lacked the information that the option gives. ^options
+Each option adds objects, fields, a procedure and at most one metric. The agent settings list the options turned on in their field `enabled_mechanisms`, as the decision on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) states. The agent turns an option on when a [modulator](problem-class.md#^modulators) is present, or later, when a decision of the last round lacked the information that the option gives. ^options
 
 | Option | Turned on when | Adds |
 | --- | --- | --- |

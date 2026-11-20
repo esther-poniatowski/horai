@@ -17,8 +17,8 @@ aliases:
 
 The profile holds one role, `teacher`, in two variants. The two variants differ by the calendar of the teaching and by the parties to whom the teacher answers:
 
-- **University lecturer.** A lecturer teaches courses over a term, gives its lectures as appointments, and prepares the materials and the assessments of each course. The lecturer grades under deadlines owed to the students, and answers the questions of the students in office hours. The department evaluates the role.
-- **School teacher.** A school teacher teaches classes on a weekly timetable, plans its lessons and marks the work of its pupils, within the calendar of the school. The teacher writes the reports of each term to the parents. The school evaluates the role.
+- **University lecturer.** A lecturer teaches courses over a term, gives its lectures as appointments, and prepares the materials and the assessments of each course. The lecturer grades under deadlines owed to the students, and answers the questions of the students in office hours. The department evaluates the role, and the role names that party in `evaluated_by`, a party of the kind `department`.
+- **School teacher.** A school teacher teaches classes on a weekly timetable, plans its lessons and marks the work of its pupils, within the calendar of the school. The teacher writes the reports of each term to the parents. The school evaluates the role, and the role names that party in `evaluated_by`, a party of the kind `school`.
 
 A researcher who teaches merges this profile with the [research profile](research.md).
 
@@ -60,11 +60,11 @@ The profile uses the activities of the default domain profile, and declares no a
 
 ## Types of deliverable
 
-A milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. Every other milestone is reached by the agent. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone).
+A milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. Every other milestone is reached by the agent. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone). The domain profile declares these kinds in `party_kinds`: `department` and `school`.
 
 | Type | Variant | Description | Kind | Predictability | Proposed roadmap template |
 | --- | --- | --- | --- | --- | --- |
-| `course` | both | teaches one subject to the students of one level, each year | standing, `completes: false` | `routine`, of the type of endeavor `design` | in `endeavors: {design: {milestones}}`, the template of an endeavor that designs or revises a course: assessment of the course stated · syllabus submitted · syllabus approved (department or school) · materials of the first unit complete · materials of every unit complete |
+| `course` | both | teaches one subject to the students of one level, each year | standing, `completes: false` | `routine`, of the type of endeavor `design` | in `endeavors: {design: {milestones}}`, the template of an endeavor that designs or revises a course: assessment of the course stated · syllabus submitted · syllabus approved (`department` or `school`) · materials of the first unit complete · materials of every unit complete |
 
 The early milestone of an endeavor on a course is its assessment, a test of the final performance of the students. Backward design fixes the assessment evidence in the same way, before the activities of teaching. The note on [product-first methods](../references/product-first-methods.md) documents that order. The work that precedes the assessment is bounded by its budget and by the checkpoint, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The standard proposed for a course holds two indicators with their levels:
 
@@ -86,6 +86,14 @@ The early milestone of an endeavor on a course is its assessment, a test of the 
 
 The calendar of the institution fixes the iterations, so the season and the round depart from the defaults of the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md). The weeks outside the term receive the endeavors on the courses and the work on the materials.
 
+## Settings of a typical agent
+
+The profile proposes the values below for the [agent settings](../specification/agent-settings-record.md) of a typical agent, beside the enabled mechanisms of the next section:
+
+- **Worth.** `scale: ordinal`, in both variants.
+- **Energy.** No span of `energy.high` is proposed, since the hours of high energy differ between agents.
+- **Parameters.** No override is proposed: the defaults of the [parameters](../kernel/foundations/parameters.md#^parameter-table) apply.
+
 ## Enabled mechanisms
 
 | Mechanism | University lecturer | School teacher |
@@ -93,7 +101,6 @@ The calendar of the institution fixes the iterations, so the season and the roun
 | Reactive work | on, medium: the questions of the students, response mode `windowed` in the office hours, and the requests of the department, `scheduled` | on, medium: the questions of the pupils and of the parents, response mode `windowed` |
 | External parties | the students (`consumes`, `requests`), as the party of the deadlines of grading; the department (`imposes`, `reviews`) | the pupils (`consumes`); the parents (`requests`); the school (`imposes`, `reviews`) |
 | Imposed deadlines | on: the return of the grades and the submission of the syllabus, on tasks and milestones | on: the return of the marks and the reports of the term, on tasks |
-| Worth | ordinal | ordinal |
 
 ## Notes specific to the domain
 

@@ -100,7 +100,7 @@ Every endeavor, standing output, work package and task keeps its history in a li
 - `reason`, its justification, which a rule may require, such as the drop of an endeavor;
 - `link`, a record that the event concerns, such as the record that replaces a dropped one.
 
-The events are `created`, `acknowledged`, `committed`, `started`, `deferred`, `delegated`, `paused`, `reduced`, `dropped`, `completed` and `retired`.
+The events are `created`, `acknowledged`, `committed`, `started`, `deferred`, `delegated`, `paused`, `resumed`, `reduced`, `dropped`, `completed`, `released` and `retired`. The events `resumed`, `released` and `retired` apply to a standing output only, as the [events of a standing output](milestone.md#^standing-output-events) state.
 
 - **End of an effort and of an output.** The event `dropped` ends an effort that will not be carried out, started or not, and the event `started` records whether work began. The event `retired` ends a [standing output](output.md#^standing) whose service ends, such as a platform handed over.
 

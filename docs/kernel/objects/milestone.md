@@ -48,7 +48,7 @@ The decision on [standing outputs and endeavors](../../adr/standing-outputs-and-
 
 Otherwise, the effort is a milestone of the endeavor that it advances. For example, a prototype built only toward a release is a milestone of that release, whereas a spike that decides whether to release is an endeavor of its own.
 
-A milestone may be a **gate**, at which the planning decides to continue the endeavor or to drop it. The prototype built toward a release is a gate of that release. When a gate is reached, it triggers an [unscheduled planning](../processes/plannings.md#^unscheduled-planning) of the cycle that commits endeavors, the season by default. That planning records whether the endeavor continues or is dropped. The decision names no field that marks a gate. ^gate
+A milestone may be a **gate**, at which the planning decides to continue the endeavor or to drop it. The prototype built toward a release is a gate of that release. When a gate is reached, it triggers an [unscheduled planning](../processes/plannings.md#^unscheduled-planning) of the cycle that commits endeavors, the season by default. That planning records whether the endeavor continues or is dropped. When that decision changes the plan, the planning also runs the operation [adjust](../../procedures/operations/adjust.md). The decision names no field that marks a gate. ^gate
 
 ## Type of an endeavor
 
@@ -68,7 +68,7 @@ A milestone states its properties under the field names below:
 
 - `id`, its key within the roadmap;
 - `acceptance_criteria`, the state to check, written by the user, in the field that endeavors and work packages also use. A criterion may be an indicator at a level, read from the log of indicators, as the [kinds of criterion](role-and-aim.md#^acceptance-on-indicator) state;
-- `reached_by`, the performer that reaches the milestone: `agent` for the work of the agent, or the key of a party, such as a journal that decides on a submission. In the template of a type, `reached_by` may name a kind of party, such as `co-authors` or `journal`. Each deliverable resolves that kind to one of its declared parties;
+- `reached_by`, the performer that reaches the milestone: `agent` for the work of the agent, or the key of a party, such as a journal that decides on a submission. In the template of a type, `reached_by` may name a kind of party, such as `co-authors` or `journal`. Each deliverable resolves that kind to one of its declared parties. The domain profile declares the kinds of party in `party_kinds`, and each party names its own `kind`, as the decision on [milestones and roadmaps](../../adr/milestones-and-roadmaps.md) states;
 - optionally, a [`deadline`](deadline.md#^deadline-placement), a [`scheduled_for` and an `intended_by`](deadline.md#^other-dates);
 - optionally, a [`predictability`](appetite.md#^predictability-classes), overriding the predictability of the type for the work packages that reach the milestone;
 - optionally, an `estimate`, the prior estimate of the work that reaches the milestone, an ISO 8601 duration. The hours charged [through the milestone](work-hierarchy.md#^milestone-charge) are read against that estimate;
@@ -116,7 +116,12 @@ An endeavor keeps its history in its list `events`, as every record of the plan 
 
 An endeavor ends by `dropped` or by `completed`, and never by `retired`.
 
-A [standing output](output.md#^standing), a standing deliverable or an asset, also keeps a list `events`, which admits only `created`, `paused` and `retired`, as the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) states. The commitment and the drop apply to the endeavors on the output, and never to the output itself. The event `retired` ends the output when its service ends, such as a platform handed over or a tool abandoned after use. The planning of the cycle that commits endeavors, the season planning by default, records that event. ^standing-output-events
+A [standing output](output.md#^standing), a standing deliverable or an asset, also keeps a list `events`, which admits only `created`, `paused`, `resumed`, `released` and `retired`, as the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) states. The commitment and the drop apply to the endeavors on the output, and never to the output itself. ^standing-output-events
+
+- **Paused.** The event `paused` suspends the maintenance of the output. While the output is paused, no endeavor on it is committed, no maintaining work is planned for it, and its standard and its alerts are not checked. An urgent repair of the output still draws on the [reserve for repairs](bucket.md#^maintenance-band).
+- **Resumed.** The event `resumed` ends the pause.
+- **Released.** The event `released` records the [release of an asset](output.md#^release), from which the record of the asset is a standing deliverable.
+- **Retired.** The event `retired` ends the output when its service ends, such as a platform handed over or a tool abandoned after use. The planning of the cycle that commits endeavors, the season planning by default, records that event.
 
 ## Early milestone on the product
 

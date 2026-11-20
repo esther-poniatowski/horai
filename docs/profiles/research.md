@@ -14,7 +14,7 @@ aliases:
 
 The profile holds one role, `researcher`, in two variants. The two variants differ by the party that evaluates the role and by the types of deliverable that the role requires:
 
-- **Early-career researcher.** A doctoral or postdoctoral researcher is accountable to a supervisor or to a principal investigator, the party `supervisor`. The role requires abstracts, articles, posters, talks and software, and, for a doctoral researcher, the chapters of a thesis and the thesis itself.
+- **Early-career researcher.** A doctoral or postdoctoral researcher is accountable to a supervisor or to a principal investigator, a party of the kind `supervisor`, which the role names in `evaluated_by`. The role requires abstracts, articles, posters, talks and software, and, for a doctoral researcher, the chapters of a thesis and the thesis itself.
 - **Principal investigator.** A principal investigator leads a group, and is accountable to its institution and to its funders. The role adds grant proposals, the supervision of students and the reviews of manuscripts to the types of the early-career variant, except the chapters and the thesis.
 
 When the researcher also teaches, this profile merges with the [teacher profile](teacher.md). The role `teacher`, its aims and its buckets are then added, and an aim on a type of asset may list both roles.
@@ -79,7 +79,7 @@ The profile uses the activities of the default domain profile, and declares no a
 
 ## Types of deliverable
 
-Each one-shot type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), reached by the agent. A milestone reached by a party names in parentheses the kind of party written in its `reached_by`, such as `co-authors`, `journal` or `selection-committee`. Each deliverable resolves that kind to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. Every other milestone is reached by the agent.
+Each one-shot type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), reached by the agent. A milestone reached by a party names in parentheses the kind of party written in its `reached_by`, such as `co-authors`, `journal` or `selection-committee`. Each deliverable resolves that kind to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. The domain profile declares the kinds named below in `party_kinds`: `supervisor`, `co-authors`, `journal`, `selection-committee`, `jury`, `institution` and `funder`. Every other milestone is reached by the agent.
 
 | Type | Variant | Description | Kind | Predictability | Proposed roadmap template |
 | --- | --- | --- | --- | --- | --- |
@@ -109,6 +109,14 @@ The [work packages](../kernel/objects/work-package.md) of a deliverable are crea
 
 The season takes the default of two rounds, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states. The task of the season planning recurs every two iterations of the round, as the decision on [strategic review and recurrence rules](../adr/strategic-review-and-recurrence-rules.md) states. The notation of such a rule remains open in the decision on cycles. Whether the cadence of a planning is the period of its cycle or the rule of recurrence of its task also remains open there.
 
+## Settings of a typical agent
+
+The profile proposes the values below for the [agent settings](../specification/agent-settings-record.md) of a typical agent, beside the enabled mechanisms of the next section:
+
+- **Worth.** `scale: ordinal`, in both variants.
+- **Energy.** No span of `energy.high` is proposed, since the hours of high energy differ between agents.
+- **Parameters.** The `prior_margin` of exploratory work is raised to 4, after the range of 4 to 10 that the [time-management course](../references/time-management-course.md) gives for research. The defaults of the other [parameters](../kernel/foundations/parameters.md#^parameter-table) apply.
+
 ## Enabled mechanisms
 
 | Mechanism | Early-career researcher | Principal investigator |
@@ -120,7 +128,6 @@ The season takes the default of two rounds, as the decision on [cycles, horizons
 | External parties | the supervisor (`reviews`, `imposes`); co-authors (`supplies`, `reviews`); reviewers and editors (`reviews`); selection committees (`reviews`) | the institution (`imposes`); funders (`reviews`, `imposes`); students and staff of the group (`delegates`, `supplies`); co-authors, editors and selection committees, as in the early-career variant |
 | Delegation | on where the user delegates: AI agent runs as [members](../kernel/objects/member.md) | on: the students and the staff as parties (`delegates`), and AI agent runs as members where the user delegates |
 | Imposed deadlines | submissions to conferences and journals (`hard`), revisions and the thesis, on milestones; the checks run for the supervisor, on tasks | the calls for grant proposals (`hard`) and the reports of reviews, on milestones; the letters of recommendation for a student, on tasks |
-| Worth | ordinal | ordinal |
 
 The profile proposes four latencies:
 
@@ -141,7 +148,6 @@ The latency of a party is logged per party. Below `latency_min_samples`, the wai
 
 - **Dates on tasks.** A quick check run for the supervisor carries `deadline: {due_by, strictness, party}`, whose party is the supervisor, since the supervisor receives the completed task. A letter of recommendation carries a deadline whose party is the student. The budget of a task under a deadline is required, as the decision on [dates and urgency](../adr/dates-and-urgency.md) states.
 - **Margins before deadlines.** The profile proposes an `intended_by` on the milestone `draft complete` of an article, as a margin before the deadline of its submission. The planning reads that date when it sets `scheduled_for`, and the adjustments of the test of feasibility never read it.
-- **Margins before calibration.** The prior margin of exploratory work is raised to 4, after the range of 4 to 10 that the [time-management course](../references/time-management-course.md) gives for research.
 - **Review loops.** The submission of an article is a milestone reached by the agent, and the decision of the journal a milestone reached by the journal. A [wait](../adr/wait-records.md) stays open between the two, and the latency serves another article. The work packages of the revision are created once the decision fixes their scope.
 - **Decisions on invitations.** An invitation to review, or a request of a student, is a candidate of a planning. The planning commits, defers, delegates or drops the candidate, as the decision on [decisions and events](../adr/decisions-and-events.md) states.
 - **Ends.** An article abandoned is dropped, and its event `started` records whether work began. A supervision is retired, by the event `retired`, when the student leaves the group, and so is a library whose maintenance stops.

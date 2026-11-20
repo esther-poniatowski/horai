@@ -27,7 +27,7 @@ aliases:
 
 ## Role
 
-A **role** is a mission assigned to the agent and evaluated by a party through the deliverables required of it, such as the roles of researcher, teacher or administrator. An agent holds one role or several, declared apart from the aims in its agent settings, under `roles: {<id>: {description}}`. The rules are stated in the decision on [roles, outputs and activities](../../adr/roles-outputs-and-activities.md). ^role
+A **role** is a mission assigned to the agent and evaluated by a party through the deliverables required of it, such as the roles of researcher, teacher or administrator. An agent holds one role or several, declared apart from the aims in its agent settings, under `roles: {<id>: {description, evaluated_by}}`. The field `evaluated_by` names the party that evaluates the role, as the decision on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) states. The other rules are stated in the decision on [roles, outputs and activities](../../adr/roles-outputs-and-activities.md). ^role
 
 ## Aim
 
@@ -79,9 +79,10 @@ A **threshold** is a level that a count of instances or an indicator must reach 
 
 ## Indicator
 
-An **indicator** is a quantity declared on a standing output or an aim, such as the impact factor of the venues of the agent. The decision on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) gives an indicator three uses. Without a level, the indicator is the fourth kind of [criterion](#^criteria). Only the review reports it. The agent may read it to choose among candidates, such as venues. An indicator becomes an acceptance criterion or a threshold once the agent gives it a level. With a level in the [standard](#^standard) of a standing output, the indicator states a level to hold. With a level in a threshold, the indicator states a level to reach by a date. `horai` records the values that the agent states, and computes none. ^indicator
+An **indicator** is a quantity declared on a standing output, an aim or an endeavor, such as the impact factor of the venues of the agent. The decision on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) gives an indicator three uses. Without a level, the indicator is the fourth kind of [criterion](#^criteria). Only the review reports it. The agent may read it to choose among candidates, such as venues. An indicator becomes an acceptance criterion or a threshold once the agent gives it a level. With a level in the [standard](#^standard) of a standing output, the indicator states a level to hold. With a level in a threshold, the indicator states a level to reach by a date. `horai` records the values that the agent states, and computes none. ^indicator
 
 - **Indicators of an aim.** An aim may declare indicators in the same form as a standing output, such as the impact factor of the venues of its deliverables.
+- **Indicators of an endeavor.** An endeavor names in its acceptance criteria the indicators declared on the output that it serves, or declares indicators of its own, as the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) states. For example, an endeavor that masters one domain of mathematics declares the number of exercises of that domain solved.
 - **Log of indicators.** The agent records the observed values of the indicators in the log of indicators, whose record and entries are stated in the [log record](../../specification/log-record.md#^indicator-entry).
 - **No value in a declaration.** The records of the standing outputs and the settings of the aims declare the indicators, and hold no observed value.
 

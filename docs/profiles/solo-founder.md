@@ -47,11 +47,11 @@ The meetings with investors and partners are appointments, removed from the plan
 
 ## Types of deliverable
 
-Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), and a milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states.
+Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), and a milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. The domain profile declares that kind in `party_kinds`: `customer`.
 
 | Type | Description | Predictability | Proposed roadmap template |
 | --- | --- | --- | --- |
-| `offer` | tests whether customers want a product | `exploratory` | offer stated with its price and shown to customers · prototype complete · prototype used by a customer (customer) · first sale (customer) |
+| `offer` | tests whether customers want a product | `exploratory` | offer stated with its price and shown to customers · prototype complete · prototype used by a customer (`customer`) · first sale (`customer`) |
 | `product` | serves the customers with the product in operation; standing, `completes: false` | `routine`, of the type of endeavor `release` | in `endeavors: {release: {milestones}}`, the template of a release, an endeavor on the product: minimal version running end to end · checks passed · launched |
 
 An offer completes at its first sale. The product in operation is then a new standing deliverable, since no deliverable passes from one-shot to standing, as the decision on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) states. Each release is an endeavor that names the product in `serves`, and its hours are charged to the product. The standard of the product holds indicators, such as its availability to the customers, `{bound: at_least, level: 0.99, per: P1M}`.
@@ -62,6 +62,14 @@ An offer completes at its first sale. The product in operation is then a new sta
 | --- | --- |
 | Round | the cadence of the founder, with the updates to investors as deliverables of the role of founder, of a type given as an example value |
 
+## Settings of a typical agent
+
+The profile proposes the values below for the [agent settings](../specification/agent-settings-record.md) of a typical agent, beside the enabled mechanisms of the next section:
+
+- **Worth.** `scale: cardinal`: the revenue for the value; the `worth_per_hour` rises as the funds run out.
+- **Energy.** No span of `energy.high` is proposed, since the hours of high energy differ between agents.
+- **Parameters.** No override is proposed: the defaults of the [parameters](../kernel/foundations/parameters.md#^parameter-table) apply.
+
 ## Enabled mechanisms
 
 | Mechanism | Setting |
@@ -69,7 +77,6 @@ An offer completes at its first sale. The product in operation is then a new sta
 | Reactive work | on, medium |
 | External parties | on: customers (`consumes`, `requests`), contractors (`delegates`), investors (`reviews`) |
 | Imposed deadlines | on: the end of the funds, an [exhaustion of a resource](../adr/ratified-ontology.md), is a `hard` deadline on the milestone `first sale` of an offer, whose date the agent revises; a launch promised to customers is the deadline of the milestone `launched` of the endeavor of its release |
-| Worth | cardinal: revenue for the value; the worth per hour rises as the funds run out |
 
 ## Notes specific to the domain
 
