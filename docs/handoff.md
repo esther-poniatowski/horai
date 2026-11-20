@@ -90,7 +90,7 @@ The rule `escalate-repeated-corrections` counts the corrections of each concept 
   - the types of endeavor, declared in `endeavors` on the type of a standing output and named by an endeavor record in `type`;
   - `completes: true` by default, standing outputs declared and not committed, and the event `retired` recorded by the planning whose cycle commits endeavors;
   - the cap, with the own place of a deliverable derived from a standing deliverable;
-  - the count thresholds on a standing type, which count its endeavors, and the entry `{on, output, indicator, value}` of the log of indicators;
+  - the count thresholds on a standing type, which count its endeavors, and the entry of the log of indicators, restated by the last pass below;
   - the nature independent of completion, with the mastery of one domain as an endeavor on the competence.
 
   The record of outputs, capital and investments is renamed [outputs and capital](adr/outputs-and-capital.md), and every link to it is reconciled.
@@ -100,7 +100,7 @@ The rule `escalate-repeated-corrections` counts the corrections of each concept 
   - the events of a standing output, stated on the [events of a standing output](kernel/objects/milestone.md#^standing-output-events);
   - a released asset keeps its record, which changes class, stated on the [release of an asset](kernel/objects/output.md#^release);
   - the optional field `type` of a count threshold, `{count, per, milestone, type}`, which names the type of endeavor counted;
-  - a kind of party, such as `co-authors` or `journal`, in `reached_by` of a template, resolved on each deliverable;
+  - a kind of party, such as `co-author` or `journal`, in `reached_by` of a template, resolved on each deliverable;
   - `attaches_to: none` for the reserve that serves requests and the reserve for repairs, `preparation_default` in the agent settings, and the signature of *training*, which produces `domain-competence`.
 
   The template of the type of endeavor `domain` of the research profile states its milestones as indicators at a level, with example values.
@@ -123,15 +123,17 @@ The rule `escalate-repeated-corrections` counts the corrections of each concept 
 
   The author then settled the form of `attaches_to`: a key names a role, a set of types of asset or a direction, beside the keywords `overhead` and `none`, as the decision on [allocation by target output and direction](adr/allocation-by-target-output-and-direction.md) states.
 
-  The points below are decided by no record:
-  - the field that marks a gate;
-  - the type of asset `competence` of the profiles, beside the type `domain-competence` produced by *training*;
-  - the entry of the log of indicators that records the values of the indicators declared by an endeavor, since an entry names a standing output or an aim;
-  - how an output overrides or extends the default `indicators` of its type, indicator by indicator or as a whole;
-  - whether the decision fixes the default kinds of party to exactly `supervisor`, `team`, `client`, `editor`, `reviewer` and `user`, or names them as examples;
-  - whether `check` reports an `evaluated_by` that names an undeclared party, or a `kind` that names an undeclared kind of party;
-  - the kinds of the parties that no template names, such as the students or the contractors, and the parties that evaluate the roles of administrator of the profiles;
-  - the length of a block of a reserve. The [typical week record](specification/typical-week-record.md) gives the half-day only to the blocks of a bucket or of the overhead. That record gives a request window the length computed from the reactive load, and no length to a block of repairs.
+  A last pass carries into the notes the amendments of 2026-11-20 to five decision records:
+  - the field `decides` of a [gate](kernel/objects/milestone.md#^gate);
+  - the entry `{on, declared_by, indicator, value}` of the [log of indicators](specification/log-record.md#^indicator-entry);
+  - the merge of the default indicators of a type with those of an output, key by key;
+  - the type `domain-competence` of every [competence of the agent](kernel/objects/output.md#^competence);
+  - the six kinds of party shipped by the default domain profile, and the rejection by `check` of an undeclared kind and of an undeclared evaluator;
+  - the length of a [block of repairs](kernel/processes/capacity-allocation.md#^reserve-blocks);
+  - the record of a decision at a [gate](kernel/objects/milestone.md#^gate), an event for a change of state and the list `continued` for a decision to continue;
+  - the singular name of a kind of party.
+
+  The kinds declared by each profile, and the evaluators `[authority, accountant]` of the roles of administrator, await the review of the author.
 
   The implementation debt is listed under the step "Implementation of the redesign" of the [plan of work](../TODO.md).
 - **Members and delegation.** The decision on [members and delegation](adr/members-and-delegation.md) lists twelve open questions.
@@ -144,7 +146,7 @@ The rule `escalate-repeated-corrections` counts the corrections of each concept 
   - the dates on tasks, the `intended_by` and the triggers of the maintaining tasks of the profiles;
   - the four types of endeavor of the platform and their templates, and the direction `improves` of *provisioning*;
   - the type of endeavor `release` of a library and of the type `software`, whose template opens on the gate "prototype running end to end", and the type of endeavor `domain` of the competence;
-  - the kinds of party of each profile, such as `team` and `team-lead` of the platform and `users` of the independent developer, and the worth and the parameters proposed for a typical agent. No profile proposes a span of high energy;
+  - the kinds of party of each profile, such as `team-lead` of the platform, and the worth and the parameters proposed for a typical agent. No profile proposes a span of high energy;
   - the example parties of each `evaluated_by`, the kind `investor` of the solo founder, and the default `indicators` of the types `platform` and `course`.
 
   The research profile no longer holds the aim on the tools, the buckets `tools` and `tools-maintenance`, or the asset `tool-suite`. The code of a researcher is an intermediate output of the articles, and the freed share of 15% stays free. The types of endeavor of the consultant are not yet keyed in `endeavors`.

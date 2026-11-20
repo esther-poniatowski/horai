@@ -61,7 +61,7 @@ The profile uses the activities of the default domain profile, and proposes one 
 
 ## Types of deliverable
 
-A milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. Every other milestone is reached by the agent. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone). The domain profile declares these kinds in `party_kinds`: `team`, the persons of the team taken together, and `team-lead`, the lead of the team.
+A milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. Every other milestone is reached by the agent. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone). The default domain profile ships the kind `team`, the persons of the team taken together. The domain profile proposed by the platform administrator profile declares in `party_kinds` the kind `team-lead`, the lead of the team.
 
 | Type | Description | Kind | Predictability | Proposed roadmap template |
 | --- | --- | --- | --- | --- |

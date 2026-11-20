@@ -52,6 +52,7 @@ Each planning held writes one entry in the [log of plannings](../kernel/processe
 | `deferred` | when the planning defers a record | the identifiers of the records that wait for a later planning |
 | `delegated` | when the planning delegates a record | the identifiers of the records that pass to another performer, by their `assignee` |
 | `dropped` | when the planning drops a record | the identifiers of the records that will not be carried out |
+| `continued` | when an unscheduled planning triggered by a [gate](../kernel/objects/milestone.md#^gate) continues an endeavor | the identifiers of the endeavors continued; a decision to pause, to reduce or to drop is an event of the endeavor |
 | `selections` | when the agent chooses among the candidates of a bucket that outnumber its free places | one record per bucket, `{bucket, selected, over, reason}`: `bucket`, the key of the bucket; `selected`, the chosen endeavors; `over`, the other candidates; `reason`, the ground of the choice, as the [commitment of endeavors](../kernel/processes/plannings.md#^endeavor-commitment) states |
 | `marked` | for a day planning | the identifiers of the tasks marked for the day, at most `daily_marks` of them |
 | `main` | optional, for a day planning | the marked task that is the main task of the day |
@@ -105,14 +106,13 @@ The latency of a party is read from the date `sent_on` of each [request](party-r
 
 ## Indicator entry
 
-The agent records each observed value of an [indicator](../kernel/objects/role-and-aim.md#^indicator) in the log of indicators of its year, `log/indicators/<year>.yml`, of type `horai:indicator-log@1`, as the decisions on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) and on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) state. An indicator belongs to a [standing output](level-records.md#^standing-output), a standing deliverable or an asset, or to an aim that declares indicators in the same form. The record of the output and the settings of the aim declare the indicator and hold no observed value. An entry takes one of two forms, fixed by the decision on [explicit names](../adr/explicit-names.md): `{on, output, indicator, value}` for an indicator of a standing output, and `{on, aim, indicator, value}` for an indicator of an aim, which names the aim by its identifier. The field `output` replaces the former field `asset`. ^indicator-entry
+The agent records each observed value of an [indicator](../kernel/objects/role-and-aim.md#^indicator) in the log of indicators of its year, `log/indicators/<year>.yml`, of type `horai:indicator-log@1`, as the decisions on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) and on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) state. Three objects declare indicators: a [standing output](level-records.md#^standing-output), a standing deliverable or an asset; an [endeavor](level-records.md#^endeavor), a one-shot deliverable or an endeavor record; and an aim, an entry of the agent settings. The record of a standing output or of an endeavor and the settings of an aim hold no observed value. Each entry takes the form `{on, declared_by, indicator, value}`, whose field `declared_by` replaces the former fields `asset`, `output` and `aim`. The form of the value of `declared_by` follows the bullet "References" of the decision on [explicit names](../adr/explicit-names.md). A work package and a milestone only name indicators in their criteria, so an entry never names them. ^indicator-entry
 
 | Field | When it is required | Values |
 | --- | --- | --- |
 | `on` | always | the date of the observation |
-| `output` | for an indicator of a standing output | the identifier of the standing deliverable or of the asset, formerly `asset` |
-| `aim` | for an indicator of an aim | the identifier of the aim that declares the indicator, its key among the `aims` of the [agent settings](agent-settings-record.md#^aims) |
-| `indicator` | always | the key of the indicator among the `indicators` of the standing output or of the aim |
+| `declared_by` | always | the record that declares the indicator: the identifier of a standing output, of a one-shot deliverable or of an endeavor record, or `{aim: <key>}` for an aim, whose key is among the `aims` of the [agent settings](agent-settings-record.md#^aims) |
+| `indicator` | always | the key of the indicator among the `indicators` of the record named in `declared_by` |
 | `value` | always | the value observed, stated by the agent; `horai` computes none |
 
 A threshold on an indicator reads, at the close of each period, the last value recorded in this log, and the review reports the indicators that state no level, as the [agent settings](agent-settings-record.md#^aims) state. When a value crosses the `alert` of an indicator of a standing output, a maintaining task is due at the next planning that reads this log, as the [standing output](level-records.md#^standing-output) states. When an acceptance criterion states an indicator at a level, `{indicator, bound, level}`, the criterion is also read from this log.

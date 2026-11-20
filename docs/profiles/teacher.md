@@ -60,7 +60,7 @@ The profile uses the activities of the default domain profile, and declares no a
 
 ## Types of deliverable
 
-A milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. Every other milestone is reached by the agent. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone). The domain profile declares these kinds in `party_kinds`: `department` and `school`.
+A milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. Every other milestone is reached by the agent. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone). The domain profile proposed by the teacher profile declares in `party_kinds` three kinds of its domain. The templates and `evaluated_by` name the kinds `department` and `school`. The kind `student` is the kind of the party of the deadlines of grading.
 
 | Type | Variant | Description | Kind | Predictability | Proposed roadmap template |
 | --- | --- | --- | --- | --- | --- |

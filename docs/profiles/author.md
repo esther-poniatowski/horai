@@ -18,7 +18,7 @@ aliases:
 The agent settings declare the roles apart and their aims in one list. Each aim on a type of deliverable lists its one role in `roles`, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
 
 - **Author.** The editor evaluates this role, and the role lists that party in `evaluated_by`, a party of the kind `editor`, such as `evaluated_by: [series-editor]`. The role holds one aim for each type of deliverable below: the chapters of the book and the articles drawn from it.
-- **Administrator.** The bucket `administration` attaches to the types of deliverable of this role. The role and its aims are example values: contracts and invoices.
+- **Administrator.** An authority and the accountant of the agent evaluate this role. The role lists in `evaluated_by` one party of the kind `authority` and one party of the kind `accountant`, such as `evaluated_by: [authority, accountant]`, an example value. The bucket `administration` attaches to the types of deliverable of this role. The role and its aims are example values: contracts and invoices.
 
 ## Buckets
 
@@ -28,7 +28,7 @@ Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision
 | --- | --- | --- |
 | `book` | outer: the deliverables of the role of author | a share, `exact`, the largest of the profiles |
 | `tools` | outer: the types of asset of the nature artifact that hold the tools of the agent, such as the note system and the toolchain | a share, `at_most`, low |
-| `craft` | outer: the competence of the agent, an asset of the nature attainment | a share, `at_least` |
+| `craft` | outer: the type `domain-competence` | a share, `at_least` |
 | `administration` | outer: the deliverables of the role of administrator | no amount proposed; the blocks outside the hours of high energy |
 | `maintenance` | inner, proposed: the direction `maintains`, over the whole plan | a share, `at_least`, a floor; no amount proposed |
 | `tools-maintenance` | inner, proposed: the direction `maintains`, `within` the bucket `tools` | a share, `at_most`, a ceiling; no amount proposed |
@@ -51,7 +51,7 @@ The meetings with the editor and the events of publicity are appointments, remov
 
 ## Types of deliverable
 
-Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), and a milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. The domain profile declares these kinds in `party_kinds`: `editor` and `publication`.
+Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), and a milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. The default domain profile ships the kind `editor`. The domain profile proposed by the author profile declares in `party_kinds` the kind `publication`, and the kinds `authority` and `accountant` of the parties that evaluate the role of administrator.
 
 | Type | Description | Predictability | Proposed roadmap template |
 | --- | --- | --- | --- |

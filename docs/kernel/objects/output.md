@@ -22,6 +22,7 @@ aliases:
   - Endeavor record
   - Knowledge of a field
   - Field knowledge
+  - Competence of the agent
   - Ensemble of assets
   - Tool suite
 ---
@@ -100,7 +101,7 @@ Three axes describe an output: the purpose, the completion and the nature. The p
 
 | Completion \ nature | artifact | attainment |
 | --- | --- | --- |
-| bounded | an article, a one-shot deliverable | the mastery of one domain of mathematics, an endeavor on the competence of the agent |
+| bounded | an article, a one-shot deliverable | the mastery of one domain of mathematics, an endeavor on a [competence of the agent](#^competence) |
 | standing | the platform of a team | the network of contacts |
 
 - **The purpose decides the charge,** the [side of the allocation](bucket.md#^sides) and the workstream.
@@ -132,6 +133,10 @@ The knowledge of the agent about its field is one asset type of the nature attai
 
 - *Watching* maintains the knowledge of a field.
 - *Surveying* a new area improves it, and so does *discovering*. The findings of *discovering* feed the [ideas file](work-hierarchy.md#^ideas-file), in which the candidate deliverables wait for their commitment.
+
+## Competence of the agent
+
+Every competence of the agent is an asset of the type `domain-competence`, of the nature attainment, as the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) states. The type covers a domain of knowledge, such as one domain of mathematics. The type also covers a craft, such as writing, since no rule distinguishes a domain from a skill. *Training* produces that type, and *recalling* maintains it. ^competence
 
 The published works of others remain external resources.
 

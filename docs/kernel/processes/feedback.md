@@ -21,7 +21,7 @@ The week planning reads three core metrics, computed from the [log records](../.
 
 The week planning also reports the hours of each [workstream](../objects/activity.md#^workstream) as a view, as the decision on [workstreams and direction](../../adr/workstreams-and-direction.md) states.
 
-The values of the [indicators](../objects/role-and-aim.md#^indicator) of the assets are stated by the agent, and not computed from the log records. The agent records each value in the log of indicators, `log/indicators/<year>.yml`, and `horai` computes none. When an indicator states a level, it belongs to the standard of its asset, and may serve as an acceptance criterion or as a [threshold](../objects/role-and-aim.md#^threshold). An indicator without a level is only reported at the review, as the decision on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) states.
+The values of the [indicators](../objects/role-and-aim.md#^indicator) of the standing outputs, the endeavors and the aims are stated by the agent, and not computed from the log records. The agent records each value in the [log of indicators](../../specification/log-record.md#^indicator-entry), `log/indicators/<year>.yml`, and `horai` computes none. When an indicator of a standing output states a level, it belongs to the standard of that output. An indicator with a level may also serve as an acceptance criterion or as a [threshold](../objects/role-and-aim.md#^threshold). An indicator without a level is only reported at the review, as the decision on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) states.
 
 Each option that the settings turn on adds one metric. ^extension-metrics
 

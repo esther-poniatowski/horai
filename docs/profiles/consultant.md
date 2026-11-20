@@ -18,7 +18,7 @@ aliases:
 The agent settings declare the roles apart and their aims in one list. Each aim on a type of deliverable lists its one role in `roles`, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
 
 - **Consultant.** Each client evaluates this role for its own engagement. The role lists in `evaluated_by` one party of the kind `client` for each current client, such as `evaluated_by: [client-a, client-b]`. The role holds one aim for each type of deliverable below: proposals, engagements and retainers.
-- **Administrator.** The bucket `accounting` attaches to the types of deliverable of this role. The role and its aims are example values: invoices and accounts.
+- **Administrator.** An authority and the accountant of the agent evaluate this role. The role lists in `evaluated_by` one party of the kind `authority` and one party of the kind `accountant`, such as `evaluated_by: [authority, accountant]`, an example value. The bucket `accounting` attaches to the types of deliverable of this role. The role and its aims are example values: invoices and accounts.
 
 ## Buckets
 
@@ -28,7 +28,7 @@ Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision
 | --- | --- | --- |
 | `engagements` | outer: the deliverables of the role of consultant | a share, `exact` |
 | `templates` | outer: the types of asset of the nature artifact that hold the templates and the processes of the agent | a share, `at_most` |
-| `upskilling` | outer: the competence of the agent, an asset of the nature attainment | a share, `at_least` |
+| `upskilling` | outer: the type `domain-competence` | a share, `at_least` |
 | `market` | outer, proposed: the type `field-knowledge`, of the nature attainment, whose standard holds one indicator on the state of the art of the domain of the consultant and one on the needs of its clients | a share, `at_least`; no amount proposed |
 | `accounting` | outer: the deliverables of the role of administrator | no amount proposed; the blocks outside the hours of high energy |
 | `watch` | inner, proposed: the direction `maintains`, `within` the bucket `market` | a share, `at_least`, a floor; no amount proposed |
@@ -47,7 +47,7 @@ The engagements sold by time and the meetings with clients are appointments, rem
 
 ## Types of deliverable
 
-Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. Each template places near its start an [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), reached by the agent. These milestones are the outline of a proposal and the first version of the result of an engagement. A milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. Every other milestone is reached by the agent. The domain profile declares that kind in `party_kinds`: `client`.
+Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. Each template places near its start an [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), reached by the agent. These milestones are the outline of a proposal and the first version of the result of an engagement. A milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. Every other milestone is reached by the agent. The default domain profile ships that kind, `client`. The domain profile proposed by the consultant profile declares in `party_kinds` the kinds `authority` and `accountant` of the parties that evaluate the role of administrator.
 
 | Type | Description | Predictability | Proposed roadmap template |
 | --- | --- | --- | --- |

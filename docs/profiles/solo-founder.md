@@ -18,7 +18,7 @@ aliases:
 The agent settings declare the roles apart and their aims in one list. Each aim on a type of deliverable lists its one role in `roles`, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
 
 - **Founder.** The customers and the investors evaluate this role. The role lists in `evaluated_by` parties of the kinds `customer` and `investor`, such as `evaluated_by: [pilot-customer, seed-fund]`. The role holds one aim for each type of deliverable below, offers and the product in operation, and, as an example value, the updates to investors.
-- **Administrator.** The bucket `administration` attaches to the types of deliverable of this role. The role and its aims are example values: accounts and declarations to authorities.
+- **Administrator.** An authority and the accountant of the agent evaluate this role. The role lists in `evaluated_by` one party of the kind `authority` and one party of the kind `accountant`, such as `evaluated_by: [authority, accountant]`, an example value. The bucket `administration` attaches to the types of deliverable of this role. The role and its aims are example values: accounts and declarations to authorities.
 
 ## Buckets
 
@@ -28,7 +28,7 @@ Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision
 | --- | --- | --- |
 | `product` | outer: the deliverables of the role of founder | a share, `exact` |
 | `tooling` | outer: the types of asset of the nature artifact that hold the internal tools | a share, `at_most` |
-| `skills` | outer: the competence of the agent, an asset of the nature attainment | a share, `at_least` |
+| `skills` | outer: the type `domain-competence` | a share, `at_least` |
 | `market` | outer, proposed: the type `field-knowledge`, of the nature attainment, whose standard holds one indicator on the needs of the customers and one on the state of the art of the market | a share, `at_least`; no amount proposed |
 | `administration` | outer: the deliverables of the role of administrator | no amount proposed; the blocks outside the hours of high energy |
 | `watch` | inner, proposed: the direction `maintains`, `within` the bucket `market` | a share, `at_least`, a floor; no amount proposed |
@@ -47,7 +47,12 @@ The meetings with investors and partners are appointments, removed from the plan
 
 ## Types of deliverable
 
-Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), and a milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. The domain profile declares in `party_kinds` that kind, `customer`, and the kind `investor` of the parties listed in `evaluated_by`.
+Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), and a milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. The domain profile proposed by the solo founder profile declares in `party_kinds` the kinds below:
+
+- `customer`, the kind named in the templates;
+- `investor`, the kind of a party that evaluates the role of founder;
+- `authority` and `accountant`, the kinds of the parties that evaluate the role of administrator;
+- `contractor`, the kind of a party that receives work delegated by the agent.
 
 | Type | Description | Predictability | Proposed roadmap template |
 | --- | --- | --- | --- |

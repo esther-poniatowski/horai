@@ -54,7 +54,7 @@ Each request receives exactly one of four outcomes. ^triage
 
 ## Repairs
 
-An urgent repair is unplanned maintaining work: it enters the plan as the ninth [lateral entry](plannings.md#^lateral-entries), because the fault that it fixes blocks work and cannot wait. The repair draws on the [reserve for repairs](../objects/bucket.md#^maintenance-band), and not on the reserve that serves requests, as the decision on [allocation by target output and direction](../../adr/allocation-by-target-output-and-direction.md) states. The reserve for repairs belongs to the core of the method, and not to the option of reactive work. A fix that can wait is deferred, and counts in the band on maintaining work. ^repairs
+An urgent repair is unplanned maintaining work: it enters the plan as the ninth [lateral entry](plannings.md#^lateral-entries), because the fault that it fixes blocks work and cannot wait. The repair draws on the [reserve for repairs](../objects/bucket.md#^maintenance-band), and not on the reserve that serves requests, as the decision on [allocation by target output and direction](../../adr/allocation-by-target-output-and-direction.md) states. The reserve for repairs belongs to the core of the method, and not to the option of reactive work. A fix that can wait is deferred, and counts in the band on maintaining work. A block of repairs is sized as a request window, on the logged load of the repairs, as the [blocks of a reserve](capacity-allocation.md#^reserve-blocks) state. ^repairs
 
 ## Recurrence
 

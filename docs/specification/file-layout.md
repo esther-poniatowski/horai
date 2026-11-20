@@ -41,7 +41,7 @@ A plan is a set of YAML files, whose fields are documented in the record notes. 
 | `log/deviations/<month>.yml` | the deviation entries | `horai:deviation-log@1` |
 | `log/requests/<month>.yml` | the request entries, under the option of reactive work | `horai:request-log@1` |
 | `log/adjustments/<month>.yml` | the adjustment entries, under the option of imposed deadlines | `horai:adjustment-log@1` |
-| `log/indicators/<year>.yml` | the [indicator entries](log-record.md#^indicator-entry) of one year: the values observed of the indicators of the assets and of the aims | `horai:indicator-log@1` |
+| `log/indicators/<year>.yml` | the [indicator entries](log-record.md#^indicator-entry) of one year: the values observed of the indicators declared by the standing outputs, the endeavors and the aims | `horai:indicator-log@1` |
 
 ## Conventions
 

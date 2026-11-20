@@ -24,7 +24,7 @@ The default declarations of the season, the round and the week list *assess* amo
     - the date `reached_on` of each [milestone](../../kernel/objects/milestone.md#^milestone) of the endeavors, and the event `completed` of each endeavor;
     - the budgets of the work packages;
     - the deadlines, with their computed fields;
-  - the values of the indicators of the assets and of the aims, recorded by the agent in the log of indicators, `log/indicators/<year>.yml`;
+  - the values of the indicators of the standing outputs and of the aims, recorded by the agent in the log of indicators, `log/indicators/<year>.yml`;
 - **Written:**
   - a deviation entry for each missed threshold, and an adjustment entry for each adjustment of a deadline, in the [log record](../../specification/log-record.md);
   - the maintaining tasks created by an alert, in their store of actions.

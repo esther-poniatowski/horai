@@ -26,7 +26,7 @@ A [role](../kernel/objects/role-and-aim.md) is a mission assigned to the agent a
 An aim states an intention, with its criteria, on one of two sides, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states: ^aims
 
 - on the side of the deliverables, an aim bears on a deliverable type, one-shot or standing, of one role: peer-reviewed articles are an aim of the role of researcher;
-- on the side of the assets, an aim bears on a type of asset: learning one domain of mathematics a year is an aim on the type of asset of the competences.
+- on the side of the assets, an aim bears on a type of asset: learning one domain of mathematics a year is an aim on `domain-competence`, the type of every [competence of the agent](../kernel/objects/output.md#^competence).
 
 An aim bears on a type, never on one deliverable or one asset. The result intended for one output is stated by the acceptance criteria of an [endeavor](level-records.md#^endeavor). A deliverable and an asset each name their `aim`, and their type follows from it.
 
@@ -63,7 +63,7 @@ An aim states criteria of four kinds, each read by one rule at one time:
 - **threshold**, read on a count or an indicator at the close of a period, in `thresholds`;
 - **indicator**, a quantity with a direction and no level, such as the impact factor of the venues of the agent, reported only at the review.
 
-An indicator becomes an acceptance criterion or a threshold once the agent gives it a level. `horai` records the values stated by the agent, and computes none. The agent records each value of an indicator of a standing output or of an aim in the [log of indicators](log-record.md#^indicator-entry), as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
+An indicator becomes an acceptance criterion or a threshold once the agent gives it a level. `horai` records the values stated by the agent, and computes none. The agent records each value of an indicator of a standing output, of an endeavor or of an aim in the [log of indicators](log-record.md#^indicator-entry), as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
 
 The note on [thresholds](../kernel/objects/role-and-aim.md#^threshold) states the rules that read a threshold.
 
@@ -77,6 +77,8 @@ A [bucket](../kernel/objects/bucket.md) is a named amount of time, as the decisi
 - on the **inner side**, a direction, written `attaches_to: {direction: maintains}` or `{direction: improves}`, optionally within one bucket of the outer side;
 - the overhead, written `attaches_to: overhead`;
 - no category, written `attaches_to: none`, for the reserve that serves requests and for the reserve for repairs.
+
+The key of a value of `attaches_to` follows the bullet "References" of the decision on [explicit names](../adr/explicit-names.md).
 
 | Field | When it is required | Values | Source |
 | --- | --- | --- | --- |
@@ -142,6 +144,7 @@ The decision on [settings, profiles and records](../adr/settings-and-profiles.md
 ## Checks
 
 - **Aims.** The check rejects an aim whose deliverables or assets fall in no bucket of the outer side with a positive amount.
+- **Evaluators.** The check rejects an `evaluated_by` that names an undeclared party, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
 - **Disjoint sides.** The buckets of the outer side are disjoint, and so are the buckets of the inner side without `within`, so that each hour counts at most once on a side. The check rejects two such buckets of one side that admit a common hour. A bucket of the inner side that names a bucket in `within` may overlap another bucket of the inner side on the same direction.
 - **Cover of the outer side.** The shares of the outer side cover every category that holds a target output. The buckets of the inner side need not cover every task.
 - **Coherent form.** The check rejects an incoherent combination of `mode` and `amount`, such as a share stated as a duration.

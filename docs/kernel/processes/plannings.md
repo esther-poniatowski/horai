@@ -74,7 +74,7 @@ Each operation declares a procedure of steps. Each step names its performer: the
 
 ## Unscheduled planning
 
-An **unscheduled planning** is a planning triggered by an event, not by the calendar. Such an event is a failed feasibility test, an unexpected task that does not fit, or an overrun. An unscheduled planning triggered by such an event performs the operation *adjust*. A [gate](../objects/milestone.md#^gate) reached also triggers an unscheduled planning, of the cycle that commits endeavors, which records whether the endeavor continues or is dropped. That planning performs *adjust* only when its decision changes the plan, as the gate states. ^unscheduled-planning
+An **unscheduled planning** is a planning triggered by an event, not by the calendar. Such an event is a failed feasibility test, an unexpected task that does not fit, or an overrun. An unscheduled planning triggered by such an event performs the operation *adjust*. A [gate](../objects/milestone.md#^gate) reached also triggers an unscheduled planning, of the cycle that commits endeavors, which records its decision, as the [gate](../objects/milestone.md#^gate) states. That planning performs *adjust* only when its decision changes the plan, as the gate states. ^unscheduled-planning
 
 - A cycle adjusts its plan only when it declares *adjust*. Every default cycle declares *adjust*.
 - A cycle holds an unscheduled planning when it declares *adjust* and one of its commitments breaks.
@@ -95,6 +95,7 @@ Every planning may read the events of members to plan the coming iterations, as 
 
 - **Log of plannings.** The **log of plannings** is the log that holds one entry per planning held, keyed by its date and its cycle, since two plannings of different cycles may fall on one date. The log is kept in one file per month, `log/plannings/<month>.yml`, of type `horai:planning-log@1`. An entry has the form `<date>: {<cycle>: {committed, deferred, delegated, dropped, selections}}`, as the decision on [decisions and events](../../adr/decisions-and-events.md) states. ^planning-log
   - `committed`, `deferred`, `delegated` and `dropped` list the records on which the planning took each of the [four decisions](#^four-decisions). These lists replace `not_committed` and `not_acknowledged`.
+  - `continued`, in the entry of an unscheduled planning triggered by a [gate](../objects/milestone.md#^gate), lists the endeavors that the planning continues;
   - `selections` records the choices of the agent among tied candidates, by the [order of commitment](#^order-of-commitment).
 
   The entry of a day planning also holds the marks of the day in `marked` and the main task in `main`.

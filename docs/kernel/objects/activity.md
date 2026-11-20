@@ -81,6 +81,6 @@ The **workstream** of a task states the relation of its work to the capacity of 
 A task without a target output has the workstream **none**.
 
 - **Partition.** Each task falls in exactly one workstream. Therefore, the hours of the workstreams sum to every hour logged on tasks.
-- **Learning.** *Training* builds the competence of the agent, an asset, so training is capability building. *Recalling* retains that competence, so recalling is maintenance. `horai` plans and budgets learning without stating how learning is done or judged.
+- **Learning.** *Training* builds a [competence of the agent](output.md#^competence), an asset of the type `domain-competence`, so training is capability building. *Recalling* retains that competence, so recalling is maintenance. `horai` plans and budgets learning without stating how learning is done or judged.
 - **Report, not allocation.** The week planning reports the hours of each workstream as a view, and no bucket attaches to a workstream. The buckets divide the time along the target output and bound it along the direction, as the note on [buckets](bucket.md#^sides) states.
 - **Departure from the references.** In project management, a workstream is a line of work within one project. In `horai`, a workstream is a category read from the output class and the direction, across every deliverable and asset.

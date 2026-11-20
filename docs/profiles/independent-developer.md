@@ -17,7 +17,7 @@ aliases:
 
 The agent settings declare the role apart and its aims in one list. Each aim on a type of deliverable lists its one role in `roles`, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
 
-- **Maintainer.** The users of the software evaluate this role, and the role lists them in `evaluated_by` as one party of the kind `users`, `evaluated_by: [users]`. The domain profile declares that kind in `party_kinds`. The role holds one aim on the type of deliverable below, the maintained library.
+- **Maintainer.** The users of the software evaluate this role, and the role lists them in `evaluated_by` as one party of the shipped kind `user`, such as `evaluated_by: [library-users]`. The role holds one aim on the type of deliverable below, the maintained library.
 
 ## Buckets
 
@@ -27,7 +27,7 @@ Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision
 | --- | --- | --- |
 | `releases` | outer: the deliverables of the role of maintainer | a share, `exact` |
 | `infrastructure` | outer: the types of asset of the nature artifact that hold the build and the infrastructure | a share, `at_most` |
-| `techniques` | outer: the competence of the agent, an asset of the nature attainment | a share, `at_least` |
+| `techniques` | outer: the type `domain-competence` | a share, `at_least` |
 | `ecosystem` | outer, proposed: the type `field-knowledge`, of the nature attainment, whose standard holds one indicator on the state of the art of the ecosystem and one on the needs of the users | a share, `at_least`; no amount proposed |
 | `watch` | inner, proposed: the direction `maintains`, `within` the bucket `ecosystem` | a share, `at_least`, a floor; no amount proposed |
 | `maintenance` | inner, proposed: the direction `maintains`, `within` the bucket `releases` | a share, `at_least`, a floor; no amount proposed; the blocks outside the hours of high energy, and the cool-down |
@@ -51,7 +51,7 @@ The maintained library is a standing deliverable, `completes: false`, as the dec
 
 | Type | Description | Predictability | Proposed roadmap template of its endeavors |
 | --- | --- | --- | --- |
-| `library` | serves its users with a maintained version of the software; standing, `completes: false` | `routine` | of a release: prototype running end to end, a gate · feature freeze · release candidate passing the checks · released |
+| `library` | serves its users with a maintained version of the software; standing, `completes: false` | `routine` | of a release: prototype running end to end, a gate with `decides: [continue, drop]` · feature freeze · release candidate passing the checks · released |
 
 A prototype built only toward a release is the gate of that release, and no endeavor of its own. A spike that decides whether to release passes the [test of the endeavor](../kernel/objects/milestone.md#^boundary-test), so the spike is an endeavor of its own. That spike names no type of endeavor and states its own milestones.
 
