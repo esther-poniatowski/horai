@@ -16,7 +16,7 @@ aliases:
 The concepts that the deliverables require form a small **competency graph**, ordered by prerequisite. Two tracks draw on it. ^competency-graph
 
 - **Just in time.** Concepts are derived from the proof obligations of the active deliverables and of their coming work packages.
-- **Foundational.** Concepts that several deliverables presuppose are studied in the time protected by a floor on the competence, such as the share `at_least` of `competence` in the research profile.
+- **Foundational.** Concepts that several deliverables presuppose are studied in the time protected by the share `at_least` of the bucket of the competence, such as `competence` in the research profile.
 
 ## How to practice
 
@@ -30,9 +30,9 @@ These activities apply retrieval practice, spacing and self-explanation, whose s
 
 ## Criterion of mastery
 
-A concept is closed when its central proof is reproduced without support after a delay of at least one week. ^mastery-criterion
+The agent may state the criterion that closes a concept. The module imposes no criterion. ^mastery-criterion
 
 > [!WARNING] Extrapolation
-> The evidence covers undergraduate mathematics. The delay of one week and the criterion itself extend it to the level of research without a direct test.
+> The studies cited cover undergraduate mathematics, and no study tests these practices at the level of research.
 
 The steps of a session are given in the [procedure for a learning session](learning-session.md).

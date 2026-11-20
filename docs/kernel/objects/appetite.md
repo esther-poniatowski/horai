@@ -22,19 +22,19 @@ Work is assigned to one of two classes of predictability, since the argument for
 | Class | Typical work | Time control |
 | --- | --- | --- |
 | `routine` | a kind of work already done several times | an estimate, corrected by the logged ratios of the class, and a checkpoint when it is consumed |
-| `exploratory` | an attempt whose outcome is open, a new method, an [exploration](work-package.md#^exploration) | an appetite and a checkpoint |
+| `exploratory` | an attempt whose outcome is open, a new method, a [work package that states a question](work-package.md#^question-work-package) | an appetite and a checkpoint |
 
-- **Assignment by threshold.** Where the [calibration](../processes/uncertainty-control.md#^calibration) is on, a kind of work is `exploratory` when the estimated dispersion $\hat\sigma$ of the logarithm of its ratios exceeds `variance_threshold`. Otherwise, and for a kind of work never logged, the agent assigns the class, and a kind never done is `exploratory`.
+- **Assignment by dispersion.** Where the [calibration](../processes/uncertainty-control.md#^calibration) is on, a kind of work is `exploratory` when the estimated dispersion $\hat\sigma$ of the logarithm of its ratios exceeds `variance_threshold`. Otherwise, and for a kind of work never logged, the agent assigns the class, and a kind never done is `exploratory`.
 - **Budget.** The budget of a work package is its estimate in the class `routine`, and its appetite in the class `exploratory`.
 
 ## Checkpoint
 
-A **checkpoint** is the decision taken when a budget is consumed: the appetite of an `exploratory` work package, or the estimate of a `routine` one. Exactly one of three outcomes is recorded: a new budget with a written rationale, a reduction of scope, or a stop. For a `routine` work package, the new budget is a new estimate. ^checkpoint
+A **checkpoint** is the decision taken when a budget is consumed: the appetite of an `exploratory` work package, or the estimate of a `routine` one. Exactly one of three outcomes is recorded: a new budget with a written rationale, a reduction of scope, or a drop. For a `routine` work package, the new budget is a new estimate. ^checkpoint
 
-Continuation without a decision is excluded. At the `stop_overruns`-th consecutive overrun of the same work, the default outcome is the stop, as the process of [uncertainty control](../processes/uncertainty-control.md#^stop-default) states. The steps are given in the [checkpoint procedure](../../procedures/checkpoint-decision.md).
+Continuation without a decision is excluded. At the `drop_overruns`-th consecutive overrun of the same work, the default outcome is the drop, as the process of [uncertainty control](../processes/uncertainty-control.md#^drop-default) states. The steps are given in the [checkpoint procedure](../../procedures/checkpoint-decision.md).
 
 ## Appetite, deadline and value
 
 - **Under an imposed deadline,** an appetite is admissible when the [cumulative slack](deadline.md#^slack) stays non-negative with that appetite included in the work. The appetite is part of the demand that the test checks, so the bound is not circular.
-- **A stop on the path of a hard deadline is an adjustment.** When a stop would leave a hard deadline unmet, the stop opens the [adjustments](deadline.md#^adjustment-order) of that deadline, beginning with its scope, and is not recorded silently.
-- **Under a cardinal worth,** the checkpoint compares the expected worth of continuing with its expected cost, as the [stop by value](../processes/uncertainty-control.md#^stop-by-value) states.
+- **A drop on the path of a hard deadline is an adjustment.** When a drop would leave a hard deadline unmet, the drop opens the [adjustments](deadline.md#^adjustment-order) of that deadline, beginning with its scope, and is not recorded silently.
+- **Under a cardinal worth,** the checkpoint compares the expected worth of continuing with its expected cost, as the [drop by value](../processes/uncertainty-control.md#^drop-by-value) states.

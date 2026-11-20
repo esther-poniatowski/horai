@@ -31,5 +31,5 @@ The request of a task records the three acts of an [external dependency](../kern
 
 | Field | When it is required | Kind | Values | Source |
 | --- | --- | --- | --- | --- |
-| `expected` | from `latency_min_samples` logged exchanges with the party | computed | the date at which the response is expected, read from the latency of the party; until then, the authored `follow_up` of the wait stands in its place | [latency](../kernel/objects/external-party.md#^latency) |
-| `latest` | under a deadline, or for the work package of largest successor work | computed | the latest date at which the work package can be met without the response, compared with the authored `fallback` | [three acts](../kernel/processes/external-coordination.md#^three-acts) |
+| `expected` | from `latency_min_samples` logged exchanges with the party | computed | the date at which the response is expected, read from the latency of the party; until then, the authored `follow_up_on` of the wait stands in its place | [latency](../kernel/objects/external-party.md#^latency) |
+| `latest` | under a deadline, or for the work package of largest successor work | computed | the latest date at which the work package can be met without the response, compared with the authored `fallback_by` | [three acts](../kernel/processes/external-coordination.md#^three-acts) |

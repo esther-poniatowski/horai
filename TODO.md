@@ -1,6 +1,6 @@
-# Roadmap
+# Plan of work
 
-The roadmap of horai lists the steps of each increment, with the state of each step. An increment opens with the decisions that it needs, each ratified by the author and recorded in the [accepted decision records](docs/adr/_index.md). It closes on an exit criterion measured in use. Each completed step carries the date of its check, and the [handoff](docs/handoff.md) carries the state between sessions.
+The plan of work of horai lists the steps of each increment, with the state of each step. An increment opens with the decisions that it needs, each ratified by the author and recorded in the [accepted decision records](docs/adr/_index.md). An increment closes on an exit criterion measured in use. Each completed step carries the date of its check, and the [handoff](docs/handoff.md) carries the state between sessions.
 
 ## Increment 1: read side and clock
 
@@ -42,8 +42,20 @@ The roadmap of horai lists the steps of each increment, with the state of each s
 - [x] **Stores of actions and life of a task**: implement the decision on [stores of actions and the life of a task](docs/adr/stores-of-actions-and-task-life.md) in the schemas, the loader, the rules, the command `stages`, the fixture plan, the notes, and the plan of the author. (2026-11-15)
 - [x] **Redesign of the method**: record the decisions on outputs, activities, task classes, members, plannings across horizons, the fit of work to capacity, waits and cumulative feasibility, name their fields, and restate the notes on them. (2026-11-18)
 - [x] **Cycles, horizons and operations**: record the declared cycles, the horizon, the round and the season, the operations of a planning and the cool-down, and restate the notes on them. (2026-11-19)
-- [ ] **Implementation of the redesign**: restate the schemas, the loader, the rules, the tests, the [CLI reference](docs/guide/cli-reference.md) and the pilot in Geonexus on the redesign, as the [design overview](docs/design-overview.md) states it.
-- [ ] **Suggested blocks**: compute the blocks of a typical week from the allocation of the streams, the spans, the appointments and the energy hours, as a proposal that the author edits.
+- [x] **Outputs, aims, milestones and allocation**: record the decisions on [outputs, capital and investments](docs/adr/outputs-capital-and-investments.md), [aims, criteria and thresholds](docs/adr/aims-criteria-and-thresholds.md), [milestones and roadmaps](docs/adr/milestones-and-roadmaps.md) and [allocation by target output and direction](docs/adr/allocation-by-target-output-and-direction.md). Rename the task class workstream, and restate the notes on them. Carry the later ratifications into the same notes. Among them are the direction `maintains`, the register of debt, the knowledge of a field, the endeavor, the chains of charging, the band on maintaining work and the fields of the log of plannings. No question of this round remains open. (2026-11-19)
+- [x] **Dates, decisions, events, maintenance and aims**: record the decisions on [dates and urgency](docs/adr/dates-and-urgency.md) and on [decisions and events](docs/adr/decisions-and-events.md). Amend in place the four decisions on workstreams, allocation, aims and milestones, and restate the notes on them. No question of this round remains open. (2026-11-20)
+- [ ] **Implementation of the redesign**: restate the schemas, the loader, the rules, the tests, the [CLI reference](docs/guide/cli-reference.md) and the pilot in Geonexus on the redesign, as the [design overview](docs/design-overview.md) states it. These components still state the streams, the work packages called milestones, the phases, the stages and the statuses. The command `horai stages` is retired in the documentation only, and the code and the guide still provide it. The work packages of the next milestone, created at planning, replace it. The decisions of 2026-11-19 and 2026-11-20 add the following debt:
+  - the records: the investment `horai:investment@1` under `plan/investments/`, the log of indicators `horai:indicator-log@1` under `log/indicators/`, the field `nature` of an output type, the `indicators` of an asset and of an aim, with `bound`, `level`, `per` and `alert`, and the field `aim` of a deliverable and of an asset;
+  - the settings: `roles: {<id>: {description}}` and the list `aims: {<id>: {type, roles, thresholds, commitment_criteria, acceptance_criteria, indicators}}`, in place of `roles: {<id>: {aims}}`, `capital: {aims}` and `admission`; the thresholds `{count, per, milestone}` and `{indicator, bound, level, per}`; the cap `active_max` of a bucket in place of `active_deliverables_max`; the buckets of the outer side on roles and types of asset and of the inner side on a direction, with `within`; and the reserve for repairs;
+  - the criteria: the acceptance criterion on an indicator, `{indicator, bound, level}`, read from the log of indicators;
+  - the roadmaps: the list `milestones` of a type and of an endeavor, with `id`, `acceptance_criteria` in place of `criterion`, `reached_by`, `deadline`, `scheduled_for`, `intended_by`, `predictability`, `estimate`, and `reached_on` in place of `reached`; the field `milestone` of a work package; and the view "Milestones";
+  - the dates: `deadline: {due_by, strictness, party}` or `deadline: {due_by, strictness, resource}` on milestones and tasks, in place of `deadline.date`, with `party` or `resource` required; `scheduled_for` in place of `scheduled`; `intended_by`; `ready_from`; `follow_up_on` in place of `follow_up`; `sent_on` in place of `sent` of a request; `received_on` in place of `received` of a wait; `joined_at` and `left_at` in place of `joined` and `left` of a member; `accepted_on` in place of `accepted` of the review of a request; `arrived_at` and `responded_at` in place of `arrived` and `responded` of a request entry; `starts_on` and `ends_on` in place of `start` and `end` of an iteration; and `fallback_by` in place of `fallback` of a request;
+  - the decisions and events: `acknowledgement`, empty, `understood` or `needs_clarification`, in place of `acknowledged`; the list `events: [{event, on, at, by, in, reason, link}]`, with the day `on` or the moment `at` of each event, in place of `status`, `committed_in`, the date `completed` and `lifecycle` of a task; the event `dropped` in place of the status `stopped` and of the event `cancelled`, and `completed` in place of the status `done` and of the outcome `done` of a checkpoint; and `drop_overruns` in place of `stop_overruns`;
+  - the direction and the maintenance: the field `direction` of an activity in the domain profile, in place of the field `direction` of a task, and the field `trigger` of a maintaining task, `schedule`, `condition`, `debt` or `fault`;
+  - the operations: the retirement of the operation *admit*, whose rules apply at the step of commitment of the planning whose cycle commits endeavors, and the test of feasibility of deadlines within *assess*, at every planning that declares it, over its horizon and at the grain of the cycle below;
+  - the rules: the charging through the milestone; the signal of a stalled roadmap, with the outcomes reconsider, focus, pause and drop; the order of the candidates of a bucket beyond its cap, by the earliest deadline and then the recorded choice of the agent; the check of the floors at the round; the warning on a floor without a source of planned work, deferred fixes included; the maintaining task due when an indicator crosses its `alert`; the earliest deadline of the tasks of a work package, and the start of an appointment as the deadline of its preparation; the urgency at `scheduled_for` or at the latest start; the report by `check` of a `scheduled_for` later than the latest start; the required budget of a task under a deadline; the skip of a task before its `ready_from`; the decision of an understood task only; the status computed from the last event; and the entry of the register of debt written by a workaround;
+  - the log of plannings: the entries `<date>: {<cycle>: {committed, deferred, delegated, dropped, selections}}`, in place of the fields `not_committed` and `not_acknowledged`.
+- [ ] **Suggested blocks**: compute the blocks of a typical week from the allocation of the buckets, the spans, the appointments and the energy hours, as a proposal that the author edits.
 - [ ] **Forms**: publish the schemas of horai as a registry of Kleisis, and pin horai in the schema resources of Geonexus, so that Ekphrasis renders the records.
 - [ ] **Migration**: carry the plan of the author in Geonexus to the new formats, and settle the placeholders with the author.
 
@@ -63,18 +75,18 @@ The roadmap of horai lists the steps of each increment, with the state of each s
 ## Increment 3: forms and plugin
 
 - [ ] **Forms**: bind the schemas of horai to Ekphrasis, so that each record is filled through a form.
-- [ ] **Plugin**: the live views of the week and of the roadmap, over the protocol.
+- [ ] **Plugin**: the live views of the week and of the milestones, over the protocol.
 
 ## Increment 4: round loop
 
-- [ ] **Procedures**: round planning, checkpoint decisions, admission and stall, deviation entries.
-- [ ] **Views**: the weekly report and the roadmap.
+- [ ] **Procedures**: round planning, checkpoint decisions, the commitment of endeavors and the signal of a stalled roadmap, deviation entries.
+- [ ] **Views**: the weekly report and the view "Milestones".
 
 ## Later increments
 
 - [ ] **Imposed deadlines and calibration**: the deadline key, the feasibility test and the buffers, with the share of a PERT item; the retroplanning, latest starts by default and the full retroplanning on demand; the estimates of the ratios, with the prior margins before calibration.
 - [ ] **External parties and delegation**: party and wait records, latencies, the release key.
-- [ ] **Tooling control and milestone graph**: the tooling register, the unblocking key.
+- [ ] **Tooling control and graph of work packages**: the tooling register, the unblocking key.
 - [ ] **Reactive work**: requests, triage and windows.
 - [ ] **Quantified valuation and availability model**.
 - [ ] **Modules**: bibliography and mathematical mastery, then writing, delegation, meeting preparation, and experiments and simulations.

@@ -31,7 +31,7 @@ The other features vary across the instances. Each activates an object or an opt
 | Modulator | Question that it raises | Object or option |
 | --- | --- | --- |
 | Endogenous means | does the agent build part of the means on which its results depend? | [tooling](../processes/tooling.md) |
-| Structural uncertainty | are some results unknown until explored? | [phase](../objects/phase.md) |
+| Structural uncertainty | is the route to some milestones unknown until it is explored? | the [work packages that state a question](../objects/work-package.md), budgeted by an [appetite](../objects/appetite.md) |
 | Reactive load | how much work arrives unplanned, with an expected time of response? | [reactive work](../processes/reactive-work.md) |
 | External dependence | on whom does the work wait, and who waits on it? | [external parties](../objects/external-party.md), [coordination](../processes/external-coordination.md) |
 | Delegation | does the agent hand part of its own work to others? | the [members](../objects/member.md) of the team, and the relation [`delegates`](../objects/external-party.md#^relations) to a party |
@@ -47,5 +47,5 @@ The [comparison of instances](../../profiles/comparison.md) places each profile 
 
 - **Homogeneous queue.** Work of one kind that arrives as a sequence of similar items fails condition 1, and needs only the control of a flow.
 - **Fully structured project.** A project whose network of activities is known, and whose means are given, needs only the scheduling of its activities.
-- **Insufficient discretion.** When the reactive load and the appointments leave less than `discretion_min`, the method degrades to its [minimal core](core-and-options.md). The floors and the reserves are kept, the remainder is served as it arrives, and the excess is a deviation for the [admission of deliverables](control-questions.md#^nine-questions).
+- **Insufficient discretion.** When the reactive load and the appointments leave less than `discretion_min`, the method degrades to its [minimal core](core-and-options.md). The floors and the reserves are kept, the remainder is served as it arrives, and the excess is a deviation for the [commitment of endeavors](control-questions.md#^nine-questions).
 - **Direction of others.** The agent may delegate work and await its output. The allocation of the work of a team of persons, and the balance of its loads, are outside the kernel: other persons enter a plan as [external parties](../objects/external-party.md), which the agent does not schedule. A [member](../objects/member.md) is an agent run that works only on tasks of the plan and writes its records, under the control of the agent. The tasks of members enter the order of the work, and the hours of members are never allocated, as the decision on [members and delegation](../../adr/members-and-delegation.md) states.

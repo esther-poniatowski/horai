@@ -25,9 +25,9 @@ The team file is a record of type `horai:team@1`, as the decision on [explicit n
 | key | always | authored | the short name of the member, by which the fields `author` and `assignee` of a task name it; `user` is reserved for the user | [members and delegation](../adr/members-and-delegation.md) |
 | `name` | always | authored | the name of the member | [members and delegation](../adr/members-and-delegation.md) |
 | `description` | optional | authored | a statement of the work that the member serves | [members and delegation](../adr/members-and-delegation.md) |
-| `joined` | always | authored | the time at which the member joined the team | [members and delegation](../adr/members-and-delegation.md) |
-| `left` | once the member has left | authored | the time at which the member left the team | [members and delegation](../adr/members-and-delegation.md) |
-| status | always | computed | whether the member is active or has left, read from `joined` and `left` | [members and delegation](../adr/members-and-delegation.md) |
+| `joined_at` | always | authored | the time at which the member joined the team | [members and delegation](../adr/members-and-delegation.md) |
+| `left_at` | once the member has left | authored | the time at which the member left the team | [members and delegation](../adr/members-and-delegation.md) |
+| status | always | computed | whether the member is active or has left, read from `joined_at` and `left_at` | [members and delegation](../adr/members-and-delegation.md) |
 
 When a member leaves, it stays declared, so that the tasks that name it stay valid.
 

@@ -26,7 +26,7 @@ The inbox is emptied at each [week planning](../procedures/week-planning.md). Ea
 
 ## Ideas file
 
-The [ideas file](../kernel/objects/work-hierarchy.md#^ideas-file) keeps the deliverables and the work packages not yet admitted, and the readings not yet committed. The planning of the cycle that admits the deliverables, the season planning by default, reads it. Each entry is one line of authored text, and is never archived.
+The [ideas file](../kernel/objects/work-hierarchy.md#^ideas-file) keeps the deliverables, the work packages and the readings not yet committed. The planning of the cycle that commits endeavors, the season planning by default, reads it. Each entry is one line of authored text, and is never archived.
 
 ## Archive
 

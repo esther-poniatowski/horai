@@ -15,33 +15,44 @@ aliases:
 
 ## Roles and aims
 
+The agent settings declare the roles apart and their aims in one list. Each aim on a type of deliverable lists its one role in `roles`, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
+
 - **Founder.** The customers and the investors evaluate this role. The role holds one aim for each type of deliverable below, offers and releases, and, as an example value, the updates to investors.
 - **Administrator.** The bucket `administration` attaches to the types of deliverable of this role. The role and its aims are example values: accounts and declarations to authorities.
 
 ## Buckets
 
-Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) states.
+Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision on [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md) states.
 
 | Bucket | Attachment | Allocation |
 | --- | --- | --- |
-| `product` | outer: the types of deliverable of the role of founder | a share, `exact` |
-| `tooling` | outer: the types of capability other than the competence of the agent, such as the internal tools | a share, `at_most` |
-| `skills` | outer: the competence of the agent, a capability | a share, `at_least` |
-| `administration` | outer: the types of deliverable of the role of administrator | no amount proposed; the blocks outside the hours of high energy |
-| `discovery` | inner: the tasks that produce the notes of an interview of customers, a type of output given as an example value | a share, `at_least`, in fixed blocks of interviews |
-| `requests` | the reserve that serves requests, without category | a reserve; kinds outage (`immediate`) and question (`windowed`), by response mode |
+| `product` | outer: the deliverables of the role of founder | a share, `exact` |
+| `tooling` | outer: the types of asset of the nature artifact that hold the internal tools | a share, `at_most` |
+| `skills` | outer: the competence of the agent, an asset of the nature attainment | a share, `at_least` |
+| `market` | outer, proposed: the knowledge of the field, two assets of the nature attainment, the knowledge of the needs of the customers and the knowledge of the state of the art of the market | a share, `at_least`; no amount proposed |
+| `administration` | outer: the deliverables of the role of administrator | no amount proposed; the blocks outside the hours of high energy |
+| `watch` | inner, proposed: the direction `maintains`, `within` the bucket `market` | a share, `at_least`, a floor; no amount proposed |
+| `maintenance` | inner, proposed: the direction `maintains`, `within` the bucket `product` | a share, `at_least`, a floor; no amount proposed |
+| `requests` | the reserve that serves requests, without category | a reserve; kinds outage (`immediate`), whose fix draws on `repairs`, and question (`windowed`), by response mode |
+| `repairs` | the reserve for repairs, drawn on by the urgent repairs | a reserve, sized from the logged load of the repairs |
 | `overhead` | the overhead | a reserve per week, of at most `PT1H25M` by default |
 
-The process assets have no bucket in this sketch, although the shares of the outer side must cover all of its categories.
+The other types of asset, such as templates, have no bucket in this sketch, although the shares of the outer side must cover all of its categories.
 
-The meetings with investors and partners are appointments, removed from the plannable time. An appointment may state the type of deliverable expected for it and the duration of its preparation. That duration replaces the bound per meeting of the former profile. The budget of a preparation is reserved in the weeks in which its tasks are committed, as the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) states. Its hours count against that reserve, not against the shares. The bucket that receives the hours of an appointment remains open in the decision on buckets.
+The floor `maintenance` sets a lower bound on the planned maintaining work on the product, deferred fixes included. That floor is the lower side of the [band on maintaining work](../adr/allocation-by-target-output-and-direction.md) within `product`. Its sources are the recurring updates of dependencies, of `trigger: schedule`, and the entries of the [register of debt](../kernel/processes/tooling.md#^debt), of `trigger: debt`. The sketch proposes no ceiling. An outage is a fault that blocks the use of the product, entered as a *fixing* task of `trigger: fault`. The outage reaches the agent as a request. Its fix cannot wait, so the fix is an urgent repair, drawn from the reserve `repairs`. The floor on maintaining work has no default amount, as the decision on allocation states, and the sketch proposes no amount yet.
+
+The interviews that test an offer serve that offer, so their hours are charged to it under `product`. *Discovering* the needs of the customers continues once building starts, and improves the knowledge of those needs, an asset. The share `at_least` of `market` protects that time. *Watching* the market maintains the knowledge of its state of the art, and the floor `watch` protects it. The tasks of *watching* recur, with `trigger: schedule`.
+
+The meetings with investors and partners are appointments, removed from the plannable time. An appointment may state the type of deliverable expected for it and the duration of its preparation. That duration replaces the bound per meeting of the former profile. The budget of a preparation is reserved in the weeks in which its tasks are committed, as the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) states. Its hours count against that reserve, not against the shares. Each task of a preparation reads the start of its appointment as a derived deadline, as the decision on [dates and urgency](../adr/dates-and-urgency.md) states. The bucket that receives the hours of an appointment remains open in the decision on buckets.
 
 ## Types of deliverable
 
-| Type | Description | Predictability | Starting phase | Stages |
-| --- | --- | --- | --- | --- |
-| `offer` | tests whether customers want a product | `exploratory` | exploration | interviews · prototype · first sale |
-| `release` | delivers a version of the product to its customers | `routine` | validation | build · test · launch |
+Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), and a milestone reached by a party names that party in parentheses.
+
+| Type | Description | Predictability | Proposed roadmap template |
+| --- | --- | --- | --- |
+| `offer` | tests whether customers want a product | `exploratory` | offer stated with its price and shown to customers · prototype used by a customer (customer) · first sale (customer) |
+| `release` | delivers a version of the product to its customers | `routine` | minimal version running end to end · checks passed · launched |
 
 ## Cadences
 
@@ -55,12 +66,12 @@ The meetings with investors and partners are appointments, removed from the plan
 | --- | --- |
 | Reactive work | on, medium |
 | External parties | on: customers (`consumes`, `requests`), contractors (`delegates`), investors (`reviews`) |
-| Imposed deadlines | on: the end of the funds, an [exhaustion of a resource](../adr/ratified-ontology.md), is a `hard` deadline whose date the agent revises; launches promised to customers are deadlines on deliverables |
+| Imposed deadlines | on: the end of the funds, an [exhaustion of a resource](../adr/ratified-ontology.md), is a `hard` deadline on the milestone `first sale` of an offer, whose date the agent revises; a launch promised to customers is the deadline of the milestone `launched` of its release |
 | Worth | cardinal: revenue for the value; the worth per hour rises as the funds run out |
 
 ## Notes specific to the domain
 
-- **The runway is a hard deadline.** Its date is the funds divided by the burn rate, revised by the agent at each round planning. When the test fails, the third [adjustment](../kernel/objects/deadline.md#^adjustment-order) is to cut the burn or raise funds, levers that lie outside the allocation of attention and are recorded as such. This deadline lay on a purpose, whose record is retired, and the records do not yet state the object that carries it.
-- **The phase governs the tooling.** Tooling built during exploration serves a product that may not be wanted. The [pull rule](../kernel/processes/tooling.md#^pull-rule) admits only the tools that an experiment of discovery consumes.
-- **Discovery is a floor, not a phase that ends.** The sessions with customers continue during delivery, since building displaces the time of discovery first.
-- **The stop by value applies fully.** The [checkpoint](../kernel/processes/uncertainty-control.md#^stop-by-value) compares the expected worth of one more interval with its cost at the current worth per hour.
+- **The runway is a hard deadline.** Its date is the funds divided by the burn rate, revised by the agent at each round planning. The runway sits on the milestone on which the survival of the company depends, such as the first sale of an offer, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. This deadline names its resource, the funds, in `deadline: {due_by, strictness, resource}`, as the decision on [dates and urgency](../adr/dates-and-urgency.md) states. When the test fails, the third [adjustment](../kernel/objects/deadline.md#^adjustment-order) is to cut the burn or raise funds, levers that lie outside the allocation of attention and are recorded as such. When no adjustment saves the deadline, the planning of the cycle that commits endeavors decides whether to drop the offer.
+- **The early milestone governs the tooling.** Tooling built before an offer has been shown to customers serves a product that may not be wanted. The [pull rule](../kernel/processes/tooling.md#^pull-rule) admits only the tools that an experiment of discovery consumes.
+- **Discovery does not end with the first sale.** The sessions with customers continue while releases are built, since building displaces the time of discovery first. The share `at_least` of the bucket `market`, a proposal of this sketch, protects that time.
+- **The drop by value applies fully.** The [checkpoint](../kernel/processes/uncertainty-control.md#^drop-by-value) compares the expected worth of one more interval with its cost at the current worth per hour.

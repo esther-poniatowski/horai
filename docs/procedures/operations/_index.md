@@ -16,13 +16,15 @@ Guides each [operation](../../kernel/processes/plannings.md#^operations) of a pl
 > [!IMPORTANT] Operation and step of the common policy
 > The operation *take in* decides the unexpected tasks. The third step of the [common policy](../../kernel/processes/plannings.md#^common-policy) takes in the candidates of a commitment, and no operation selects those candidates.
 
+> [!IMPORTANT] Commitment of endeavors
+> No operation commits the endeavors. The step of commitment of the planning whose cycle commits endeavors applies the cap, the order of the candidates and the commitment criteria. That step commits only a candidate whose deadlines pass the feasibility test of *assess*, as the [commitment of endeavors](../../kernel/processes/plannings.md#^endeavor-commitment) states.
+
 ## Tests against the recorded work
 
-- [Assess](assess.md): compares the targets of the aims and the deadlines with the recorded work
+- [Assess](assess.md): compares the thresholds of the aims and the deadlines with the recorded work
 
 ## Bounds of a commitment
 
-- [Admit](admit.md): decides which deliverables become active under the cap and the feasibility test
 - [Allocate](allocate.md): fits the committed work to the amounts of the buckets
 
 ## Placement in time
@@ -34,4 +36,4 @@ Guides each [operation](../../kernel/processes/plannings.md#^operations) of a pl
 
 - [Take in](take-in.md): decides the unexpected tasks that enter a plan
 - [Adjust](adjust.md): restores a plan whose commitments no longer fit
-- [Acknowledge](acknowledge.md): reads the events recorded by members and acknowledges their tasks
+- [Acknowledge](acknowledge.md): reads the events recorded by members and records whether the user has understood their tasks

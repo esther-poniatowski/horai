@@ -40,28 +40,31 @@ The computed time spent has three fields:
 | `task` | always | the identifier of a task, or of a parent for work without a task |
 | `duration` | always | the time spent |
 
-When the request of a task holds a `review`, the time spent on the task after its wait records the response `received` is time spent verifying delegated output. That time is reported apart. On a task delegated to a [member](../kernel/objects/member.md), the sessions of the user count as *delegating* before the delivery, and as *evaluating* after it. The time of *evaluating* is this time of verification, as the decision on [members and delegation](../adr/members-and-delegation.md) states.
+When the request of a task holds a `review`, the time spent on the task after its wait records the response in `received_on` is time spent verifying delegated output. That time is reported apart. On a task delegated to a [member](../kernel/objects/member.md), the sessions of the user count as *delegating* before the delivery, and as *evaluating* after it. The time of *evaluating* is this time of verification, as the decision on [members and delegation](../adr/members-and-delegation.md) states.
 
 ## Planning entry
 
-Each planning held writes one entry in the [log of plannings](../kernel/processes/plannings.md#^planning-log) of its month, `log/plannings/<month>.yml`, as the decision on [plannings across cycles](../adr/plannings-across-cycles.md) states. The entry is keyed by the date of the planning and by the key of its [cycle](../kernel/objects/cycle.md), `day`, `week`, `round` or `season` by default. The cycle enters the key since two plannings of different cycles may fall on one date. The form `<date>: {<cycle>: {committed, refused}}` is fixed by the decision on [explicit names](../adr/explicit-names.md). An [unscheduled planning](../kernel/processes/plannings.md#^unscheduled-planning) writes its own entry, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states.
+Each planning held writes one entry in the [log of plannings](../kernel/processes/plannings.md#^planning-log) of its month, `log/plannings/<month>.yml`, as the decision on [plannings across cycles](../adr/plannings-across-cycles.md) states. The entry is keyed by the date of the planning and by the key of its [cycle](../kernel/objects/cycle.md), `day`, `week`, `round` or `season` by default. The cycle enters the key since two plannings of different cycles may fall on one date. The entry takes the form `<date>: {<cycle>: {committed, deferred, delegated, dropped, selections}}`, as the decision on [decisions and events](../adr/decisions-and-events.md) states. An [unscheduled planning](../kernel/processes/plannings.md#^unscheduled-planning) writes its own entry, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states.
 
 | Field | When it is required | Values |
 | --- | --- | --- |
-| `committed` | when the planning commits a record | the identifiers of the records that the planning commits |
-| `refused` | when the planning refuses a proposal | the identifiers of the tasks whose proposal the planning refuses |
+| `committed` | when the planning commits a record | the identifiers of the records that the planning commits, endeavors, work packages or tasks |
+| `deferred` | when the planning defers a record | the identifiers of the records that wait for a later planning |
+| `delegated` | when the planning delegates a record | the identifiers of the records that pass to another performer, by their `assignee` |
+| `dropped` | when the planning drops a record | the identifiers of the records that will not be carried out |
+| `selections` | when the agent chooses among the candidates of a bucket that outnumber its free places | one record per bucket, `{bucket, selected, over, reason}`: `bucket`, the key of the bucket; `selected`, the chosen endeavors; `over`, the other candidates; `reason`, the ground of the choice, as the [commitment of endeavors](../kernel/processes/plannings.md#^endeavor-commitment) states |
 | `marked` | for a day planning | the identifiers of the tasks marked for the day, at most `daily_marks` of them |
 | `main` | optional, for a day planning | the marked task that is the main task of the day |
 
-Each committed record lists in [`committed_in`](../kernel/processes/plannings.md#^committed-in) the entries that commit it, each written `<date>/<cycle>`, such as `committed_in: [2026-11-18/week]`. A week of commitment runs from a week planning held to the next one held, as the [state rule](../kernel/objects/commitment-state.md#^state-rule) states. The check reports a last week planning held more than seven days before the current date, since its commitments stay in force until the next week planning. The check carries over from the former review log of the decision on [dates, reviews and recurring tasks](../adr/dates-reviews-and-recurring-tasks.md). A recurring task is always in the state `week`, and no planning commits it.
+The four lists replace `not_committed` and `not_acknowledged`. Each decision also adds an event to the record that it concerns. The field `in` of that event names the entry of the planning, written `<date>/<cycle>`, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) and the [events](task-record.md#^events) of a task state. The events replace the field `committed_in`. A week of commitment runs from a week planning held to the next one held, as the [state rule](../kernel/objects/commitment-state.md#^state-rule) states. The check reports a last week planning held more than seven days before the current date, since its commitments stay in force until the next week planning. The check carries over from the former review log of the decision on [dates, reviews and recurring tasks](../adr/dates-reviews-and-recurring-tasks.md). A recurring task is always in the state `week`, and no planning commits it.
 
-A refused proposal is listed under `refused`, and its field `proposed_for` is cleared; the task stays in its store. The `status` of a deliverable remains beside the log, since an admission holds until the deliverable is stopped or done. The planning of the cycle that admits the deliverables, the season planning by default, admits each deliverable.
+When a planning defers a task, the planning may set its `proposed_for` or its `ready_from`, and the task stays in its store. The status of an [endeavor](level-records.md#^endeavor) is computed from its events. A commitment of an endeavor holds until the endeavor is paused, dropped or completed. The planning of the cycle that commits endeavors, the season planning by default, commits each endeavor.
 
 The operation *focus* chooses the marks of a day, and the marks commit nothing. The marks belong to the day, so the [day planning](../procedures/day-planning.md) edits no store of actions to record them. `check` reports a day that marks more than `daily_marks` tasks, a marked task that the plan does not hold, and a main task that is not among the marked tasks.
 
-The day planning reads the [digest](../kernel/objects/member.md#^digest) of the events recorded by members since the last day planning, as the decision on [members and delegation](../adr/members-and-delegation.md) states. The day planning lists first the tasks proposed for the day. A candidate enters the week when it passes a test of importance, of date or dependency, and of room. Admitting or refusing a candidate acknowledges it. The [task record](task-record.md) holds the time of that [acknowledgement](../kernel/objects/member.md#^acknowledgement) in the field `acknowledged`. The admitted tasks are listed under `committed` in the entry of the day planning, and the season planning counts them.
+The day planning reads the [digest](../kernel/objects/member.md#^digest) of the events recorded by members since the last day planning, as the decision on [members and delegation](../adr/members-and-delegation.md) states. The day planning lists first the tasks proposed for the day. A candidate enters the week when it passes a test of importance, of date or dependency, and of room. A planning decides a task only once the user has understood it, by its [acknowledgement](../kernel/objects/member.md#^acknowledgement). The tasks that enter the week are listed under `committed` in the entry of the day planning, and the season planning counts them.
 
-The decision on [plannings across cycles](../adr/plannings-across-cycles.md) leaves open, among other questions, two points of this log. The first is the check that compares a log entry with the references `committed_in` on the committed records, and which of the two prevails. The second is the expiry of a commitment at each cycle, such as a task that a day planning admits into the week. The decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) leaves open four further points. The first is the expiry of the commitments of two cycles that commit the same record. The second concerns the fields of the entry of a cycle that declares the operations *focus* or *acknowledge*. The third concerns the steps of the common policy that an unscheduled planning follows. The fourth is the key of the entry of an unscheduled planning that falls on the date of a scheduled planning of its cycle. The decision on [explicit names](../adr/explicit-names.md) states the fields `marked` and `main` only for the entry of a day planning. The decision on [members and delegation](../adr/members-and-delegation.md) leaves open the time from which the digest of a day planning starts, since this log dates its entries without a time.
+The decision on [plannings across cycles](../adr/plannings-across-cycles.md) leaves open, among other questions, two points of this log. The first is the check that compares a log entry with the events of the committed records that name it in `in`, and which of the two prevails. The second is the expiry of a commitment at each cycle, such as a task that a day planning commits into the week. The decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) leaves open four further points. The first is the expiry of the commitments of two cycles that commit the same record. The second concerns the fields of the entry of a cycle that declares the operations *focus* or *acknowledge*. The third concerns the steps of the common policy that an unscheduled planning follows. The fourth is the key of the entry of an unscheduled planning that falls on the date of a scheduled planning of its cycle. The decision on [explicit names](../adr/explicit-names.md) states the fields `marked` and `main` only for the entry of a day planning. The decision on [members and delegation](../adr/members-and-delegation.md) leaves open the time from which the digest of a day planning starts, since this log dates its entries without a time.
 
 ## Decision entry
 
@@ -71,9 +74,9 @@ One entry is written at each [checkpoint decision](../procedures/checkpoint-deci
 | --- | --- |
 | `date` | the date of the decision or of the completion |
 | `work_package` | the identifier of the work package |
-| `checkpoint_decision` | `done` · `stop` · `reduce` · `renew` |
-| `ratio` | the time consumed divided by the budget; censored for `stop` and `reduce` |
-| `rationale` | required except for `done`. It states what was obtained, what remains unknown, and why this decision; for `renew`, it names the fact that was unknown when the first budget was set |
+| `checkpoint_decision` | `completed` · `drop` · `reduce` · `renew`; `completed` replaces `done`, and `drop` replaces `stop` |
+| `ratio` | the time consumed divided by the budget; censored for `drop` and `reduce` |
+| `rationale` | required except for `completed`. It states what was obtained, what remains unknown, and why this decision; for `renew`, it names the fact that was unknown when the first budget was set |
 
 ## Request entry
 
@@ -81,12 +84,12 @@ Where reactive work is on, one entry is written at each [request triage](../proc
 
 | Field | Values |
 | --- | --- |
-| `arrived` | the date and the hour of arrival, recorded by the tool |
+| `arrived_at` | the date and the hour of arrival, recorded by the tool |
 | `party` | the requester |
 | `kind` | the kind of the request, from the domain profile |
 | `response_mode` | the response mode that applied to the request: `immediate` · `windowed` · `scheduled` |
 | `outcome` | `respond` · `convert` · `redirect` · `decline` |
-| `responded` | the date and the hour of the response, recorded by the tool |
+| `responded_at` | the date and the hour of the response, recorded by the tool |
 | `duration` | the time spent |
 | `interrupted` | a mark, when a block was interrupted |
 
@@ -96,6 +99,20 @@ Where deadlines are on, one entry is written for each adjustment of a [deadline 
 
 ## Deviation entry
 
-One entry is written when the week planning finds a deviation from a [policy](../kernel/foundations/parameters.md#^parameter-kinds): the policy, the deviation, and the round. The season planning closes each deviation entry, by protecting the policy or by changing it with a recorded reason. A target missed at the close of its period also records a deviation, as the decision on [aims and targets](../adr/aims-and-targets.md) states. The planning of the cycle that admits the deliverables, the season planning by default, answers that deviation by protecting the aim or by revising the target in a recorded decision.
+One entry is written when the week planning finds a deviation from a [policy](../kernel/foundations/parameters.md#^parameter-kinds): the policy, the deviation, and the round. The season planning closes each deviation entry, by protecting the policy or by changing it with a recorded reason. A threshold missed at the close of its period also records a deviation, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states. The planning of the cycle that commits endeavors, the season planning by default, answers that deviation by protecting the aim or by revising the threshold in a recorded decision.
 
-The latency of a party is read from the date `sent` of each [request](party-record.md) and the date `received` of its wait, and needs no entry of its own.
+The latency of a party is read from the date `sent_on` of each [request](party-record.md) and the date `received_on` of its wait, and needs no entry of its own.
+
+## Indicator entry
+
+The agent records each observed value of an [indicator](../kernel/objects/role-and-aim.md#^indicator) in the log of indicators of its year, `log/indicators/<year>.yml`, of type `horai:indicator-log@1`, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states. An indicator belongs to an asset, or to an aim that declares indicators in the same form as an asset. The record of the asset and the settings of the aim declare the indicator and hold no observed value. An entry takes one of two forms, fixed by the decision on [explicit names](../adr/explicit-names.md): `{on, asset, indicator, value}` for an indicator of an asset, and `{on, aim, indicator, value}` for an indicator of an aim, which names the aim by its identifier. ^indicator-entry
+
+| Field | When it is required | Values |
+| --- | --- | --- |
+| `on` | always | the date of the observation |
+| `asset` | for an indicator of an asset | the identifier of the asset |
+| `aim` | for an indicator of an aim | the identifier of the aim that declares the indicator, its key among the `aims` of the [agent settings](agent-settings-record.md#^aims) |
+| `indicator` | always | the key of the indicator among the `indicators` of the asset or of the aim |
+| `value` | always | the value observed, stated by the agent; `horai` computes none |
+
+A threshold on an indicator reads, at the close of each period, the last value recorded in this log, and the review reports the indicators that state no level, as the [agent settings](agent-settings-record.md#^aims) state. When a value crosses the `alert` of an indicator of an asset, a maintaining task is due at the next planning that reads this log, as the [asset](level-records.md#^asset) states. When an acceptance criterion states an indicator at a level, `{indicator, bound, level}`, the criterion is also read from this log.

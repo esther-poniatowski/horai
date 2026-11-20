@@ -21,20 +21,20 @@ The method was submitted on 2026-11-11 to two adversarial reviews. The first tra
 | Mechanism | Source | Level |
 | --- | --- | --- |
 | Inventory and commitment, hidden backlog | [Kanban](../../references/kanban-and-lean-pull.md) | P |
-| Buckets and allocation by class | [strategic buckets](../../references/capacity-allocation-by-class.md) | P |
+| Buckets and allocation by target output and direction | [strategic buckets](../../references/capacity-allocation-by-class.md), [Flow Framework](../../references/flow-framework.md) | P |
 | Graph of work packages for precedence and latency | [critical path and constraints](../../references/critical-path-and-constraints.md) | P |
 | Pull rule, artifact dependency | [Lean pull](../../references/kanban-and-lean-pull.md) | P |
 | Constraint logic for blocking tooling | [theory of constraints](../../references/critical-path-and-constraints.md) | P |
 | Appetite, checkpoint, cool-down | [Shape Up](../../references/shape-up.md) | P, anecdotal |
 | Unreliable estimates of exploratory work | [distributions of duration](../../references/duration-distributions.md) | E for the bias and the heavy tail |
 | Mean residual life of a log-normal law | [control of uncertainty](../processes/uncertainty-control.md#^mrl) | M, verified numerically |
-| Phases | [research phases](../../references/research-phases.md), [frameworks of structural uncertainty](../../references/problem-typologies.md) | P |
+| Milestones, rolling-wave planning and an early milestone on the product | [product-first methods](../../references/product-first-methods.md); rolling-wave planning from the Project Management Body of Knowledge, stated from memory and unchecked | P |
 | Fewer switches between kinds of work | [attention and switching](../../references/attention-and-switching.md) | E in the laboratory, extrapolated |
 | Cumulative feasibility of deadlines | [earliest deadline first](../../references/critical-path-and-constraints.md) | M for one agent, with estimated work |
 | Pooled buffer of a deadline | [critical chain](../../references/critical-path-and-constraints.md) | P |
 | Request window sized on a quantile of the load | [queueing](../../references/queueing-and-reactive-work.md) | P; stability ($\rho < 1$) is M |
 | Ordering of work packages by cost of delay over remaining work | [cost of delay](../../references/cost-of-delay.md) | P: the theorem assumes known durations and no precedence |
-| Stop rule looking one interval ahead | [control of uncertainty](../processes/uncertainty-control.md#^stop-by-value) | P: a myopic rule, not proven optimal |
+| Drop rule looking one interval ahead | [control of uncertainty](../processes/uncertainty-control.md#^drop-by-value) | P: a myopic rule, not proven optimal |
 | Logged verification of delegated output | [AI delegation](../../references/ai-delegation.md) | E for the unreliability of perceived speedup |
 | Logged latency of external parties | none | D |
 | All [policies](parameters.md#^parameter-table) | none | D |

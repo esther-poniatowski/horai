@@ -43,7 +43,7 @@ The identifier of a recurring appointment is unique in the plan, and an appointm
 
 A [block](../kernel/objects/cycle.md#^block) of the typical week lasts a half-day or a day. Its field `serves` names one [bucket](../kernel/objects/bucket.md) of the outer side or `overhead`, as the decisions on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) and on [explicit names](../adr/explicit-names.md) state. A block that names neither is general. When a block carries a floor of the outer side, the block is fixed. The reserve that serves requests is not a label of a block. That reserve is placed in request windows between blocks, as the decisions on buckets and on the [ratified ontology](../adr/ratified-ontology.md) state. No record fixes the form of a request window in the typical week.
 
-The bucket of an appointment, which replaces its former stream, remains open, as the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) lists.
+The bucket of an appointment replaces its former stream. The decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) leaves that bucket open.
 
 ## Checks
 

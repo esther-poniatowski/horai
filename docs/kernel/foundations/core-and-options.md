@@ -20,16 +20,16 @@ The core holds what is needed to answer the control questions of classification,
 | Element | Objects and rules |
 | --- | --- |
 | Separation of inventory and commitment | the states `backlog`, `round` and `week` by default, with a hidden backlog |
-| Classification | the roles with their aims, the output class of each final output, and the activity and the task class of each task |
-| Allocation by bucket | the shares of the outer side, the floors and ceilings of the inner side, and the reserves of the overhead and of the work without a final output |
+| Classification | the roles, the aims on the deliverable types of the roles and on the types of asset, the output class of each target output, and the activity, the direction and the workstream of each task |
+| Allocation by bucket | the shares of the outer side on the deliverables of each role and on the types of asset, the floors and ceilings of the inner side on each direction, and the reserves of the overhead, of the urgent repairs and of the work without a target output |
 | Placement | the appointments and the reserves of their preparations, removed from the plannable time, and the blocks |
-| Results | work packages with their outputs and optional acceptance criteria, explorations with their questions, and question tasks |
-| Termination | appetites for exploratory work, estimates for routine work, the time box of a question task, a checkpoint at any consumed budget, and the stop by default |
+| Results | the roadmaps of milestones of the [endeavors](../../adr/outputs-capital-and-investments.md), deliverables and investments, work packages for the next milestone, each with its output or its question and optional acceptance criteria, and question tasks |
+| Termination | appetites for exploratory work, estimates for routine work, the time box of a question task, a checkpoint at any consumed budget, and the drop by default |
 | Waits | the waits of each store of actions, with their expected responses and their dates; the requests that open them |
 | Observation | the clock entries on tasks, from which the time spent is computed, the decision entries, and the deviation entries |
 | Plannings | the season planning, the round planning, the week planning and the day planning, one for each default [cycle](../objects/cycle.md), each writing one entry in the log of plannings |
 
-The categories that receive a floor remain open, as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) states.
+The floors of the inner side bound a direction, as the decision on [allocation by target output and direction](../../adr/allocation-by-target-output-and-direction.md) states. The floor on maintaining work has no default amount, since a floor suits only planned demand that exists, and each profile proposes its own value. The band of the inner side bounds the planned maintaining work, deferred fixes included. The urgent repairs draw on the reserve for repairs. That reserve belongs to the core, since every plan holds outputs that can fail.
 
 ## Options
 
@@ -39,12 +39,12 @@ Each option adds objects, fields, a procedure and at most one metric. A profile 
 | --- | --- | --- |
 | Tooling control | the agent builds its means | the [pull rule](../processes/tooling.md#^pull-rule), the tooling register, the [tooling request](../../procedures/tooling-request.md) |
 | Graph of work packages | dependencies between work packages matter | the graph, the unblocking key of the selection rule |
-| Calibration | a reference class has enough entries | estimates of ratios, the predictability by threshold |
+| Calibration | a reference class has enough entries | estimates of ratios, the predictability assigned by the dispersion of the ratios, against `variance_threshold` |
 | Reactive work | requests arrive with an expected time of response | the reserve that serves requests, the response modes of the parties, request windows, the [triage](../../procedures/request-triage.md), the request log |
 | External parties | the work waits on parties | party records, latencies from the requests and their waits, the [external request](../../procedures/external-request.md) |
 | Delegation | the agent hands its own work to members of its team or to parties | the [members](../objects/member.md) of the team, the relation `delegates` of a party, the review of each delegated output, the logged verification |
-| Imposed deadlines | dates are fixed from outside | the [feasibility test](../processes/imposed-deadlines.md), buffers |
-| Quantified valuation | worths can be stated in a unit | values, costs of delay, the stop by value |
+| Imposed deadlines | dates are fixed from outside | the [feasibility test](../processes/imposed-deadlines.md), run by the operation *assess* at every planning that declares it, over its horizon, and buffers |
+| Quantified valuation | worths can be stated in a unit | values, costs of delay, the drop by value |
 | Availability model | the time is fragmented or variable | the distribution of capacity, slots shorter than a block |
 | Modules | one kind of work needs a process of its own | the procedures of the module |
 
@@ -56,5 +56,5 @@ The core costs 85 minutes in a week that holds no planning of a longer cycle, as
 - **Work is not overhead.** The triage of a request is reactive work and is charged to the reserve that serves requests. The checkpoint of a work package is charged to the work package.
 - **Tooling removes the rest.** The computation of the views, the metrics, the percentiles, the timestamps of requests and the feasibility test is done by `horai`, and not by hand.
 - **The overhead is measured.** The plannings are the recurring loose tasks `day-planning`, `week-planning`, `round-planning` and `season-planning` of the [overhead](../../adr/stores-of-actions-and-task-life.md), and the typical week gives the overhead its blocks. The time of the plannings is clocked like any work.
-- **The overhead is bounded by a reserve.** The overhead receives a reserve per week, bounded `at_most`, with the amount `PT1H25M` by default, as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) states. This default is the cost of the core above, in a week that holds no planning of a longer cycle. A cycle longer than the week reserves the duration of its planning in the week that holds the planning, and that reserve belongs to the overhead, as the [placement](../objects/cycle.md#^placement) of a planning states. When a profile turns on options, the agent may raise the reserve, in its agent settings, by the time added by those options.
+- **The overhead is bounded by a reserve.** The overhead receives the [reserve of the plannings](../processes/capacity-allocation.md#^planning-reserve). The default amount of that reserve is the cost of the core above, in a week that holds no planning of a longer cycle. When a profile turns on options, the agent may raise the reserve, in its agent settings, by the time added by those options.
 - **An overrun of the reserve is a deviation.** When the tasks of the overhead exceed its reserve over an iteration of the cycle that allocates on the outer side, the round by default, an option is turned off or a planning shortened.

@@ -27,7 +27,7 @@ A **cycle** is a recurring period at which a plan is redone, such as the week or
 
 An **iteration** is one occurrence of a cycle, such as the week of 16 November or one round. ^iteration
 
-The **period** of a cycle is the length of one iteration, such as one week or four to six weeks. The declaration of the cycle states its period. Outside a cycle, "period" keeps its other senses, among them the span of a [target](role-and-aim.md#^target), such as `per: P1Y`, and any ISO 8601 duration, such as `P2W`. ^period
+The **period** of a cycle is the length of one iteration, such as one week or four to six weeks. The declaration of the cycle states its period. Outside a cycle, "period" keeps its other senses, among them the span of a [threshold](role-and-aim.md#^threshold), such as `per: P1Y`, and any ISO 8601 duration, such as `P2W`. ^period
 
 - **Parent.** A cycle contained in a longer declared cycle names that cycle as its parent. The parent is the **cycle above** its child, and the longest declared cycle has no cycle above it. The period of a parent holds a whole number of the periods of its child. ^parent
 - **Key.** The **key** of a cycle is the identifier by which the records name the cycle, such as `week` in `proposed_for` or in an entry of the log of plannings. The name of the field that states it remains open. ^key
@@ -44,15 +44,15 @@ The **horizon** of a planning is the span ahead that the planning examines. The 
 The **declaration** of a cycle is the set of properties, listed below, that define the cycle. The [plannings](../processes/plannings.md#^planning) of two cycles differ by the declarations of their cycles. ^declaration
 
 - its key, its period, its parent and its horizon;
-- the kind of record that its planning commits: deliverables, work packages or tasks;
+- the kind of record that its planning commits: [endeavors](milestone.md#^endeavor), work packages, or tasks;
 - the operations of its planning, drawn from the [catalog of operations](../processes/plannings.md#^operations), and the records that the review of its planning examines;
 - the placement and the duration of its planning.
 
-Two cycles may commit the same kind of record. Deliverables, work packages and tasks are each committed by at least one declared cycle.
+Two cycles may commit the same kind of record. Endeavors, work packages and tasks are each committed by at least one declared cycle.
 
 A rule designates a cycle by an operation or a kind of record of its declaration. For example, a rule names "the cycle that allocates on the outer side", which is the round by default. The keys of the default cycles appear only in the default declarations and in the default procedures.
 
-The **placement** of a planning is its position within each iteration of its cycle. Each cycle declares the placement of its planning, independently of any cool-down. When plannings of several cycles fall on one date, they are held from the longest cycle to the shortest. A cycle longer than the week reserves the duration of its planning in the week that holds the planning, as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) states. That reserve is set aside before the shares are divided, as the budget of a preparation is, and belongs to the overhead. The reserve of the overhead per week covers the day plannings, the week planning and the close of each day, `PT1H25M` by default, as the [overhead](../foundations/core-and-options.md#^overhead) states. ^placement
+The **placement** of a planning is its position within each iteration of its cycle. Each cycle declares the placement of its planning, independently of any cool-down. When plannings of several cycles fall on one date, they are held from the longest cycle to the shortest. The [allocation of capacity](../processes/capacity-allocation.md#^planning-reserve) states the reserve of the overhead and the reserve that holds the planning of a cycle longer than the week. ^placement
 
 ## Default cycles
 
@@ -60,22 +60,22 @@ The default profile declares four cycles, from the longest to the shortest. ^def
 
 | Cycle | Period | Records committed | Limit |
 | --- | --- | --- | --- |
-| Season | two rounds | deliverables | the cap `active_deliverables_max` and the feasibility test, by the [admission](../processes/plannings.md#^admission) |
-| Round | four to six weeks, whose last week is the cool-down | work packages with budgets, explorations with appetites | the amount of each bucket of the outer side, by the [fit of the work packages](../processes/capacity-allocation.md#^round-fit) |
+| Season | two rounds | endeavors | the [cap](bucket.md#^cap) of each bucket of the outer side that states one, the commitment criteria of the aims, and the feasibility test, by the [commitment of endeavors](../processes/plannings.md#^endeavor-commitment) |
+| Round | four to six weeks, whose last week is the cool-down | work packages, each with its budget | the amount of each bucket of the outer side, by the [fit of the work packages](../processes/capacity-allocation.md#^round-fit) |
 | Week | one week | tasks | the [plannable capacity](availability.md#^plannable-capacity) of the week, divided among the buckets |
-| Day | one day | the tasks admitted into the week | the [test of urgency](../processes/plannings.md#^urgency-test) |
+| Day | one day | the tasks committed into the week | the [test of urgency](../processes/plannings.md#^urgency-test) |
 
 - **Round.** The **round** is the default cycle whose period is four to six weeks, formerly called the cycle. The declaration of the round states its period, and the parameter `cycle_length` is retired. The boundaries of a round follow the dates of the [party to whom the agent is accountable](external-party.md#^accountable-party) when there is one, and the cadence of the agent otherwise. In the records written before 2026-11-19, "cycle" names the round, such as a work package "finished within one cycle". ^round
-- **Season.** The **season** is the default cycle that admits the deliverables, formerly called the strategic level. ^season
+- **Season.** The **season** is the default cycle that commits the endeavors, formerly called the strategic level. ^season
 - **Marks of the day.** The operation [*focus*](../../procedures/operations/focus.md) of the day planning chooses a main task and other marks among the committed tasks, at most `daily_marks` in all. The marks order the work, and no mark is a commitment.
 
 ## Cool-down
 
 A **cool-down** is one span at the end of each iteration of a cycle, served by the reserves placed there. Each such reserve keeps the form of a [bucket](bucket.md#^form) and adds only its placement. A cool-down is optional at every cycle, the round included. The default round declares one: its last week. ^cool-down
 
-- **Use.** A cool-down serves the work on debt, such as the register of debt of the tools.
-- **Overrun.** A cool-down absorbs overrun. Every work package under a budget may draw on the cool-down of its cycle when it overruns. An exploration never draws on it, since an exploration stops at its [appetite](appetite.md).
-- **Capacity of an iteration.** The amounts of the buckets on types of deliverable are computed on an iteration of the cycle that allocates on the outer side. When that cycle holds a cool-down, the cool-down is subtracted from the iteration, as the decision on the [fit of work to capacity](../../adr/fit-of-work-to-capacity.md) states.
+- **Use.** A cool-down serves the work on the entries of the [register of debt](activity.md#^fault-and-weakness), of every deliverable and asset.
+- **Overrun.** A cool-down absorbs overrun. Every work package under a budget may draw on the cool-down of its cycle when it overruns. A work package that states a question never draws on it, since such a work package reaches its checkpoint at its [appetite](appetite.md).
+- **Capacity of an iteration.** The amounts of the buckets of the outer side are computed on an iteration of the cycle that allocates on the outer side. When that cycle holds a cool-down, the cool-down is subtracted from the iteration, as the decision on the [fit of work to capacity](../../adr/fit-of-work-to-capacity.md) states.
 
 ## Blocks and request windows
 

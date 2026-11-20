@@ -9,7 +9,7 @@ aliases:
 ---
 # Feedback
 
-> [!QUESTION] Goal: from which observations are the estimates of the method revised and its policies questioned, without creating targets that can be gamed?
+> [!QUESTION] Goal: from which observations are the estimates of the method revised and its policies questioned, without creating metrics that can be gamed?
 
 ## Metrics
 
@@ -19,7 +19,9 @@ The week planning reads three core metrics, computed from the [log records](../.
 2. **Ratio of time consumed to budget**, by [class of calibration](uncertainty-control.md#^calibration), with its median and its quantile.
 3. **Overhead of the method**, the hours of the tasks of the overhead over the week, against the reserve of the overhead.
 
-The week planning also reports the hours of each task class as a view, as the decision on [task classes and direction](../../adr/task-classes-and-direction.md) states.
+The week planning also reports the hours of each [workstream](../objects/activity.md#^workstream) as a view, as the decision on [workstreams and direction](../../adr/workstreams-and-direction.md) states.
+
+The values of the [indicators](../objects/role-and-aim.md#^indicator) of the assets are stated by the agent, and not computed from the log records. The agent records each value in the log of indicators, `log/indicators/<year>.yml`, and `horai` computes none. When an indicator states a level, it belongs to the standard of its asset, and may serve as an acceptance criterion or as a [threshold](../objects/role-and-aim.md#^threshold). An indicator without a level is only reported at the review, as the decision on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) states.
 
 Each option that the settings turn on adds one metric. ^extension-metrics
 
@@ -34,7 +36,7 @@ Each option that the settings turn on adds one metric. ^extension-metrics
 The observations are used differently according to the [kind of parameter](../foundations/parameters.md#^parameter-kinds) that they concern. ^two-revisions
 
 - **Estimates are revised without a decision.** The ratios, the latencies, the reactive load and the availability are recomputed from the logs at each iteration of the cycle that commits the work packages, the round by default.
-- **A deviation from a policy is recorded as a deviation entry.** A **deviation** is a departure of the recorded work from a policy, such as a missed target of an aim. The entry is listed for the planning of the cycle that admits the deliverables, the season planning by default. It is never corrected by changing the policy to match the logs: an under-spent floor calls for its protection, or for a recorded decision to lower it. A deviation calls for no additional effort either.
+- **A deviation from a policy is recorded as a deviation entry.** A **deviation** is a departure of the recorded work from a policy, such as a missed threshold of an aim. The entry is listed for the planning of the cycle that commits endeavors, the season planning by default. It is never corrected by changing the policy to match the logs: an under-spent floor calls for its protection, or for a recorded decision to lower it. A deviation calls for no additional effort either.
 
 ## Weekly report
 

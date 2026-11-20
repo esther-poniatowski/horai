@@ -5,29 +5,100 @@ index: "[Objects](docs/kernel/objects/_index.md)"
 aliases:
   - Role
   - Aim
-  - Target of an aim
+  - Aim on a type of asset
+  - Kinds of criterion
+  - Threshold of an aim
+  - Indicator
+  - Standard of an asset
+  - Milestone counted by a threshold
+  - Log of indicators
+  - Threshold on an indicator
+  - Level of alert
   - Deliverable
+  - Commitment criteria
+  - Acceptance criterion on an indicator
 ---
 # Role and aim
 
-> [!QUESTION] Goal: for which mission, and toward which deliverable types, is the work of the agent done, so that each role is reviewed as its party evaluates it?
+> [!QUESTION] Goal: for which mission, and toward which intention, is the work of the agent done, so that its deliverables and its assets are judged by stated criteria?
 
 ## Role
 
-A **role** is a mission assigned to the agent and evaluated by a party through the deliverables required of it, such as the roles of researcher, teacher or administrator. An agent holds one role or several, declared in its agent settings. The rules are stated in the decision on [roles, outputs and activities](../../adr/roles-outputs-and-activities.md). ^role
+A **role** is a mission assigned to the agent and evaluated by a party through the deliverables required of it, such as the roles of researcher, teacher or administrator. An agent holds one role or several, declared apart from the aims in its agent settings, under `roles: {<id>: {description}}`. The rules are stated in the decision on [roles, outputs and activities](../../adr/roles-outputs-and-activities.md). ^role
 
 ## Aim
 
-An **aim** is a deliverable type bound to a role, with its characteristic properties and its typical acceptance criteria. Peer-reviewed articles are an aim of the role of researcher, and assessments of students an aim of the role of teacher. The agent settings declare the aims with their roles, and an aim has no record of its own. The rules are stated in the decision on [aims and targets](../../adr/aims-and-targets.md). ^aim
+An **aim** states an intention of the agent, with its criteria, on the side of a role or on the side of the capital. The rules are stated in the decisions on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) and on [aims and targets](../../adr/aims-and-targets.md). ^aim
 
-- **Target.** An aim may state quantitative targets, each over a period, such as two articles per year, written `{count: 2, per: P1Y}`. A target counts the deliverables of its aim done within its period. A target is read at the planning of a cycle that declares the operation *assess*, held when the period of the target closes. By default, that planning is the week planning, the round planning or the season planning. An aim may omit its targets. ^target
-- **Missed target.** A target missed at the close of its period records a deviation. The planning of the cycle that admits the deliverables, the season planning by default, answers the deviation by protecting the aim or by revising the target in a recorded decision.
-- **Admission criteria.** An aim may state, in `admission`, criteria that its deliverables must meet to be admitted, beside the cap `active_deliverables_max` and the test of feasibility. A criterion of readiness, `ready_when`, names a recorded fact that must hold, such as an existing result for an article or an accepted abstract for a talk. A criterion of fit, `active_during`, names a period within which a deliverable of the aim may be active, such as the term of a course. The [admission](../processes/plannings.md#^admission) reads these criteria. The form of a criterion of readiness remains open. ^admission-criteria
-- **No state.** An aim carries no state: it exists by its declaration in the agent settings, and is removed when the agent drops it.
-- **Check of an aim.** The check of the settings rejects an aim whose deliverable type falls in no [bucket](bucket.md#^sides) of the outer side with a positive amount.
-- **Targets, not deadlines.** An aim states targets, not deadlines. A deadline is recorded on the deliverable or the work package that it concerns.
-- **Deliverable type.** The domain profile declares the deliverable types, as a vocabulary shared by every agent of a domain, and the agent settings bind them to roles.
+The agent settings declare the aims of both sides in one list, each keyed by its identifier, and an aim has no record of its own:
+
+```yaml
+aims:
+  journal-articles: {type: article, roles: [researcher], thresholds: [...], commitment_criteria: {...}, acceptance_criteria: [...], indicators: {...}}
+  analysis-tools: {type: tool, roles: [researcher, teacher], thresholds: [...]}
+```
+
+- **Side of a role.** An aim bears on a deliverable type, with its characteristic properties and its typical acceptance criteria. Peer-reviewed articles are an aim of the role of researcher, and assessments of students an aim of the role of teacher. The field `roles` of such an aim lists exactly one role: the parent through which the hours of its deliverables are charged.
+- **Side of the capital.** An aim bears on a type of [asset](output.md#^capital), such as extending the network of contacts or learning one domain of mathematics a year. The field `roles` of such an aim lists the roles that its assets serve, which the review reads. The hours of its assets stay with the capital, and are never divided among those roles.
+- **Types only.** An aim bears on a type, never on one deliverable or one asset. An intention on one output is stated by the acceptance criteria of an [endeavor](milestone.md#^endeavor). A deliverable and an asset each name their aim in their field `aim`, and their type follows from that aim.
+- **No state.** An aim carries no state: it exists by its declaration, and is removed when the agent drops it.
+- **Check of an aim.** The check of the settings rejects an aim whose deliverables or assets fall in no [bucket](bucket.md#^sides) of the outer side with a positive amount.
+- **Deliverable type.** The domain profile declares the deliverable types, as a vocabulary shared by every agent of a domain, and the aims of the agent settings bind them to roles.
+
+An aim, a standard and an investment differ. The aim states the change intended, such as extending the network by three groups a season. The [standard](#^standard) of an asset states the levels to hold. An [investment](output.md#^investment) is one bounded effort that serves an aim, such as contacting three groups of one field.
+
+## Kinds of criterion
+
+A criterion is defined by the rule that reads it and by the time at which that rule reads it. An aim states criteria of four kinds. ^criteria
+
+| Kind | Read on | When | Example |
+| --- | --- | --- | --- |
+| commitment | one candidate | at its commitment | an existing result for an article |
+| acceptance | one instance, which passes or fails | at its completion | the journal accepts the article |
+| threshold | a count or an indicator, against a level | at the close of a period | two articles a year |
+| indicator | a quantity with a direction, and no level | reported at the review | the impact factor of the venues, as high as feasible |
+
+**Commitment criteria.** An aim may state, in `commitment_criteria`, formerly `admission`, criteria required for the commitment of its [endeavors](milestone.md#^endeavor), beside the [cap](bucket.md#^cap) of their bucket and the test of feasibility. A criterion of readiness, `ready_when`, names a recorded fact that must hold, such as an existing result for an article or an accepted abstract for a talk. A criterion of fit, `active_during`, names a period within which an endeavor of the aim may be active, such as the term of a course. The [commitment of endeavors](../processes/plannings.md#^endeavor-commitment) reads these criteria, for the investments of an aim as for its deliverables. The form of a criterion of readiness remains open. ^commitment-criteria
+
+**Acceptance criteria.** Milestones, endeavors and work packages state their acceptance criteria in `acceptance_criteria`, and an aim holds in that field the typical criteria of its instances. An acceptance criterion is either a condition that the agent checks, or an indicator at a level, `{indicator, bound, level}`, read from the log of indicators. For example, the network of an investment reaches 20 active collaborations. ^acceptance-on-indicator
+
+## Threshold
+
+A **threshold** is a level that a count of instances or an indicator must reach by the close of a period. A count reads a flow, such as the deliverables accepted within a year. An indicator reads a stock, such as the active collaborations of the agent at a date. An aim states its thresholds in its field `thresholds`, and may omit them. ^threshold
+
+- **Threshold on deliverables.** A threshold on the deliverables of an aim takes the form `{count, per, milestone}`. Two articles accepted a year are written `{count: 2, per: P1Y, milestone: accepted}`. The threshold counts the deliverables that reach that milestone within its period.
+- **Threshold on the investments.** A threshold of an aim on a type of asset may count the investments on the assets of that type.
+- **Threshold on an indicator.** A threshold on an [indicator](#^indicator) takes the form `{indicator, bound, level, per}`, such as `{indicator: active-collaborations, bound: at_least, level: 20, per: P1Y}`. At the close of each period, the last value of the indicator recorded in the log of indicators must meet the bound. The key `indicator` or `count` distinguishes the two forms of a threshold. On an aim on a type of asset, the threshold applies to each asset of that type, so that a strong asset does not hide a weak one. The rules are stated in the decision on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md).
+- **Threshold and standard.** A threshold states a level to reach by a date, read by the operation *assess*. The [standard](#^standard) of an asset states a level to hold, read by the direction of the work.
+- **Reading.** A threshold is read at the planning of a cycle that declares the operation [*assess*](../../procedures/operations/assess.md), held when the period of the threshold closes. By default, that planning is the week planning, the round planning or the season planning.
+- **Missed threshold.** A threshold missed at the close of its period records a deviation. The planning of the cycle that commits endeavors, the season planning by default, answers the deviation by protecting the aim or by revising the threshold in a recorded decision.
+- **Thresholds, not deadlines.** An aim states thresholds, not deadlines. A deadline is recorded on the milestone or the task that it concerns, as the [placement of a deadline](deadline.md#^deadline-placement) states.
+
+## Indicator
+
+An **indicator** is a quantity declared on an asset or an aim, such as the impact factor of the venues of the agent. The decision on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) gives an indicator three uses. Without a level, the indicator is the fourth kind of [criterion](#^criteria). Only the review reports it. The agent may read it to choose among candidates, such as venues. An indicator becomes an acceptance criterion or a threshold once the agent gives it a level. With a level in the [standard](#^standard) of an asset, the indicator states a level to hold. With a level in a threshold, the indicator states a level to reach by a date. `horai` records the values that the agent states, and computes none. ^indicator
+
+- **Indicators of an aim.** An aim may declare indicators in the same form as an asset, such as the impact factor of the venues of its deliverables.
+- **Log of indicators.** The agent records the observed values of the indicators in the log of indicators, `log/indicators/<year>.yml`, of type `horai:indicator-log@1`. An entry takes the form `{on, asset, indicator, value}` for an indicator of an asset, and `{on, aim, indicator, value}` for an indicator of an aim, which names the aim by its identifier.
+- **No value in a declaration.** The records of the assets and the settings of the aims declare the indicators, and hold no observed value.
+
+## Standard of an asset
+
+The **standard** of an asset is the set of its indicators that state a bound and a level, such as at least one exchange a year with each active contact. Every asset states its standard. ^standard
+
+- **Declaration.** An asset declares its indicators in `indicators: {<key>: {description, bound, level, per}}`. Each indicator is keyed by its name and states its `description`. The fields `bound`, `level` and `per` are optional. The field `per` states the period of the indicator, when the indicator reads a period. When an indicator states a `bound` and a `level`, the indicator belongs to the standard. The field `bound` takes the values of the [bound of a bucket](bucket.md#^bound), `at_least`, `exact` or `at_most`, with the same meaning: a floor, a fixed level or a ceiling.
+- **Direction.** The [direction](activity.md#^direction) of a task on an asset is read against that standard. A task maintains when it retains an indicator at its declared level or restores the indicator there, and improves when it raises the level.
+- **Level of alert.** An indicator of the standard may state an optional `alert`, a value between its expected value and its declared level, such as `{bound: at_least, level: 0.8, alert: 0.9, per: P1Y}`. When a recorded value crosses the alert, the next planning that reads the log of indicators is due to create a maintaining task, whose [trigger](activity.md#^trigger) is `condition`. Therefore, preventive work starts before the standard is breached, as condition-based maintenance does in the note on [types of maintenance](../../references/maintenance-types.md). The field has no default. ^alert
+- **Alert and level.** An alert crossed is a weakness, whereas an indicator below its level is a fault, by the [nature of an issue](activity.md#^fault-and-weakness). The maintaining tasks created when an alert is crossed are one of the sources of planned work that a [floor on maintaining work](bucket.md#^maintenance-band) covers.
+
+## Milestone counted by a threshold
+
+A threshold on the deliverables of an aim counts one [milestone](milestone.md#^milestone), named in its field `milestone`, such as the acceptance or the publication of an article. The date recorded in `reached_on` for that milestone places the deliverable in the period of the threshold. ^counting-milestone
+
+- **Several thresholds.** One aim may state several thresholds on different milestones, such as three articles submitted and two articles accepted a year.
+- **No field on the aim.** The aim names no counting milestone of its own, since each threshold names its milestone. The field `milestone` keeps one meaning across the records.
+- **Continuation.** A deliverable continues after the milestone counted.
 
 ## Deliverable
 
-A **deliverable** is one instance of an aim, such as one article. The deliverable names its role and its deliverable type, and the two together identify its aim. The deliverable takes the typical acceptance criteria of that aim. When the deliverable is handed to a party, one criterion is the acceptance by that party. A deliverable records the date at which it becomes `done` in `completed`. A deliverable is a plan record. In the [hierarchy of charging](work-hierarchy.md#^levels), a deliverable stands under its aim, whereas the assets and the overhead are roots beside the roles. ^deliverable
+A **deliverable** is one instance of an aim on a deliverable type, such as one article. The deliverable names its aim in its field `aim`, and its deliverable type and its role follow from that aim. The deliverable takes the typical acceptance criteria of that aim. When the deliverable is handed to a party, one criterion is the acceptance by that party. A deliverable is an [endeavor](milestone.md#^endeavor), with its roadmap and its events, and is a plan record. In the [hierarchy of charging](work-hierarchy.md#^levels), a deliverable stands under its aim, whereas the capital and the overhead are roots beside the roles. ^deliverable

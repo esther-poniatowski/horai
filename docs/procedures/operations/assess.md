@@ -8,34 +8,40 @@ aliases:
 ---
 # Assess
 
-> [!QUESTION] Goal: how are the targets of the aims and the deadlines compared with the recorded work, at each planning whose cycle declares the operation?
+> [!QUESTION] Goal: how are the thresholds of the aims and the deadlines compared with the recorded work, at each planning whose cycle declares the operation?
 
-The operation **assess** compares the targets of the [aims](../../kernel/objects/role-and-aim.md#^aim), and the hard and soft [deadlines](../../kernel/objects/deadline.md#^deadline), with the recorded work. ^assess
+The operation **assess** compares the thresholds of the [aims](../../kernel/objects/role-and-aim.md#^aim), and the hard and soft [deadlines](../../kernel/objects/deadline.md#^deadline), with the recorded work. ^assess
 
 ## Cycles
 
-The default declarations of the season, the round and the week list *assess* among the operations of their planning, as the decision on [cycles, horizons and operations](../../adr/cycles-horizons-and-operations.md) states. The targets are assessed by the same steps at each of these cycles. The deadlines are assessed by one variant per cycle:
-
-- the cycle that allocates on the outer side, the round by default, tests the feasibility of every deadline of the plan;
-- a cycle that commits tasks, the week by default, notes the deadlines whose buffer is running ahead;
-- the cycle that admits the deliverables, the season by default, stops each deliverable whose deadlines no adjustment can meet.
+The default declarations of the season, the round and the week list *assess* among the operations of their planning, as the decision on [cycles, horizons and operations](../../adr/cycles-horizons-and-operations.md) states. The thresholds are assessed by the same steps at each of these cycles. The test of feasibility of the deadlines belongs to this operation, as the decision on [dates and urgency](../../adr/dates-and-urgency.md) states. Each planning tests the deadlines within its own horizon, with the capacity counted at the grain of the cycle below it, as the [feasibility test](../../kernel/processes/imposed-deadlines.md#^feasibility-test) states.
 
 ## Records
 
 - **Read:**
-  - the targets of the aims, in the [agent settings](../../specification/agent-settings-record.md);
-  - the date `completed` of each deliverable, the budgets of the work packages, and the deadlines with their computed fields, in the [level records](../../specification/level-records.md).
+  - the thresholds of the aims, in the [agent settings](../../specification/agent-settings-record.md);
+  - in the [level records](../../specification/level-records.md):
+    - the date `reached_on` of each [milestone](../../kernel/objects/milestone.md#^milestone) of the endeavors, and the event `completed` of each endeavor;
+    - the budgets of the work packages;
+    - the deadlines, with their computed fields;
+  - the values of the indicators of the assets and of the aims, recorded by the agent in the log of indicators, `log/indicators/<year>.yml`;
 - **Written:**
-  - a deviation entry for each missed target, and an adjustment entry for each adjustment of a deadline, in the [log record](../../specification/log-record.md);
-  - the `status` of each deliverable stopped on its deadlines.
+  - a deviation entry for each missed threshold, and an adjustment entry for each adjustment of a deadline, in the [log record](../../specification/log-record.md);
+  - the maintaining tasks created by an alert, in their store of actions.
 
 ## Steps
 
-1. **Targets.** The user reads each [target](../../kernel/objects/role-and-aim.md#^target) of an aim whose own period closes with the ending iteration. A target counts the deliverables of its aim done within its period.
-2. **Missed targets.** The user records a deviation entry for each missed target. The planning of the cycle that admits the deliverables, the season planning by default, answers that deviation. That answer follows the rule on a missed target of the [aims](../../kernel/objects/role-and-aim.md#^aim).
-3. **Deadlines.** The user assesses the deadlines by the variant of the cycle:
-   - At the cycle that allocates on the outer side, the user runs the [deadline feasibility](../deadline-feasibility.md) on every deadline of the plan, with the budgets set by the planning, and applies its adjustments. The [feasibility test](../../kernel/processes/imposed-deadlines.md#^feasibility-test) runs per bucket of the outer side that holds the final output of each deadline, then over the plan. The user also re-estimates the date of each `hard` deadline set by a resource. The new date follows from the quantity left and its rate of consumption, as the [particular cases](../../kernel/processes/imposed-deadlines.md) of the test state.
-   - At a cycle that commits tasks, the user notes each deadline whose [buffer](../../kernel/objects/deadline.md#^buffer-consumption) is running ahead. Then the [selection rule](../../kernel/processes/task-selection.md#^selection-rule) raises it.
-   - At the cycle that admits the deliverables, the user stops each admitted deliverable whose deadlines no [adjustment](../../kernel/objects/deadline.md#^adjustment-order) can meet, by the rule of [admission](../../kernel/processes/plannings.md#^admission). The test of the deadlines of each candidate belongs to the operation [admit](admit.md).
+1. **Thresholds.** The user reads each [threshold](../../kernel/objects/role-and-aim.md#^threshold) of an aim whose own period closes with the ending iteration, on the side of a role or on the side of the capital.
+   - A threshold on the deliverables of an aim reads a flow. The threshold states `{count, per, milestone}`, and counts the deliverables that reached its milestone within its period. One aim may state several thresholds, each on its own milestone.
+   - A threshold of an aim on a type of asset may count the investments on the assets of that type.
+   - A threshold on an indicator reads a stock. The threshold states `{indicator, bound, level, per}`, and the last value of the indicator recorded in the log of indicators at the close of the period must meet its bound. On an aim on a type of asset, the user reads the threshold on each asset of that type.
+   - Only the review reports an indicator that has no level.
+2. **Missed thresholds.** The user records a deviation entry for each missed threshold. The planning of the cycle that commits endeavors, the season planning by default, answers that deviation. That answer follows the rule on a missed threshold of the [aims](../../kernel/objects/role-and-aim.md#^aim).
+3. **Deadlines.** The user assesses the deadlines within the horizon of the planning:
+   - The user runs the [deadline feasibility](../deadline-feasibility.md) on those deadlines, with the budgets set by the planning and the capacity counted at the grain of the cycle below, and applies its adjustments. The [feasibility test](../../kernel/processes/imposed-deadlines.md#^feasibility-test) runs per bucket of the outer side that holds the target output of each deadline, then over the plan.
+   - At the cycle that allocates on the outer side, the round by default, the user also re-estimates the date of each `hard` deadline set by a resource. The new date follows from the quantity left and its rate of consumption, as the [particular cases](../../kernel/processes/imposed-deadlines.md) of the test state.
+   - At a cycle that commits tasks, the week by default, the user also notes each deadline whose [buffer](../../kernel/objects/deadline.md#^buffer-consumption) is running ahead. Then the [selection rule](../../kernel/processes/task-selection.md#^selection-rule) raises it.
+   - At the cycle that commits endeavors, the season by default, the user also runs the test on the deadlines of each candidate endeavor, which the [commitment of endeavors](../../kernel/processes/plannings.md#^endeavor-commitment) reads. An endeavor whose deadlines no [adjustment](../../kernel/objects/deadline.md#^adjustment-order) can meet falls under the rule of the [drop](../../kernel/processes/plannings.md#^drop).
 
-When the option of imposed deadlines is off, step 3 is skipped.
+   When the option of imposed deadlines is off, step 3 is skipped.
+4. **Alerts.** For each indicator of a standard whose value recorded since the last planning crossed its [alert](../../kernel/objects/role-and-aim.md#^alert), the user creates a maintaining task on its asset, whose [trigger](../../kernel/objects/activity.md#^trigger) is `condition`. That task is one of the sources of the [floor on maintaining work](../../kernel/objects/bucket.md#^maintenance-band).

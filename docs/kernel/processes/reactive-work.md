@@ -7,6 +7,7 @@ aliases:
   - Response mode
   - Reserve
   - Triage
+  - Repairs
 ---
 # Reactive work
 
@@ -44,12 +45,16 @@ The reserve that serves requests is spent in the request windows, placed between
 Each request receives exactly one of four outcomes. ^triage
 
 1. **Respond**, within its response mode, when the response fits in a request window.
-2. **Convert**, when the response exceeds a request window: the request becomes a task or a work package, and enters a plan with the origin `request`. Its hours count in the buckets of its categories, as the hours of any task do. When conversions persist over an iteration of the cycle that allocates on the outer side, the round by default, they are recorded as a deviation. That deviation goes to the planning of the cycle that admits the deliverables, the season planning by default, which may change the allocation.
+2. **Convert**, when the response exceeds a request window: the request becomes a task or a work package, and enters a plan with the origin `request`. Its hours count in the buckets of its categories, as the hours of any task do. When conversions persist over an iteration of the cycle that allocates on the outer side, the round by default, they are recorded as a deviation. That deviation goes to the planning of the cycle that commits endeavors, the season planning by default, which may change the allocation.
 3. **Redirect**, to the party that can serve it.
-4. **Decline**, with the reason stated to the requester.
+4. **Drop**, with the reason stated to the requester.
 
 - **No request is served at once for its brevity.** The rule 2-20-2-2 of the [time-management course](../../references/time-management-course.md) serves a request of two minutes at once. The triage departs from that first step, since each interruption restarts the build-up of concentration that the course itself states; only the response mode `immediate` interrupts a block. The later steps of the rule, to negotiate a deadline or a priority, are the conversion and its feasibility test.
 - **The count of the hours served from a reserve remains open,** as the decision on [buckets and capacity allocation](../../adr/buckets-and-capacity-allocation.md) lists among its amendments.
+
+## Repairs
+
+An urgent repair is unplanned maintaining work: it enters the plan as the ninth [lateral entry](plannings.md#^lateral-entries), because the fault that it fixes blocks work and cannot wait. The repair draws on the [reserve for repairs](../objects/bucket.md#^maintenance-band), and not on the reserve that serves requests, as the decision on [allocation by target output and direction](../../adr/allocation-by-target-output-and-direction.md) states. The reserve for repairs belongs to the core of the method, and not to the option of reactive work. A fix that can wait is deferred, and counts in the band on maintaining work. ^repairs
 
 ## Recurrence
 

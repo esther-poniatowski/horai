@@ -15,33 +15,48 @@ aliases:
 
 ## Roles and aims
 
+The agent settings declare the roles apart and their aims in one list. Each aim on a type of deliverable lists its one role in `roles`, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
+
 - **Author.** The editor evaluates this role. The role holds one aim for each type of deliverable below: the chapters of the book and the articles drawn from it.
 - **Administrator.** The bucket `administration` attaches to the types of deliverable of this role. The role and its aims are example values: contracts and invoices.
 
 ## Buckets
 
-Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) states.
+Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision on [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md) states.
 
 | Bucket | Attachment | Allocation |
 | --- | --- | --- |
-| `book` | outer: the types of deliverable of the role of author | a share, `exact`, the largest of the profiles |
-| `tools` | outer: the types of capability other than the competence of the agent, such as the note system and the toolchain | a share, `at_most`, low |
-| `craft` | outer: the competence of the agent, a capability | a share, `at_least` |
-| `administration` | outer: the types of deliverable of the role of administrator | no amount proposed; the blocks outside the hours of high energy |
-| `reading` | inner: the tasks of the activity *surveying* | a share, `at_least` |
+| `book` | outer: the deliverables of the role of author | a share, `exact`, the largest of the profiles |
+| `tools` | outer: the types of asset of the nature artifact that hold the tools of the agent, such as the note system and the toolchain | a share, `at_most`, low |
+| `craft` | outer: the competence of the agent, an asset of the nature attainment | a share, `at_least` |
+| `administration` | outer: the deliverables of the role of administrator | no amount proposed; the blocks outside the hours of high energy |
+| `maintenance` | inner, proposed: the direction `maintains`, over the whole plan | a share, `at_least`, a floor; no amount proposed |
+| `tools-maintenance` | inner, proposed: the direction `maintains`, `within` the bucket `tools` | a share, `at_most`, a ceiling; no amount proposed |
 | `requests` | the reserve that serves requests, without category | a reserve, small |
+| `repairs` | the reserve for repairs, drawn on by the urgent repairs | a reserve, sized from the logged load of the repairs |
 | `overhead` | the overhead | a reserve per week, of at most `PT1H25M` by default |
 
-The process assets have no bucket in this sketch, although the shares of the outer side must cover all of its categories.
+The other types of asset, such as templates and the knowledge of the field, have no bucket in this sketch, although the shares of the outer side must cover all of its categories. The sketch holds no bucket on reading, since the decision on allocation retires the buckets on activities.
 
-The meetings with the editor and the events of publicity are appointments, removed from the plannable time. An appointment may state the type of deliverable expected for it and the duration of its preparation. That duration replaces the bound per appointment of the former profile. The budget of a preparation is reserved in the weeks in which its tasks are committed, as the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) states. Its hours count against that reserve, not against the shares. The bucket that receives the hours of an appointment remains open in the decision on buckets.
+The sketch bounds the planned maintaining work, deferred fixes included, by the two sides of a [band](../adr/allocation-by-target-output-and-direction.md), on two scopes:
+
+- the floor `maintenance`, over the whole plan, bounds that work from below. Its sources include the entries of the [register of debt](../kernel/processes/tooling.md#^debt) on a chapter or on the note system, whose tasks state `trigger: debt`;
+- the ceiling `tools-maintenance` bounds the planned maintaining work on the tools, since a refined note system displaces the text.
+
+A fault of the toolchain is fixed at once when it blocks work on the text, as an urgent repair drawn from the reserve `repairs`. Another fault of the toolchain is deferred, and its fix counts under the ceiling `tools-maintenance`.
+
+The floor on maintaining work has no default amount, as the decision on allocation states, and the sketch proposes no amount yet.
+
+The meetings with the editor and the events of publicity are appointments, removed from the plannable time. An appointment may state the type of deliverable expected for it and the duration of its preparation. That duration replaces the bound per appointment of the former profile. The budget of a preparation is reserved in the weeks in which its tasks are committed, as the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) states. Its hours count against that reserve, not against the shares. Each task of a preparation reads the start of its appointment as a derived deadline, as the decision on [dates and urgency](../adr/dates-and-urgency.md) states. The bucket that receives the hours of an appointment remains open in the decision on buckets.
 
 ## Types of deliverable
 
-| Type | Description | Predictability | Starting phase | Stages |
-| --- | --- | --- | --- | --- |
-| `chapter` | advances one part of the book to the text delivered to the editor | `exploratory` | exploration | outline · draft · revision after the editor |
-| `article` | publishes a piece drawn from the book | `routine` | delivery | draft · submission |
+Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), and a milestone reached by a party names that party in parentheses.
+
+| Type | Description | Predictability | Proposed roadmap template |
+| --- | --- | --- | --- |
+| `chapter` | advances one part of the book to the text delivered to the editor | `exploratory` | plan of the chapter complete, with the argument of each section · draft complete · delivered to the editor · reviewed (editor) · revised |
+| `article` | publishes a piece drawn from the book | `routine` | plan of the piece complete · draft complete · submitted · decision received (publication) |
 
 ## Cadences
 
@@ -55,13 +70,14 @@ The meetings with the editor and the events of publicity are appointments, remov
 | --- | --- |
 | Reactive work | on, light |
 | External parties | on: the editor is the party to whom the agent is accountable (`reviews`, `imposes`); the publications of the articles (`reviews`); interviewees and archives (`supplies`, with a latency) |
-| Imposed deadlines | on: the delivery of the manuscript is a `hard` deadline over every chapter; the deliveries of parts agreed with the editor are deadlines on deliverables |
+| Imposed deadlines | on: the delivery of the manuscript is a `hard` deadline on an umbrella milestone, dependent on the milestones of every chapter; a delivery of a part agreed with the editor is the deadline of the milestone `delivered to the editor` of its chapter |
 | Worth | ordinal |
 
 The latency of the editor on a chapter is a few weeks, and each publication has its own latency on an article. Each latency is logged per party, as the decision on [parties and derived deliverables](../adr/parties-and-derived-deliverables.md) states.
 
 ## Notes specific to the domain
 
-- **One buffer for the manuscript.** The deadline of the manuscript lies over every chapter, so its [buffer](../kernel/objects/deadline.md#^buffer) pools the margins of all chapters, and the deliveries of parts are tested with it in the [cumulative test](../kernel/processes/imposed-deadlines.md#^feasibility-test). This deadline lay on a purpose, whose record is retired, and the records do not yet state the object that carries it.
-- **Reading has no natural end.** The passage from exploration to validation is a [transition of phase](../kernel/objects/phase.md) decided at a round planning. Afterwards, the reading that a chapter needs is a task of a work package of the chapter, charged to `book`. That task also counts toward the floor of `reading`, since that floor holds every task of surveying. The former minimum on the reading of sources held only the reading tied to no chapter.
+- **One buffer for the manuscript.** The deadline of the manuscript spans every chapter, so it sits on an umbrella milestone, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The manuscript is then a deliverable of its own, whose milestone of delivery carries the date and depends on the milestones of the chapters through `depends_on`. The sketch does not yet propose the type of the manuscript or its roadmap template. The [buffer](../kernel/objects/deadline.md#^buffer) of that deadline pools the margins of all chapters, and the deliveries of parts are tested with it in the [cumulative test](../kernel/processes/imposed-deadlines.md#^feasibility-test).
+- **Dates set by the author.** The author may set itself a date for a chapter before the deadline of the manuscript. That date is no deadline, but an `intended_by` on the milestone `delivered to the editor` of the chapter. The planning reads that date when it places the work, and the adjustments of the test of feasibility never read it, as the decision on [dates and urgency](../adr/dates-and-urgency.md) states.
+- **Reading has no natural end.** The plan of a chapter is its early milestone on the product. The reading that precedes the plan is bounded by the budget of its work package and by the checkpoint, as the decision on milestones and roadmaps states. The reading that a chapter needs is a task of a work package of the chapter, charged to `book`. The reading with a deferred payoff serves the knowledge of the state of the art, an asset of the nature attainment, as the decision on [outputs, capital and investments](../adr/outputs-capital-and-investments.md) states. This sketch holds no bucket for that asset.
 - **Interviews are handed off first.** A request for an interview is made before the drafting that could run in parallel, by the [key of the hand-off](../kernel/processes/task-selection.md#^hand-off-key).

@@ -8,9 +8,9 @@ aliases:
 ---
 # Acknowledge
 
-> [!QUESTION] Goal: how are the events recorded by members read, and the tasks of members acknowledged, at each planning whose cycle declares the operation?
+> [!QUESTION] Goal: how does the user read the events recorded by members, and record whether the user has understood each task of a member, at each planning whose cycle declares the operation?
 
-The operation **acknowledge** reads the events of [members](../../kernel/objects/member.md#^member). The operation then decides each task of a member: it gives the task its [acknowledgement](../../kernel/objects/member.md#^acknowledgement), the acceptance that the task must be carried out whoever its assignee, or it refuses the task. ^acknowledge
+The operation **acknowledge** reads the events of [members](../../kernel/objects/member.md#^member). The operation then records the [acknowledgement](../../kernel/objects/member.md#^acknowledgement) of each task authored by another than the user: whether the user has understood the task. The acknowledgement takes no decision: the planning decides an understood task at its step of commitment, by one of the [four decisions](../../kernel/processes/plannings.md#^four-decisions). ^acknowledge
 
 ## Cycles
 
@@ -24,22 +24,23 @@ Reading the events decides no task. When the day planning leaves a task of a mem
 ## Records
 
 - **Read:**
-  - the events of each task, `{at, by}`, and its time `acknowledged`, in the [task record](../../specification/task-record.md);
+  - the `events` and the field `acknowledgement` of each task, in the [task record](../../specification/task-record.md);
   - the entry of the last day planning, in the [log record](../../specification/log-record.md);
   - the members, in the [team record](../../specification/team-record.md).
 - **Written:**
-  - the time `acknowledged` of each task of a member that the planning acknowledges, in the task record;
-  - each refused task, in the entry of the planning in the log of plannings.
+  - the field `acknowledgement` of each task processed, `understood` or `needs_clarification`, and the event `acknowledged`, in the task record.
 
 ## Steps at the day
 
 1. **Digest.** The user reads the digest of the events recorded by members since the last day planning.
-2. **Decided candidates.** The operation [take in](take-in.md) admits or refuses each task proposed for the day, by the [test of urgency](../../kernel/processes/plannings.md#^urgency-test). Admitting a task of a member acknowledges it, and the user records the time in the field `acknowledged` of the task; refusing it decides it. The other tasks of members wait for a decision.
+2. **Acknowledgement.** For each task proposed for the day and authored by a member, the user records `understood` when the task is understood. Otherwise, the user records `needs_clarification`, and the task goes back to its author.
+3. **Decision.** The operation [take in](take-in.md) decides each understood task proposed for the day, by the [test of urgency](../../kernel/processes/plannings.md#^urgency-test). The other tasks of members wait for a decision.
 
 ## Steps at the week
 
 1. **Events.** The user reads the events of the tasks of members that await a decision.
-2. **Decision.** The user decides each such task. To acknowledge it, the user accepts that the task must be carried out, whoever its assignee, and records the time in the field `acknowledged` of the task; a task for the user is acknowledged by its commitment, and a task that a member has already performed and closed is acknowledged after the fact. Otherwise the user refuses the task in the log entry of the planning. When a member writes a task for the user to perform, only a planning commits it, by the [limits](../../kernel/objects/member.md#^limits) of a member.
+2. **Acknowledgement.** For each such task not yet understood, the user records `understood` or `needs_clarification`, as at the day.
+3. **Decision.** The step of commitment of the week planning decides each understood task by one of the four decisions. When a member writes a task for the user to perform, only a planning commits it, by the [limits](../../kernel/objects/member.md#^limits) of a member.
 
 The decision on [members and delegation](../../adr/members-and-delegation.md) leaves two questions of this operation open:
 

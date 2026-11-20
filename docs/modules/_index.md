@@ -7,7 +7,7 @@ aliases:
 ---
 # Modules
 
-States the processes that serve given activities or types of output in particular domains. Each task of these activities or types of output receives its time from the [buckets](../kernel/objects/bucket.md) that admit it, as the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) states.
+States the processes that serve given activities or types of output in particular domains. Each task of these activities or types of output receives its time from the [buckets](../kernel/objects/bucket.md) that hold its target output and its direction, as the decision on [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md) states.
 
 > [!IMPORTANT] Form of a module
 > Each module names the activities or the types of output to which it attaches, as the decision on the [three-layer architecture](../adr/three-layer-architecture.md) proposes. Each module also names the profiles that use it. It holds a note of theory and the procedure of one session. It depends on the kernel alone, as the [layers](../kernel/foundations/layers.md) require.

@@ -35,8 +35,8 @@ Horai records the tasks of complex projects, their priorities and their organiza
 - [x] **Selection of the next task:** the selection rule orders the committed tasks, and reports ties.
 - [x] **View of the week:** the calendar, the committed tasks with the remaining work of each item, and the follow-ups due.
 - [x] **Time spent:** start and stop marks, from which the time spent and the remaining work are computed.
-- [x] **Stages of deliverables:** the milestones of the stages that a deliverable has reached are created by one command.
-- [ ] **Planning sessions:** capture, weekly commitment, cycle planning and checkpoint decisions written by the tool.
+- [x] **Stages of deliverables:** the milestones of the stages that a deliverable has reached are created by one command. The code still provides this command, whereas the documentation retires the stages.
+- [ ] **Planning sessions:** capture, weekly commitment, round planning and checkpoint decisions written by the tool.
 - [ ] **Obsidian plugin:** live views and forms over the same records.
 
 ---
@@ -75,7 +75,7 @@ horai.info()
 | [CLI Reference](docs/guide/cli-reference.md) | Full command registry and options |
 | [Configuration](docs/guide/configuration.md) | Configuration files, environment variables, precedence |
 | [Architecture](docs/internals/architecture.md) | Design strategy, module organization, layers |
-| [Roadmap](TODO.md) | Increments, their steps and their state |
+| [Plan of work](TODO.md) | Increments, their steps and their state |
 
 Full API documentation and rendered guides are also available at
 [esther-poniatowski.github.io/horai](https://esther-poniatowski.github.io/horai/).
