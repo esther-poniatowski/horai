@@ -74,7 +74,7 @@ Each operation declares a procedure of steps. Each step names its performer: the
 
 ## Unscheduled planning
 
-An **unscheduled planning** is a planning triggered by an event, not by the calendar. Such an event is a failed feasibility test, an unexpected task that does not fit, or an overrun. An unscheduled planning performs the operation *adjust*. ^unscheduled-planning
+An **unscheduled planning** is a planning triggered by an event, not by the calendar. Such an event is a failed feasibility test, an unexpected task that does not fit, or an overrun. An unscheduled planning performs the operation *adjust*. A [gate](../objects/milestone.md#^gate) reached also triggers an unscheduled planning, of the cycle that commits endeavors, which records whether the endeavor continues or is dropped. ^unscheduled-planning
 
 - A cycle adjusts its plan only when it declares *adjust*. Every default cycle declares *adjust*.
 - A cycle holds an unscheduled planning when it declares *adjust* and one of its commitments breaks.
@@ -99,15 +99,15 @@ Every planning may read the events of members to plan the coming iterations, as 
 
   The entry of a day planning also holds the marks of the day in `marked` and the main task in `main`.
 - **Reference to the decisions.** Each decision of a planning adds an event to the [events](../objects/work-hierarchy.md#^events) of its record, whose field `in` names the entry of the log of plannings. Thus, the record shows its commitments. A task committed by a declared fortnight and by the week holds, for example, the events `{event: committed, in: 2026-11-09/fortnight}` and `{event: committed, in: 2026-11-16/week}`. The field `committed_in` is retired. ^commitment-event
-- **Proposal.** A **proposal** is the request of an author, the user or a member, that a planning consider a task. The author states the proposal in the field `proposed_for` of the task. Its value is a date or the key of a declared cycle. The default keys are `day`, `week`, `round` and `season`. A task may be proposed for every cycle. At the planning of the cycle that commits the work packages, the round planning by default, a proposed task prompts the creation or the choice of a work package. ^proposal
+- **Proposal.** A **proposal** is the request of an author, the user or a member, that a planning consider a task. The author states the proposal in the field `proposed_for` of the task. Its value is a date or the key of a declared cycle. The default keys are `day`, `week`, `round` and `season`. A task may be proposed for every cycle. A date already past reads as the next day planning, and `check` reports a past date in `proposed_for`, as the decision on [dates and urgency](../../adr/dates-and-urgency.md) states. At the planning of the cycle that commits the work packages, the round planning by default, a proposed task prompts the creation or the choice of a work package. ^proposal
 - **Only a planning commits.** Only a planning commits a task, and only a planning sets `scheduled_for`.
 - **Rules of the kind of record committed.** Two rules follow the kind of record that a planning commits, not the period of its cycle. A recurring task is always in the state `week`, and no planning commits it. The commitment of an endeavor holds until the endeavor is paused, dropped or completed, as its events record.
 
 ## Commitment of endeavors
 
-The **commitment** of an [endeavor](../objects/milestone.md#^endeavor), a deliverable or an investment, makes it active. The planning of the cycle that commits endeavors, the season planning by default, takes that decision at its step of commitment. The operation *admit* is retired, and its rules apply at that step. A candidate is committed when three conditions hold: ^endeavor-commitment
+The **commitment** of an [endeavor](../objects/milestone.md#^endeavor), a one-shot deliverable or an endeavor record, makes it active. A standing output takes no place under a cap. The planning of the cycle that commits endeavors, the season planning by default, takes that decision at its step of commitment. The operation *admit* is retired, and its rules apply at that step. A candidate is committed when three conditions hold: ^endeavor-commitment
 
-- a place is free under the [cap](../objects/bucket.md#^cap) of the bucket of the outer side that holds the candidate, when that bucket states a cap;
+- a place is free under the [cap](../objects/bucket.md#^cap) of the bucket of the outer side that holds the candidate, when that bucket states a cap. The cap states the place of a derived deliverable;
 - the candidate meets the `commitment_criteria` of its aim, when the aim states them, as the [role and aim](../objects/role-and-aim.md#^commitment-criteria) state;
 - the [feasibility test](imposed-deadlines.md#^feasibility-test), which belongs to the operation *assess*, passes with its deadlines.
 
@@ -152,7 +152,7 @@ The planning of the cycle that commits the work packages, the round planning by 
 
 The decision on [plannings across cycles](../../adr/plannings-across-cycles.md) leaves five questions of this process open:
 
-- which planning lists a task proposed for a date;
+- which planning lists a task proposed for a date not yet past;
 - the effect of a task proposed for the season planning;
 - whether a proposal that a member records is an event that calls for a decision;
 - the order, at the week planning, of the proposals and of the unfinished tasks of the ending week;

@@ -12,9 +12,16 @@ aliases:
   - Asset
   - Management output
   - Nature of an output
+  - Standing output
+  - Standing deliverable
+  - One-shot deliverable
+  - Retired output
+  - Flow and stock
   - Capital
-  - Investment
+  - Obligations
+  - Endeavor record
   - Knowledge of a field
+  - Field knowledge
   - Ensemble of assets
   - Tool suite
 ---
@@ -22,7 +29,7 @@ aliases:
 
 > [!QUESTION] Goal: into which class does each output fall, so that the hours of every task are charged to one target output?
 
-An **output** is an artifact or an attainment produced by the work, with a standard that can be checked. An article and a tool are artifacts. An attainment is a level reached by a holder, such as the agent, a system or a relationship, and measured by indicators. A competence, a network of contacts and the visibility of the agent are attainments. The rules of this note are stated in the decisions on [roles, outputs and activities](../../adr/roles-outputs-and-activities.md) and on [outputs, capital and investments](../../adr/outputs-capital-and-investments.md). ^output
+An **output** is an artifact or an attainment produced by the work, with a standard that can be checked. An article and a tool are artifacts. An attainment is a level reached by a holder, such as the agent, a system or a relationship, and measured by indicators. A competence, a network of contacts and the visibility of the agent are attainments. The rules of this note are stated in the decisions on [roles, outputs and activities](../../adr/roles-outputs-and-activities.md), on [outputs and capital](../../adr/outputs-and-capital.md) and on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md). ^output
 
 ## Graph of production
 
@@ -71,51 +78,66 @@ The charge of an output reused across deliverables or shared between roles is st
 A **target output** is an output not embedded in another output: a deliverable, an asset or a management output. The target output of a task is the output to which its hours are charged. That output is read from the parent of the task, as the decision on [workstreams and direction](../../adr/workstreams-and-direction.md) states. ^target-output
 
 - A task of a work package that names a deliverable or an asset takes that target output. The rule holds even when the task produces another output, such as a figure.
+- A task of a work package that names an [endeavor record](#^endeavor-record) takes the standing output named in the `serves` of that endeavor.
 - A task of a work package that names the overhead takes the output of its work package, and a loose task that names the overhead takes its own output. Both outputs are management outputs.
-- A loose task may name a deliverable, an investment or an asset, such as an entry of the register of debt. In that case, its target output is that deliverable, the asset of that investment, or that asset.
+- A loose task may name a deliverable, an endeavor record or an asset, such as an entry of the register of debt. In that case, its target output is that deliverable, the standing output served by that endeavor, or that asset.
 - A loose task without a parent, and a task of a work package without a parent, have no target output.
+
+## Standing and one-shot outputs
+
+A target output either completes or stands, as the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) states. ^standing
+
+- **One-shot deliverable.** A one-shot deliverable completes once its acceptance criteria hold, such as an article. Its record fuses the output with its single [endeavor](milestone.md#^endeavor).
+- **Standing deliverable.** A type of deliverable states `completes`, `true` by default, and a type with `completes: false` is standing. A standing deliverable never completes, states a [standard](role-and-aim.md#^standard) of indicators, and receives maintaining work, such as the platform of a team or a course taught each year. A deliverable may override the value of its type, since the type `software` holds both a script and a maintained library.
+- **Asset.** Every asset is a standing output, and states a standard.
+- **Declaration.** A standing deliverable is declared, as an asset is, and only its [endeavors](milestone.md#^endeavor) are committed.
+- **No change of kind.** A one-shot deliverable stays one-shot, and no deliverable passes from one kind to the other. A new edition is a new one-shot deliverable, which names the former edition in `derived_from`.
+- **End of a standing output.** When the service of a standing output ends, the output is **retired**, by the [events of a standing output](milestone.md#^standing-output-events). When an effort will not be carried out, the effort is dropped instead, by the [events of an endeavor](milestone.md#^computed-status).
 
 ## Nature
 
-The purpose and the nature of an output are two independent axes. The purpose is the output class. The nature is `artifact` or `attainment`, stated by the output type in its field `nature`. ^nature
+Three axes describe an output: the purpose, the completion and the nature. The purpose is the output class. The completion of a deliverable is stated by `completes`. The nature is `artifact` or `attainment`, stated by the output type in its field `nature`. Exactly two pairs of these axes are independent: the purpose and the nature, and the completion and the nature. The purpose and the completion are not independent, since every asset stands. All four combinations of completion and nature exist. The nature applies to an output and to the endeavors on it, so the mastery of one domain, an endeavor on the competence, is checked by indicators. ^nature
 
-| Purpose \ nature | artifact | attainment |
+| Completion \ nature | artifact | attainment |
 | --- | --- | --- |
-| deliverable, imposed by a role | an article, a course, a released framework | a migrated platform, a level of security required of an administrator |
-| asset, kept for the future work of the agent | a tool for the use of the agent, a template, notes on the literature | a competence, a network of contacts, the visibility of the agent |
+| bounded | an article, a one-shot deliverable | the mastery of one domain of mathematics, an endeavor on the competence of the agent |
+| standing | the platform of a team | the network of contacts |
 
 - **The purpose decides the charge,** the [side of the allocation](bucket.md#^sides) and the workstream.
-- **The nature decides how a criterion is checked.** An artifact is checked by inspection, possibly by the acceptance of a party. An attainment is checked by [indicators](role-and-aim.md#^indicator).
-- **An artifact completes, and an attainment does not.** Once completed, an artifact receives only maintaining work. An attainment has no completion.
+- **The completion decides whether an output is counted or measured.** The endeavors complete, and are counted over a period as a [flow](#^flow-and-stock). The standing outputs are measured at a date as a stock.
+- **The nature decides the form of the criteria.** An attainment cannot be inspected, so its acceptance criteria and its standard are [indicators](role-and-aim.md#^indicator) at a level. `check` rejects an attainment whose acceptance criteria are stated conditions only. By the same rule, the milestones of an endeavor on an attainment state their acceptance criteria as indicators at a level. The acceptance criteria of an artifact may be stated conditions, checked by inspection or by the acceptance of a party, as well as indicators at a level.
 
-## Capital
+## Flow and stock
 
-The **capital** of the agent is the stock of its assets, and an asset is one item of that stock. An asset stays with the agent, so its level can be read at any date. A deliverable leaves the agent when it is handed over, so deliverables are counted over a period. The record of an asset is `plan/assets/<id>.yml`, and every asset states its [standard](role-and-aim.md#^standard) there. The term covers tools and competence alike, as the [intellectual capital](../../references/intellectual-capital.md) of an organization covers its structural capital and its human capital. ^capital
+The endeavors form a **flow**, counted over a period. The standing outputs form a **stock**, measured at a date. A [threshold](role-and-aim.md#^threshold) on a count reads the flow, whereas a threshold on an indicator, like every standard, reads the stock. ^flow-and-stock
 
-## Investment
+- **Capital.** The **capital** of the agent is the stock of the assets held by the agent, and an asset is one item of that stock. The record of an asset is `plan/assets/<id>.yml`. The term covers tools and competence alike, as the [intellectual capital](../../references/intellectual-capital.md) of an organization covers its structural capital and its human capital. ^capital
+- **Obligations.** The **obligations** of the agent are the stock of its standing deliverables, owed by the agent to parties. ^obligations
 
-An **investment** is a bounded effort on one asset. An investment creates its asset when the asset is an artifact, such as a first version of a tool. An investment raises its asset when the asset is an attainment, such as a new domain of competence. ^investment
+## Endeavor record
 
-- **Record.** An investment is a plan record, `plan/investments/<id>.yml`, of type `horai:investment@1`. The record states its `title`, its `asset`, its `acceptance_criteria`, its `milestones` and its `events`.
-- **Endeavor.** An investment is an [endeavor](milestone.md#^endeavor), committed like a deliverable. The commitment, the cap, the roadmap and the events of an endeavor apply to it.
-- **Charge.** A work package of an investment names the investment in `serves`, as a work package of a deliverable names the deliverable. Its hours are charged to the asset of the investment, by the [chains of charging](work-hierarchy.md#^chains).
+Every bounded effort is an [endeavor](milestone.md#^endeavor). An endeavor on a standing output is a plan record of its own, `plan/endeavors/<id>.yml`, which names that output in `serves`: a standing deliverable or an asset. A one-shot deliverable has no such record, since its own record fuses the output with its endeavor. ^endeavor-record
+
+- **Examples.** An endeavor on an asset creates the asset, such as a first version of a tool, or raises it, such as a new domain of competence. An endeavor on a standing deliverable changes that deliverable, such as the migration of the platform of a team.
+- **Charge.** The hours of an endeavor record are charged to the standing output named in its `serves`. A work package of the endeavor names the endeavor in its own `serves`, and its hours rise by the [chains of charging](work-hierarchy.md#^chains).
+- **Side.** The side of an endeavor follows from the output named in `serves`. The term "investment" is retired, since no rule reads a name for an endeavor on an asset apart from `serves`.
 
 ## Ensemble of assets
 
-Some work serves a standard that belongs to several assets together, such as the modularity of the interactions between tools. That work is charged to an asset that represents their **ensemble**, such as the `tool-suite` of the agent. The tools remain assets of their own, since each serves work on its own. A task is charged whole to one target output, and its hours are never divided. The rule is stated in the decision on [outputs, capital and investments](../../adr/outputs-capital-and-investments.md). ^ensemble
+Some work serves a standard that belongs to several assets together, such as the modularity of the interactions between tools. That work is charged to an asset that represents their **ensemble**, such as the `tool-suite` of the agent. The tools remain assets of their own, since each serves work on its own. A task is charged whole to one target output, and its hours are never divided. The rule is stated in the decision on [outputs and capital](../../adr/outputs-and-capital.md). ^ensemble
 
 ## Knowledge of a field
 
-Two assets of the nature attainment hold the knowledge of the agent about its field. ^knowledge-of-a-field
+The knowledge of the agent about its field is one asset type of the nature attainment, `field-knowledge`. Its standard holds two indicators: one for the knowledge of the state of the art, the latest results, methods and tools of the field, and one for the knowledge of the needs of the parties served and of the open problems of the field. The rule is stated in the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md). ^knowledge-of-a-field
 
-- **Knowledge of the state of the art.** This asset holds the latest results, methods and tools of the field. *Watching* maintains it, and *surveying* a new area improves it.
-- **Knowledge of needs and open problems.** This asset holds the needs of the parties served, or the open problems of a field that the deliverables of a role could address. *Discovering* improves it. The findings of *discovering* feed the [ideas file](work-hierarchy.md#^ideas-file). The candidate deliverables wait for their commitment in the ideas file.
+- *Watching* maintains the knowledge of a field.
+- *Surveying* a new area improves it, and so does *discovering*. The findings of *discovering* feed the [ideas file](work-hierarchy.md#^ideas-file), in which the candidate deliverables wait for their commitment.
 
-The published works of others remain external resources. One bucket of the outer side may hold both assets.
+The published works of others remain external resources.
 
 ## Release of an asset
 
-When the agent hands an asset to a party, such as a tool released as a framework, the asset becomes the deliverable of a role from that release. The change is recorded by the parent that the work packages of the output name, as the tests of class require. ^release
+When the agent hands an asset to a party, such as a tool released as a framework, the record of the asset stays and changes class. From that release, the output is a standing deliverable of a role. The parent declared by the endeavors on the output marks the change, as the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) states. A change of class is no change of [kind](#^standing), since the kind separates one-shot outputs from standing outputs. The released output stands before and after its release. ^release
 
 ## Open questions
 

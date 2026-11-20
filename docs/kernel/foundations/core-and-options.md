@@ -23,7 +23,7 @@ The core holds what is needed to answer the control questions of classification,
 | Classification | the roles, the aims on the deliverable types of the roles and on the types of asset, the output class of each target output, and the activity, the direction and the workstream of each task |
 | Allocation by bucket | the shares of the outer side on the deliverables of each role and on the types of asset, the floors and ceilings of the inner side on each direction, and the reserves of the overhead, of the urgent repairs and of the work without a target output |
 | Placement | the appointments and the reserves of their preparations, removed from the plannable time, and the blocks |
-| Results | the roadmaps of milestones of the [endeavors](../../adr/outputs-capital-and-investments.md), deliverables and investments, work packages for the next milestone, each with its output or its question and optional acceptance criteria, and question tasks |
+| Results | the roadmaps of milestones of the [endeavors](../objects/milestone.md#^endeavor), one-shot deliverables and endeavor records, work packages for the next milestone, each with its output or its question and optional acceptance criteria, and question tasks |
 | Termination | appetites for exploratory work, estimates for routine work, the time box of a question task, a checkpoint at any consumed budget, and the drop by default |
 | Waits | the waits of each store of actions, with their expected responses and their dates; the requests that open them |
 | Observation | the clock entries on tasks, from which the time spent is computed, the decision entries, and the deviation entries |

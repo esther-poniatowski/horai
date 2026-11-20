@@ -27,7 +27,7 @@ A bucket is named by its key under `buckets` in the agent settings. Its field `a
 - **Outer side.** On the outer side, a bucket attaches to the deliverables of one role, or to a set of types of asset, and receives a share. The outer side divides the time along the [target output](output.md#^target-output) of the work.
 - **Inner side.** On the inner side, a bucket attaches to a [direction](activity.md#^direction), `maintains` or `improves`, and receives a floor or a ceiling. The inner side bounds the time along the direction of the work.
 - **Overhead.** A bucket may attach to the [overhead](work-hierarchy.md#^levels), and receives a reserve.
-- **No category.** The reserve that serves requests attaches to no category.
+- **No category.** The reserve that serves requests and the [reserve for repairs](#^maintenance-band) attach to no category, written `attaches_to: none`, since the category of their work is unknown when their time is set aside.
 
 A bucket of the inner side without `within` bounds the hours of its direction over the plannable time. A bucket of the inner side may name one bucket of the outer side in `within`. In that case, its amount bounds the share of its direction among the hours logged in that bucket. For example, at least 20 % of the hours of the deliverables of the researcher are spent maintaining. The buckets of the outer side are disjoint, so that no hour counts twice on that side. The buckets of the inner side that name no bucket in `within` are disjoint. When a bucket names a bucket of the outer side in `within`, it may overlap another bucket of the inner side on the same direction. For example, two floors count the maintaining hours of the researcher. One floor bounds maintaining work over the plannable time, and the other bounds maintaining work within the bucket of the researcher. ^within
 
@@ -51,9 +51,10 @@ The **allocation** policy fixes the amount of each bucket. The **distribution** 
 
 ## Cap
 
-A bucket of the outer side may state `active_max`, the number of its [endeavors](milestone.md#^endeavor) that may be active at once. The field is optional and has no default. The cap counts the endeavors whose last event is `committed` or `started`, by their [events](milestone.md#^computed-status). ^cap
+A bucket of the outer side may state `active_max`, the number of its [endeavors](milestone.md#^endeavor) that may be active at once. The field is optional and has no default. The cap counts only endeavors: the one-shot deliverables and the endeavor records whose last event is `committed` or `started`, by their [events](milestone.md#^computed-status). The standing outputs take no place, as the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) states. ^cap
 
-- **Shared place.** A derived deliverable shares the place of its source.
+- **Bucket of an endeavor record.** An endeavor record counts under the bucket of the outer side that holds the standing output named in its `serves`, since its hours are charged to that output and the outer side divides the time along the target output.
+- **Shared place.** A derived deliverable shares the place of its source while its source is active, and takes its own place otherwise. A deliverable derived from a standing deliverable always takes its own place, since its source holds none.
 - **Change.** Two plannings may change the cap:
   - the planning of the cycle that commits endeavors, the season by default;
   - the planning of the cycle that allocates on the outer side, the round by default.

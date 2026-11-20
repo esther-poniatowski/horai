@@ -7,6 +7,9 @@ aliases:
   - Status of an endeavor
   - Completion of an endeavor
   - Milestone
+  - Boundary between an endeavor and a milestone
+  - Gate
+  - Type of an endeavor
   - Roadmap
   - Template of a roadmap
   - Rolling-wave planning
@@ -15,6 +18,7 @@ aliases:
   - Paused endeavor
   - Umbrella milestone
   - Dropped endeavor
+  - Retired standing output
   - Phase
 ---
 # Endeavor and milestone
@@ -23,12 +27,38 @@ aliases:
 
 ## Endeavor
 
-An **endeavor** is a [deliverable](role-and-aim.md#^deliverable) or an [investment](output.md#^investment): a bounded effort, committed, with acceptance criteria and a roadmap of milestones. The rules shared by deliverables and investments are stated once, on the endeavor, as the decision on [outputs, capital and investments](../../adr/outputs-capital-and-investments.md) states. Two of these rules are stated in other notes, and the others in the sections below: ^endeavor
+An **endeavor** is a bounded effort, committed, with acceptance criteria, a roadmap of milestones and a completion. An endeavor takes one of two forms, as the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) states: ^endeavor
+
+- a one-shot [deliverable](role-and-aim.md#^deliverable), whose record fuses the output with its single endeavor;
+- an [endeavor record](output.md#^endeavor-record), which names a [standing output](output.md#^standing) in `serves`: a standing deliverable or an asset.
+
+The rules shared by both forms are stated once, on the endeavor. Two of these rules are stated in other notes, and the others in the sections below:
 
 - **Commitment.** An endeavor becomes active when the planning of the cycle that commits endeavors commits it, by the [commitment of endeavors](../processes/plannings.md#^endeavor-commitment).
-- **Cap.** An active endeavor takes a place under the [cap](bucket.md#^cap) of its bucket of the outer side, when that bucket states one.
+- **Cap.** An active endeavor takes a place under the [cap](bucket.md#^cap) of its bucket of the outer side, when that bucket states one. A standing output takes no place.
 
-The charge differs between the two kinds of endeavor. A deliverable is its own target output, whereas an investment charges its hours to its asset, as the [chains of charging](work-hierarchy.md#^chains) state.
+The charge differs between the two forms. A one-shot deliverable is its own target output, whereas an endeavor record charges its hours to the standing output served, as the [chains of charging](work-hierarchy.md#^chains) state.
+
+## Endeavor or milestone
+
+The decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) separates an endeavor from a milestone by two conditions. A bounded effort is an endeavor when both conditions hold: ^boundary-test
+
+- the planning can commit the effort, pause it or drop it on its own;
+- the effort completes with its own acceptance criteria.
+
+Otherwise, the effort is a milestone of the endeavor that it advances. For example, a prototype built only toward a release is a milestone of that release, whereas a spike that decides whether to release is an endeavor of its own.
+
+A milestone may be a **gate**, at which the planning decides to continue the endeavor or to drop it. The prototype built toward a release is a gate of that release. When a gate is reached, it triggers an [unscheduled planning](../processes/plannings.md#^unscheduled-planning) of the cycle that commits endeavors, the season by default. That planning records whether the endeavor continues or is dropped. The decision names no field that marks a gate. ^gate
+
+## Type of an endeavor
+
+Every endeavor reads the template of its [roadmap](#^roadmap) from a type, as the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) states. The type is found by the form of the endeavor: ^endeavor-type
+
+- **One-shot deliverable.** The type of a one-shot deliverable is also the type of its endeavor.
+- **Endeavor record.** The type of a standing output, a standing deliverable type or a type of asset, may declare in `endeavors` the types of the endeavors on its outputs, and need not declare any. A type of deliverable may also declare `endeavors` for its deliverables marked `completes: false`, and declares none for its one-shot deliverables. Each type of endeavor states the defaults that a type of deliverable states: its template in `milestones`, its `predictability`, its prior margin and its typical acceptance criteria. A type declares several types of endeavor where its endeavors differ, such as the migrations and the permission schemes of a platform. A type whose endeavors do not differ declares one type of endeavor, such as the release of a library.
+- **Choice of the type.** An endeavor record names its type of endeavor in its field `type`. An endeavor record without a type states its own milestones.
+
+A link between two endeavors uses `depends_on` or `derived_from`.
 
 ## Milestone
 
@@ -38,7 +68,7 @@ A milestone states its properties under the field names below:
 
 - `id`, its key within the roadmap;
 - `acceptance_criteria`, the state to check, written by the user, in the field that endeavors and work packages also use. A criterion may be an indicator at a level, read from the log of indicators, as the [kinds of criterion](role-and-aim.md#^acceptance-on-indicator) state;
-- `reached_by`, the performer that reaches the milestone: `agent` for the work of the agent, or the key of a party, such as a journal that decides on a submission;
+- `reached_by`, the performer that reaches the milestone: `agent` for the work of the agent, or the key of a party, such as a journal that decides on a submission. In the template of a type, `reached_by` may name a kind of party, such as `co-authors` or `journal`. Each deliverable resolves that kind to one of its declared parties;
 - optionally, a [`deadline`](deadline.md#^deadline-placement), a [`scheduled_for` and an `intended_by`](deadline.md#^other-dates);
 - optionally, a [`predictability`](appetite.md#^predictability-classes), overriding the predictability of the type for the work packages that reach the milestone;
 - optionally, an `estimate`, the prior estimate of the work that reaches the milestone, an ISO 8601 duration. The hours charged [through the milestone](work-hierarchy.md#^milestone-charge) are read against that estimate;
@@ -48,7 +78,7 @@ A deadline shared by several endeavors sits on an **umbrella milestone**. For ex
 
 ## Roadmap
 
-The **roadmap** of an endeavor is its ordered list of milestones, stated in its field `milestones`. The type of a deliverable, or the type of the asset of an investment, gives a **template** of the roadmap in the same field, and the instance holds its own list from its commitment. A loop, such as a second round of revision, appends a repeated milestone to the roadmap of the instance. The word "roadmap" names the list in prose only. The field takes the plural of its items, as `work_packages` and `tasks` do. ^roadmap
+The **roadmap** of an endeavor is its ordered list of milestones, stated in its field `milestones`. The [type of the endeavor](#^endeavor-type) gives a **template** of the roadmap in the same field, and an endeavor record without a type states its own list. The instance holds its own list from its commitment. A loop, such as a second round of revision, appends a repeated milestone to the roadmap of the instance. The word "roadmap" names the list in prose only. The field takes the plural of its items, as `work_packages` and `tasks` do. ^roadmap
 
 ## Rolling-wave planning
 
@@ -81,8 +111,12 @@ An endeavor keeps its history in its list `events`, as every record of the plan 
 
 - **Committed.** The event `committed` makes the endeavor active, for as long as it lasts. Before that event, the endeavor waits for its commitment.
 - **Paused.** The event `paused` keeps the milestones of the endeavor and frees its place under the [cap](bucket.md#^cap) of its bucket. The planning of the cycle that commits endeavors, the season planning by default, offers the endeavor again.
-- **Dropped.** The event `dropped` ends the endeavor for good, and the endeavor keeps its history. An endeavor is dropped only by a decision of a planning, by the [rule of the drop](../processes/plannings.md#^drop), and the event states its `reason`.
+- **Dropped.** The event `dropped` ends the endeavor for good, started or not, and the endeavor keeps its history. The event `started` records whether work began. An endeavor is dropped only by a decision of a planning, by the [rule of the drop](../processes/plannings.md#^drop), and the event states its `reason`.
 - **Completed.** The event `completed` records that the acceptance criteria of the endeavor hold, and its date `on` dates the completion. The date `completed` of the record is retired.
+
+An endeavor ends by `dropped` or by `completed`, and never by `retired`.
+
+A [standing output](output.md#^standing), a standing deliverable or an asset, also keeps a list `events`, which admits only `created`, `paused` and `retired`, as the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) states. The commitment and the drop apply to the endeavors on the output, and never to the output itself. The event `retired` ends the output when its service ends, such as a platform handed over or a tool abandoned after use. The planning of the cycle that commits endeavors, the season planning by default, records that event. ^standing-output-events
 
 ## Early milestone on the product
 
@@ -90,8 +124,8 @@ The template of each type places an **early milestone on the product** near its 
 
 - The argument plan of an article is an early milestone of the article.
 - A first exercise sheet is an early milestone of a course.
-- A minimal version of a tool that runs end to end is an early milestone of the investment that creates the tool.
-- The first exercises solved in a domain being learned are an early milestone of the investment that raises that competence.
+- A minimal version of a tool that runs end to end is an early milestone of the endeavor that creates the tool.
+- The first exercises solved in a domain being learned are an early milestone of the endeavor that raises that competence.
 
 The early milestone follows the [product-first methods](../../references/product-first-methods.md). These methods fix an early, whole state of the product, or a test of it, before the preparatory work. The early milestone bounds the scope of the preparatory work. The budget of that work follows its [predictability](appetite.md#^predictability-classes), as any budget does: an estimate for routine work, and an appetite for exploratory work. A consumed estimate ends in a checkpoint. The signal of a stalled roadmap catches a roadmap that stops advancing.
 

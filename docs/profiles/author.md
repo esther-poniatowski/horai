@@ -32,11 +32,11 @@ Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision
 | `administration` | outer: the deliverables of the role of administrator | no amount proposed; the blocks outside the hours of high energy |
 | `maintenance` | inner, proposed: the direction `maintains`, over the whole plan | a share, `at_least`, a floor; no amount proposed |
 | `tools-maintenance` | inner, proposed: the direction `maintains`, `within` the bucket `tools` | a share, `at_most`, a ceiling; no amount proposed |
-| `requests` | the reserve that serves requests, without category | a reserve, small |
-| `repairs` | the reserve for repairs, drawn on by the urgent repairs | a reserve, sized from the logged load of the repairs |
+| `requests` | `none`: the reserve that serves requests | a reserve, small |
+| `repairs` | `none`: the reserve for repairs, drawn on by the urgent repairs | a reserve, sized from the logged load of the repairs |
 | `overhead` | the overhead | a reserve per week, of at most `PT1H25M` by default |
 
-The other types of asset, such as templates and the knowledge of the field, have no bucket in this sketch, although the shares of the outer side must cover all of its categories. The sketch holds no bucket on reading, since the decision on allocation retires the buckets on activities.
+The other types of asset, such as templates and the type `field-knowledge`, have no bucket in this sketch, although the shares of the outer side must cover all of its categories. The sketch holds no bucket on reading, since the decision on allocation retires the buckets on activities.
 
 The sketch bounds the planned maintaining work, deferred fixes included, by the two sides of a [band](../adr/allocation-by-target-output-and-direction.md), on two scopes:
 
@@ -51,12 +51,12 @@ The meetings with the editor and the events of publicity are appointments, remov
 
 ## Types of deliverable
 
-Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), and a milestone reached by a party names that party in parentheses.
+Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), and a milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states.
 
 | Type | Description | Predictability | Proposed roadmap template |
 | --- | --- | --- | --- |
 | `chapter` | advances one part of the book to the text delivered to the editor | `exploratory` | plan of the chapter complete, with the argument of each section · draft complete · delivered to the editor · reviewed (editor) · revised |
-| `article` | publishes a piece drawn from the book | `routine` | plan of the piece complete · draft complete · submitted · decision received (publication) |
+| `article` | publishes a piece drawn from the book, derived from one chapter | `routine` | plan of the piece complete · draft complete · submitted · decision received (publication) |
 
 ## Cadences
 
@@ -79,5 +79,7 @@ The latency of the editor on a chapter is a few weeks, and each publication has 
 
 - **One buffer for the manuscript.** The deadline of the manuscript spans every chapter, so it sits on an umbrella milestone, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The manuscript is then a deliverable of its own, whose milestone of delivery carries the date and depends on the milestones of the chapters through `depends_on`. The sketch does not yet propose the type of the manuscript or its roadmap template. The [buffer](../kernel/objects/deadline.md#^buffer) of that deadline pools the margins of all chapters, and the deliveries of parts are tested with it in the [cumulative test](../kernel/processes/imposed-deadlines.md#^feasibility-test).
 - **Dates set by the author.** The author may set itself a date for a chapter before the deadline of the manuscript. That date is no deadline, but an `intended_by` on the milestone `delivered to the editor` of the chapter. The planning reads that date when it places the work, and the adjustments of the test of feasibility never read it, as the decision on [dates and urgency](../adr/dates-and-urgency.md) states.
-- **Reading has no natural end.** The plan of a chapter is its early milestone on the product. The reading that precedes the plan is bounded by the budget of its work package and by the checkpoint, as the decision on milestones and roadmaps states. The reading that a chapter needs is a task of a work package of the chapter, charged to `book`. The reading with a deferred payoff serves the knowledge of the state of the art, an asset of the nature attainment, as the decision on [outputs, capital and investments](../adr/outputs-capital-and-investments.md) states. This sketch holds no bucket for that asset.
+- **Reading has no natural end.** The plan of a chapter is its early milestone on the product. The reading that precedes the plan is bounded by the budget of its work package and by the checkpoint, as the decision on milestones and roadmaps states. The reading that a chapter needs is a task of a work package of the chapter, charged to `book`. The reading with a deferred payoff serves the asset of the type `field-knowledge`, of the nature attainment, as the decision on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) states. This sketch holds no bucket for that asset.
+- **Pieces and editions.** An article drawn from a chapter names that chapter in `derived_from`. A second edition of the book is a new one-shot deliverable, which names the first edition in `derived_from`, as the decision on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) states.
+- **Endeavors on the tools.** The note system and the toolchain are standing assets. A first version of a tool, or a bounded change of the note system, is an endeavor that names its asset in `serves`. A tool abandoned is retired, by the event `retired`.
 - **Interviews are handed off first.** A request for an interview is made before the drafting that could run in parallel, by the [key of the hand-off](../kernel/processes/task-selection.md#^hand-off-key).

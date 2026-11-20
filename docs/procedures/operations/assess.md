@@ -31,10 +31,10 @@ The default declarations of the season, the round and the week list *assess* amo
 
 ## Steps
 
-1. **Thresholds.** The user reads each [threshold](../../kernel/objects/role-and-aim.md#^threshold) of an aim whose own period closes with the ending iteration, on the side of a role or on the side of the capital.
+1. **Thresholds.** The user reads each [threshold](../../kernel/objects/role-and-aim.md#^threshold) of an aim whose own period closes with the ending iteration, on the side of the deliverables or on the side of the assets.
    - A threshold on the deliverables of an aim reads a flow. The threshold states `{count, per, milestone}`, and counts the deliverables that reached its milestone within its period. One aim may state several thresholds, each on its own milestone.
-   - A threshold of an aim on a type of asset may count the investments on the assets of that type.
-   - A threshold on an indicator reads a stock. The threshold states `{indicator, bound, level, per}`, and the last value of the indicator recorded in the log of indicators at the close of the period must meet its bound. On an aim on a type of asset, the user reads the threshold on each asset of that type.
+   - A threshold of an aim on a type of asset or on a standing type of deliverable may count the endeavor records on the outputs of that type. When the threshold states `type`, in the form `{count, per, milestone, type}`, the user counts only the endeavors of that type of endeavor.
+   - A threshold on an indicator reads a stock. The threshold states `{indicator, bound, level, per}`, and the last value of the indicator recorded in the log of indicators at the close of the period must meet its bound. On an aim on a type of asset or on a standing type of deliverable, the user reads the threshold on each output of that type.
    - Only the review reports an indicator that has no level.
 2. **Missed thresholds.** The user records a deviation entry for each missed threshold. The planning of the cycle that commits endeavors, the season planning by default, answers that deviation. That answer follows the rule on a missed threshold of the [aims](../../kernel/objects/role-and-aim.md#^aim).
 3. **Deadlines.** The user assesses the deadlines within the horizon of the planning:

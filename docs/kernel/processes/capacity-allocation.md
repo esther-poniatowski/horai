@@ -21,9 +21,9 @@ The time of the agent is divided along the [target output](../objects/output.md#
 - on the **outer side**, the deliverables of one role, or a set of types of asset, such as tools. A task takes the target output of its parent, so its hours fall in the bucket that holds that deliverable or that asset, by the [chains of charging](../objects/work-hierarchy.md#^chains). A task without a target output falls in the category **without target output**;
 - on the **inner side**, a direction. A bucket of the inner side may name one bucket of the outer side in `within`;
 - the overhead;
-- no category, for the reserve that serves requests.
+- no category, `attaches_to: none`, for the reserve that serves requests and for the reserve for repairs, as the [bucket](../objects/bucket.md#^sides) states.
 
-The buckets of the outer side receive shares, and their shares cover every category of that side that holds a target output. The overhead, the work of requests and the urgent repairs receive reserves. The reserve for repairs attaches to no category. Its amount starts as a prior, and the logged load of the repairs replaces that prior. The buckets of the inner side receive only floors and ceilings, and need not cover every task. The hours of the category without target output are served only by a reserve, calibrated from the logged load as the reserve that serves requests is.
+The buckets of the outer side receive shares, and their shares cover every category of that side that holds a target output. The overhead, the work of requests and the urgent repairs receive reserves. The amount of the reserve for repairs starts as a prior, and the logged load of the repairs replaces that prior. The buckets of the inner side receive only floors and ceilings, and need not cover every task. The hours of the category without target output are served only by a reserve, calibrated from the logged load as the reserve that serves requests is.
 
 The note on [buckets](../objects/bucket.md#^within) states how the field `within` bounds a bucket of the inner side, and which buckets may overlap.
 
@@ -53,7 +53,7 @@ The order of computation fixes the base of each share. The appointments and the 
   - A preparation is charged to its parent. The parent is a work package that names the expected deliverable, such as the slides of a talk, or none, such as for the reading before a meeting.
   - The budget of a preparation is reserved in the weeks in which its tasks are committed, before the shares are divided.
   - The hours spent on a preparation count against that reserve, and not against the shares.
-  - The [week planning](../../procedures/week-planning.md) fills the duration of preparation by default from the allocation, the agent may adjust it, and `check` reports a duration that departs from the default.
+  - The [week planning](../../procedures/week-planning.md) fills the duration of a preparation by default with `preparation_default`, a duration stated in the agent settings, as the author settled on 2026-11-20. The kernel gives that field no value. The agent may adjust the duration, and `check` reports a duration that departs from the default.
 
 Apart from the warning on a floor on maintaining work without a source, the check of the settings on buckets remains open, as the open questions below list. The former check of the profile read the [availability](../objects/availability.md) at its low quantile. That check required that the appointments and the reserves leave a plannable capacity, and that the floors and the `exact` shares sum to at most the whole of it. Settings that failed it were revised at the season planning, without reducing the floors.
 
@@ -130,10 +130,9 @@ The decision on [buckets and capacity allocation](../../adr/buckets-and-capacity
   - the cap of the carry-over;
   - a check of room across the two sides.
 
-The decision on the [fit of work to capacity](../../adr/fit-of-work-to-capacity.md) leaves five questions open:
+The decision on the [fit of work to capacity](../../adr/fit-of-work-to-capacity.md) leaves four questions open:
 
 - the fit of the work packages without a target output and of the overhead against their reserves;
-- the default duration of a preparation, filled from the allocation;
 - whether a deadline may borrow the reserve of a preparation;
 - whether the hours served from the other reserves count against the shares;
 - whether the reserve of a preparation counts in the check of `discretion_min`.

@@ -25,8 +25,8 @@ A [role](../kernel/objects/role-and-aim.md) is a mission assigned to the agent a
 
 An aim states an intention, with its criteria, on one of two sides, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states: ^aims
 
-- on the side of a role, an aim bears on a deliverable type of that role: peer-reviewed articles are an aim of the role of researcher;
-- on the side of the capital, an aim bears on a type of asset: learning one domain of mathematics a year is an aim on the type of asset of the competences.
+- on the side of the deliverables, an aim bears on a deliverable type, one-shot or standing, of one role: peer-reviewed articles are an aim of the role of researcher;
+- on the side of the assets, an aim bears on a type of asset: learning one domain of mathematics a year is an aim on the type of asset of the competences.
 
 An aim bears on a type, never on one deliverable or one asset. The result intended for one output is stated by the acceptance criteria of an [endeavor](level-records.md#^endeavor). A deliverable and an asset each name their `aim`, and their type follows from it.
 
@@ -37,7 +37,7 @@ An aim bears on a type, never on one deliverable or one asset. The result intend
 | `type` | per aim | a deliverable type or a type of asset of the domain profile, on which the aim bears | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) |
 | `roles` of an aim | per aim | the identifiers of roles: for an aim on a deliverable type, exactly one role, the parent through which the hours of its deliverables are charged; for an aim on a type of asset, the roles that its assets serve, which the review reads, whereas the hours of its assets stay with the capital and are never divided among those roles | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) |
 | *open*: the properties of an aim | per aim | the characteristic properties of the aim | [aims and targets](../adr/aims-and-targets.md) |
-| `thresholds` | optional | the [thresholds](../kernel/objects/role-and-aim.md#^threshold) of the aim, each a level that a count of instances or an indicator must reach by the close of a period; a threshold on the deliverables of the aim takes the form `{count, per, milestone}`, such as `{count: 2, per: P1Y, milestone: accepted}` for two articles accepted per year; a threshold on an indicator takes the form `{indicator, bound, level, per}`, such as `{indicator: active-collaborations, bound: at_least, level: 20, per: P1Y}`; the key `count` or `indicator` distinguishes the two forms | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md), [explicit names](../adr/explicit-names.md) |
+| `thresholds` | optional | the [thresholds](../kernel/objects/role-and-aim.md#^threshold) of the aim, each a level that a count of instances or an indicator must reach by the close of a period; a threshold on the deliverables of the aim takes the form `{count, per, milestone}`, such as `{count: 2, per: P1Y, milestone: accepted}` for two articles accepted per year; on an aim on a type of standing output, a threshold on a count counts the endeavors on the outputs of the type, in the form `{count, per, milestone, type}`, whose optional `type` names the type of endeavor counted; a threshold on an indicator takes the form `{indicator, bound, level, per}`, such as `{indicator: active-collaborations, bound: at_least, level: 20, per: P1Y}`; the key `count` or `indicator` distinguishes the two forms | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md), [explicit names](../adr/explicit-names.md) |
 | `commitment_criteria` | optional | the commitment criteria of the aim, formerly `admission`, `{ready_when, active_during}`: `ready_when` names the recorded facts that must hold, such as an existing result for an article or an accepted abstract for a talk; `active_during` names the period within which an endeavor of the aim may be active, such as the term of a course | [decisions and events](../adr/decisions-and-events.md), [aims and targets](../adr/aims-and-targets.md) |
 | `acceptance_criteria` | optional | the typical acceptance criteria of the instances of the aim, which its endeavors take, in the form of the acceptance criteria of an [endeavor](level-records.md#^endeavor) | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) |
 | `indicators` | optional | the indicators of the aim, in the form of the `indicators` of an [asset](level-records.md#^asset), such as the impact factor of the venues of the deliverables of the aim | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) |
@@ -62,11 +62,11 @@ An aim states criteria of four kinds, each read by one rule at one time:
 - **threshold**, read on a count or an indicator at the close of a period, in `thresholds`;
 - **indicator**, a quantity with a direction and no level, such as the impact factor of the venues of the agent, reported only at the review.
 
-An indicator becomes an acceptance criterion or a threshold once the agent gives it a level. `horai` records the values stated by the agent, and computes none. The agent records each value of an indicator of an asset or of an aim in the [log of indicators](log-record.md#^indicator-entry), as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
+An indicator becomes an acceptance criterion or a threshold once the agent gives it a level. `horai` records the values stated by the agent, and computes none. The agent records each value of an indicator of a standing output or of an aim in the [log of indicators](log-record.md#^indicator-entry), as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
 
 The note on [thresholds](../kernel/objects/role-and-aim.md#^threshold) states the rules that read a threshold.
 
-The planning of the cycle that commits endeavors, the season planning by default, reads the commitment criteria of an aim when it commits the endeavors of that aim: the deliverables of an aim on a deliverable type, or the [investments](level-records.md#^investment) on the assets of an aim on a type of asset. The operation *admit* is retired, and its rules apply at the step of commitment of that planning, as the decision on [decisions and events](../adr/decisions-and-events.md) states. The cap `active_max`, the order of the candidates of a bucket, and the record of the choice of the agent under `selections` are stated by the [commitment of endeavors](../kernel/processes/plannings.md#^endeavor-commitment). The decision on [aims and targets](../adr/aims-and-targets.md) leaves open the form of a criterion of readiness.
+The planning of the cycle that commits endeavors, the season planning by default, reads the commitment criteria of an aim when it commits the endeavors of that aim: the one-shot deliverables of an aim, and the [endeavor records](level-records.md#^endeavor-record) on its standing deliverables or on its assets. The operation *admit* is retired, and its rules apply at the step of commitment of that planning, as the decision on [decisions and events](../adr/decisions-and-events.md) states. The cap `active_max`, the order of the candidates of a bucket, and the record of the choice of the agent under `selections` are stated by the [commitment of endeavors](../kernel/processes/plannings.md#^endeavor-commitment). The decision on [aims and targets](../adr/aims-and-targets.md) leaves open the form of a criterion of readiness.
 
 ## Buckets
 
@@ -75,14 +75,14 @@ A [bucket](../kernel/objects/bucket.md) is a named amount of time, as the decisi
 - on the **outer side**, the deliverables of one role, or a set of types of asset, such as tools;
 - on the **inner side**, a direction, `maintains` or `improves`, optionally within one bucket of the outer side;
 - the overhead;
-- no category, for the reserve that serves requests and for the reserve for repairs.
+- no category, written `attaches_to: none`, for the reserve that serves requests and for the reserve for repairs.
 
 | Field | When it is required | Values | Source |
 | --- | --- | --- | --- |
 | key | always | the name of the bucket under `buckets`, by which the blocks and the views name it | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md), [explicit names](../adr/explicit-names.md) |
-| `attaches_to` | always | the deliverables of one role, a set of types of asset, a direction, the overhead, or no category | [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md), [explicit names](../adr/explicit-names.md) |
+| `attaches_to` | always | the deliverables of one role, a set of types of asset, a direction, the overhead, or `none` for no category | [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md), [explicit names](../adr/explicit-names.md) |
 | `within` | optional, for a bucket of the inner side | the key of one bucket of the outer side; with `within`, the amount bounds the share of the direction among the hours logged in that bucket | [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md), [explicit names](../adr/explicit-names.md) |
-| `active_max` | optional, for a bucket of the outer side | the number of the [endeavors](level-records.md#^endeavor) of the bucket, deliverables or investments, that may be active at once, with no default, as the [cap](../kernel/objects/bucket.md#^cap) states; a derived deliverable shares the place of its source; the planning of the cycle that commits endeavors, the season by default, and the planning of the cycle that allocates on the outer side, the round by default, may change it | [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md), [explicit names](../adr/explicit-names.md) |
+| `active_max` | optional, for a bucket of the outer side | the number of the [endeavors](level-records.md#^endeavor) of the bucket, one-shot deliverables or endeavor records, that may be active at once, with no default, as the [cap](../kernel/objects/bucket.md#^cap) states; the standing outputs take no place; the place of a derived deliverable is stated on the cap; the planning of the cycle that commits endeavors, the season by default, and the planning of the cycle that allocates on the outer side, the round by default, may change it | [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md), [explicit names](../adr/explicit-names.md) |
 | `mode` | always | `share`, a fraction of the plannable time, or `reserve`, a duration set aside before the shares are divided | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
 | `bound` | always | `at_least`, a floor · `exact`, a fixed amount · `at_most`, a ceiling | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
 | `amount` | always | a fraction for a share, a duration for a reserve | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |
@@ -104,7 +104,7 @@ Any bucket may state its amount as a reserve, and the records name five reserves
 - the reserve of the overhead, at most `PT1H25M` per week by default, covers the week planning, the day plannings and the close of each day;
 - a cycle longer than the week reserves the duration of its planning in the week that holds that planning. That reserve is set aside before the shares are divided, and belongs to the overhead, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states;
 - the reserve that serves requests holds time for work whose category is unknown when the time is set aside. Its amount is a prior, which the logged load replaces;
-- the reserve for repairs serves the unplanned maintaining work, the urgent repairs, beside the reserve that serves requests. The reserve for repairs attaches to no category and belongs to the core of the method. Its amount starts as a prior, and the logged load of the repairs replaces that prior;
+- the reserve for repairs serves the unplanned maintaining work, the urgent repairs, beside the reserve that serves requests. The reserve for repairs states `attaches_to: none` and belongs to the core of the method. Its amount starts as a prior, and the logged load of the repairs replaces that prior;
 - the hours of the category without target output are served by a reserve, calibrated from the logged load in the same way.
 
 The bound has one meaning in every rule that reads it:
@@ -114,6 +114,14 @@ The bound has one meaning in every rule that reads it:
 - an amount bounded `at_most` bounds the hours of its bucket, and yields to a recorded adjustment.
 
 Beside its key, a bucket states only `attaches_to`, `within`, `active_max`, `mode`, `bound`, `amount` and `per`. The request windows, the protection of an amount and the borrowing under a deadline follow from the attachment and the bound of the bucket. A reserve may also be placed in a [cool-down](../kernel/objects/cycle.md#^cool-down), and adds only that placement to the form of a bucket. The decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) leaves open the field that places a reserve there.
+
+## Preparation of an appointment
+
+The agent settings state the default duration of the [preparation of an appointment](../kernel/processes/capacity-allocation.md#^preparation), which the week planning fills on each appointment that calls for a preparation, as the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) states.
+
+| Field | When it is required | Values | Source |
+| --- | --- | --- | --- |
+| `preparation_default` | optional | a duration in ISO 8601, such as `PT3H`; the kernel gives no value | [fit of work to capacity](../adr/fit-of-work-to-capacity.md), [explicit names](../adr/explicit-names.md) |
 
 ## Fields whose placement is open
 
@@ -133,4 +141,4 @@ The floors of the inner side are also checked at the planning of the cycle that 
 
 The decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) leaves open the check of the settings that replaces the minimums on knowledge and competence. The floor on maintaining work has no default amount, as the decision on [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md) states: a floor suits only planned demand that exists, and each profile proposes its own value.
 
-One bucket of the outer side may hold the two assets that keep the knowledge of a field, as the decision on [outputs, capital and investments](../adr/outputs-capital-and-investments.md) states and the [level records](level-records.md) describe.
+The knowledge of a field is one asset type, `field-knowledge`, to which a bucket of the outer side attaches as to any other type of asset, as the decision on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) states and the [level records](level-records.md#^asset) describe.

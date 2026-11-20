@@ -17,7 +17,7 @@ aliases:
 
 The agent settings declare the roles apart and their aims in one list. Each aim on a type of deliverable lists its one role in `roles`, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
 
-- **Consultant.** Each client evaluates this role for its own engagement. The role holds one aim for each type of deliverable below: proposals and engagements.
+- **Consultant.** Each client evaluates this role for its own engagement. The role holds one aim for each type of deliverable below: proposals, engagements and retainers.
 - **Administrator.** The bucket `accounting` attaches to the types of deliverable of this role. The role and its aims are example values: invoices and accounts.
 
 ## Buckets
@@ -29,30 +29,31 @@ Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision
 | `engagements` | outer: the deliverables of the role of consultant | a share, `exact` |
 | `templates` | outer: the types of asset of the nature artifact that hold the templates and the processes of the agent | a share, `at_most` |
 | `upskilling` | outer: the competence of the agent, an asset of the nature attainment | a share, `at_least` |
-| `market` | outer, proposed: the knowledge of the field, two assets of the nature attainment, the knowledge of the state of the art of the domain of the consultant and the knowledge of the needs of its clients | a share, `at_least`; no amount proposed |
+| `market` | outer, proposed: the type `field-knowledge`, of the nature attainment, whose standard holds one indicator on the state of the art of the domain of the consultant and one on the needs of its clients | a share, `at_least`; no amount proposed |
 | `accounting` | outer: the deliverables of the role of administrator | no amount proposed; the blocks outside the hours of high energy |
 | `watch` | inner, proposed: the direction `maintains`, `within` the bucket `market` | a share, `at_least`, a floor; no amount proposed |
 | `maintenance` | inner, proposed: the direction `maintains`, over the whole plan | a share, `at_least`, a floor; no amount proposed |
-| `requests` | the reserve that serves requests, without category | a reserve, with the response modes that each contract states |
-| `repairs` | the reserve for repairs, drawn on by the urgent repairs | a reserve, sized from the logged load of the repairs |
+| `requests` | `none`: the reserve that serves requests | a reserve, with the response modes that each contract states |
+| `repairs` | `none`: the reserve for repairs, drawn on by the urgent repairs | a reserve, sized from the logged load of the repairs |
 | `overhead` | the overhead | a reserve of at most `PT2H30M` per week: the default, raised by the time of the options turned on |
 
 The other types of asset, such as tools, have no bucket in this sketch, although the shares of the outer side must cover all of its categories.
 
 The floor `maintenance` sets a lower bound on the planned maintaining work, deferred fixes included. That floor is the lower side of the [band on maintaining work](../adr/allocation-by-target-output-and-direction.md) over the whole plan. Its sources include the entries of the [register of debt](../kernel/processes/tooling.md#^debt) on the templates, whose tasks state `trigger: debt`. The sketch proposes no ceiling. An error in a delivered result is a fault, entered as a *fixing* task of `trigger: fault`. The client reports such an error as a request. Its fix is an urgent repair, drawn from the reserve `repairs`, when it cannot wait, and is deferred otherwise. The floor on maintaining work has no default amount, as the decision on allocation states, and the sketch proposes no amount yet.
 
-*Watching* the market maintains the knowledge of its state of the art, and the floor `watch` protects it. The tasks of *watching* recur, with `trigger: schedule`. *Discovering* the needs of the clients improves the second asset, and the share of `market` protects it.
+*Watching* the market maintains the knowledge of its state of the art, and the floor `watch` protects it. The tasks of *watching* recur, with `trigger: schedule`. *Discovering* the needs of the clients improves the indicator of that asset on those needs, and the share of `market` protects it. A first version of a template is an endeavor that names the template in `serves`, and a template no longer used is retired, by the event `retired`.
 
 The engagements sold by time and the meetings with clients are appointments, removed from the plannable time. The blocks of an engagement sold by time are agreed with each client. An appointment may state the type of deliverable expected for it, such as a proposal, and the duration of its preparation. That duration replaces the bound per meeting of the former profile. The budget of a preparation is reserved in the weeks in which its tasks are committed, as the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) states. Its hours count against that reserve, not against the shares. Each task of a preparation reads the start of its appointment as a derived deadline, as the decision on [dates and urgency](../adr/dates-and-urgency.md) states. The bucket that receives the hours of an appointment, such as the hours of an engagement sold by time, remains open in the decision on buckets.
 
 ## Types of deliverable
 
-Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. Each template places near its start an [early milestone on the product](../kernel/objects/milestone.md#^early-milestone): the outline of a proposal, and the first version of the result of an engagement. A milestone reached by a party names that party in parentheses.
+Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. Each template places near its start an [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), reached by the agent. These milestones are the outline of a proposal and the first version of the result of an engagement. A milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. Every other milestone is reached by the agent.
 
 | Type | Description | Predictability | Proposed roadmap template |
 | --- | --- | --- | --- |
 | `proposal` | answers a call for a new engagement | `routine` | outline of the approach and of the price written · draft complete · submitted · decision received (client) |
-| `engagement` | delivers the result that a contract sells | `exploratory` | scoping note agreed (client) · first version of the result reviewed (client) · result delivered · accepted (client) |
+| `engagement` | delivers the result that a contract sells | `exploratory` | scoping note written · scoping note agreed (client) · first version of the result complete · first version of the result reviewed (client) · result delivered · accepted (client) |
+| `retainer` | advises one client on request over the term of a contract; standing, `completes: false` | `routine` | none: the standard proposed holds `answer-delay`, the time to answer a request of the client, `{bound: at_most, level: <the time stated by the contract>}` |
 
 ## Cadences
 
@@ -74,4 +75,5 @@ Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, 
 - **Time sold is not a share.** An engagement sold by time removes its blocks, as appointments, from the [plannable capacity](../kernel/objects/availability.md#^plannable-capacity), and the shares apply to what remains. Within a block, the work of the client is ordered by the selection rule, but no appetite bounds the block, whose length the contract fixes.
 - **Several parties to whom the agent is accountable.** Each client holds the agent accountable for its own engagement, and the agent alone sees the sum of the commitments. Therefore, the [cumulative test](../kernel/processes/imposed-deadlines.md#^feasibility-test) is run before a new engagement is committed or a date is promised. The test runs first in the bucket `engagements`, the bucket of every engagement, then over the whole plan.
 - **The floors have no price.** An hour sold has an observed value and an hour of upskilling has none. The ninth [commitment](../kernel/foundations/commitments.md#^c-valuation) forbids a reduction of the floors on that ground. The check of the [agent settings](../specification/agent-settings-record.md) that would bound the time sold, by requiring floors on some categories, remains open in the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md).
+- **A retainer stands until its contract ends.** A retainer is a standing deliverable, as the decision on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) states, and takes no place under a cap. The retainer is retired, by the event `retired`, when its contract ends.
 - **Ordering by the ratio.** Among the work packages of client work that no deadline orders, the [ratio of the cost of delay to the remaining work](../kernel/processes/task-selection.md#^valuation-key) decides.

@@ -29,6 +29,6 @@ A paper passes through four steps: inbox, triaged, read, synthesized. ^pipeline
 | Mode | Source of the reading | Budget |
 | --- | --- | --- |
 | Targeted | a positioning question or a work package | the budget of the work package that needs the reading, within the bucket of its target output |
-| Surveillance | alerts and new publications | one session a week, within the bucket of the knowledge of the state of the art |
+| Surveillance | alerts and new publications | one session a week, within the bucket that holds the asset `field-knowledge` |
 
 The steps of a session are given in the [procedure for a reading session](reading-session.md).
