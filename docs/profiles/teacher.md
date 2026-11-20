@@ -17,8 +17,8 @@ aliases:
 
 The profile holds one role, `teacher`, in two variants. The two variants differ by the calendar of the teaching and by the parties to whom the teacher answers:
 
-- **University lecturer.** A lecturer teaches courses over a term, gives its lectures as appointments, and prepares the materials and the assessments of each course. The lecturer grades under deadlines owed to the students, and answers the questions of the students in office hours. The department evaluates the role, and the role names that party in `evaluated_by`, a party of the kind `department`.
-- **School teacher.** A school teacher teaches classes on a weekly timetable, plans its lessons and marks the work of its pupils, within the calendar of the school. The teacher writes the reports of each term to the parents. The school evaluates the role, and the role names that party in `evaluated_by`, a party of the kind `school`.
+- **University lecturer.** A lecturer teaches courses over a term, gives its lectures as appointments, and prepares the materials and the assessments of each course. The lecturer grades under deadlines owed to the students, and answers the questions of the students in office hours. The department evaluates the role, and the role lists that party in `evaluated_by`, a party of the kind `department`, such as `evaluated_by: [mathematics-department]`.
+- **School teacher.** A school teacher teaches classes on a weekly timetable, plans its lessons and marks the work of its pupils, within the calendar of the school. The teacher writes the reports of each term to the parents. The school evaluates the role, and the role lists that party in `evaluated_by`, a party of the kind `school`, such as `evaluated_by: [school]`.
 
 A researcher who teaches merges this profile with the [research profile](research.md).
 
@@ -26,7 +26,7 @@ The agent settings declare the role apart and every aim in one list, in the form
 
 | Aim | Type | Variant | Proposed criteria |
 | --- | --- | --- | --- |
-| `courses` | `course` | both | a standard proposed for each course, stated with the type `course`; in `commitment_criteria`, a criterion `active_during` that allows the commitment of an endeavor on a course only before its term |
+| `courses` | `course` | both | a standard proposed for each course, declared as the default `indicators` of the type `course`; in `commitment_criteria`, a criterion `active_during` that allows the commitment of an endeavor on a course only before its term |
 | `materials` | `materials`, of the nature `artifact` | both | a standard per bank of materials, such as every exercise stated with its solution |
 | `domain-competence` | `domain-competence`, of the nature `attainment` | both | a threshold that counts the endeavors on the competence completed in a year |
 | `field` | `field-knowledge`, of the nature `attainment` | both | a standard of two indicators, one on the state of the art of the subject and of its teaching, and one on the needs of the students |
@@ -45,7 +45,7 @@ Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision
 | `field` | outer: the type `field-knowledge` | a share, `at_least`; no amount proposed | one session of *watching* a week |
 | `watch` | inner: the direction `maintains`, `within` the bucket `field` | a share, `at_least`, a floor; no amount proposed | the session of *watching* |
 | `maintenance` | inner: the direction `maintains`, `within` the bucket `teaching` | a share, `at_least`, a floor; no amount proposed | — |
-| `requests` | `none`: the reserve that serves requests | a reserve, the office hours of the lecturer or the time given to the questions of pupils and parents | the office hours, as request windows |
+| `requests` | `none`: the reserve that serves requests | a reserve, the office hours of the lecturer or the time given to the questions of pupils and parents | the office hours, as request windows, blocks labelled with the reserve `requests` |
 | `repairs` | `none`: the reserve for repairs | a reserve, sized from the logged load of the repairs | — |
 | `overhead` | the overhead | a reserve per week, of at most `PT1H25M` by default | the blocks of the week planning and of the day plannings |
 
@@ -66,7 +66,7 @@ A milestone reached by a party names in parentheses the kind of party written in
 | --- | --- | --- | --- | --- | --- |
 | `course` | both | teaches one subject to the students of one level, each year | standing, `completes: false` | `routine`, of the type of endeavor `design` | in `endeavors: {design: {milestones}}`, the template of an endeavor that designs or revises a course: assessment of the course stated · syllabus submitted · syllabus approved (`department` or `school`) · materials of the first unit complete · materials of every unit complete |
 
-The early milestone of an endeavor on a course is its assessment, a test of the final performance of the students. Backward design fixes the assessment evidence in the same way, before the activities of teaching. The note on [product-first methods](../references/product-first-methods.md) documents that order. The work that precedes the assessment is bounded by its budget and by the checkpoint, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The standard proposed for a course holds two indicators with their levels:
+The early milestone of an endeavor on a course is its assessment, a test of the final performance of the students. Backward design fixes the assessment evidence in the same way, before the activities of teaching. The note on [product-first methods](../references/product-first-methods.md) documents that order. The work that precedes the assessment is bounded by its budget and by the checkpoint, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. Every course inherits the default `indicators` of the type `course`. Those default indicators state a proposed standard of two indicators with their levels:
 
 - `grading-delay`, the days between an assessment and the return of its grades, `{bound: at_most, level: 14}`;
 - `late-materials`, the lessons of a term whose materials were not available before the lesson, `{bound: at_most, level: 0, per: P6M}`.

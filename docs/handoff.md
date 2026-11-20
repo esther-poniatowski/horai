@@ -113,15 +113,25 @@ The rule `escalate-repeated-corrections` counts the corrections of each concept 
   - the party that evaluates a role, in `evaluated_by`, and the indicators named by the acceptance criteria of an endeavor, stated on the [role](kernel/objects/role-and-aim.md#^role) and the [indicator](kernel/objects/role-and-aim.md#^indicator);
   - the scale of worth, the hours of high energy, the overrides of the parameters and the enabled mechanisms in the [agent settings](specification/agent-settings-record.md), and the values that each profile proposes for them.
 
+  A fifth pass carries the points amended by the author into the kernel, the procedures, the specification, the profiles and the design overview:
+  - the events `paused`, `resumed`, `released` and `retired`, recorded by the planning of the cycle that commits endeavors, stated on the [events of a standing output](kernel/objects/milestone.md#^standing-output-events);
+  - the schema `horai:deliverable@1` and `completes: false` of a released record, stated on the [release of an asset](kernel/objects/output.md#^release);
+  - the field `indicators` of an endeavor, and the default `indicators` of a standing type, stated on the [indicator](kernel/objects/role-and-aim.md#^indicator) and the [standard](kernel/objects/role-and-aim.md#^standard);
+  - `evaluated_by` as a list of declared parties, stated on the [role](kernel/objects/role-and-aim.md#^role), with the evaluating parties of every role of the profiles except the roles of administrator;
+  - the default kinds of party, in the [domain profile record](specification/domain-profile-record.md), and the two reports of `check` on a milestone resolved from a kind, stated on the [milestone](kernel/objects/milestone.md#^milestone);
+  - the blocks of a reserve, among them the request window and the block of repairs, stated on the [blocks of a reserve](kernel/processes/capacity-allocation.md#^reserve-blocks).
+
+  The author then settled the form of `attaches_to`: a key names a role, a set of types of asset or a direction, beside the keywords `overhead` and `none`, as the decision on [allocation by target output and direction](adr/allocation-by-target-output-and-direction.md) states.
+
   The points below are decided by no record:
   - the field that marks a gate;
   - the type of asset `competence` of the profiles, beside the type `domain-competence` produced by *training*;
-  - the planning that records the events `paused`, `resumed` and `released` of a standing output;
-  - the schema and the fields of a released record once it sits under `plan/deliverables/`;
-  - the field in which an endeavor declares its own indicators, and the entry of the log of indicators that records their values;
-  - whether `evaluated_by` names one party or several. The profiles name no evaluating party for a role evaluated by several parties: the principal investigator, the consultant, the founder and the platform administrator. The roles of administrator of the profiles name none either;
-  - the check that `evaluated_by` and `kind` name declared values, and that each deliverable resolves a kind of party to a declared party of that kind;
-  - the kinds of party of the default domain profile, and the kinds of the parties that no template names, such as the reviewers, the students or the contractors.
+  - the entry of the log of indicators that records the values of the indicators declared by an endeavor, since an entry names a standing output or an aim;
+  - how an output overrides or extends the default `indicators` of its type, indicator by indicator or as a whole;
+  - whether the decision fixes the default kinds of party to exactly `supervisor`, `team`, `client`, `editor`, `reviewer` and `user`, or names them as examples;
+  - whether `check` reports an `evaluated_by` that names an undeclared party, or a `kind` that names an undeclared kind of party;
+  - the kinds of the parties that no template names, such as the students or the contractors, and the parties that evaluate the roles of administrator of the profiles;
+  - the length of a block of a reserve. The [typical week record](specification/typical-week-record.md) gives the half-day only to the blocks of a bucket or of the overhead. That record gives a request window the length computed from the reactive load, and no length to a block of repairs.
 
   The implementation debt is listed under the step "Implementation of the redesign" of the [plan of work](../TODO.md).
 - **Members and delegation.** The decision on [members and delegation](adr/members-and-delegation.md) lists twelve open questions.
@@ -134,7 +144,8 @@ The rule `escalate-repeated-corrections` counts the corrections of each concept 
   - the dates on tasks, the `intended_by` and the triggers of the maintaining tasks of the profiles;
   - the four types of endeavor of the platform and their templates, and the direction `improves` of *provisioning*;
   - the type of endeavor `release` of a library and of the type `software`, whose template opens on the gate "prototype running end to end", and the type of endeavor `domain` of the competence;
-  - the kinds of party of each profile, such as `team` and `team-lead` of the platform and `users` of the independent developer, and the worth and the parameters proposed for a typical agent. No profile proposes a span of high energy.
+  - the kinds of party of each profile, such as `team` and `team-lead` of the platform and `users` of the independent developer, and the worth and the parameters proposed for a typical agent. No profile proposes a span of high energy;
+  - the example parties of each `evaluated_by`, the kind `investor` of the solo founder, and the default `indicators` of the types `platform` and `course`.
 
   The research profile no longer holds the aim on the tools, the buckets `tools` and `tools-maintenance`, or the asset `tool-suite`. The code of a researcher is an intermediate output of the articles, and the freed share of 15% stays free. The types of endeavor of the consultant are not yet keyed in `endeavors`.
 

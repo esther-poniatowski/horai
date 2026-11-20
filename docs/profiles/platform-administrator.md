@@ -15,13 +15,13 @@ aliases:
 
 ## Roles and aims
 
-The profile holds one role, `platform-administrator`, evaluated by the team and by its lead. The platform holds the organization of the repositories of the team, the permissions, the automated workflows, and the framework and the tools with which the team organizes its meetings. The persons of the team are parties of the plan, and not [members](../kernel/objects/member.md) of its team.
+The profile holds one role, `platform-administrator`, evaluated by the team and by its lead. The role lists them in `evaluated_by` as two parties, of the kinds `team` and `team-lead`, such as `evaluated_by: [team, team-lead]`. The platform holds the organization of the repositories of the team, the permissions, the automated workflows, and the framework and the tools with which the team organizes its meetings. The persons of the team are parties of the plan, and not [members](../kernel/objects/member.md) of its team.
 
 The agent settings declare the role apart and every aim in one list, in the form stated by the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md):
 
 | Aim | Type | Proposed criteria |
 | --- | --- | --- |
-| `platform` | `platform` | a standard proposed for the platform, stated with the type `platform` |
+| `platform` | `platform` | a standard proposed for the platform, declared as the default `indicators` of the type `platform` |
 | `tutorials` | `tutorial` | a [threshold](../kernel/objects/role-and-aim.md#^threshold) `{count: 1, per: P3M, milestone: published}` |
 | `automation` | `script`, of the nature `artifact` | a standard per script, such as an indicator `failing-tests`, `{bound: at_most, level: 0}` |
 | `domain-competence` | `domain-competence`, of the nature `attainment` | a threshold that counts the endeavors on the competence completed in a year |
@@ -41,7 +41,7 @@ Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision
 | `field` | outer: the type `field-knowledge` | a share, `at_least`; no amount proposed | one session of *watching* a week |
 | `watch` | inner: the direction `maintains`, `within` the bucket `field` | a share, `at_least`, a floor; no amount proposed | the session of *watching* |
 | `maintenance` | inner: the direction `maintains`, `within` the bucket `platform` | a share, `at_least`, a floor; no amount proposed | — |
-| `requests` | `none`: the reserve that serves requests | a reserve, the largest of the plan, a prior that the logged load replaces | several request windows a day |
+| `requests` | `none`: the reserve that serves requests | a reserve, the largest of the plan, a prior that the logged load replaces | several request windows a day, blocks labelled with the reserve `requests` |
 | `repairs` | `none`: the reserve for repairs | a reserve, larger than in the other profiles, sized from the logged load of the repairs | — |
 | `overhead` | the overhead | a reserve per week, of at most `PT1H25M` by default | the blocks of the week planning and of the day plannings |
 
@@ -77,7 +77,7 @@ The type `platform` declares four [types of endeavor](../kernel/objects/mileston
 | `migration` | moves the repositories, the workflows or the components of the team from one service to another | target service running end to end on one repository · migration approved (`team-lead`) · every repository migrated · former service disconnected |
 | `onboarding` | sets up the procedure that gives each new member of the team access, tools and guidance | procedure run end to end for one new member · procedure approved (`team-lead`) · guidance published |
 
-The standard of the platform holds indicators with their levels, such as:
+The platform inherits the default `indicators` of the type `platform`. Those default indicators state the standard of the platform, with levels such as:
 
 - no person of the team without two-factor authentication, `{bound: at_most, level: 0}`;
 - no account of a person who left the team, `{bound: at_most, level: 0}`;

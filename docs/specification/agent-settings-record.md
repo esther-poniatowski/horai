@@ -33,7 +33,7 @@ An aim bears on a type, never on one deliverable or one asset. The result intend
 | Field | When it is required | Values | Source |
 | --- | --- | --- | --- |
 | `roles` | always | one entry per role of the agent, keyed by its identifier, `{description, evaluated_by}`; the field `description` states the mission of the role | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md), [roles, outputs and activities](../adr/roles-outputs-and-activities.md) |
-| `evaluated_by` | per role | the key of the [party](party-record.md) that evaluates the role, such as the supervisor of a doctoral researcher | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md), [explicit names](../adr/explicit-names.md) |
+| `evaluated_by` | per role | the list of the keys of the declared [parties](party-record.md) that evaluate the role, one or several, such as `[supervisor]` for a doctoral researcher or `[university, research-council]` for a principal investigator | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md), [explicit names](../adr/explicit-names.md) |
 | `aims` | for each aim of the agent | one entry per aim, keyed by the identifier of the aim, `{type, roles, thresholds, commitment_criteria, acceptance_criteria, indicators}` | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) |
 | `type` | per aim | a deliverable type or a type of asset of the domain profile, on which the aim bears | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) |
 | `roles` of an aim | per aim | the identifiers of roles: for an aim on a deliverable type, exactly one role, the parent through which the hours of its deliverables are charged; for an aim on a type of asset, the roles that its assets serve, which the review reads, whereas the hours of its assets stay with the capital and are never divided among those roles | [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) |
@@ -47,8 +47,8 @@ The aims of both sides form one list, in the form below, whereas the roles are d
 
 ```yaml
 roles:
-  researcher: {description: ..., evaluated_by: ...}
-  teacher: {description: ..., evaluated_by: ...}
+  researcher: {description: ..., evaluated_by: [...]}
+  teacher: {description: ..., evaluated_by: [...]}
 aims:
   journal-articles: {type: article, roles: [researcher], thresholds: [...], commitment_criteria: {...}, acceptance_criteria: [...], indicators: {...}}
   analysis-tools: {type: tool, roles: [researcher, teacher], thresholds: [...]}
@@ -73,15 +73,15 @@ The planning of the cycle that commits endeavors, the season planning by default
 
 A [bucket](../kernel/objects/bucket.md) is a named amount of time, as the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) states. The decision on [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md) sets the attachments of its two sides. The outer side divides the time along the [target output](../kernel/objects/output.md#^target-output) of the work, and the inner side bounds the time along its direction. Each bucket attaches to one of four objects:
 
-- on the **outer side**, the deliverables of one role, or a set of types of asset, such as tools;
-- on the **inner side**, a direction, `maintains` or `improves`, optionally within one bucket of the outer side;
-- the overhead;
+- on the **outer side**, the deliverables of one role, written `attaches_to: {role: researcher}`, or a set of types of asset, written `attaches_to: {types: [tool, workspace]}`;
+- on the **inner side**, a direction, written `attaches_to: {direction: maintains}` or `{direction: improves}`, optionally within one bucket of the outer side;
+- the overhead, written `attaches_to: overhead`;
 - no category, written `attaches_to: none`, for the reserve that serves requests and for the reserve for repairs.
 
 | Field | When it is required | Values | Source |
 | --- | --- | --- | --- |
 | key | always | the name of the bucket under `buckets`, by which the blocks and the views name it | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md), [explicit names](../adr/explicit-names.md) |
-| `attaches_to` | always | the deliverables of one role, a set of types of asset, a direction, the overhead, or `none` for no category | [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md), [explicit names](../adr/explicit-names.md) |
+| `attaches_to` | always | `{role: <role>}`, the deliverables of one role · `{types: [<type of asset>, …]}`, a set of types of asset · `{direction: maintains}` or `{direction: improves}` · `overhead` · `none`, no category | [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md), [explicit names](../adr/explicit-names.md) |
 | `within` | optional, for a bucket of the inner side | the key of one bucket of the outer side; with `within`, the amount bounds the share of the direction among the hours logged in that bucket | [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md), [explicit names](../adr/explicit-names.md) |
 | `active_max` | optional, for a bucket of the outer side | the number of the [endeavors](level-records.md#^endeavor) of the bucket, one-shot deliverables or endeavor records, that may be active at once, with no default, as the [cap](../kernel/objects/bucket.md#^cap) states; the standing outputs take no place; the place of a derived deliverable is stated on the cap; the planning of the cycle that commits endeavors, the season by default, and the planning of the cycle that allocates on the outer side, the round by default, may change it | [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md), [explicit names](../adr/explicit-names.md) |
 | `mode` | always | `share`, a fraction of the plannable time, or `reserve`, a duration set aside before the shares are divided | [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md) |

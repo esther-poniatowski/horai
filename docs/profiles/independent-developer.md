@@ -17,7 +17,7 @@ aliases:
 
 The agent settings declare the role apart and its aims in one list. Each aim on a type of deliverable lists its one role in `roles`, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
 
-- **Maintainer.** The users of the software evaluate this role, and the role names them in `evaluated_by`, as a party of the kind `users`. The domain profile declares that kind in `party_kinds`. The role holds one aim on the type of deliverable below, the maintained library.
+- **Maintainer.** The users of the software evaluate this role, and the role lists them in `evaluated_by` as one party of the kind `users`, `evaluated_by: [users]`. The domain profile declares that kind in `party_kinds`. The role holds one aim on the type of deliverable below, the maintained library.
 
 ## Buckets
 

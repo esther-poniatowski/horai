@@ -17,7 +17,7 @@ aliases:
 
 The agent settings declare the roles apart and their aims in one list. Each aim on a type of deliverable lists its one role in `roles`, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
 
-- **Founder.** The customers and the investors evaluate this role. The role holds one aim for each type of deliverable below, offers and the product in operation, and, as an example value, the updates to investors.
+- **Founder.** The customers and the investors evaluate this role. The role lists in `evaluated_by` parties of the kinds `customer` and `investor`, such as `evaluated_by: [pilot-customer, seed-fund]`. The role holds one aim for each type of deliverable below, offers and the product in operation, and, as an example value, the updates to investors.
 - **Administrator.** The bucket `administration` attaches to the types of deliverable of this role. The role and its aims are example values: accounts and declarations to authorities.
 
 ## Buckets
@@ -47,7 +47,7 @@ The meetings with investors and partners are appointments, removed from the plan
 
 ## Types of deliverable
 
-Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), and a milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. The domain profile declares that kind in `party_kinds`: `customer`.
+Each type states a [roadmap](../kernel/objects/milestone.md#^roadmap) template, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The templates below are proposals of the profile. The first milestone of each template is its [early milestone on the product](../kernel/objects/milestone.md#^early-milestone), and a milestone reached by a party names in parentheses the kind of party written in its `reached_by`, which each deliverable resolves to one of its declared parties, as the [milestone](../kernel/objects/milestone.md#^milestone) states. The domain profile declares in `party_kinds` that kind, `customer`, and the kind `investor` of the parties listed in `evaluated_by`.
 
 | Type | Description | Predictability | Proposed roadmap template |
 | --- | --- | --- | --- |

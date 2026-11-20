@@ -17,7 +17,7 @@ aliases:
 
 The agent settings declare the roles apart and their aims in one list. Each aim on a type of deliverable lists its one role in `roles`, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
 
-- **Author.** The editor evaluates this role, and the role names that party in `evaluated_by`, a party of the kind `editor`. The role holds one aim for each type of deliverable below: the chapters of the book and the articles drawn from it.
+- **Author.** The editor evaluates this role, and the role lists that party in `evaluated_by`, a party of the kind `editor`, such as `evaluated_by: [series-editor]`. The role holds one aim for each type of deliverable below: the chapters of the book and the articles drawn from it.
 - **Administrator.** The bucket `administration` attaches to the types of deliverable of this role. The role and its aims are example values: contracts and invoices.
 
 ## Buckets

@@ -12,10 +12,10 @@ aliases:
 
 ## Roles and aims
 
-The profile holds one role, `researcher`, in two variants. The two variants differ by the party that evaluates the role and by the types of deliverable that the role requires:
+The profile holds one role, `researcher`, in two variants. The two variants differ by the parties that evaluate the role and by the types of deliverable that the role requires:
 
-- **Early-career researcher.** A doctoral or postdoctoral researcher is accountable to a supervisor or to a principal investigator, a party of the kind `supervisor`, which the role names in `evaluated_by`. The role requires abstracts, articles, posters, talks and software, and, for a doctoral researcher, the chapters of a thesis and the thesis itself.
-- **Principal investigator.** A principal investigator leads a group, and is accountable to its institution and to its funders. The role adds grant proposals, the supervision of students and the reviews of manuscripts to the types of the early-career variant, except the chapters and the thesis.
+- **Early-career researcher.** A doctoral or postdoctoral researcher is accountable to a supervisor or to a principal investigator, a party of the kind `supervisor`, which the role lists in `evaluated_by`, such as `evaluated_by: [thesis-supervisor]`. The role requires abstracts, articles, posters, talks and software, and, for a doctoral researcher, the chapters of a thesis and the thesis itself.
+- **Principal investigator.** A principal investigator leads a group, and is accountable to its institution and to its funders. The role lists in `evaluated_by` one party of the kind `institution` and one party of the kind `funder` for each funder, such as `evaluated_by: [university, research-council]`. The role adds grant proposals, the supervision of students and the reviews of manuscripts to the types of the early-career variant, except the chapters and the thesis.
 
 When the researcher also teaches, this profile merges with the [teacher profile](teacher.md). The role `teacher`, its aims and its buckets are then added, and an aim on a type of asset may list both roles.
 
@@ -55,7 +55,7 @@ Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision
 | `field` | outer: the type `field-knowledge` | a share, `at_least`; no amount proposed | one session of *watching* a week, as the [bibliography module](../modules/bibliography/reading-pipeline.md) proposes |
 | `watch` | inner: the direction `maintains`, `within` the bucket `field` | a share, `at_least`, a floor; no amount proposed | the session of *watching* |
 | `maintenance` | inner: the direction `maintains`, over the whole plan | a share, `at_least`, a floor; no amount proposed | the blocks outside the hours of high energy |
-| `requests` | `none`: the reserve that serves requests | a reserve, `exact`, `PT1H30M` per week for the early-career variant, larger for a principal investigator; a prior that the logged load replaces | one request window a day |
+| `requests` | `none`: the reserve that serves requests | a reserve, `exact`, `PT1H30M` per week for the early-career variant, larger for a principal investigator; a prior that the logged load replaces | one request window a day, a block labelled with the reserve `requests` |
 | `repairs` | `none`: the reserve for repairs | a reserve; no prior proposed, since the logged load of the repairs sizes it | — |
 | `overhead` | the overhead | a reserve, `at_most`, `PT1H25M` per week | the blocks of the week planning and of the day plannings |
 

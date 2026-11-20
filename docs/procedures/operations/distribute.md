@@ -33,7 +33,7 @@ Two default declarations list *distribute* among the operations of their plannin
 
 ## Steps for the request windows
 
-1. **Request windows.** Where reactive work is on, the user reads the computed length of the request windows, and places them between the blocks, as the time of the [reserve that serves requests](../../kernel/processes/reactive-work.md#^reserve).
+1. **Request windows.** Where reactive work is on, the user reads the computed length of the request windows, and places them between the blocks, as the time of the [reserve that serves requests](../../kernel/processes/reactive-work.md#^reserve). Each request window is a block labelled with the reserve `requests`.
 
 ## Steps for the work of a week
 

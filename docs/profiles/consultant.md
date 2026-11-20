@@ -17,7 +17,7 @@ aliases:
 
 The agent settings declare the roles apart and their aims in one list. Each aim on a type of deliverable lists its one role in `roles`, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
 
-- **Consultant.** Each client evaluates this role for its own engagement. The role holds one aim for each type of deliverable below: proposals, engagements and retainers.
+- **Consultant.** Each client evaluates this role for its own engagement. The role lists in `evaluated_by` one party of the kind `client` for each current client, such as `evaluated_by: [client-a, client-b]`. The role holds one aim for each type of deliverable below: proposals, engagements and retainers.
 - **Administrator.** The bucket `accounting` attaches to the types of deliverable of this role. The role and its aims are example values: invoices and accounts.
 
 ## Buckets
