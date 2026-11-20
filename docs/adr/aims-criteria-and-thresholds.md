@@ -36,7 +36,7 @@ The decision on [aims and targets](aims-and-targets.md) bound an aim to a delive
     analysis-tools: {type: tool, roles: [researcher, teacher], thresholds: [...]}
   ```
 
-  Each role names the party that evaluates it in `evaluated_by`: `roles: {<id>: {description, evaluated_by}}`.
+  Each role names the parties that evaluate it in `evaluated_by`, a list of one or several declared parties: `roles: {<id>: {description, evaluated_by: [<party>, ...]}}`.
 
   Every aim lists its roles under one key, `roles`. An aim on a deliverable type lists exactly one role, the parent through which the hours of its deliverables are charged. An aim on a type of asset lists the roles that its assets serve, which the review reads, whereas the hours of its assets stay with the capital and are never divided among those roles. A deliverable and an asset both name their `aim`, and their type follows from it.
 

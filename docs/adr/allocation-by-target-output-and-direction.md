@@ -31,11 +31,19 @@ The decision on [buckets and capacity allocation](buckets-and-capacity-allocatio
 
 - **Outer side.** A bucket of the outer side attaches to the deliverables of one role, or to a set of types of asset, and receives a share. The overhead receives a reserve, and so does the work of requests, as before. The shares of the outer side cover every category that holds a target output.
 - **Inner side.** A bucket of the inner side attaches to a direction, `maintains` or `improves`, and receives a floor or a ceiling. A bucket of the inner side may name one bucket of the outer side in `within`. With `within`, the amount of the bucket of the inner side bounds the share of that direction among the hours logged in the bucket of the outer side. An example is at least 20 % of the hours of the deliverables of the researcher spent maintaining.
+- **Form of the attachment.** The value of `attaches_to` names the object of the bucket under a key, which states whether that object is a role, a set of types of asset or a direction:
+  - `{role: researcher}` names the deliverables of one role;
+  - `{types: [tool, workspace]}` names a set of types of asset;
+  - `{direction: maintains}` names a direction;
+  - the keywords `overhead` and `none` name the overhead and no category.
+
+  Consequently, a role, a type of asset and a direction may share a name.
 - **Overlap on the inner side.** The buckets of the inner side without `within` are disjoint. When a bucket of the inner side names a bucket of the outer side in `within`, it may overlap another bucket of the inner side on the same direction.
 - **Cap of a bucket.** A bucket of the outer side may state `active_max`, the number of its [endeavors](outputs-and-capital.md) that may be active at once; the standing outputs take no place. The field is optional and has no default. A derived deliverable shares the place of its source while its source is active, and takes its own place otherwise. The planning of the cycle that commits endeavors, the season by default, may change the cap. The planning of the cycle that allocates on the outer side, the round by default, may also change the cap. The global cap `active_deliverables_max` is retired. The order of commitment that put first the candidates of a bucket without active work is retired as well. When the candidates of a bucket outnumber its free places, the earliest deadline comes first, then the choice of the agent. The choice is recorded under `selections` in the log entry of the planning, one record per bucket: `{bucket, selected, over, reason}`, the endeavors selected, the candidates passed over, and the reason.
 - **Service of maintaining work.** Maintaining work is **planned** when a planning commits it before its iteration, and **unplanned** when it enters laterally because it cannot wait. The nature and the arrival of an issue are stated by the decision on [workstreams and direction](workstreams-and-direction.md); the allocation reads only the service:
   - maintaining work is bounded by a band, a floor and a ceiling on *maintains*, optionally `within` a bucket of the outer side, and the band bounds the planned maintaining work, deferred fixes included;
   - the unplanned maintaining work, the urgent repairs, draws on the **reserve for repairs**, a reserve of its own beside the reserve that serves requests. An urgent repair enters the plan as the ninth [lateral entry](../kernel/processes/plannings.md#^lateral-entries). The reserve for repairs attaches to no category, written `attaches_to: none` as for the reserve that serves requests, since the asset of a repair is unknown when its time is set aside, and belongs to the core of the method, since every plan holds outputs that can fail. Its amount is a prior, which the logged load of the repairs replaces;
+  - a block of the typical week may be labelled with a reserve: a request window is a block of the reserve `requests`, and a block of repairs a block of the reserve `repairs`. A block of a reserve serves the work of that reserve; when none of that work is waiting, it serves the bucket of the outer side with the lowest cover;
   - the check of the settings warns when a floor on maintaining work covers no source of planned work: recurring tasks, the register of debt, the tasks created when an alert is crossed, or deferred fixes.
 
   No rule of allocation reads the labels preventive and corrective.
@@ -62,6 +70,7 @@ The decision on [buckets and capacity allocation](buckets-and-capacity-allocatio
 - **A mandatory cap, or a default value.** Rejected by the author.
 - **Preventive against corrective as the axis of the allocation.** Rejected by the author: a known fault that can wait would not be protected by the floor, whereas urgent repairs would meet it.
 - **One reserve for requests and repairs.** Rejected by the author in favour of a reserve for repairs.
+- **A bare value of `attaches_to`, resolved among the declared roles, types and directions.** Rejected by the author: the value would not state whether its object is a role, a type or a direction, and a name declared twice would need a report of `check`.
 - **Preventive work identified by recurrence only.** Rejected: preventive work need not be a task defined in advance, as debt shows.
 
 ## Consequences
@@ -77,3 +86,4 @@ The decision on [buckets and capacity allocation](buckets-and-capacity-allocatio
 - The decision on [decisions and events](decisions-and-events.md) amends this decision in place: the cycle that commits endeavors, and the order of commitment.
 - The floor on maintaining work has no default amount. A floor suits only planned demand that exists, and each profile proposes its own value; the band of the decision on buckets is an example.
 - The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) amends this decision in place: the cap counts the endeavors only, and a derived deliverable takes its own place once its source is no longer active.
+- This decision is amended in place on 2026-11-20: the value of `attaches_to` names its object under a key.

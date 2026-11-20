@@ -260,6 +260,7 @@ The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.
 | — | event `retired` of a standing output | on which date did the service of a standing output end? |
 | knowledge of the state of the art · knowledge of needs and open problems, two assets | `field-knowledge`, one type of asset whose standard holds one indicator for each | which asset holds the knowledge of the agent about its field? |
 | a reserve attached to no category | `attaches_to: none` | which object does a reserve that serves no category attach to? |
+| the object of a bucket, written as a bare name | `attaches_to: {role: <role>}` · `{types: [<type of asset>]}` · `{direction: maintains}` · `overhead` · `none` | does the bucket attach to a role, a set of types of asset, a direction, the overhead or no category, and to which one? |
 | — | `preparation_default`, a duration in the agent settings | how long does the preparation of an appointment take by default? |
 | — | `type` of a threshold on a count, `{count, per, milestone, type}`, optional | which type of endeavor does the count read? |
 | — | a kind of party in `reached_by` of a template, such as `co-authors` or `journal`, resolved on each deliverable | which kind of party reaches the milestone of a template? |
@@ -268,6 +269,10 @@ The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.
 | — | `party_kinds` in the domain profile, and `kind` of a party | which kinds of party may a template name, and of which kind is a party? |
 | — | `evaluated_by` of a role | which party evaluates the role? |
 | `worth`, `energy`, `parameters` in the domain profile | the same fields in the agent settings, with the enabled mechanisms | which settings describe one agent rather than a domain? |
+| `evaluated_by: <party>` | `evaluated_by: [<party>, ...]` | which parties evaluate the role? |
+| — | default `indicators` of a standing type, inherited by its outputs | which standard does a standing output of the type hold unless it states otherwise? |
+| — | `indicators` of an endeavor | which indicators does an endeavor declare for its own criteria? |
+| request window | a block of the typical week labelled with the reserve `requests` | where are the requests of others served? |
 
 ### Tasks
 
