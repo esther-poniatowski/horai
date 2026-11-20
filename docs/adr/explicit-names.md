@@ -22,6 +22,11 @@ The terms "theme", "enablement", "capability", "cycle", "role" and "regime" were
 - **Criterion.** A field name, read with its value in a record, states what the value means without the glossary. The criterion binds the keys and the values alike. It complements the rule of terms of the [alignment with the time-management course](time-management-alignment.md), which takes a term of the references where one exists.
 - **Renames.** The names of the tables below replace the current ones. A name absent from the tables is kept, such as `title`, `deadline`, `budget`, `importance`, `steps`, `depends_on`, `prepares`, `non_negotiable` and `overhead`.
 - **Instances, types and classes.** The names of outputs and of acts follow one scheme, an instance and its type on each side, and a class on the side of outputs, as the [table of outputs and activities](#outputs-and-activities) states. The workstream of a task is derived from the output class of its target output and from its direction.
+- **References.** A value names another record or entry in one of two forms:
+  - a record of the plan, by its identifier, unique in the plan, as in `serves`, `depends_on`, `link` and `derived_from`;
+  - an entry of the settings, under a key that names its map, as in `attaches_to: {role: researcher}` and `declared_by: {aim: domain-competence}`.
+
+  The key is required because an entry of the settings may share its name with a record of the plan or with an entry of another map. When every value of a field comes from one map, such as the parties of `evaluated_by`, the field needs no key.
 - **Category and class of a task.** The workstream and the class of service are always written in full, and "class" alone does not name the class of service.
 - **Names kept after weighing.** The author kept `rank`, `appointed` and `predictable`. The author first kept the name "weekly review", the term of Getting Things Done, then named each planning by its cycle, as the decisions on [plannings across cycles](plannings-across-cycles.md) and on [cycles, horizons and operations](cycles-horizons-and-operations.md) state.
 
@@ -259,11 +264,16 @@ The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.
 | — | obligations | which stock do the standing deliverables form, owed by the agent to parties? |
 | — | event `retired` of a standing output | on which date did the service of a standing output end? |
 | knowledge of the state of the art · knowledge of needs and open problems, two assets | `field-knowledge`, one type of asset whose standard holds one indicator for each | which asset holds the knowledge of the agent about its field? |
+| gate of an endeavor | `decides: [continue, drop]` on a milestone, among `continue`, `pause`, `reduce` and `drop` | which decisions does the planning take when the milestone is reached? |
+| `output` · `aim` of an entry of the log of indicators, formerly `asset` | `declared_by: <identifier>` · `declared_by: {aim: <key>}` | which record declares the indicator whose value is logged? |
+| the competence of the agent, untyped in four profiles | `domain-competence`, one type of asset | which asset holds a competence of the agent, in a domain or in a craft? |
+| a kind of party in the plural, such as `co-authors` or `students` | the singular, `co-author` or `student` | which kind classifies one party? |
+| — | `continued`, in the entry of a planning triggered by a gate | which endeavors did the planning continue at a gate? |
 | a reserve attached to no category | `attaches_to: none` | which object does a reserve that serves no category attach to? |
 | the object of a bucket, written as a bare name | `attaches_to: {role: <role>}` · `{types: [<type of asset>]}` · `{direction: maintains}` · `overhead` · `none` | does the bucket attach to a role, a set of types of asset, a direction, the overhead or no category, and to which one? |
 | — | `preparation_default`, a duration in the agent settings | how long does the preparation of an appointment take by default? |
 | — | `type` of a threshold on a count, `{count, per, milestone, type}`, optional | which type of endeavor does the count read? |
-| — | a kind of party in `reached_by` of a template, such as `co-authors` or `journal`, resolved on each deliverable | which kind of party reaches the milestone of a template? |
+| — | a kind of party in `reached_by` of a template, such as `co-author` or `journal`, resolved on each deliverable | which kind of party reaches the milestone of a template? |
 | — | events of a standing output: `created`, `paused`, `retired` | which events may a standing output carry? |
 | — | events `resumed` and `released` of a standing output | when does the maintenance of a paused output restart, and when does an asset become a deliverable? |
 | — | `party_kinds` in the domain profile, and `kind` of a party | which kinds of party may a template name, and of which kind is a party? |
