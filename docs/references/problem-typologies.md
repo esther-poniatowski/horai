@@ -115,9 +115,9 @@ Once a type of problem is identified, several operational loops guide how teams 
 
 ## Bearing on `horai`
 
-- The three [phases](../kernel/objects/phase.md#^phases) of the kernel correspond to these frameworks as follows:
+- `horai` retired the phase of a deliverable in favour of the [milestones](../kernel/objects/milestone.md#^milestone) of a roadmap and of the [predictability](../adr/variance-classes.md) of each work package, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The uncertainty of the route typed by these frameworks is read on that predictability. The three former phases corresponded to these frameworks as follows:
 
-| Kernel | Cynefin | Double diamond | Lean Startup |
+| Former phase | Cynefin | Double diamond | Lean Startup |
 | --- | --- | --- | --- |
 | Exploration | complex | discover, define | search for the problem |
 | Validation | complicated | develop | test of the solution |

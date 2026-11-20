@@ -25,7 +25,7 @@ The assumptions matter: with items that arrive over time, or with a cost that is
 
 - The last key of the [selection rule](../kernel/processes/task-selection.md#^valuation-key) applies the ratio to work packages, with their remaining work as the duration, since completing a task stops no cost of delay. Precedence is handled by the filter of candidates, so the composition is a heuristic.
 - The result concerns one queue, and gives no ground for dividing time among buckets. The [capacity allocation](../adr/buckets-and-capacity-allocation.md) divides that time by shares, bounds and reserves. The rank orders the work packages within one bucket, as the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) states. The fit runs at the planning of the cycle that allocates on the outer side, the round planning by default. When the budgets of a bucket of the outer side exceed its amount, that planning cuts the work packages of lowest rank in that bucket, never a non-negotiable one.
-- The durations of [explorations](../adr/answers-decisions-and-outputs.md) are not known. Then, the rule is applied with their appetites in place of durations, and its optimality is lost.
+- The durations of the work packages that state a question, in the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md), are not known. Then, the rule is applied with their appetites in place of durations, and its optimality is lost.
 
 ## Sources
 

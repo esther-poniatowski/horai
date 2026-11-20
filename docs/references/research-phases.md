@@ -20,9 +20,9 @@ Two further sources address the choice of a problem, which precedes these phases
 
 ## Bearing on `horai`
 
-- The three [phases](../kernel/objects/phase.md#^phases) of the kernel generalize this account. The decision on [phase-dependent planning](../adr/phase-dependent-planning.md) restricts the work packages that state an output, and their graph, to the last two phases. A project in exploration is planned by [explorations](../adr/answers-decisions-and-outputs.md), work packages that state a question in place of their output.
-- The weight given to tooling in exploration supports the [constraint rule](../kernel/processes/tooling.md#^constraint-rule) for a blocking tool.
-- The method does not address the choice of a problem. The planning of the cycle that admits the deliverables, the season planning by default, reads the ideas file. Therefore, the two further sources would apply at that planning.
+- The kernel generalized this account in three phases of a deliverable. `horai` retired the phase in favour of the [milestones](../kernel/objects/milestone.md#^milestone) of a roadmap and of the predictability of each work package, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. When the route of a project is unknown, its work packages toward the next milestone are exploratory, and each receives an appetite.
+- The weight given to tooling in the phase of exploration of this account supports the [constraint rule](../kernel/processes/tooling.md#^constraint-rule) for a blocking tool.
+- The method does not address the choice of a problem. The planning of the cycle that commits endeavors, the season planning by default, reads the ideas file. Therefore, the two further sources would apply at that planning.
 
 ## Sources
 

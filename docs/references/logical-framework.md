@@ -37,7 +37,7 @@ Each of the three highest levels has its own objectively verifiable indicators, 
 
 ## Bearing on `horai`
 
-- An [aim](../adr/aims-and-targets.md) of `horai`, a deliverable type bound to a role, stands at the level of the results of the logical framework. Its acceptance criteria and its optional targets are indicators of results, not of a purpose.
+- An [aim](../adr/aims-criteria-and-thresholds.md) of `horai`, on a deliverable type of a role or on a type of asset, stands at the level of the results of the logical framework. Its acceptance criteria, thresholds and indicators measure results, not a purpose. A threshold gives an indicator its level, as the logical framework states each indicator in quantity, quality and time.
 - The purpose of the logical framework, with its outcome, its indicators and its assumptions, has no counterpart in `horai`. The decision on aims rejected it, since a role is evaluated on its deliverables.
 - The activities of the logical framework correspond to the activities of `horai`, which the decision on [roles, outputs and activities](../adr/roles-outputs-and-activities.md) declares by their inputs and their outputs.
 - The term "key result" is rejected, since key results are stated as outputs and tasks in practice, as the guide of Google admits with its measurable milestones, and the logical framework names its outputs "results".

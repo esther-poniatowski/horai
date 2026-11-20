@@ -97,11 +97,11 @@ The diagram applies the rules stated above.
 - The decision on [roles, outputs and activities](../adr/roles-outputs-and-activities.md) takes the uses of an edge from IDEF0. Each edge of the graph of production states how the consuming activity uses the output: as an input, a control or a mechanism. The output of an activity corresponds to the output of a box.
 - The **signature** of an activity, the types of output consumed and produced, states one box of IDEF0 at the level of types. The signature of *plotting*, results and data to figures, is the box A3 of the example without its control and its mechanisms.
 - The categories of the output class do not follow from the use of an arrow:
-  - an **intermediate output** serves one deliverable on any side of a box. The results and the figures of the example are inputs, and the code written for the simulation of one article would be a mechanism;
-  - a **process asset** and a **capability** are the assets whose typical use is a control and a mechanism. The capabilities include the competence of the agent, as the mechanisms of IDEF0 include persons;
+  - an **intermediate output** is used only inside another output, on any side of a box. The results and the figures of the example are inputs, and the code written for the simulation of one article would be a mechanism;
+  - an **asset** is kept by the agent for its future work, for any use of its edges: a template is typically a control, and a tool or a competence a mechanism. The assets include the competence of the agent, as the mechanisms of IDEF0 include persons;
   - a **deliverable** is an output on the boundary of A-0, such as the article;
   - an **external resource** is a boundary arrow whose source lies outside the model, such as the literature.
-- The [task class](../adr/task-classes-and-direction.md) of a task follows from the output class of the final output that its work package names, not from the arrows of its activity. A task under a deliverable is production, even when it produces code or a style written for that deliverable. A task under an asset is maintenance when it restores the asset, and capability building when it improves it.
+- The [workstream](../adr/workstreams-and-direction.md) of a task follows from the output class of the target output that its work package names and from the direction of the task, not from the arrows of its activity. An improving task under a deliverable is production, even when it produces code or a style written for that deliverable. A maintaining task is maintenance, under a deliverable or an asset, and an improving task under an asset is capability building.
 - The graph of production states no sequence, as the arrows of IDEF0 state none above the lowest levels of detail. The graph may hold cycles, as the feedback arrows of the example do.
 
 `horai` departs from IDEF0 on four points.

@@ -17,8 +17,11 @@ No study was found at the level of research mathematics.
 
 ## Bearing on `horai`
 
-- The reproduction on a blank page applies retrieval, the delay of one week applies spacing, and the explained verification of a derivation applies self-explanation, in the process of [mathematical mastery](../modules/mathematical-mastery/mastery.md).
-- The [criterion of mastery](../modules/mathematical-mastery/mastery.md#^mastery-criterion) extrapolates these findings beyond the populations studied.
+- The process of [mathematical mastery](../modules/mathematical-mastery/mastery.md) applies the three findings:
+  - reproducing a proof on a blank page applies retrieval;
+  - recalling a concept in a session after its study applies spacing;
+  - checking a derivation and explaining each step applies self-explanation.
+- The module imposes no [criterion of mastery](../modules/mathematical-mastery/mastery.md#^mastery-criterion): the agent may state the criterion that closes a concept.
 
 ## Sources
 

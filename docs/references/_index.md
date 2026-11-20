@@ -18,13 +18,17 @@ Gathers the external methodologies and findings on which the method of `horai` d
 - [Getting Things Done and PARA](getting-things-done-and-para.md): organizes the commitments of one person from the capture of an input to its next action, and the information that the person keeps
 - [Work decomposition](work-decomposition.md): fixes where the decomposition of work stops, and which unit is estimated, committed and tested
 - [PRINCE2](prince2.md): plans a project by the products required of it, and controls it by stages and tolerances
+- [Product-first methods](product-first-methods.md): fixes an early, whole state of a product, or a test of it, before the preparatory work
 
 ## Aims, results and allocation
 
 - [Logical framework and results chains](logical-framework.md): measures each level of a chain of aims apart, from the activities to the outcome that they serve
 - [Capacity allocation by class](capacity-allocation-by-class.md): divides time or resources among classes of work, and accounts each hour by its activity and by its end
+- [Flow Framework](flow-framework.md): classifies the work of each product by its kind, and measures the share of each kind
 - [Activity-based costing](activity-based-costing.md): assigns the cost of resources to activities, and of activities to the results that consume them
 - [Cost and financial accounting](cost-and-financial-accounting.md): holds each cost of production in a product, a capital asset or the period, and divides the costs shared by products
+- [Intellectual capital](intellectual-capital.md): divides the intangible resources of an organization into human, structural and relational capital
+- [Types of maintenance](maintenance-types.md): distinguishes maintenance before a failure from maintenance after a detected fault
 
 ## Models of production
 
