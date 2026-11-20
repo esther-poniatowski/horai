@@ -15,6 +15,9 @@ aliases:
 
 The tree of a plan mixed settings with records: `calendar/` held the typical week, which the rules read as a parameter, beside the cycles and the dates, which are records. The profile then mixed two kinds of content. The types of deliverable and their stages hold for any agent of a domain, whereas the allocation of time and the hours of energy belong to one agent. The yields of a stream named an effect of the work, not a property recorded on it, and no rule read them.
 
+> [!WARNING] Partly replaced
+> The decision on [aims, criteria and thresholds](aims-criteria-and-thresholds.md) places the scale of worth, the spans of high energy, the overrides of the parameters and the enabled mechanisms in the agent settings, and keeps the domain profile for the vocabulary of a domain.
+
 ## Decision
 
 - **Rule of placement.** A setting is rewritten when the situation changes, and a record accumulates.

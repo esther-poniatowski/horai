@@ -264,6 +264,10 @@ The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.
 | — | `type` of a threshold on a count, `{count, per, milestone, type}`, optional | which type of endeavor does the count read? |
 | — | a kind of party in `reached_by` of a template, such as `co-authors` or `journal`, resolved on each deliverable | which kind of party reaches the milestone of a template? |
 | — | events of a standing output: `created`, `paused`, `retired` | which events may a standing output carry? |
+| — | events `resumed` and `released` of a standing output | when does the maintenance of a paused output restart, and when does an asset become a deliverable? |
+| — | `party_kinds` in the domain profile, and `kind` of a party | which kinds of party may a template name, and of which kind is a party? |
+| — | `evaluated_by` of a role | which party evaluates the role? |
+| `worth`, `energy`, `parameters` in the domain profile | the same fields in the agent settings, with the enabled mechanisms | which settings describe one agent rather than a domain? |
 
 ### Tasks
 
