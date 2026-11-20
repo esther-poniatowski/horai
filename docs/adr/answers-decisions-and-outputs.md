@@ -18,6 +18,9 @@ aliases:
 
 Within a work package, some tasks deliver no part of its result but an answer or a decision about it, such as a question met while fitting a model or the choice of a venue. A task could only state an action, and only an item of an exploration could hold a question, which required a deliverable. The field `title` of a milestone named a heading rather than the result aimed at, and the main task of a day was called its main objective. A later review found that the kind of a task, selected by its field `produces`, repeated the activity of a decision, and stated an output for some tasks only.
 
+> [!WARNING] Partly replaced
+> The decision on [milestones and roadmaps](milestones-and-roadmaps.md) retires the exploration as an object of its own: a work package states an output or a question.
+
 ## Decision
 
 - **Generic task.** Every task follows one schema: it states its `action` and its [activity](roles-outputs-and-activities.md), and the field `produces` is retired.

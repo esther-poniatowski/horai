@@ -15,10 +15,11 @@ The first statement of the method required a graph of 20 to 40 milestones over a
 
 > [!WARNING] Partly replaced
 > The decision on [answers, decisions and outputs](answers-decisions-and-outputs.md) replaces the questions of an exploration by an exploration, a work package that states a question in place of its output.
+> The decision on [milestones and roadmaps](milestones-and-roadmaps.md) retires the phase, and places the milestones on the roadmap of every deliverable and investment.
 
 ## Decision
 
-Each project bears a [phase](../kernel/objects/phase.md#^phases). Milestones, their graph and the critical path apply to the phases of understanding and of distillation. A project in exploration is planned by questions under time boxes, judged by the information gained.
+Each project bears a [phase](../kernel/objects/milestone.md#^milestone). Milestones, their graph and the critical path apply to the phases of understanding and of distillation. A project in exploration is planned by questions under time boxes, judged by the information gained.
 
 ## Constraints that decide the scope
 

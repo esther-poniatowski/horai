@@ -16,6 +16,7 @@ The kernel assigns the strategic review the admission of deliverables, their sto
 
 > [!WARNING] Partly replaced
 > The decision on [aims and targets](aims-and-targets.md) replaces the step on purposes by the assessment of the admission criteria on the aims. The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) renames the strategic review the season planning. Each cycle now declares where its planning sits, so the strategic review is no longer held in a cool-down by rule. Whether the cadence of a planning is the period of its cycle or the rule of recurrence of its task is open in that decision. The same decision retires the designator `C` and the default rule `cycle`: a rule of recurrence counts the iterations of a named cycle.
+> The decision on [decisions and events](decisions-and-events.md) replaces the admission of deliverables and their stop by their commitment and their drop. That decision also retires the operation *admit*, whose rules now apply at the step of commitment of the season planning.
 
 ## Decision
 

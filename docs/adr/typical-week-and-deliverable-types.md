@@ -16,6 +16,7 @@ The first plan of the author, drafted for the pilot in Geonexus, exposed four de
 
 > [!WARNING] Partly replaced
 > The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the place of the energy hours in the typical week. The decision on the [fit of work to capacity](fit-of-work-to-capacity.md) replaces the calibration per type by a calibration per type of output and predictability. The decision on [properties apart from the trigger](properties-apart-from-the-trigger.md) replaces the check of energy by regime. The decision on [dates, reviews and recurring tasks](dates-reviews-and-recurring-tasks.md) replaces the exceptions held by the record of a week, and the records of future weeks. The decision on [parties, derived deliverables and the lifetimes of the profile](parties-and-derived-deliverables.md) retires the latency of the reviewing party on a type. The decisions on [buckets and capacity allocation](buckets-and-capacity-allocation.md) and on [aims and targets](aims-and-targets.md) replace the identifier of a stream, and the description of a purpose.
+> The decision on [milestones and roadmaps](milestones-and-roadmaps.md) replaces the starting phase and the template of stages of a type by its roadmap template.
 
 ## Decision
 

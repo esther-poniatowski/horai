@@ -12,6 +12,10 @@ aliases:
 
 > [!QUESTION] Goal: which commitments of the method does the author ratify, and how does the judgment of the agent protect an item that no rule would protect?
 
+> [!WARNING] Partly replaced
+> The decision on [decisions and events](decisions-and-events.md) replaces the stop of an item by its drop. The non-negotiable item is never dropped by default at a checkpoint, and only an explicit decision of the agent may drop it.
+> The author amended commitment 7 on 2026-11-20: urgent repairs are served from the reserve for repairs, which the decision on [allocation by target output and direction](allocation-by-target-output-and-direction.md) states, beside the reserve that serves requests.
+
 ## Decision
 
 - **The ten first [commitments](../kernel/foundations/commitments.md) are ratified as stated.**

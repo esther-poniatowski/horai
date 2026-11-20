@@ -16,6 +16,7 @@ The research workspace Geonexus holds 39 lists of open actions, one per folder: 
 
 > [!WARNING] Partly replaced
 > The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the standing parent that holds the loose actions of a folder.
+> The decision on [dates and urgency](dates-and-urgency.md) makes a task urgent when its `scheduled_for` or its latest start is reached. The same decision records an outside term on an action as the deadline of the task itself, in place of a deadline on its parent or a milestone of its own.
 
 ## Decision
 

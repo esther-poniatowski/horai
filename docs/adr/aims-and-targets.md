@@ -15,6 +15,12 @@ aliases:
 
 A purpose stated a title, a description read by no rule, and a deadline. A first replacement stated an objective with an outcome, indicators and assumptions, on the model of the purpose of a logical framework. The author then modelled the work by [roles](roles-outputs-and-activities.md): a party evaluates a role through the deliverables that it requires, against criteria that the party imposes.
 
+> [!WARNING] Partly replaced
+> The decision on [aims, criteria and thresholds](aims-criteria-and-thresholds.md) replaces the target by the threshold, extends the aims to the assets, and states four kinds of criterion.
+> The decision on [allocation by target output and direction](allocation-by-target-output-and-direction.md) replaces the cap `active_deliverables_max` by an optional cap per bucket, and retires the order of admission that put first the candidates of a bucket without active work. That decision records the choice of the agent among tied candidates under `selections` in the log entry of the planning, which settles the open question on that field.
+> The decision on [milestones and roadmaps](milestones-and-roadmaps.md) places every deadline on a milestone: the deadline of a deliverable is the deadline of its last milestone, and a work package states none.
+> The decision on [decisions and events](decisions-and-events.md) names the admission of a deliverable its commitment, renames the admission criteria `commitment_criteria`, and retires the operation *admit*. That decision also replaces the date `completed` of a deliverable by its event `completed`. The decision on [dates and urgency](dates-and-urgency.md) also places a deadline on a task, and derives the deadline of a work package from its tasks.
+
 ## Decision
 
 - **Aim.** An aim is a deliverable type bound to a role, with its characteristic properties and its typical acceptance criteria. Examples:

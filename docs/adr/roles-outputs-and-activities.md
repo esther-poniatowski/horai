@@ -24,6 +24,9 @@ The stream typed a kind of work by a role and a regime. A review of the framewor
 
 The author then modelled the work as production: an agent holds roles evaluated on deliverables, and activities transform inputs into outputs until the deliverables are yielded. A first statement of this model read the class of an output from its use by the consuming activity. That statement therefore classed the code of the simulation of an article as a capability, although that code serves one deliverable and may be shipped with it.
 
+> [!WARNING] Partly replaced
+> The decision on [outputs, capital and investments](outputs-capital-and-investments.md) replaces the output classes, the final output and the test of membership by the target output, five output classes and three tests of class; it retires the classes capability and process asset.
+
 ## Decision
 
 - **Area retired.** The area is retired; a role is not an area.
@@ -35,7 +38,7 @@ The author then modelled the work as production: an agent holds roles evaluated 
   When the signature of an activity does not fix the type that the activity produces, the activity is too coarse. Such an activity is split until its signature fixes that type, as the decision on the [vocabulary of activities](activity-vocabulary.md) splits *coding* into *developing* and *simulating*. Each task states its activity, and no work package gives a default.
 - **Graph of production.** The activities and their outputs form a bipartite graph, which may hold cycles, such as a draft revised after a review. At its entry, the activities consume external resources; at its end, they yield the deliverables; between the two, they produce outputs that other activities use. The types of output are declared at the grain needed to state the signatures, not at the grain of each file. The domain profile proposes predefined types of asset, grouped by output class: types of capability, such as tools, and types of process asset, such as templates.
 - **Use of an output.** Each edge of the graph states how the consuming activity uses the output: as an input, a control or a mechanism, in the sense of [IDEF0](../references/idef0.md). The use belongs to the edge, so that one output may be the input of one activity and the mechanism of another, and the use does not decide the output class.
-- **Final output.** A final output is an output not embedded in another output: a deliverable, an asset or a management output. The final output of a task is the final output that its parent names, as the decision on [task classes and direction](task-classes-and-direction.md) states.
+- **Final output.** A final output is an output not embedded in another output: a deliverable, an asset or a management output. The final output of a task is the final output that its parent names, as the decision on [workstreams and direction](workstreams-and-direction.md) states.
 - **Output class.** The output class of an output is one of six categories. The deliverable, the process asset, the capability and the management output are final outputs; the intermediate output serves one deliverable, and the external resource comes from outside the production of the agent. The categories are:
   - **deliverable:** a final output yielded to an external party;
   - **intermediate output:** an output produced for one deliverable and charged to it, whatever its use on the edges. It may be transformed, as the data of a simulation are; embedded, as a figure is; used as a control, as a style written for one article is; or used as a mechanism, as the code of the simulation of that article is. It may also be shipped with the deliverable;
@@ -70,7 +73,7 @@ The author then modelled the work as production: an agent holds roles evaluated 
 ## Consequences
 
 - This decision, amended in place, replaces the typing of a stream by a role and a regime. The [ratified ontology](ratified-ontology.md) and the decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) state the objects and the time that follow from it.
-- The decision on [task classes and direction](task-classes-and-direction.md) classes each task by its final output, and the decision on the [vocabulary of activities](activity-vocabulary.md) records the activities of the default profile.
+- The decision on [workstreams and direction](workstreams-and-direction.md) classes each task by its final output, and the decision on the [vocabulary of activities](activity-vocabulary.md) records the activities of the default profile.
 - The domain profile declares the types of output and the activities with their signatures; the agent settings declare the roles.
 - The output class of an output embedded in an asset remains open. A figure of the documentation of a library, for example, serves no deliverable, and the agent does not declare it as an asset.
 - One further question remains open: the rules read on the graph, such as the activities that reach no deliverable, and the reuse of each capability. The charging of assets and of reused outputs is stated by the decision on [stores of actions and the life of a task](stores-of-actions-and-task-life.md).

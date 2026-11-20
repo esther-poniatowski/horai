@@ -41,7 +41,7 @@ Records the choices of method that later work on `horai` must respect, so that a
 - [Uniform selection and recurrence](uniform-selection-and-recurrence.md): decides the single rule by which a cycle selects its items, the time of every stream with committed work, and the periods of appointments
 - [Ratified core rules](ratified-core-rules.md): fixes the rules of the core before the first increment, and ratifies the amendments of its documentation gate
 - [Roles, outputs and activities](roles-outputs-and-activities.md): decides how a piece of work is classified by its role, its outputs and its activities
-- [Task classes and direction](task-classes-and-direction.md): decides how the relation of a task to the capacity of the agent follows from its final output and its direction
+- [Workstreams and direction](workstreams-and-direction.md): decides how the relation of a task to the capacity of the agent follows from its target output and its direction
 - [Vocabulary of activities](activity-vocabulary.md): decides which activities the default domain profile declares, with their signatures and default directions
 - [Aims and targets](aims-and-targets.md): decides what an aim states, and how the season planning compares each role with its targets and admits its deliverables
 - [Classes of service](classes-of-service.md): decides what the class of service of a task names, and how the response to a request is named
@@ -50,6 +50,12 @@ Records the choices of method that later work on `horai` must respect, so that a
 - [Fit of work to capacity](fit-of-work-to-capacity.md): decides how a planning fits the work that it commits to the time of each bucket
 - [Wait records](wait-records.md): decides how an awaited response or event is recorded for the tasks that depend on it
 - [Cycles, horizons and operations](cycles-horizons-and-operations.md): decides how a user declares the recurring periods of a plan, and the operations performed at the planning of each period
+- [Outputs, capital and investments](outputs-capital-and-investments.md): decides into which classes the outputs of the work fall, and which bounded effort serves an asset
+- [Aims, criteria and thresholds](aims-criteria-and-thresholds.md): decides on which objects an aim bears, and which kinds of criterion it states
+- [Milestones and roadmaps](milestones-and-roadmaps.md): decides how the way of a deliverable or an investment to its end is recorded and planned
+- [Allocation by target output and direction](allocation-by-target-output-and-direction.md): decides along which axes the capacity allocation divides and bounds the time of the agent
+- [Dates and urgency](dates-and-urgency.md): decides which records carry which dates, who sets each date, and which rule reads it
+- [Decisions and events](decisions-and-events.md): decides which decisions a planning takes on each record examined, and how each record keeps their history
 
 ## Architecture of the method
 

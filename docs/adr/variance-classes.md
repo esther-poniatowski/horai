@@ -13,6 +13,9 @@ aliases:
 
 The first statement of the method assumed that durations follow a Pareto law, for which the expected remaining time is $t/(\alpha - 1)$, and concluded that no work can be estimated.
 
+> [!WARNING] Partly replaced
+> The decision on [decisions and events](decisions-and-events.md) names the outcome "stop" of a checkpoint "drop", and renames the parameter `stop_overruns` to `drop_overruns`.
+
 ## Decision
 
 Work is assigned to one of two [classes of variance](../kernel/objects/appetite.md#^predictability-classes). Work of the class `routine`, named `production` before the second review, is estimated and corrected by the logs. Work of the class `exploratory` receives an appetite and a checkpoint, whose default outcome at the second overrun is the stop.

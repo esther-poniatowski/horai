@@ -16,6 +16,7 @@ The research instance had little of each, and the first statement of the method 
 
 > [!WARNING] Partly replaced
 > The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the stream within which a cost of delay orders the work. The decision on [members and delegation](members-and-delegation.md) admits the AI agent runs under the control of the agent as members, whose tasks enter the order of the work but never the allocation of time.
+> The decision on [dates and urgency](dates-and-urgency.md) adds `intended_by`, a date set by the user as a margin or as a commitment to oneself. The planning reads that date, and the adjustments of the test of feasibility never read it. A date set by the agent for itself remains no deadline.
 
 ## Decision
 

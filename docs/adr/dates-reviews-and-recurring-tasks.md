@@ -19,6 +19,7 @@ The loose tasks showed two further defects. A recurring act, such as the weekly 
 
 > [!WARNING] Partly replaced
 > The decision on [the strategic review and the recurrence rules](strategic-review-and-recurrence-rules.md) extends `recurs` with periods, named rules and a count since the last completion. The decision on [plannings across cycles](plannings-across-cycles.md) replaces the review log and the field `committed_week` by the log of plannings. The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) replaces the default rules `daily`, `weekly` and `cycle` by the keys of declared cycles.
+> The decision on [decisions and events](decisions-and-events.md) replaces the field `completed` of a recurring task by its events `completed`.
 
 ## Decision
 

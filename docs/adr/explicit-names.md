@@ -20,9 +20,9 @@ The terms "theme", "enablement", "capability", "cycle", "role" and "regime" were
 ## Decision
 
 - **Criterion.** A field name, read with its value in a record, states what the value means without the glossary. The criterion binds the keys and the values alike. It complements the rule of terms of the [alignment with the time-management course](time-management-alignment.md), which takes a term of the references where one exists.
-- **Renames.** The names of the tables below replace the current ones. A name absent from the tables is kept, such as `title`, `deadline`, `budget`, `importance`, `steps`, `scheduled`, `depends_on`, `prepares`, `non_negotiable` and `overhead`.
-- **Instances, types and classes.** The names of outputs and of acts follow one scheme, an instance, its type and its class on each side, as the [table of outputs and activities](#outputs-and-activities) states.
-- **Two classes of a task.** The task class and the class of service are always written in full, and "class" alone names neither.
+- **Renames.** The names of the tables below replace the current ones. A name absent from the tables is kept, such as `title`, `deadline`, `budget`, `importance`, `steps`, `depends_on`, `prepares`, `non_negotiable` and `overhead`.
+- **Instances, types and classes.** The names of outputs and of acts follow one scheme, an instance and its type on each side, and a class on the side of outputs, as the [table of outputs and activities](#outputs-and-activities) states. The workstream of a task is derived from the output class of its target output and from its direction.
+- **Category and class of a task.** The workstream and the class of service are always written in full, and "class" alone does not name the class of service.
 - **Names kept after weighing.** The author kept `rank`, `appointed` and `predictable`. The author first kept the name "weekly review", the term of Getting Things Done, then named each planning by its cycle, as the decisions on [plannings across cycles](plannings-across-cycles.md) and on [cycles, horizons and operations](cycles-horizons-and-operations.md) state.
 
 ### Stream
@@ -53,7 +53,7 @@ The terms "theme", "enablement", "capability", "cycle", "role" and "regime" were
 | `variance: routine` · `exploratory` | `predictability: routine` · `exploratory` | how predictable is the duration of the work? |
 | `consumers` | `consumed_by` | which milestones consume the output of a tooling item? |
 | `principal` | `accountable_to` | to which party does the agent answer for the deliverable? |
-| `status: waiting-admission` | `status: awaiting-admission` | is the deliverable waiting for the strategic review to admit it? |
+| `status: waiting-admission` | `status: awaiting-admission`, replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | is the deliverable waiting for the strategic review to admit it? |
 | deadline `kind: hard` · `soft` | deadline `strictness: hard` · `soft` | does missing the date lose the result, or only decay its value? |
 
 ### Work and aims
@@ -72,23 +72,23 @@ The decisions on [aims and targets](aims-and-targets.md), on [answers, decisions
 
 ### Outputs and activities
 
-The decisions on [roles, outputs and activities](roles-outputs-and-activities.md), on [task classes and direction](task-classes-and-direction.md), on the [vocabulary of activities](activity-vocabulary.md) and on [answers, decisions and outputs](answers-decisions-and-outputs.md) adopt the names below.
+The decisions on [roles, outputs and activities](roles-outputs-and-activities.md), on [workstreams and direction](workstreams-and-direction.md), on the [vocabulary of activities](activity-vocabulary.md) and on [answers, decisions and outputs](answers-decisions-and-outputs.md) adopt the names below.
 
 | Level | Output side | Side of acts |
 | --- | --- | --- |
 | instance | output | task |
 | type | output type | activity, a verb applied to an output type |
-| class | output class | task class |
+| class | output class | none: the workstream is derived from the output class and the direction |
 
 The use of an output belongs to an edge of the graph of production, the signature to the activity, and the direction to the task.
 
 | Current | New | Question answered |
 | --- | --- | --- |
-| activity class | task class | how does the work of the task relate to the capacity of the agent? |
+| activity class · task class | workstream | how does the work of the task relate to the capacity of the agent? |
 | `produces: result` · `answer` · `decision` | retired: the activity, and `question` in place of `action` | which fields does the task admit? |
 | `record` | `output` of a task | which output does the task produce? |
 | assessment sheets | grade sheets | which output does grading produce? |
-| *planning*, applied to one deliverable | *decomposing* | which work packages build the final output? |
+| *planning*, applied to one deliverable | *decomposing* | which work packages reach the next milestone of the target output? |
 
 ### Members
 
@@ -99,7 +99,7 @@ The decision on [members and delegation](members-and-delegation.md) adopts the n
 | automated agent, as a party of the relation `delegates` | member, declared in `plan/team.yml` under `members` | which agent run works on the tasks of the plan under the control of the user? |
 | — | `name`, `description`, `joined`, `left` of a member | how is the member called, what is it for, and when did it join and leave the team? |
 | — | `author` · `assignee` of a task, with `user` reserved for the user | who recorded the task, and who acts on it next? |
-| — | `acknowledged` of a task | when did a planning last accept that the task must be carried out? |
+| — | `acknowledged` of a task, replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | when did a planning last accept that the task must be carried out? |
 | key "Hand-off to a party" | key "Hand-off" | which act starts the work of a party or of a member? |
 
 ### Plannings, profiles, waits and logs
@@ -112,7 +112,7 @@ The decisions on [plannings across cycles](plannings-across-cycles.md), on [sett
 | `planning.committed_week` of a task, `cycle` of a work package | the entry of the log of plannings, named by the committed record | which planning committed the record? |
 | a proposed `scheduled` date | `proposed_for`: a date, or `day` · `week` · `cycle` · `strategic` | for which planning does an author propose the task? |
 | method profile | domain profile | which file declares the vocabulary of a domain? |
-| `expects`, `follow_up` and `received` of a request | the same fields on a wait, under `waits` | which response is awaited, when is the party reminded, and when did the response arrive? |
+| `expects`, `follow_up` and `received` of a request | the same fields on a wait, under `waits`; `follow_up` and `received` are replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | which response is awaited, when is the party reminded, and when did the response arrive? |
 | request entry `class` | `response_mode` | which response mode applied to the request? |
 | decision entry `milestone` | `work_package` | on which work package was the checkpoint decision taken? |
 | `milestones_open` | retired | — |
@@ -131,23 +131,24 @@ The author ratified the names below for content that the decisions had ratified 
 | types of output of the domain profile | `output_types: {<id>: {description, output_classes}}` | which types of output does the domain declare, and which output classes do their instances admit? |
 | activities of the domain profile | `activities: {<verb>: {...}}` | which activities does the domain declare? |
 | signature of an activity | `signature: {consumed: [{type, use}], produced: <type>}` | which types does the activity consume, with which use, and which type does it produce? |
-| complexity and direction of an activity | `complexity`, `default_direction` | how complex are its tasks, and do they restore or improve unless they state otherwise? |
+| complexity and direction of an activity | `complexity`, `direction`, formerly `default_direction` | how complex are its tasks, and do they maintain or improve? |
 | groups of fields bound to an activity | `field_groups`, such as `[decision]` | which fields do its tasks admit beside the generic ones? |
 | an activity named for one use of another | `variant_of`, such as `variant_of: evaluating` for *grading* | of which activity is it the declared name? |
-| roles, aims and targets | `roles: {<id>: {aims: {<deliverable type>: {targets}}}}` | which roles does the agent hold, toward which deliverable types? |
-| a target | `{count: 2, per: P1Y}` | how many deliverables of the aim, over which period? |
-| admission criteria of an aim | `admission: {ready_when, active_during}` | which recorded facts must hold, and within which period may a deliverable of the aim be active? |
+| roles, aims and thresholds | `roles: {<id>: {aims: {<deliverable type>: {thresholds}}}}`, replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | which roles does the agent hold, toward which deliverable types? |
+| a threshold on a count | `{count: 2, per: P1Y, milestone: accepted}` | how many deliverables of the aim reach which milestone, over which period? |
+| a threshold on an indicator | `{indicator: active-collaborations, bound: at_least, level: 20, per: P1Y}` | which level must the indicator reach by the close of each period? |
+| admission criteria of an aim | `admission: {ready_when, active_during}`, replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | which recorded facts must hold, and within which period may a deliverable of the aim be active? |
 | name and attachment of a bucket | the key of the bucket under `buckets`, and `attaches_to` | how is the bucket named, and which object does it attach to? |
 | role of a deliverable | `role` | which role requires the deliverable? |
-| completion of a deliverable | `completed` | on which date did the deliverable become done? |
-| fields of an asset | `title`, `type`, and optionally `standard` | what is the asset, of which type, and which standard does it meet? |
-| parent of a work package or of a loose task | `serves`: a deliverable, an asset or `overhead` | which final output does the work serve? |
+| completion of a deliverable | `completed`, replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | on which date did the deliverable become done? |
+| fields of an asset | `title`, `type`, and `indicators`, whose entries with a level form its standard | what is the asset, of which type, and which standard does it meet? |
+| parent of a work package or of a loose task | `serves`: a deliverable, an investment, an asset or `overhead` | which target output does the work serve? |
 | work packages of a store | `work_packages`, beside `tasks` and `waits` | which work packages does the store hold? |
 | party of a wait that no request opens | `party`, on the wait | from whom is the event awaited? |
 | label of a block | `serves`: a bucket or `overhead` | which bucket does the block serve? |
 | preparation of an appointment | `deliverable_type`, and `preparation`, a duration | which deliverable does the appointment expect, and how long is its preparation? |
-| entry of the log of plannings | `<date>: {<cycle>: {committed, refused}}`; the entry of a day planning also holds `marked` and `main` | what did a planning commit and refuse? |
-| reference of a committed record | `committed_in`, a list of entries, such as `committed_in: [2026-11-18/week]`, formerly `committed_by` | which plannings committed the record? |
+| entry of the log of plannings | `<date>: {<cycle>: {committed, not_committed, not_acknowledged, selections}}`, where `not_committed` replaces `refused`; the entry of a day planning also holds `marked` and `main`; replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | what did a planning commit and refuse? |
+| reference of a committed record | `committed_in`, a list of entries, such as `committed_in: [2026-11-18/week]`, formerly `committed_by`, replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | which plannings committed the record? |
 | recurring tasks of the overhead | `<key>-planning` after the key of the cycle: `day-planning`, `week-planning`, `round-planning`, `season-planning` by default | which task holds each planning? |
 
 ### Cycles, horizons and operations
@@ -159,7 +160,7 @@ The decision on [cycles, horizons and operations](cycles-horizons-and-operations
 | planning horizon, as a level at which a plan is redone | cycle; each occurrence is an iteration, whose length is the period of the cycle | at which recurring period is a plan redone? |
 | — | horizon | how far ahead does a planning look? |
 | cycle, the level of four to six weeks · cycle planning | round · round planning | which default cycle fits the work packages to the buckets? |
-| strategic level · strategic planning | season · season planning | which default cycle admits the deliverables? |
+| strategic level · strategic planning | season · season planning | which default cycle commits the endeavors? |
 | `proposed_for`: `cycle` · `strategic`; `per: cycle` of a bucket | the key of a declared cycle: `round` · `season` by default | for which cycle is the task proposed, and over which period is the amount of a bucket counted? |
 | — | operation | which act does a planning perform? |
 | readjust · readjustment | *adjust* · unscheduled planning | which operation restores a plan, and which planning does an event trigger? |
@@ -170,13 +171,84 @@ The decision on [cycles, horizons and operations](cycles-horizons-and-operations
 | commitment state `cycle` | the key of the cycle that commits the record: `round` by default | to which cycle is the record committed? |
 | `ritual_durations` with `day_planning`, `week_planning`, `round_planning` and `season_planning` | retired: the duration stated in the declaration of each cycle | how long may each planning last? |
 
+### Outputs, aims, milestones and allocation
+
+Five decisions adopt the names below:
+
+- the decision on [outputs, capital and investments](outputs-capital-and-investments.md);
+- the decision on [aims, criteria and thresholds](aims-criteria-and-thresholds.md);
+- the decision on [milestones and roadmaps](milestones-and-roadmaps.md);
+- the decision on [allocation by target output and direction](allocation-by-target-output-and-direction.md);
+- the decision on [workstreams and direction](workstreams-and-direction.md).
+
+| Current | New | Question answered |
+| --- | --- | --- |
+| final output | target output | to which output are the hours of the task charged? |
+| task class | workstream | how does the work of the task relate to the capacity of the agent? |
+| output classes capability · process asset | asset; its type states its nature in `nature`: `artifact` · `attainment` | which output does the agent keep for its future work, and is it inspected or measured by indicators? |
+| — | capital | which stock do the assets of the agent form? |
+| — | investment, a plan record `plan/investments/<id>.yml` of type `horai:investment@1`, with `title`, `asset`, `acceptance_criteria`, `status`, `milestones` and `completed`; its work packages name it in `serves`; `status` and `completed` are replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | which bounded effort serves one asset? |
+| — | endeavor, a deliverable or an investment | which bounded, committed effort do the shared rules of commitment, cap, events and completion govern? |
+| — | aims of the capital, `capital: {aims: {<type of asset>: {thresholds, admission}}}`, replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | toward which types of asset does the agent state aims? |
+| refusal of a task of a member, recorded in the log entry | `not_acknowledged`, replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | which tasks of members did the planning decide not to accept? |
+| choice of the agent among tied candidates | `selections`, records `{bucket, selected, over, reason}` | which endeavors did the agent select, over which, and why? |
+| target of an aim, `targets` | threshold, `thresholds`; a threshold on deliverables `{count, per, milestone}` | which level must a count or an indicator reach by the close of a period, and which milestone does a count read? |
+| — | indicator, declared in `indicators: {<key>: {description, bound, level, per}}` of an asset, where `bound`, `level` and `per` are optional; the indicators that state a bound and a level form the standard | which quantity is measured, and which level does the standard declare? |
+| — | level of alert of an indicator, `alert` | at which value does preventive work become due? |
+| — | log of indicators, `log/indicators/<year>.yml`, of type `horai:indicator-log@1`, entries `{on, asset, indicator, value}` or `{on, aim, indicator, value}` | which value did an indicator take, and when? |
+| — | milestone, `{id, criterion, reached_by, deadline, predictability, estimate, reached}`, whose `criterion` and `reached` are replaced by the names of [dates, decisions and events](#dates-decisions-and-events); the roadmap, the list `milestones` of a deliverable, an investment or a type; the field `milestone` of a work package | which checkable state comes next, who reaches it, and which milestone does the work package aim at? |
+| starting phase and template of stages of a type | template of a roadmap | with which milestones does a deliverable of the type start? |
+| phase · stage · exploration | retired: the milestone, and a work package that states a question | — |
+| `direction: restores` · `direction: improves` on a task | retired: the direction of the activity, `maintains` · `improves` | does the work retain or restore the standard, or raise it? |
+| `active_deliverables_max` | retired: the optional cap of a bucket of the outer side, `active_max` | how many endeavors of the bucket may be active at once? |
+| set aside | `paused`, a status of a deliverable or an investment, beside `awaiting-admission`, `active`, `stopped` and `done`; the statuses are replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | is the deliverable or the investment set aside, to be offered again? |
+| view "Roadmap" | view "Milestones" | which view lists the milestones of the plan? |
+| `stall_iterations`, counted while the phase of a deliverable does not advance | `stall_iterations`, counted while a roadmap reaches no milestone, for a signal that calls for a decision | over how many iterations does a roadmap stall before a decision is called for? |
+| bucket of the outer side on types of final output; filter of the inner side on the task class, the activity and the type produced | bucket of the outer side on the deliverables of a role or on types of asset; bucket of the inner side on a direction, `maintains` or `improves`, optionally `within` a bucket of the outer side | which object does the bucket attach to? |
+
+### Dates, decisions and events
+
+The decisions on [dates and urgency](dates-and-urgency.md) and on [decisions and events](decisions-and-events.md), and the amendments of the decisions on [workstreams and direction](workstreams-and-direction.md), on [allocation by target output and direction](allocation-by-target-output-and-direction.md), on [aims, criteria and thresholds](aims-criteria-and-thresholds.md) and on [milestones and roadmaps](milestones-and-roadmaps.md), adopt the names below.
+
+| Current | New | Question answered |
+| --- | --- | --- |
+| a date field named without a preposition | a participle and a preposition: `on` the exact day, `at` the exact moment with its offset, `for` the day or the period targeted, `by` the latest date, `from` the earliest date | which kind of date does the field hold? |
+| `deadline.date` | `deadline: {due_by, strictness, party}` or `deadline: {due_by, strictness, resource}`, on a milestone or a task, with `party` or `resource` required | by which date must the work be completed, how strictly, and for which party or which resource? |
+| `scheduled` of a task | `scheduled_for`, set by a planning, on a milestone or a task | for which day or period did a planning schedule the work? |
+| — | `intended_by`, set by the user, on a milestone or a task | by which date does the user intend the work to be completed? |
+| — | `ready_from` of a task | from which date can the task start? |
+| `reached` of a milestone | `reached_on` | on which day did the acceptance criteria of the milestone hold? |
+| `follow_up` of a wait | `follow_up_on` | on which day is the party reminded? |
+| `sent` of a request | `sent_on` | on which day was the request sent? |
+| `received` of a wait | `received_on` | on which day did the response arrive? |
+| `joined` · `left` of a member | `joined_at` · `left_at` | on which day did the member join the team, and on which day did it leave? |
+| `accepted` of the review of a request | `accepted_on` | on which day did the review accept the delegated output? |
+| `arrived` · `responded` of a request entry | `arrived_at` · `responded_at` | when did the request arrive, and when was it answered? |
+| `start` · `end` of an iteration | `starts_on` · `ends_on` | on which day does the iteration start, and on which day does it end? |
+| `fallback` of a request, when the field holds a date | `fallback_by` | on which day does the fallback open? |
+| `criterion` of a milestone | `acceptance_criteria`, a condition or `{indicator, bound, level}` read from the log of indicators | which states judge the milestone, the endeavor or the work package reached? |
+| `acknowledged` of a task, the acceptance that the task must be carried out | `acknowledgement`: empty, `understood` or `needs_clarification` | has the user understood a task authored by another than the user? |
+| admit · refuse · stop · cancel · decline | the decisions commit · defer · delegate · drop, on an endeavor, a work package or a task | which decision does a planning take on a candidate? |
+| operation *admit* | retired: its rules apply at the step of commitment of the planning whose cycle commits endeavors | — |
+| `not_committed` · `not_acknowledged` of an entry of the log of plannings | `<date>: {<cycle>: {committed, deferred, delegated, dropped, selections}}`; the entry of a day planning also holds `marked` and `main` | which decision did a planning take on each record that it examined? |
+| `admission: {ready_when, active_during}` of an aim | `commitment_criteria` | which recorded facts must hold when an endeavor of the aim is committed? |
+| outcome "stop" of a checkpoint · `stop_overruns` | outcome "drop" · `drop_overruns` | at which consecutive overrun is the work dropped by default? |
+| outcome `done` of a checkpoint | outcome `completed` | did the checkpoint find the work package finished? |
+| outcomes of the signal of a stalled roadmap | reconsider · focus · pause · drop | which decision answers a roadmap that reaches no milestone? |
+| `status` of an endeavor, `committed_in`, the date `completed`, `lifecycle` of a task | `events: [{event, on, at, by, in, reason, link}]`, where `on` is the day of the event and `at` its moment with its offset, and `event` is `created` · `acknowledged` · `committed` · `started` · `deferred` · `delegated` · `paused` · `reduced` · `dropped` · `completed`; the status is computed from the last event | what happened to the record, on which date, by whom, under which planning, and why? |
+| status `stopped` · `done`; event `cancelled` of a task | event `dropped` · `completed` | did the record end without its result, or was it completed? |
+| — | `trigger: schedule` · `condition` · `debt` · `fault` of a maintaining task | by which event did the issue become known? |
+| — | reserve for repairs | which reserve serves the unplanned maintaining work, the urgent repairs? |
+| `roles: {<id>: {aims}}` · `capital: {aims}` | `roles: {<id>: {description}}`, and `aims: {<id>: {type, roles, thresholds, commitment_criteria, acceptance_criteria, indicators}}` | which roles does the agent hold, and which aims, on which type, serve which roles? |
+| — | `aim` of a deliverable or an asset, from which its type follows | which aim does the output serve? |
+
 ### Tasks
 
 | Current | New | Question answered |
 | --- | --- | --- |
 | `today: 2026-11-16 main` | `marked_for: 2026-11-16`, and `main_objective: true` | for which day is the task marked, and is it the main objective? |
 | `held` | `held_since` | since when has the task waited in the holding file? |
-| `waiting` | `follow_up` for a date, and `awaits` for the identifier of a wait | when is the party reminded, or which wait blocks the task? |
+| `waiting` | `follow_up` for a date, replaced by the names of [dates, decisions and events](#dates-decisions-and-events), and `awaits` for the identifier of a wait | when is the party reminded, or which wait blocks the task? |
 | `releases: true` | `hands_off: true` | does completing the task start the delay of a party? |
 | `risk: true` | `riskiest: true` | is it the riskiest task of its parent? |
 

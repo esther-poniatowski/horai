@@ -13,10 +13,13 @@ aliases:
 
 The first statement of the extension ordered tasks by the ratio of the cost of delay of their parent to their duration, and stopped an item when the cost of its whole remainder exceeded the value of the result.
 
+> [!WARNING] Partly replaced
+> The decision on [decisions and events](decisions-and-events.md) names the outcome "stop" of a checkpoint "drop": the stop by value compares a drop with a renewal.
+
 ## Decision
 
 - **Worth is stated at the milestone,** as an ordinal rank or as a marginal value and a cost of delay. The selection rule chooses a milestone by the ratio of its cost of delay to its remaining work, then a task within it, as the [selection rule](../kernel/processes/task-selection.md#^valuation-key) states.
-- **The stop by value looks one interval ahead,** and compares the expected worth of a renewal with its expected cost in hours, as the [stop by value](../kernel/processes/uncertainty-control.md#^stop-by-value) states.
+- **The stop by value looks one interval ahead,** and compares the expected worth of a renewal with its expected cost in hours, as the [stop by value](../kernel/processes/uncertainty-control.md#^drop-by-value) states.
 
 ## Constraints that decide the level
 

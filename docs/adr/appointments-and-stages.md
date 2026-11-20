@@ -16,6 +16,7 @@ The first typical week of the author exposed four defects. A weekly share of pre
 
 > [!WARNING] Partly replaced
 > The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the weekly share of preparation and the field `default_budget`. The decision on [request windows and stages](request-windows-and-stages.md) replaces the title of a stage by its identifier, and the decision on [uniform selection and recurrence](uniform-selection-and-recurrence.md) replaces the number `per_week` of an unplaced appointment. The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the stream of an unplaced appointment, whose restatement on buckets remains open. The decision on the [fit of work to capacity](fit-of-work-to-capacity.md) replaces the removal of the budget of a preparation from the plannable time by a reserve in the weeks in which its tasks are committed.
+> The decision on [milestones and roadmaps](milestones-and-roadmaps.md) retires the stages and their phases, and creates the work packages of the next milestone only.
 
 ## Decision
 
@@ -33,7 +34,7 @@ The first typical week of the author exposed four defects. A weekly share of pre
 
 - **A share fits continuous demand only.** A fraction of each week is a meaningful policy for work whose demand spreads over the weeks: selection, demand, the calendar and arrival. The preparation of an appointment is tied to one event and exists only when that event requires it, so it receives a budget per event.
 - **The typical week states every time that it removes.** Time that a party fixes every week, even without a slot, is not plannable.
-- **A milestone exists only where its phase admits one,** as the [phase](../kernel/objects/phase.md#^phases) states.
+- **A milestone exists only where its phase admits one,** as the [phase](../kernel/objects/milestone.md#^milestone) states.
 
 ## Options weighed
 

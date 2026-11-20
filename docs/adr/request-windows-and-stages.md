@@ -16,6 +16,7 @@ A review of the framework found two objects without a form of their own. A reque
 
 > [!WARNING] Partly replaced
 > The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the request window as a block of a stream, and the stream of the work package of a stage. The decision on the [fit of work to capacity](fit-of-work-to-capacity.md) replaces the class of calibration by the type of output and the predictability.
+> The decision on [milestones and roadmaps](milestones-and-roadmaps.md) retires the stages, their identifiers and the command `horai stages`.
 
 ## Decision
 

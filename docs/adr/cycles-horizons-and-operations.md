@@ -36,22 +36,23 @@ The decision on [plannings across horizons](plannings-across-cycles.md) made one
 - **Default cycles.** The default profile declares four cycles: the day, the week, the **round**, formerly the cycle, and the **season**, formerly the strategic level. Their plannings are the day planning, the week planning, the **round planning**, formerly the cycle planning, and the **season planning**, formerly the strategic planning.
 - **Declaration of a cycle.** A cycle states the properties below:
   - its key, its period, its parent and its horizon;
-  - the kind of record that its planning commits: deliverables, work packages or tasks;
+  - the kind of record that its planning commits: deliverables and investments, work packages or tasks;
   - the operations of its planning, and the records that its review examines;
   - the placement and the duration of its planning.
-- **Records committed.** Two cycles may commit the same kind of record. Deliverables, work packages and tasks are each committed by at least one declared cycle.
-- **Reference to the commitments.** A committed record lists in `committed_in` the entries of the log of plannings that commit it, such as `committed_in: [2026-11-09/fortnight, 2026-11-16/week]` for a task committed by a declared fortnight and by the week. The field `committed_in` replaces `committed_by`.
+- **Records committed.** Two cycles may commit the same kind of record. Deliverables and investments, work packages and tasks are each committed by at least one declared cycle; investments are committed like deliverables, as the decision on [outputs, capital and investments](outputs-capital-and-investments.md) states.
+- **Reference to the commitments.** Each commitment of a record adds an event `committed` to the record, and the field `in` of the event names the entry of the log of plannings. For example, a task committed by a declared fortnight and by the week holds two events `committed`, in `2026-11-09/fortnight` and in `2026-11-16/week`. The events replace the field `committed_in`, formerly `committed_by`, as the decision on [decisions and events](decisions-and-events.md) states.
 - **Review.** Every planning reviews the ending iteration before it takes in the proposals. Each cycle declares the records that its review examines.
-- **Candidates of a commitment.** The step of the common policy that commits records takes its candidates from two sources: the proposals first, then the records drawn from the plan of the cycle above, by rank and dependencies. No operation selects them; the operations *admit* and *allocate* bound the commitment.
+- **Candidates of a commitment.** The step of the common policy that commits records takes its candidates from two sources: the proposals first, then the records drawn from the plan of the cycle above, by rank and dependencies. No operation selects them. The operation *allocate* bounds the commitment. At the planning whose cycle commits endeavors, the cap of a bucket, the order of the candidates and the commitment criteria also bound it.
 - **Operations.** A planning performs operations drawn from one catalog, and each cycle declares the operations of its planning.
-  - **Assess:** compare the targets of the aims, and the hard and soft deadlines, with the recorded work.
-  - **Admit:** admit deliverables under the cap and the feasibility test.
+  - **Assess:** compare the thresholds of the aims, and the hard and soft deadlines, with the recorded work. Test the feasibility of the deadlines within the horizon of the planning, at the grain of the cycle below, as the decision on [dates and urgency](dates-and-urgency.md) states.
   - **Allocate:** fit the work to the amounts of the buckets.
   - **Distribute:** place the work in time, in blocks, request windows and appointments.
-  - **Take in:** decide the unexpected tasks, from the inbox, the lateral entries and the test of urgency.
+  - **Take in:** decide the unexpected tasks, from the inbox, the [lateral entries](../kernel/processes/plannings.md#^lateral-entries) and the test of urgency.
   - **Adjust:** restore a plan whose commitments no longer fit, by the order of adjustments.
-  - **Acknowledge:** read the events of members, and decide each task of a member: accept that it must be carried out, or refuse it.
+  - **Acknowledge:** read the events of members, and record whether the user has understood each task authored by another than the user, `understood` or `needs_clarification`.
   - **Focus:** choose a main task and other marks among the committed tasks. The marks order the work and commit nothing.
+
+  The operation *admit* is retired: its rules apply at the step of commitment of the planning whose cycle commits endeavors, the season by default, as the decision on [decisions and events](decisions-and-events.md) states.
 - **Procedure of an operation.** Each operation declares a procedure of steps. Each step names its performer, the user, a member or a tool, and the records that it reads and writes. horai ships a default procedure for each operation, and the settings assign the performers.
 - **Unscheduled planning.** An **unscheduled planning** is a planning triggered by an event, not by the calendar, such as a failed feasibility test, an unexpected task that does not fit, or an overrun. It performs the operation *adjust*.
   - A cycle adjusts its plan only when it declares *adjust*. A cycle that declares *adjust* holds an unscheduled planning when one of its commitments breaks.
@@ -63,7 +64,7 @@ The decision on [plannings across horizons](plannings-across-cycles.md) made one
 - **Time of a planning.** A cycle longer than the week reserves the duration of its planning in the week that holds the planning. The reserve is set aside before the shares are divided, as the budget of a preparation is, and belongs to the overhead. The reserve of the overhead per week covers the day plannings, the week planning and the close of each day, `PT1H25M` by default.
 - **Cool-down.** A **cool-down** is one span at the end of each iteration of a cycle, served by the reserves placed there. Each such reserve keeps the form of a bucket and adds only its placement. A cool-down is optional at every cycle, the round included.
   - A cool-down serves the work on debt, and absorbs overrun.
-  - Every work package under a budget may draw on the cool-down of its cycle when it overruns. An exploration never draws on it, since an exploration stops at its appetite.
+  - Every work package under a budget may draw on the cool-down of its cycle when it overruns. A work package that states a question never draws on it, since it ends at its appetite.
 - **Rules stated on a cycle.** A rule designates a cycle by an operation or a kind of record of its declaration. For example, a rule names "the cycle that allocates on the outer side", which is the round by default. The keys of the default cycles appear only in the default declarations and in the default procedures.
 - **Iterations in the calendar.** The calendar records an iteration of any declared cycle in a record of type `horai:iteration@1` under `calendar/iterations/`, which names its cycle. The record of a cycle, `horai:cycle@1` under `calendar/cycles/`, is retired.
 - **Parameters counted in iterations.** The parameter `cycle_length` is retired, since the declaration of the round states its period. The parameters `stall_cycles` and `orphan_cycles` become `stall_iterations` and `orphan_iterations`, counted in iterations of the cycle that commits the work packages, the round by default.
@@ -75,14 +76,14 @@ The decision on [plannings across horizons](plannings-across-cycles.md) made one
 
 - **One process at every cycle.** The author requires a process as uniform as possible across the agents, the users and the cycles.
 - **The log of plannings already names the cycle.** The entry of the log of plannings is keyed by its date and its cycle, and a committed record names that entry. Therefore, a declared cycle changes neither the form of a log entry nor that of a committed record.
-- **A rule follows the kind of record committed, not the length of the period.** The marks of the day commit nothing, an admitted deliverable stays admitted until it is stopped or done, and a recurring task is always in the state `week`. Moreover, two default cycles already commit tasks: the week planning commits the tasks of the week, and the day planning commits the urgent tasks that it admits into the week.
+- **A rule follows the kind of record committed, not the length of the period.** The marks of the day commit nothing. A committed endeavor stays committed until it is paused, dropped or completed, as the decision on [milestones and roadmaps](milestones-and-roadmaps.md) states. A recurring task is always in the state `week`. Moreover, two default cycles already commit tasks: the week planning commits the tasks of the week, and the day planning commits the urgent tasks that it takes into the week.
 - **A property is stated once.** A cool-down that restated an amount, a bound and buckets would duplicate the form of a bucket.
 - **The method stays separate from the values of a domain,** as the decision on the [three-layer architecture](three-layer-architecture.md) states, so the cycles of a domain are declared, not built into the method.
 - **A term of the references is kept where one exists,** as the [explicit names](explicit-names.md) state. In operations research, the planning horizon is the span that a plan covers, and a plan redone at each period over a longer horizon is a rolling horizon. Outside the reference notes, see Sethi and Sorger, "A theory of rolling horizon decision making", *Annals of Operations Research* 29 (1991), pages 387 to 415.
 
 ## Options weighed
 
-- **Four fixed levels, with configurable periods, cool-downs and reviews, and extra levels that only review.** Rejected: no level that commits work could be added or removed, such as a teaching semester that admits courses.
+- **Four fixed levels, with configurable periods, cool-downs and reviews, and extra levels that only review.** Rejected: no level that commits work could be added or removed, such as a teaching semester that commits courses.
 - **"Ritual" or "iteration" for the recurring period.** Rejected by the author in favour of "cycle". "Ritual" names the meeting, and the method already calls that meeting a planning.
 - **"Role" for the acts of a planning.** Rejected by the author: the agent settings name the roles of the agent, and the term merged the kind of record committed with the operations of a planning.
 - **"Activity" for an operation.** Rejected by the author: an activity is the verb of a task, with a signature and a complexity, and a planning is itself a task of the activity *planning*.
@@ -125,13 +126,14 @@ The decision on [plannings across horizons](plannings-across-cycles.md) made one
 
   | Cycle | Period | Records committed | Operations |
   | --- | --- | --- | --- |
-  | Season | two rounds | deliverables | assess, admit, adjust |
+  | Season | two rounds | deliverables and investments (endeavors) | assess, adjust |
   | Round | four to six weeks, whose last week is the cool-down | work packages | assess, allocate on the outer side, distribute the request windows, adjust |
   | Week | one week | tasks | assess, take in, allocate on the inner side, distribute, acknowledge, adjust |
-  | Day | one day | tasks admitted into the week | take in, acknowledge, focus, adjust |
+  | Day | one day | tasks committed into the week | take in, acknowledge, focus, adjust |
 
 - The kernel notes, the procedures, the specification and the profiles adopt the cycles, the horizon, the operations and the new names when they are restated. At that restatement, the procedures on the cycle planning and the strategic planning are renamed.
-- The merge of the phase and the stages of a deliverable awaits an assessment, and may change the rule that stops a deliverable on its phase.
+- The decision on [milestones and roadmaps](milestones-and-roadmaps.md) retires the phase and the stages of a deliverable, and replaces the rule that stopped a deliverable on its phase by a signal for a decision.
+- The decision on [decisions and events](decisions-and-events.md) amends this decision in place: it retires the operation *admit*, restates *acknowledge* as the understanding of a task, and replaces `committed_in` by the events. The decision on [dates and urgency](dates-and-urgency.md) amends it in place: the test of feasibility belongs to *assess*.
 - Sixteen questions remain open:
   - the names of the fields of a declaration of a cycle, and the identifiers of the operations;
   - the file that holds the declarations of the cycles, the domain profile or the agent settings, since the decision on [settings, profiles and records](settings-and-profiles.md) leaves the place of the lengths open;

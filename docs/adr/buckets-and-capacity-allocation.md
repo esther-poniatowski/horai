@@ -18,12 +18,13 @@ The review of the first plan of the author exposed five defects. A share of the 
 
 > [!WARNING] Partly replaced
 > The decision on [dates, reviews and recurring tasks](dates-reviews-and-recurring-tasks.md) replaces the state `cycle` of a loose task.
+> The decision on [allocation by target output and direction](allocation-by-target-output-and-direction.md) replaces the attachments of the two sides: the outer side attaches to the deliverables of a role or to types of asset, and the inner side to a direction.
 
 ## Decision
 
 - **Bucket.** A **bucket** is a named amount of time. A bucket attaches to one of four objects:
   - on the **outer side**, a set of types of [final output](roles-outputs-and-activities.md), deliverable types or types of asset, such as articles and posters without slides, or tools. A task of a work package that names a deliverable or an asset inherits the type of that final output, and a task without a final output falls in the category **without final output**;
-  - on the **inner side**, a set of tasks stated by a filter on their [task class](task-classes-and-direction.md), their activity and the type of output that they produce. Examples are maintenance, the activities *surveying* and *watching*, and the tasks that produce figures;
+  - on the **inner side**, a set of tasks stated by a filter on their [task class](workstreams-and-direction.md), their activity and the type of output that they produce. Examples are maintenance, the activities *surveying* and *watching*, and the tasks that produce figures;
   - the [overhead](stores-of-actions-and-task-life.md);
   - no category, for the reserve that serves requests.
 - **Capacity allocation.** The **capacity allocation** follows one mechanism:

@@ -15,6 +15,7 @@ The first statement of the extension computed the slack of one deadline against 
 
 > [!WARNING] Partly replaced
 > The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaced the capacity per stream, and this decision, amended in place on 2026-11-18, tests the deadlines per bucket.
+> The decision on [dates and urgency](dates-and-urgency.md) places a deadline on a milestone or a task only, and a work package and an endeavor derive theirs. That decision runs the test at every planning that declares *assess*, over its horizon, at the grain of the cycle below.
 
 ## Decision
 

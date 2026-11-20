@@ -27,11 +27,11 @@ The class of calibration also remained open, since its former definition named t
 
 - **Fit per bucket.** The fit runs at the planning of the cycle that allocates on the outer side, the round by default. That planning fits the budgets of the selected work packages of each bucket of the outer side against the amount of that bucket. When the budgets exceed the amount, the planning cuts the work packages of lowest rank within the bucket, never a non-negotiable one, and splits a work package larger than the amount.
 - **Spare time.** When the budgets fall short of the amount of a bucket, the planning reports the shortfall, and may select further work packages of that bucket. The spare time is not moved to another bucket.
-- **Inner side.** The planning of the cycle that allocates on the inner side, the week by default, commits tasks to meet the floors of the inner side, and reports a shortfall. The planning of the cycle that allocates on the outer side checks only that the budgets of the work packages that name an asset reach the sum of the floors on maintenance and on capability building.
-- **Cool-down.** The amounts of the buckets on types of deliverable are computed on an iteration of the cycle that allocates on the outer side, less its cool-down when the cycle holds one. The capacity of the cool-down serves the work on debt.
+- **Inner side.** The planning of the cycle that allocates on the inner side, the week by default, commits tasks to meet the floors of the inner side, and reports a shortfall. The planning of the cycle that allocates on the outer side checks the budgets of the work packages against the floors of the inner side. That check is the check of the floors at the round, stated in the decision on [allocation by target output and direction](allocation-by-target-output-and-direction.md).
+- **Cool-down.** The amounts of the buckets of the outer side are computed on an iteration of the cycle that allocates on the outer side, less its cool-down when the cycle holds one. The capacity of the cool-down serves the work on debt.
   - The cool-down is the span at the end of the iteration served by the reserves placed there, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states.
-  - The cool-down also absorbs overrun: every work package under a budget may draw on it when it overruns, and an exploration never does.
-- **Budgets.** A recorded budget is the estimate of the agent. A rule applies the current median ratio of the class of calibration once, when it reads a budget. A work package carried over without a checkpoint decision keeps counting from the budget set by the planning that first committed it, the earliest entry of its `committed_in`.
+  - The cool-down also absorbs overrun: every work package under a budget may draw on it when it overruns, and a work package that states a question never does.
+- **Budgets.** A recorded budget is the estimate of the agent. A rule applies the current median ratio of the class of calibration once, when it reads a budget. A work package carried over without a checkpoint decision keeps counting from the budget set by the planning that first committed it, named by the earliest of its events `committed`.
 - **Class of calibration.** The class of calibration of a work package is the type of its output and its predictability.
 - **Preparation of an appointment.**
   - A preparation is charged to its parent: a work package that names the deliverable expected for the appointment, such as the slides of a talk, or no parent, such as the reading before a meeting.
@@ -44,7 +44,7 @@ The class of calibration also remained open, since its former definition named t
 - **A class receives its time within the class.** The methods that allocate capacity by class fit and rank the work within each class: Cooper divides the resources among buckets before any project is ranked, and Kanban limits the work in progress per class of service, as the note on [capacity allocation by class](../references/capacity-allocation-by-class.md) states.
 - **The amount of a bucket never depends on the urgency of its tasks,** under the second [commitment](../kernel/foundations/commitments.md#^c-capacity).
 - **Time that one event calls for is a duration,** as the decision on buckets states. Outside the reference notes, SAFe first reduces the capacity of an iteration for known events and then divides the rest ([SAFe, iteration planning](https://scaledagileframework.com/iteration-planning)).
-- **The task class and the activity are recorded on each task,** not on its work package, so the inner side can be fitted only on tasks.
+- **The direction and the activity are recorded on each task,** not on its work package, so the inner side can be fitted only on tasks.
 - **One estimate is corrected once.** A budget corrected when it is recorded and again when it is read is corrected twice.
 
 ## Options weighed
@@ -67,8 +67,9 @@ The class of calibration also remained open, since its former definition named t
 - The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) amends this decision in place: the cycle that allocates in place of the cycle, the cool-down that serves the debt and absorbs overrun, and the budget of a work package carried over.
 - The procedures of the round planning and of the week planning, the notes on capacity allocation and on uncertainty control, and the parameters adopt these rules when they are restated.
 - The decision on [cumulative feasibility](cumulative-feasibility.md) tests the deadlines per bucket, then over the plan.
+- The decision on [decisions and events](decisions-and-events.md) amends this decision in place: the events `committed` replace `committed_in`.
 - Five questions remain open:
-  - the fit of the work packages without a final output and of the overhead against their reserves;
+  - the fit of the work packages without a target output and of the overhead against their reserves;
   - the default duration of a preparation, filled "from the allocation" under the decision on buckets;
   - whether a deadline may borrow the reserve of a preparation;
   - whether the hours served from the other reserves count against the shares;
