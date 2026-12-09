@@ -60,6 +60,7 @@ The plan of work of horai lists the steps of each increment, with the state of e
 - [ ] **Suggested blocks**: compute the blocks of a typical week from the allocation of the buckets, the spans, the appointments and the energy hours, as a proposal that the author edits.
 - [ ] **Forms**: publish the schemas of horai as a registry of Kleisis, and pin horai in the schema resources of Geonexus, so that Ekphrasis renders the records.
 - [ ] **Migration**: carry the plan of the author in Geonexus to the new formats, and settle the placeholders with the author.
+- [ ] **Blocking relation**: fix the form in which a task records that it blocks the stage of an output, so that Horai takes the relation `blocked_by` from Anagraphe. The form keeps the ground of the [decision of Geonexus on generated index entries](https://github.com/esther-poniatowski/geonexus/blob/main/docs/_decisions/generated-index-entries.md): a task naming a file does not always block it.
 
 ## Alignment with the time-management course
 
