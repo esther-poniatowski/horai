@@ -7,41 +7,44 @@ required: [_schema, title, purpose, type, status]
 properties:
   _schema: {const: 'horai:deliverable@1'}
   title:
-    title: Title
+    title: title
     description: the title of the deliverable, from which its identifier is formed
     type: string
     minLength: 1
     x-kind: markdown-line
   purpose:
-    title: Purpose
+    title: purpose
     description: the identifier of the one purpose that the deliverable serves
     $ref: 'urn:horai:schema:common:1#/$defs/identifier'
   type:
-    title: Type
+    title: type
     description: the type of deliverable declared by the profile, which sets its defaults
     $ref: 'urn:horai:schema:common:1#/$defs/identifier'
   phase:
-    title: Phase
+    title: phase
     description: the current phase; the starting phase of the type when absent
-    enum: [exploration, validation, delivery]
+    $ref: 'urn:horai:schema:common:1#/$defs/phase'
   stages:
-    title: Stages
-    description: the stages of the deliverable, in place of those of its type
-    type: array
-    items: {$ref: 'urn:horai:schema:profile:1#/$defs/stage'}
+    title: stages
+    description: the stages of the deliverable, in their order, in place of those of its type
+    $ref: 'urn:horai:schema:profile:1#/$defs/stages'
   status:
-    title: Status
-    description: active, awaiting admission, stopped or done
-    enum: [active, awaiting-admission, stopped, done]
+    title: status
+    description: the state of the deliverable in the strategic plan
+    oneOf:
+      - {const: active, title: active, description: admitted by the strategic review; its milestones and questions may be selected}
+      - {const: awaiting-admission, title: awaiting admission, description: proposed, and waiting for the strategic review to admit it}
+      - {const: stopped, title: stopped, description: stopped by a decision of the strategic review}
+      - {const: done, title: done, description: handed over, and accepted where a party consumes it}
   derived_from:
-    title: Derived from
+    title: derived from
     description: the deliverable that this one presents, such as the article of a talk; it shares its place under the cap on active deliverables
     $ref: 'urn:horai:schema:common:1#/$defs/identifier'
   accountable_to:
-    title: Accountable to
+    title: accountable to
     description: the party to whom the agent answers for the deliverable
     $ref: 'urn:horai:schema:common:1#/$defs/party'
   deadline:
-    title: Deadline
+    title: deadline
     description: the date that a party relies on for the deliverable, with its strictness
     $ref: 'urn:horai:schema:common:1#/$defs/deadline'

@@ -7,17 +7,17 @@ required: [_schema, title]
 properties:
   _schema: {const: 'horai:purpose@1'}
   title:
-    title: Title
+    title: title
     description: the title of the purpose, from which its identifier is formed
     type: string
     minLength: 1
     x-kind: markdown-line
   description:
-    title: Description
+    title: description
     description: a statement of the purpose for the reader, which no rule reads
     type: string
     x-kind: markdown
   deadline:
-    title: Deadline
+    title: deadline
     description: the date that a party relies on for the purpose, with its strictness
     $ref: 'urn:horai:schema:common:1#/$defs/deadline'

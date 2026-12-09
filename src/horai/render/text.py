@@ -54,7 +54,7 @@ def render_selection(selection: Selection, stream: str | None) -> str:
             item, task = candidate.item, candidate.task
             parent = item.title if item is not None else "loose task"
             rank = f", rank {item.rank}" if item is not None and item.rank is not None else ""
-            risk = ", riskiest" if task.riskiest else ""
+            risk = f", risk {task.risk[0]}" if task.risk else ""
             if task.importance:
                 risk += f", {task.importance}"
             lines.append(f"  {number}. {task.action} [{task.id}] — {parent}{rank}{risk}{tied}")
@@ -89,22 +89,27 @@ def _calendar(plan: Plan, starts_on: date) -> list[str]:
 
 
 def _mark(plan: Plan, task: Task, day: date) -> str:
-    """Return the mark of a task on `day`: done, main objective, marked for the day, or none."""
+    """Return the mark of a task on `day`: done, main task, marked for the day, or none."""
     if not is_open_on(plan, task, day):
         return "x"
-    if task.marked_for == day:
-        return "main" if task.main_objective else "today"
+    day_plan = plan.days.get(day)
+    if day_plan is not None and task.id in day_plan.marked:
+        return "main" if day_plan.main == task.id else "today"
     return " "
 
 
 def _task_row(plan: Plan, task: Task, day: date, indent: str) -> str:
-    """Write one committed task, with its mark of the day and its wait."""
-    waits = (
-        f" (waits, follow-up {task.follow_up})"
-        if task.follow_up is not None
-        else f" (awaits {task.awaits})" if task.awaits is not None else ""
-    )
-    return f"{indent}[{_mark(plan, task, day)}] {task.action} [{task.id}]{waits}"
+    """Write one committed task, with its mark of the day and the state of its request."""
+    request = task.request
+    state = ""
+    if request is not None and task.is_waiting:
+        follow = f", follow-up {request.follow_up}" if request.follow_up else ""
+        state = f" (waits for {request.party}{follow})"
+    elif request is not None and request.received is not None and request.review_test:
+        state = f" (to review: {request.review_test})"
+    elif task.hands_off:
+        state = f" (to send to {request.party})" if request is not None else ""
+    return f"{indent}[{_mark(plan, task, day)}] {task.action} [{task.id}]{state}"
 
 
 def _committed(plan: Plan, day: date, work: Sequence[Span]) -> list[str]:
@@ -143,16 +148,17 @@ def _committed(plan: Plan, day: date, work: Sequence[Span]) -> list[str]:
 
 
 def _follow_ups(plan: Plan, end: date) -> list[str]:
-    """List the follow-ups of open tasks that fall on or before `end`."""
-    due = sorted(
-        (
-            (task.follow_up, task)
-            for _, task in plan.tasks()
-            if task.follow_up is not None and task.is_open and task.follow_up <= end
-        ),
-        key=lambda pair: pair[0],
-    )
-    return [f"  {when}: {task.action} [{task.id}]" for when, task in due] or ["  none"]
+    """List the follow-ups and the fallbacks of the waiting tasks that fall on or before `end`."""
+    due: list[tuple[date, str, Task]] = []
+    for _, task in plan.tasks():
+        request = task.request
+        if request is None or not task.is_waiting or not task.is_open:
+            continue
+        for when, act in ((request.follow_up, "follow-up"), (request.fallback, "fallback")):
+            if when is not None and when <= end:
+                due.append((when, act, task))
+    due.sort(key=lambda entry: (entry[0], entry[1]))
+    return [f"  {when}: {act}, {task.action} [{task.id}]" for when, act, task in due] or ["  none"]
 
 
 def _reserves(plan: Plan, starts_on: date, work: Sequence[Span]) -> list[str]:
@@ -192,7 +198,7 @@ def render_week(plan: Plan, day: date, work: Sequence[Span]) -> str:
     cycle_text = f" · cycle {cycle.id} until {cycle.end}" if cycle else " · no current cycle"
     lines = [f"Week of {week}{cycle_text}", "Calendar:", *_calendar(plan, week)]
     lines += ["Committed tasks:", *_committed(plan, day, work)]
-    lines += ["Follow-ups due:", *_follow_ups(plan, week + timedelta(days=6))]
+    lines += ["Follow-ups and fallbacks due:", *_follow_ups(plan, week + timedelta(days=6))]
     lines += _reserves(plan, week, work)
     running = [span for span in work if span.running]
     if running:

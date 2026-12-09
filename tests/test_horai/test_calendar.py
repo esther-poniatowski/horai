@@ -10,6 +10,7 @@ import pytest
 from conftest import DAY
 
 from horai.domain.records import (
+    Request,
     Absence,
     Allocation,
     Appointment,
@@ -209,7 +210,11 @@ def test_each_arrival_stream_is_held_by_its_own_blocks(plan: Plan) -> None:
 def test_request_window_serves_hand_offs_of_any_stream(plan: Plan) -> None:
     item = plan.items["ctx-population-fit"]
     tasks = tuple(
-        dataclasses.replace(t, hands_off=True) if t.id == "fit-gating-model" else t
+        (
+            dataclasses.replace(t, request=Request(PartyRef("supervisor"), "comments"))
+            if t.id == "fit-gating-model"
+            else t
+        )
         for t in item.tasks
     )
     plan.items[item.id] = dataclasses.replace(item, tasks=tasks)

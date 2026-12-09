@@ -7,15 +7,15 @@ required: [_schema, start, end]
 properties:
   _schema: {const: 'horai:cycle@1'}
   start:
-    title: Start
+    title: start
     description: the first date of the cycle
     $ref: 'urn:horai:schema:common:1#/$defs/date'
   end:
-    title: End
+    title: end
     description: the last date of the cycle
     $ref: 'urn:horai:schema:common:1#/$defs/date'
   cool_down:
-    title: Cool-down
+    title: cool-down
     description: the first and the last dates of the cool-down, which ends the cycle
     type: array
     minItems: 2

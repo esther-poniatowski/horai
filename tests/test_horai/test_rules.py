@@ -7,7 +7,17 @@ from datetime import date, datetime, timedelta, timezone
 
 from conftest import DAY
 
-from horai.domain.records import ClockEntry, Cycle, DecisionEntry, Item, Plan, Task
+from horai.domain.records import (
+    ClockEntry,
+    Cycle,
+    DayPlan,
+    DecisionEntry,
+    Item,
+    PartyRef,
+    Plan,
+    Request,
+    Task,
+)
 from horai.rules.budgets import budget_status
 from horai.rules.checks import check_plan
 from horai.rules.selection import select
@@ -302,10 +312,12 @@ def test_second_non_negotiable_mark(plan: Plan) -> None:
     assert "mark/non-negotiable" in _rules(plan)
 
 
-def test_too_many_marks_for_one_day(plan: Plan) -> None:
-    for identifier in ["compare-geometries", "prove-rank-bound", "simulate-noise"]:
-        _replace_task(plan, identifier, marked_for=DAY, main_objective=True)
-    assert {"mark/marked-for", "mark/main"} <= _rules(plan)
+def test_day_plan_marks_at_most_daily_marks_and_names_its_main_objective(plan: Plan) -> None:
+    marked = ("compare-geometries", "prove-rank-bound", "simulate-noise", "fit-gating-model")
+    plan.days[DAY] = DayPlan(marked, main="write-methods-paragraph")
+    assert {"mark/marked", "mark/main"} <= _rules(plan)
+    plan.days[DAY] = DayPlan(("absent-task",), main="absent-task")
+    assert [i.rule for i in check_plan(plan, DAY)] == ["reference/task"]
 
 
 def test_selected_item_needs_a_budget_and_a_rank(plan: Plan) -> None:
@@ -317,10 +329,9 @@ def test_selected_item_needs_a_budget_and_a_rank(plan: Plan) -> None:
     ) in issues
 
 
-def test_held_task_needs_its_date_and_stop_needs_a_start(plan: Plan) -> None:
-    plan.holding = (Task("loose-task", "loose", None),)
+def test_stop_needs_a_start(plan: Plan) -> None:
     plan.clock = plan.clock + (ClockEntry(_at(13, 20), "stop"),)
-    assert {"field/held-since", "clock/stop"} <= _rules(plan)
+    assert "clock/stop" in _rules(plan)
 
 
 def test_item_appears_in_an_unknown_stream(plan: Plan) -> None:
@@ -348,8 +359,18 @@ def test_estimate_defects(plan: Plan) -> None:
     _replace_item(plan, "ctx-rank-bound", estimate=disordered)
     _replace_item(plan, "gating-under-noise", estimate=(timedelta(hours=1),) * 3)
     messages = [i.message for i in check_plan(plan, DAY) if i.rule == "field/estimate"]
-    assert len(messages) == 4  # rank bound: budget and order; question: budget and exploratory
-    assert any("either a budget" in m for m in messages) and any("appetite" in m for m in messages)
+    assert len(messages) == 2  # rank bound: order; question: exploratory
+    assert any("increase" in m for m in messages) and any("appetite" in m for m in messages)
+
+
+def test_stated_budget_prevails_over_the_estimate(plan: Plan) -> None:
+    three = (timedelta(hours=4), timedelta(hours=5), timedelta(hours=12))
+    _replace_item(plan, "ctx-rank-bound", estimate=three)
+    assert plan.items["ctx-rank-bound"].planned_budget == timedelta(hours=6)
+    _replace_item(plan, "ctx-rank-bound", budget=None)
+    assert plan.items["ctx-rank-bound"].planned_budget == timedelta(hours=6)  # (4 + 20 + 12) / 6
+    _replace_item(plan, "ctx-rank-bound", estimate=(timedelta(hours=1),) * 3)
+    assert plan.items["ctx-rank-bound"].planned_budget == timedelta(hours=1)
 
 
 def _loose(plan: Plan, task: Task) -> None:
@@ -383,7 +404,7 @@ def test_milestone_without_deliverable_serves_its_stream(plan: Plan) -> None:
 
 
 def test_quadrant_orders_the_tasks_of_one_parent(plan: Plan) -> None:
-    _replace_task(plan, "fit-gating-model", riskiest=False)
+    _replace_task(plan, "fit-gating-model", risk=None)
     _replace_task(plan, "compare-geometries", depends_on=())
     _replace_task(plan, "fit-gating-model", importance="low", scheduled=DAY)
     _replace_task(plan, "compare-geometries", importance="highest")
@@ -404,4 +425,87 @@ def test_dependency_across_parents(plan: Plan) -> None:
 def test_dependency_cycle_and_missing_predecessor(plan: Plan) -> None:
     _replace_task(plan, "prove-rank-bound", depends_on=("simulate-noise",))
     _replace_task(plan, "simulate-noise", depends_on=("prove-rank-bound", "absent-task"))
-    assert {"reference/cycle", "reference/task"} <= _rules(plan)
+    assert {"reference/cycle", "reference/dependency"} <= _rules(plan)
+
+
+# --- Requests, dependencies on any record, and risk -----------------------------------------------
+
+
+def _offered(plan: Plan, stream: str = "inquiry") -> set[str]:
+    return {c.task.id for tier in select(plan, DAY, stream, ()).tiers for c in tier}
+
+
+def test_request_is_offered_until_sent_then_waits_until_received(plan: Plan) -> None:
+    request = Request(PartyRef(name="co-author A"), "the recordings")
+    _replace_task(plan, "check-small-cases", request=request)
+    assert "check-small-cases" in _offered(plan)
+    sent = dataclasses.replace(request, sent=date(2026, 11, 9), follow_up=date(2026, 11, 16))
+    _replace_task(plan, "check-small-cases", request=sent)
+    assert "check-small-cases" not in _offered(plan)
+    _replace_task(plan, "check-small-cases", request=dataclasses.replace(sent, received=DAY))
+    assert "check-small-cases" in _offered(plan)
+
+
+def test_dependency_on_a_request_is_released_on_receipt_unless_reviewed(plan: Plan) -> None:
+    received = Request(PartyRef("supervisor"), "comments", date(2026, 11, 9), received=DAY)
+    _replace_task(plan, "check-small-cases", request=received)
+    _replace_task(plan, "prove-rank-bound", depends_on=("check-small-cases",))
+    assert "prove-rank-bound" in _offered(plan)
+    reviewed = dataclasses.replace(received, review_test="the comments cover section 2")
+    _replace_task(plan, "check-small-cases", request=reviewed)
+    assert "prove-rank-bound" not in _offered(plan)
+    _replace_task(plan, "check-small-cases", completed=DAY)
+    assert "prove-rank-bound" in _offered(plan)
+
+
+def test_task_depends_on_a_milestone_and_a_milestone_on_a_task(plan: Plan) -> None:
+    _replace_task(plan, "simulate-noise", depends_on=("ctx-rank-bound",))
+    assert "simulate-noise" not in _offered(plan)
+    assert check_plan(plan, DAY) == []
+    _replace_item(plan, "ctx-rank-bound", status="done")
+    assert "simulate-noise" in _offered(plan)
+    _replace_item(plan, "gating-under-noise", depends_on=("chapter-3-exercises",))
+    assert "simulate-noise" not in _offered(plan)
+    _replace_item(plan, "gating-under-noise", depends_on=("absent-record",))
+    assert "reference/dependency" in _rules(plan)
+
+
+def test_riskier_task_comes_first_within_a_quadrant(plan: Plan) -> None:
+    _replace_task(plan, "compare-geometries", depends_on=())
+    _replace_task(plan, "fit-gating-model", risk=("low", None))
+    _replace_task(plan, "compare-geometries", risk=None)
+    assert _first_tier_ids(plan)[:2] == [["compare-geometries"], ["fit-gating-model"]]
+    _replace_task(plan, "fit-gating-model", risk=("medium", "the fit may diverge"))
+    assert _first_tier_ids(plan)[:2] == [["fit-gating-model"], ["compare-geometries"]]
+
+
+def test_request_dates_follow_the_exchange(plan: Plan) -> None:
+    disordered = Request(PartyRef("absent-party"), "comments", sent=DAY, received=date(2026, 11, 9))
+    _replace_task(plan, "check-small-cases", request=disordered)
+    assert {"request/dates", "reference/party"} <= _rules(plan)
+    reviewed = Request(
+        PartyRef("supervisor"), "a draft", date(2026, 11, 9), received=DAY, review_test="it holds"
+    )
+    _replace_task(plan, "check-small-cases", request=reviewed, completed=DAY)
+    assert "request/review" in _rules(plan)
+
+
+def test_question_task_is_held_once_its_time_box_is_spent(plan: Plan) -> None:
+    _replace_task(
+        plan,
+        "simulate-noise",
+        produces="answer",
+        action="Does the gating survive the noise?",
+        budget=timedelta(minutes=30),
+    )
+    plan.clock += (
+        ClockEntry(_at(12, 15), "start", "simulate-noise"),
+        ClockEntry(_at(12, 16), "stop"),
+    )
+    work = spans(plan.clock)
+    selection = select(plan, DAY, "inquiry", work)
+    assert "simulate-noise" not in {c.task.id for tier in selection.tiers for c in tier}
+    assert any("time box of the question is spent" in note for note in selection.notes)
+    _replace_task(plan, "simulate-noise", budget=timedelta(hours=2))
+    renewed = select(plan, DAY, "inquiry", work)
+    assert "simulate-noise" in {c.task.id for tier in renewed.tiers for c in tier}

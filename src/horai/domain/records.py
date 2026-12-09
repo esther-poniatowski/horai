@@ -8,12 +8,17 @@ Classes
 -------
 Allocation, Stream, Stage, DeliverableType, Profile, PartyRef, Party
     Configuration of the kernel for one agent, and the parties that it deals with.
-Task, Item, Deadline, Purpose, Deliverable
+Request, Task, Item, Deadline, Purpose, Deliverable
     The hierarchy of work: an item is a milestone or a question; a loose task names its stream.
 Block, Appointment, Unplaced, TypicalDay, TypicalWeek, Cycle, DayChange, Absence
     The calendar: the typical week, the departures of single dates, and the ranges of absence.
-ClockEntry, DecisionEntry, DeviationEntry
+ClockEntry, DecisionEntry, DeviationEntry, DayPlan
     The entries of the logs.
+
+Functions
+---------
+keyed(mapping) -> list[dict]
+    The entries of a mapping keyed by identifier, each with its key in the field `id`.
 Plan
     All the records of one plan, indexed by identifier.
 """
@@ -55,6 +60,22 @@ def occurrence_in_month(day: date) -> tuple[int, bool]:
     (4, True)
     """
     return (day.day - 1) // 7 + 1, (day + timedelta(days=7)).month != day.month
+
+
+def keyed(mapping: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """Return the entries of a mapping keyed by identifier, each with its key in the field `id`.
+
+    Examples
+    --------
+    >>> keyed({"a": {"x": 1}, "b": None})
+    [{'id': 'a', 'x': 1}, {'id': 'b'}]
+    """
+    return [{"id": key, **(value or {})} for key, value in (mapping or {}).items()]
+
+
+def _ids(dependencies: list[dict[str, str]] | None) -> tuple[str, ...]:
+    """Return the identifiers named by a validated field `depends_on`."""
+    return tuple(entry["on"] for entry in dependencies or ())
 
 
 def _date_or_none(value: str | None) -> date | None:
@@ -184,9 +205,9 @@ class Stage:
         return cls(data["id"], data["phase"], data.get("predictability"), data.get("prior_margin"))
 
 
-def stages_from(data: list[dict[str, Any]]) -> tuple[Stage, ...]:
-    """Return the stages of a validated field `stages`."""
-    return tuple(Stage.from_data(stage) for stage in data)
+def stages_from(data: dict[str, Any]) -> tuple[Stage, ...]:
+    """Return the stages of a validated field `stages`, in their order."""
+    return tuple(Stage.from_data(stage) for stage in keyed(data))
 
 
 @dataclass(frozen=True)
@@ -209,7 +230,7 @@ class DeliverableType:
             predictability=data["predictability"],
             starting_phase=data["starting_phase"],
             prior_margin=data.get("prior_margin"),
-            stages=stages_from(data.get("stages", ())),
+            stages=stages_from(data.get("stages") or {}),
         )
 
 
@@ -229,8 +250,8 @@ class Profile:
     @classmethod
     def from_data(cls, data: dict[str, Any]) -> Profile:
         """Build a profile from a validated `settings/profile.yml`."""
-        streams = [Stream.from_data(entry) for entry in data["streams"]]
-        types = [DeliverableType.from_data(entry) for entry in data.get("deliverable_types", ())]
+        streams = [Stream.from_data(entry) for entry in keyed(data["streams"])]
+        types = [DeliverableType.from_data(entry) for entry in keyed(data.get("deliverable_types"))]
         overrides = {name: entry["value"] for name, entry in data.get("parameters", {}).items()}
         return cls(
             name=data["name"],
@@ -258,13 +279,60 @@ class Profile:
 
 
 @dataclass(frozen=True)
+class Request:
+    """An exchange with a party that a task opens: sent, awaited, received, then processed.
+
+    A request with a `review_test` delegates work: its output is checked against that test, and the
+    review is complete once `accepted` bears a date.
+    """
+
+    party: PartyRef
+    expects: str
+    sent: date | None = None
+    follow_up: date | None = None
+    fallback: date | None = None
+    received: date | None = None
+    review_test: str | None = None
+    accepted: date | None = None
+
+    @classmethod
+    def from_data(cls, data: dict[str, Any] | None) -> Request | None:
+        """Build a request from a validated field `request`, or return None."""
+        if data is None:
+            return None
+        party = PartyRef.from_data(data["party"])
+        assert party is not None
+        review = data.get("review") or {}
+        return cls(
+            party=party,
+            expects=data["expects"],
+            sent=_date_or_none(data.get("sent")),
+            follow_up=_date_or_none(data.get("follow_up")),
+            fallback=_date_or_none(data.get("fallback")),
+            received=_date_or_none(data.get("received")),
+            review_test=review.get("test"),
+            accepted=_date_or_none(review.get("accepted")),
+        )
+
+
+RISK_LEVELS = ("high", "medium", "low")
+
+
+@dataclass(frozen=True)
 class Task:
-    """A task, held in the file of its parent or in the holding file.
+    """A task, held in the store of its parent, among the loose tasks, or in the holding file.
 
     The attribute `parent` is the identifier of the milestone or the question that holds the task,
     or None. A loose task has no parent and names its `stream`; a task of the holding file has
     neither. A loose task that recurs names its rule in `recurs`, holds in `completed` the date of
-    its last completion, and reopens once its rule counts enough periods begun since then.
+    its last completion, and reopens once its rule counts enough periods begun since then. The
+    attribute `risk` holds the level of risk and its reason; `depends_on` holds the identifiers of
+    the milestones, questions or tasks that must be done first.
+
+    The attribute `produces` is `result` for a task that produces a part of its result, `answer`
+    for a task that answers a question, whose `action` then holds the question, and `decision`
+    for a task that chooses among `options`. The `answer`, the `chosen` option, the `rationale`
+    and the link `record` to the note that holds them are all optional.
     """
 
     id: str
@@ -274,21 +342,16 @@ class Task:
     committed_week: date | None = None
     origin: str = "chosen"
     budget: timedelta | None = None
-    marked_for: date | None = None
-    main_objective: bool = False
     completed: date | None = None
     held_since: date | None = None
     depends_on: tuple[str, ...] = ()
     scheduled: date | None = None
-    follow_up: date | None = None
-    awaits: str | None = None
-    hands_off: bool = False
-    riskiest: bool = False
+    request: Request | None = None
+    risk: tuple[str, str | None] | None = None
     importance: str | None = None
     steps: tuple[tuple[str, bool], ...] = ()
     request_kind: str | None = None
     prepares: str | None = None
-    verifies: str | None = None
     non_negotiable: date | None = None
     recurs: str | None = None
     details: str | None = None
@@ -297,47 +360,58 @@ class Task:
     started: date | None = None
     cancelled: tuple[date, str] | None = None
     consumed_by: tuple[str, ...] = ()
+    produces: str = "result"
+    answer: str | None = None
+    options: tuple[str, ...] = ()
+    chosen: str | None = None
+    rationale: str | None = None
+    record: str | None = None
 
     @classmethod
     def from_data(cls, data: dict[str, Any], parent: str | None) -> Task:
-        """Build a task from one entry of a validated list of tasks."""
+        """Build a task from one validated entry of a mapping of tasks, its key in `id`."""
+        life = data.get("lifecycle") or {}
+        planning = data.get("planning") or {}
+        coordination = data.get("coordination") or {}
+        risk = data.get("risk")
         return cls(
             id=data["id"],
-            action=data["action"],
+            action=data.get("action") or data["question"],
             parent=parent,
             stream=data.get("stream"),
-            committed_week=_date_or_none(data.get("committed_week")),
+            committed_week=_date_or_none(planning.get("committed_week")),
             origin=data.get("origin", "chosen"),
             budget=_duration_or_none(data.get("budget")),
-            marked_for=_date_or_none(data.get("marked_for")),
-            main_objective=data.get("main_objective", False),
-            completed=_date_or_none(data.get("completed")),
+            completed=_date_or_none(life.get("completed")),
             held_since=_date_or_none(data.get("held_since")),
-            depends_on=tuple(data.get("depends_on", ())),
-            scheduled=_date_or_none(data.get("scheduled")),
-            follow_up=_date_or_none(data.get("follow_up")),
-            awaits=data.get("awaits"),
-            hands_off=data.get("hands_off", False),
-            riskiest=data.get("riskiest", False),
+            depends_on=_ids(data.get("depends_on")),
+            scheduled=_date_or_none(planning.get("scheduled")),
+            request=Request.from_data(coordination.get("request")),
+            risk=(risk["level"], risk.get("reason")) if risk else None,
             importance=data.get("importance"),
             steps=tuple(
                 (step["action"], step.get("done", False)) for step in data.get("steps", ())
             ),
             details=data.get("details"),
             complexity=data.get("complexity"),
-            created=_date_or_none(data.get("created")),
-            started=_date_or_none(data.get("started")),
+            created=_date_or_none(life.get("created")),
+            started=_date_or_none(life.get("started")),
             cancelled=(
-                (parse_date(data["cancelled"]["date"]), data["cancelled"]["reason"])
-                if "cancelled" in data
+                (parse_date(life["cancelled"]["date"]), life["cancelled"]["reason"])
+                if "cancelled" in life
                 else None
             ),
             consumed_by=tuple(data.get("consumed_by", ())),
             request_kind=data.get("request_kind"),
-            prepares=data.get("prepares"),
-            verifies=data.get("verifies"),
-            non_negotiable=_date_or_none(data.get("non_negotiable")),
+            prepares=coordination.get("prepares"),
+            non_negotiable=_date_or_none(data.get("non_negotiable_since")),
             recurs=data.get("recurs"),
+            produces=data.get("produces", "result"),
+            answer=data.get("answer"),
+            options=tuple(data.get("options", ())),
+            chosen=data.get("chosen"),
+            rationale=data.get("rationale"),
+            record=data.get("record"),
         )
 
     @property
@@ -348,15 +422,29 @@ class Task:
 
     @property
     def is_waiting(self) -> bool:
-        """Whether the task waits for a party, by a follow-up date or by a wait."""
-        return self.follow_up is not None or self.awaits is not None
+        """Whether the task waits for a party: its request is sent and its response not received."""
+        request = self.request
+        return request is not None and request.sent is not None and request.received is None
+
+    @property
+    def hands_off(self) -> bool:
+        """Whether completing the next act of the task starts the delay of a party: its request
+        is not sent yet."""
+        return self.request is not None and self.request.sent is None
+
+    @property
+    def risk_order(self) -> int:
+        """The position of the risk of the task in the selection: high, medium, unstated, low."""
+        level = self.risk[0] if self.risk else None
+        return {"high": 0, "medium": 1, None: 2, "low": 3}[level]
 
 
 @dataclass(frozen=True)
 class Item:
     """A parent of level 3: a milestone or a question.
 
-    The selection rule counts a question as a milestone, so one class holds the two kinds. A
+    The selection rule counts a question as a milestone, so one class holds the two kinds. The
+    attribute `title` holds the objective of a milestone, or the question of a question. A
     milestone without a deliverable serves its stream directly. A milestone that holds a stage of
     its deliverable names it in `stage`.
     """
@@ -383,13 +471,13 @@ class Item:
 
     @classmethod
     def from_data(cls, kind: ItemKind, data: dict[str, Any]) -> Item:
-        """Build an item from a validated entry of a store of actions."""
+        """Build an item from a validated entry of a store of actions, its key in `id`."""
         identifier = data["id"]
-        tasks = tuple(Task.from_data(entry, identifier) for entry in data.get("tasks", ()))
+        tasks = tuple(Task.from_data(entry, identifier) for entry in keyed(data.get("tasks")))
         return cls(
             id=identifier,
             kind=kind,
-            title=data["title"],
+            title=data.get("objective") or data["question"],
             stream=data["stream"],
             tasks=tasks,
             deliverable=data.get("deliverable"),
@@ -400,8 +488,8 @@ class Item:
             cycle=data.get("cycle"),
             rank=data.get("rank"),
             origin=data.get("origin", "chosen"),
-            non_negotiable=_date_or_none(data.get("non_negotiable")),
-            depends_on=tuple(data.get("depends_on", ())),
+            non_negotiable=_date_or_none(data.get("non_negotiable_since")),
+            depends_on=_ids(data.get("depends_on")),
             estimate=_estimate(data.get("estimate")),
             deadline=Deadline.from_data(data.get("deadline")),
             success_criteria=tuple(data.get("success_criteria", ())),
@@ -789,6 +877,19 @@ class DeviationEntry:
     cycle: str | None = None
 
 
+@dataclass(frozen=True)
+class DayPlan:
+    """The plan of one day, written by the daily planning: the marked tasks and the main task."""
+
+    marked: tuple[str, ...]
+    main: str | None = None
+
+    @classmethod
+    def from_data(cls, data: dict[str, Any]) -> DayPlan:
+        """Build the plan of a day from a validated entry of a log of days."""
+        return cls(tuple(data["marked"]), data.get("main"))
+
+
 # --- Plan -----------------------------------------------------------------------------------------
 
 
@@ -804,6 +905,8 @@ class Plan:
         The ranges of dates on which the agent is unavailable.
     reviews : tuple[date, ...]
         The dates of the weekly reviews held, in order; each starts a week of commitment.
+    days : dict[date, DayPlan]
+        The plans of the days, written by the daily planning.
     sources : dict[str, str]
         For each identifier of a record or of a task, the path of its file, relative to the plan.
     excluded : set[str]
@@ -826,6 +929,7 @@ class Plan:
     dates: dict[date, DayChange] = field(default_factory=dict)
     absences: tuple[Absence, ...] = ()
     reviews: tuple[date, ...] = ()
+    days: dict[date, DayPlan] = field(default_factory=dict)
     clock: tuple[ClockEntry, ...] = ()
     decisions: tuple[DecisionEntry, ...] = ()
     deviations: tuple[DeviationEntry, ...] = ()

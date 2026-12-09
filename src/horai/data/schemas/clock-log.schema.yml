@@ -7,11 +7,11 @@ required: [_schema, month, entries]
 properties:
   _schema: {const: 'horai:clock-log@1'}
   month:
-    title: Month
+    title: month
     description: the month of the entries, which names the file
     $ref: 'urn:horai:schema:common:1#/$defs/month'
   entries:
-    title: Entries
+    title: entries
     description: the clock entries of the month, one for each mark of the start or the stop of work
     type: array
     items:
@@ -20,19 +20,21 @@ properties:
       required: [at, event]
       properties:
         at:
-          title: At
+          title: at
           description: the date and the hour of the mark, with the offset of the time zone, recorded by the tool
           $ref: 'urn:horai:schema:common:1#/$defs/timestamp'
         event:
-          title: Event
+          title: event
           description: start when the work begins, stop when it ends; starting a task stops the task under way
-          enum: [start, stop]
+          oneOf:
+            - {const: start, title: start, description: work on the named task begins, and the task under way stops}
+            - {const: stop, title: stop, description: the work under way stops}
         task:
-          title: Task
+          title: task
           description: for a start, the identifier of the task, of a milestone or a question for work without a task, or of an appointment for attending it
           $ref: 'urn:horai:schema:common:1#/$defs/identifier'
         recalled:
-          title: Recalled
+          title: recalled
           description: whether the span was stated from memory instead of marked live
           type: boolean
       if: {properties: {event: {const: start}}}

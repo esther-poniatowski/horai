@@ -109,7 +109,8 @@ def test_start_rejects_unknown_or_completed_tasks(plan_folder: Path) -> None:
     path.write_text(
         path.read_text().replace(
             "action: Simulate the gated network under input noise",
-            "action: Simulate the gated network under input noise\n        completed: 2026-11-12",
+            "action: Simulate the gated network under input noise\n"
+            "        lifecycle: {completed: 2026-11-12}",
         )
     )
     assert runner.invoke(app, ["start", "simulate-noise", *root]).exit_code == 2
@@ -133,7 +134,7 @@ def test_stages_creates_the_missing_milestones(plan_folder: Path) -> None:
     created = runner.invoke(app, ["stages", *root])
     assert created.exit_code == 0, created.stdout
     path = plan_folder / "plan" / "TODO.yml"
-    assert "id: ctx-geometry-argument-plan" in path.read_text()
+    assert "  ctx-geometry-argument-plan:\n" in path.read_text()
     assert "stage: argument-plan" in path.read_text()
     assert runner.invoke(app, ["check", *root, *DAY]).exit_code == 0
     assert "no stage is missing" in runner.invoke(app, ["stages", *root]).stdout
@@ -146,5 +147,5 @@ def test_stages_append_before_a_following_key(plan_folder: Path) -> None:
     path.write_text(milestones + "questions:" + rest)
     assert runner.invoke(app, ["stages", "--root", str(plan_folder)]).exit_code == 0
     written = path.read_text()
-    assert written.index("id: ctx-geometry-argument-plan") < written.index("questions:")
+    assert written.index("  ctx-geometry-argument-plan:") < written.index("questions:")
     assert written.startswith("_schema: horai:actions@1\nmilestones:\n")

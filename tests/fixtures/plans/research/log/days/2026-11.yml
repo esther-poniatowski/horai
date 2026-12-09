@@ -1,0 +1,4 @@
+_schema: horai:day-log@1
+month: 2026-11
+days:
+  2026-11-13: {marked: [fit-gating-model], main: fit-gating-model}

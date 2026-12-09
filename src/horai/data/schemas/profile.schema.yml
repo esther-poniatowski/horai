@@ -7,123 +7,124 @@ required: [_schema, name, streams, worth]
 properties:
   _schema: {const: 'horai:profile@1'}
   name:
-    title: Name
+    title: name
     description: the name of the domain
     type: string
     x-kind: markdown-line
   streams:
-    title: Streams
-    description: one entry per stream of the domain
-    type: array
-    minItems: 1
-    items:
+    title: streams
+    description: the streams of the domain, each keyed by its identifier, a slug by which blocks, appointments, tasks and milestones name it
+    type: object
+    minProperties: 1
+    propertyNames: {$ref: 'urn:horai:schema:common:1#/$defs/stream_id'}
+    additionalProperties:
       type: object
       additionalProperties: false
-      required: [id, description, yields, triggered_by]
+      required: [description, yields, triggered_by]
       properties:
-        id:
-          title: Identifier
-          description: a slug of the stream, by which blocks, appointments, tasks and milestones name it
-          $ref: 'urn:horai:schema:common:1#/$defs/stream_id'
         description:
-          title: Description
+          title: description
           description: what the stream does, opening on its most specific verb
           type: string
           minLength: 1
           x-kind: markdown-line
         yields:
-          title: Yields
+          title: yields
           description: what the work gives the agent; a stream may yield several outcomes
           type: array
           minItems: 1
           uniqueItems: true
           items: {enum: [results, means, knowledge, competence, network, coordination, organization, integrity, obligation]}
         triggered_by:
-          title: Triggered by
+          title: triggered by
           description: what prompts the work, which suggests its allocation without fixing it
-          enum: [selection, demand, calendar, accumulation, arrival, appointment]
+          oneOf:
+            - {const: selection, title: selection, description: chosen at a planning session, and given an exact share}
+            - {const: demand, title: demand, description: pulled by a result that consumes its output, and given a share at most}
+            - {const: calendar, title: calendar, description: held at a recurring position of the calendar, and given a share at least}
+            - {const: accumulation, title: accumulation, description: small items that accumulate, processed in batches at positions of low energy}
+            - {const: arrival, title: arrival, description: requests that parties send, served in request windows under a reserve}
+            - {const: appointment, title: appointment, description: time that a party fixes, removed from the plannable capacity}
         allocation:
-          title: Allocation
+          title: allocation
           description: the time that the stream receives, as a share of the plannable time or as a reserve
           $ref: 'urn:horai:schema:common:1#/$defs/allocation'
         complexity:
-          title: Complexity
+          title: complexity
           description: the demand of the work of the stream on the agent, the default of its tasks; the blocks of a stream of high complexity belong at the hours of high energy
-          enum: [low, medium, high]
+          $ref: 'urn:horai:schema:common:1#/$defs/complexity'
   deliverable_types:
-    title: Deliverable types
-    description: one entry per type of deliverable, which supplies the defaults of the deliverables of that type
-    type: array
-    items:
+    title: deliverable types
+    description: the types of deliverable, each keyed by the slug that a deliverable names in `type`, which supply the defaults of the deliverables of that type
+    type: object
+    propertyNames: {$ref: 'urn:horai:schema:common:1#/$defs/identifier'}
+    additionalProperties:
       type: object
       additionalProperties: false
-      required: [id, description, predictability, starting_phase]
+      required: [description, predictability, starting_phase]
       properties:
-        id:
-          title: Identifier
-          description: a slug of the type, which a deliverable names in `type`
-          $ref: 'urn:horai:schema:common:1#/$defs/identifier'
         description:
-          title: Description
+          title: description
           description: what a deliverable of the type is
           type: string
           minLength: 1
           x-kind: markdown-line
         predictability:
-          title: Predictability
+          title: predictability
           description: the class of the work of a deliverable of the type
-          enum: [routine, exploratory]
+          $ref: 'urn:horai:schema:common:1#/$defs/predictability'
         prior_margin:
-          title: Prior margin
+          title: prior margin
           description: the ratio of time to budget not exceeded at the calibration quantile, before calibration
           type: number
           minimum: 1
         starting_phase:
-          title: Starting phase
+          title: starting phase
           description: the phase in which a deliverable of the type starts
-          enum: [exploration, validation, delivery]
+          $ref: 'urn:horai:schema:common:1#/$defs/phase'
         stages:
-          title: Stages
-          description: the milestones of a deliverable of the type, each created when the deliverable enters its phase
-          type: array
-          items: {$ref: '#/$defs/stage'}
+          title: stages
+          description: the milestones of a deliverable of the type, in their order, each created when the deliverable enters its phase
+          $ref: '#/$defs/stages'
   enabled_mechanisms:
-    title: Enabled mechanisms
+    title: enabled mechanisms
     description: the optional mechanisms that run beside the core, each with its settings
     type: object
     propertyNames:
       enum: [tooling_control, milestone_graph, calibration, reactive_work, external_parties, delegation, imposed_deadlines, quantified_valuation, availability_model, modules]
     additionalProperties: {type: object}
   worth:
-    title: Worth
+    title: worth
     description: the scale on which the worth of a milestone is stated
     type: object
     additionalProperties: false
     required: [scale]
     properties:
       scale:
-        title: Scale
+        title: scale
         description: ordinal when items are only ordered by rank, cardinal when their worth is an amount
-        enum: [ordinal, cardinal]
+        oneOf:
+          - {const: ordinal, title: ordinal, description: items are only ordered, by the rank set at the cycle planning}
+          - {const: cardinal, title: cardinal, description: the worth of an item is an amount in the unit, compared with its remaining work}
       unit:
-        title: Unit
+        title: unit
         description: the unit in which a cardinal worth is stated; required with the cardinal scale
         type: string
         minLength: 1
         x-kind: markdown-line
       worth_per_hour:
-        title: Worth per hour
+        title: worth per hour
         description: the worth of one hour of the agent, in the unit
         type: number
         exclusiveMinimum: 0
     if: {properties: {scale: {const: cardinal}}}
     then: {required: [unit, worth_per_hour]}
   energy:
-    title: Energy
+    title: energy
     description: the spans of high energy, as one list for every day or as one list per weekday
     $ref: 'urn:horai:schema:common:1#/$defs/energy'
   recurrences:
-    title: Recurrences
+    title: recurrences
     description: the named rules of recurrence that tasks may cite in `recurs`, beside the default rules daily, weekly and cycle
     type: object
     propertyNames:
@@ -132,7 +133,7 @@ properties:
         - not: {enum: [daily, weekly, cycle]}
     additionalProperties: {$ref: 'urn:horai:schema:common:1#/$defs/recurrence_period'}
   modules:
-    title: Modules
+    title: modules
     description: the modules in use, each with the stream that it serves
     type: array
     items:
@@ -141,15 +142,15 @@ properties:
       required: [name, stream]
       properties:
         name:
-          title: Name
+          title: name
           description: the name of the module
           type: string
         stream:
-          title: Stream
+          title: stream
           description: the stream that the module serves
           $ref: 'urn:horai:schema:common:1#/$defs/stream_id'
   parameters:
-    title: Parameters
+    title: parameters
     description: overrides of the policies of the kernel, each with its reason
     type: object
     additionalProperties:
@@ -158,35 +159,38 @@ properties:
       required: [value, reason]
       properties:
         value:
-          title: Value
+          title: value
           description: the value of the parameter that replaces its default, in the unit that the table of parameters states
         reason:
-          title: Reason
+          title: reason
           description: why the profile overrides the default
           type: string
           minLength: 1
           x-kind: markdown-line
 $defs:
+  stages:
+    description: the stages of a deliverable, in their order, each keyed by a slug; the milestone of a stage is named `<deliverable>-<stage>`
+    type: object
+    propertyNames: {$ref: 'urn:horai:schema:common:1#/$defs/identifier'}
+    additionalProperties: {$ref: '#/$defs/stage'}
   stage:
     description: a stage of a deliverable, whose milestone is named after the deliverable and the stage
     type: object
     additionalProperties: false
-    required: [id, phase]
+    required: [phase]
     properties:
-      id:
-        title: Identifier
-        description: a slug of the stage; the milestone of the stage is named `<deliverable>-<stage>`
-        $ref: 'urn:horai:schema:common:1#/$defs/identifier'
       phase:
-        title: Phase
+        title: phase
         description: the phase from which the stage exists as a milestone; exploration holds no milestone
-        enum: [validation, delivery]
+        oneOf:
+          - {const: validation, title: validation, description: the milestone exists once the deliverable enters validation}
+          - {const: delivery, title: delivery, description: the milestone exists once the deliverable enters delivery}
       predictability:
-        title: Predictability
+        title: predictability
         description: the class of the work of the stage, in place of that of the type
-        enum: [routine, exploratory]
+        $ref: 'urn:horai:schema:common:1#/$defs/predictability'
       prior_margin:
-        title: Prior margin
+        title: prior margin
         description: the prior margin of the stage, in place of that of the type
         type: number
         minimum: 1

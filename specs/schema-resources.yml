@@ -12,6 +12,7 @@ exports:
   - horai:configuration@1
   - horai:cycle@1
   - horai:dates@1
+  - horai:day-log@1
   - horai:decision-log@1
   - horai:deliverable@1
   - horai:deviation-log@1

@@ -1,56 +1,60 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: urn:horai:schema:actions:1
 title: Actions of a folder
-description: the milestones, the questions and the loose tasks that a folder owns, in the one store of the folder
+description: the milestones, the questions and the loose tasks that a folder owns, in the one store of the folder, each keyed by its identifier
 type: object
 additionalProperties: false
 required: [_schema]
 properties:
   _schema: {const: 'horai:actions@1'}
   milestones:
-    title: Milestones
-    description: the results that the folder works toward, each with its tasks
-    type: array
-    items: {$ref: '#/$defs/milestone'}
+    title: milestones
+    description: the results that the folder works toward, each keyed by its identifier, with its tasks
+    type: object
+    propertyNames: {$ref: 'urn:horai:schema:common:1#/$defs/identifier'}
+    additionalProperties: {$ref: '#/$defs/milestone'}
   questions:
-    title: Questions
-    description: the questions of the explorations of the folder, each with its tasks
-    type: array
-    items: {$ref: '#/$defs/question'}
+    title: questions
+    description: the questions of the explorations of the folder, each keyed by its identifier, with its tasks
+    type: object
+    propertyNames: {$ref: 'urn:horai:schema:common:1#/$defs/identifier'}
+    additionalProperties: {$ref: '#/$defs/question'}
   tasks:
-    title: Loose tasks
-    description: the tasks that serve no milestone and no question, each naming its stream
+    title: loose tasks
+    description: the tasks that serve no milestone and no question, each keyed by its identifier and naming its stream
     $ref: 'urn:horai:schema:common:1#/$defs/loose_tasks'
 $defs:
-  item:
-    description: the fields shared by a milestone and a question
+  item_fields:
+    description: the fields of a milestone and of a question, each listing those it admits; the identifier of an item is its key, a slug fixed at creation and unique in the plan, and the milestone of a stage is named `<deliverable>-<stage>`
     type: object
-    additionalProperties: false
     properties:
-      id:
-        title: Identifier
-        description: a slug, fixed at creation and unique in the plan; the milestone of a stage is named `<deliverable>-<stage>`
-        $ref: 'urn:horai:schema:common:1#/$defs/identifier'
-      title:
-        title: Title
-        description: the name of the result, as a noun phrase, such as 'Draft of the article'
+      objective:
+        title: objective
+        description: the result that the milestone delivers, named as a noun phrase or a state, such as 'Draft of the article'
         type: string
         minLength: 1
         x-kind: markdown-line
+      question:
+        title: question
+        description: the question that the exploration answers, in one interrogative sentence ending with a question mark
+        type: string
+        minLength: 1
+        pattern: '\?$'
+        x-kind: markdown-line
       deliverable:
-        title: Deliverable
+        title: deliverable
         description: the deliverable that the item serves; absent for a milestone that serves its stream directly
         $ref: 'urn:horai:schema:common:1#/$defs/identifier'
       stage:
-        title: Stage
+        title: stage
         description: for a milestone, the stage of its deliverable that it holds
         $ref: 'urn:horai:schema:common:1#/$defs/identifier'
       stream:
-        title: Stream
+        title: stream
         description: the stream whose time the tasks of the item take
         $ref: 'urn:horai:schema:common:1#/$defs/stream_id'
       success_criteria:
-        title: Success criteria
+        title: success criteria
         description: the observable states that judge the item done, each one checkable; when absent, the item is done once its tasks are closed
         type: array
         minItems: 1
@@ -59,69 +63,106 @@ $defs:
           minLength: 1
           x-kind: markdown-line
       status:
-        title: Status
-        description: open while the work goes on; done, reduced or stopped by a decision entry
-        enum: [open, done, reduced, stopped]
+        title: status
+        description: open while the work goes on, closed by a decision entry
+        oneOf:
+          - {const: open, title: open, description: the work goes on}
+          - {const: done, title: done, description: the success criteria are met, or the tasks are closed}
+          - {const: reduced, title: reduced, description: closed by a checkpoint decision that reduced its scope}
+          - {const: stopped, title: stopped, description: closed by a checkpoint decision that stopped it}
         default: open
       cycle:
-        title: Cycle
+        title: cycle
         description: the cycle for which the cycle planning selected the item
         $ref: 'urn:horai:schema:common:1#/$defs/identifier'
       predictability:
-        title: Predictability
-        description: routine for a kind of work done several times, which takes an estimate; exploratory for an open outcome, which takes an appetite
-        enum: [routine, exploratory]
+        title: predictability
+        description: whether the item receives an estimate or an appetite
+        $ref: 'urn:horai:schema:common:1#/$defs/predictability'
       budget:
-        title: Budget
-        description: the estimate or the appetite of the item for its cycle, in ISO 8601, such as PT12H
+        title: budget
+        description: the estimate or the appetite of the item for its cycle, in ISO 8601, such as PT12H; when absent, the PERT value of the estimate
         $ref: 'urn:horai:schema:common:1#/$defs/duration'
       estimate:
-        title: Estimate
-        description: three durations of a routine item, in place of its budget, whose PERT value is the budget
+        title: estimate
+        description: three durations of a routine item, whose PERT value is its budget when it states none
         $ref: 'urn:horai:schema:common:1#/$defs/estimate'
       rank:
-        title: Rank
+        title: rank
         description: the order of worth of the item within its stream and its cycle, 1 first
         type: integer
         minimum: 1
       depends_on:
-        title: Depends on
-        description: the identifiers of the items that must be done before this one
-        type: array
-        items: {$ref: 'urn:horai:schema:common:1#/$defs/identifier'}
+        title: depends on
+        description: the milestones, questions or tasks that must be done before this item, each with an optional reason
+        $ref: 'urn:horai:schema:common:1#/$defs/dependencies'
       consumed_by:
-        title: Consumed by
+        title: consumed by
         description: the milestones, questions or kinds of request that the output of a tooling item serves
         type: array
         items: {type: string, minLength: 1}
       deadline:
-        title: Deadline
+        title: deadline
         description: the date that a party relies on, with its strictness
         $ref: 'urn:horai:schema:common:1#/$defs/deadline'
       origin:
-        title: Origin
-        description: chosen by the agent, imposed by a party, or converted from a request; chosen when absent
+        title: origin
+        description: where the commitment comes from; chosen when absent
         $ref: 'urn:horai:schema:common:1#/$defs/origin'
-      non_negotiable:
-        title: Non-negotiable
-        description: the date on which the agent marked the item non-negotiable; at most one record of the plan bears the mark
+      non_negotiable_since:
+        title: non-negotiable since
+        description: the date on which the agent marked the item non-negotiable; at most one record of the plan bears the mark, and every block serves it
         $ref: 'urn:horai:schema:common:1#/$defs/date'
       tasks:
-        title: Tasks
-        description: the actions that produce the item
+        title: tasks
+        description: the actions that produce the item, each keyed by its identifier
         $ref: 'urn:horai:schema:common:1#/$defs/tasks'
   milestone:
     title: Milestone
     description: a result with a test of done, budgeted and finished within one cycle
     type: object
-    allOf: [{$ref: '#/$defs/item'}]
-    required: [id, title, stream]
+    additionalProperties: false
+    required: [objective, stream]
     dependentRequired:
       stage: [deliverable]
+    properties:
+      objective: {$ref: '#/$defs/item_fields/properties/objective'}
+      deliverable: {$ref: '#/$defs/item_fields/properties/deliverable'}
+      stage: {$ref: '#/$defs/item_fields/properties/stage'}
+      stream: {$ref: '#/$defs/item_fields/properties/stream'}
+      success_criteria: {$ref: '#/$defs/item_fields/properties/success_criteria'}
+      status: {$ref: '#/$defs/item_fields/properties/status'}
+      cycle: {$ref: '#/$defs/item_fields/properties/cycle'}
+      predictability: {$ref: '#/$defs/item_fields/properties/predictability'}
+      budget: {$ref: '#/$defs/item_fields/properties/budget'}
+      estimate: {$ref: '#/$defs/item_fields/properties/estimate'}
+      rank: {$ref: '#/$defs/item_fields/properties/rank'}
+      depends_on: {$ref: '#/$defs/item_fields/properties/depends_on'}
+      consumed_by: {$ref: '#/$defs/item_fields/properties/consumed_by'}
+      deadline: {$ref: '#/$defs/item_fields/properties/deadline'}
+      origin: {$ref: '#/$defs/item_fields/properties/origin'}
+      non_negotiable_since: {$ref: '#/$defs/item_fields/properties/non_negotiable_since'}
+      tasks: {$ref: '#/$defs/item_fields/properties/tasks'}
   question:
     title: Question
     description: a question of an exploration, answered within a time box
     type: object
-    allOf: [{$ref: '#/$defs/item'}]
-    required: [id, title, deliverable, stream]
-    not: {required: [stage]}
+    additionalProperties: false
+    required: [question, deliverable, stream]
+    properties:
+      question: {$ref: '#/$defs/item_fields/properties/question'}
+      deliverable: {$ref: '#/$defs/item_fields/properties/deliverable'}
+      stream: {$ref: '#/$defs/item_fields/properties/stream'}
+      success_criteria: {$ref: '#/$defs/item_fields/properties/success_criteria'}
+      status: {$ref: '#/$defs/item_fields/properties/status'}
+      cycle: {$ref: '#/$defs/item_fields/properties/cycle'}
+      predictability: {$ref: '#/$defs/item_fields/properties/predictability'}
+      budget: {$ref: '#/$defs/item_fields/properties/budget'}
+      estimate: {$ref: '#/$defs/item_fields/properties/estimate'}
+      rank: {$ref: '#/$defs/item_fields/properties/rank'}
+      depends_on: {$ref: '#/$defs/item_fields/properties/depends_on'}
+      consumed_by: {$ref: '#/$defs/item_fields/properties/consumed_by'}
+      deadline: {$ref: '#/$defs/item_fields/properties/deadline'}
+      origin: {$ref: '#/$defs/item_fields/properties/origin'}
+      non_negotiable_since: {$ref: '#/$defs/item_fields/properties/non_negotiable_since'}
+      tasks: {$ref: '#/$defs/item_fields/properties/tasks'}

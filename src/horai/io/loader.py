@@ -36,6 +36,7 @@ from ..domain.records import (
     ClockEntry,
     Cycle,
     DayChange,
+    DayPlan,
     Deadline,
     DecisionEntry,
     Deliverable,
@@ -48,6 +49,7 @@ from ..domain.records import (
     Purpose,
     Task,
     TypicalWeek,
+    keyed,
     stages_from,
 )
 from ..domain.time import parse_date
@@ -78,12 +80,21 @@ FOLDERS: dict[str, str] = {
     "log/decisions": "horai:decision-log@1",
     "log/deviations": "horai:deviation-log@1",
     "log/reviews": "horai:review-log@1",
+    "log/days": "horai:day-log@1",
 }
 
 _TITLED = {"plan/purposes", "plan/deliverables"}
 ACTIONS = "horai:actions@1"
-_LOCATION = re.compile(r"^(milestones|questions|tasks)/(\d+)(/|:)")
-_MONTHLY = {"calendar/dates", "log/clock", "log/decisions", "log/deviations", "log/reviews"}
+_LOCATION = re.compile(r"^(milestones|questions|tasks)/([^/:]+)(/|:)")
+_BAD_KEY = re.compile(r"^(milestones|questions|tasks): '([^']*)'")
+_MONTHLY = {
+    "calendar/dates",
+    "log/clock",
+    "log/decisions",
+    "log/deviations",
+    "log/reviews",
+    "log/days",
+}
 
 
 def _read(
@@ -123,24 +134,24 @@ def _parse(path: Path, relative: str, schema_id: str) -> tuple[dict[str, Any] | 
     return data, []
 
 
+def _mapping(value: Any) -> dict[str, Any]:
+    """Return `value` when it is a mapping, else an empty mapping."""
+    return value if isinstance(value, dict) else {}
+
+
 def _entry_ids(data: dict[str, Any]) -> list[str]:
     """Return the identifiers of the items and of the tasks that a store states, valid or not."""
     names = []
     for key in ("milestones", "questions", "tasks"):
-        for entry in data.get(key) or ():
-            if isinstance(entry, dict) and isinstance(entry.get("id"), str):
-                names.append(entry["id"])
-            if key != "tasks" and isinstance(entry, dict):
-                names += [
-                    t["id"]
-                    for t in entry.get("tasks") or ()
-                    if isinstance(t, dict) and isinstance(t.get("id"), str)
-                ]
+        for name, entry in _mapping(data.get(key)).items():
+            names.append(str(name))
+            if key != "tasks":
+                names += [str(task) for task in _mapping(_mapping(entry).get("tasks"))]
     return names
 
 
 def _store_actions(
-    plan: Plan, data: dict[str, Any], relative: str, invalid: set[tuple[str, int]]
+    plan: Plan, data: dict[str, Any], relative: str, invalid: set[tuple[str, str]]
 ) -> None:
     """Convert the valid entries of a store of actions into records of the plan."""
     kinds: tuple[tuple[str, ItemKind], ...] = (
@@ -148,16 +159,16 @@ def _store_actions(
         ("questions", "question"),
     )
     for key, kind in kinds:
-        for index, entry in enumerate(data.get(key) or ()):
-            if (key, index) in invalid:
+        for entry in keyed(data.get(key)):
+            if (key, entry["id"]) in invalid:
                 continue
             item = Item.from_data(kind, entry)
             plan.items[item.id] = item
             plan.sources[item.id] = relative
             for task in item.tasks:
                 plan.sources.setdefault(task.id, relative)
-    for index, entry in enumerate(data.get("tasks") or ()):
-        if ("tasks", index) in invalid:
+    for entry in keyed(data.get("tasks")):
+        if ("tasks", entry["id"]) in invalid:
             continue
         task = Task.from_data(entry, None)
         plan.loose += (task,)
@@ -225,6 +236,10 @@ def _store(plan: Plan, folder: str, stem: str, data: dict[str, Any]) -> None:
         plan.reviews = tuple(
             sorted({*plan.reviews, *(parse_date(e["date"]) for e in data["entries"])})
         )
+    elif folder == "log/days":
+        plan.days.update(
+            (parse_date(day), DayPlan.from_data(entry)) for day, entry in data["days"].items()
+        )
     elif folder == "log/deviations":
         plan.deviations += tuple(
             DeviationEntry(parse_date(e["date"]), e["policy"], e["deviation"], e.get("cycle"))
@@ -237,7 +252,7 @@ def _store_single(plan: Plan, relative: str, data: dict[str, Any]) -> None:
     if relative == "settings/profile.yml":
         plan.profile = Profile.from_data(data)
     elif relative == "settings/parties.yml":
-        plan.parties = {entry["id"]: Party.from_data(entry) for entry in data["parties"]}
+        plan.parties = {entry["id"]: Party.from_data(entry) for entry in keyed(data["parties"])}
     elif relative == "settings/typical-week.yml":
         plan.typical_week = TypicalWeek.from_data(data)
     elif relative == "capture/inbox.yml":
@@ -245,9 +260,9 @@ def _store_single(plan: Plan, relative: str, data: dict[str, Any]) -> None:
     elif relative == "capture/ideas.yml":
         plan.ideas = tuple(data["entries"])
     elif relative == "capture/holding.yml":
-        plan.holding = tuple(Task.from_data(e, None) for e in data["tasks"])
+        plan.holding = tuple(Task.from_data(e, None) for e in keyed(data["tasks"]))
     elif relative == "capture/archive.yml":
-        plan.archive = tuple(Task.from_data(e, None) for e in data["tasks"])
+        plan.archive = tuple(Task.from_data(e, None) for e in keyed(data["tasks"]))
 
 
 def _name_issues(folder: str, stem: str, relative: str, data: dict[str, Any]) -> list[Issue]:
@@ -268,7 +283,7 @@ def _name_issues(folder: str, stem: str, relative: str, data: dict[str, Any]) ->
         *(entry["from"] for entry in data.get("unavailable", ())),
         *(entry["date"] for entry in data.get("entries", ()) if "date" in entry),
     ]
-    if folder in ("calendar/dates", "log/reviews"):
+    if folder in ("calendar/dates", "log/reviews", "log/days"):
         outside = [str(day) for day in dated if not str(day).startswith(f"{month}-")]
         if outside:
             listed = ", ".join(outside)
@@ -356,21 +371,21 @@ class _Loader:
         if path.name != actions_file:
             message = f"a store of actions must be named {actions_file}, the name of every store"
             self.issues.append(Issue("identifier/actions-file", message, relative))
-        invalid: set[tuple[str, int]] = set()
+        invalid: set[tuple[str, str]] = set()
         whole = False
         for message in self.schemas.errors(ACTIONS, data):
             self.issues.append(Issue("schema/invalid", message, relative))
-            match = _LOCATION.match(message)
+            match = _LOCATION.match(message) or _BAD_KEY.match(message)
             if match is None:
                 whole = True
             else:
-                invalid.add((match.group(1), int(match.group(2))))
+                invalid.add((match.group(1), match.group(2)))
         if whole:
             self.plan.excluded.update(_entry_ids(data))
             return
-        for key, index in invalid:
-            entry = (data.get(key) or [])[index]
-            self.plan.excluded.update(_entry_ids({key: [entry]}))
+        for key, name in invalid:
+            entry = _mapping(data.get(key)).get(name)
+            self.plan.excluded.update(_entry_ids({key: {name: entry}}))
         _store_actions(self.plan, data, relative, invalid)
 
     def discover(

@@ -4,11 +4,14 @@ The selection rule: which task comes next.
 The rule is stated in the kernel note on the selection of the next task (anchors
 ``^non-negotiable-key`` and ``^selection-rule``). The candidates are the open tasks in the state
 ``week`` of the stream of the current block, which do not wait, whose milestone has no open
-dependency and no consumed budget, and whose predecessors are done. The loose tasks of the stream,
+dependency and no consumed budget, and whose dependencies are done. The loose tasks of the stream,
 which serve no milestone, are candidates as well. While an open item or an open task is marked
 non-negotiable, the candidates are its own open tasks, whatever their stream; a mark left on a
-closed item or task is ignored, and the check reports it. In a request window, a block of a stream
-triggered by arrival, the tasks of other streams that hand off to a party are candidates as well,
+closed item or task is ignored, and the check reports it. A task that answers a question is excluded
+once the time spent on it reaches its budget, its time box, until the agent renews the budget or
+closes the task. A task waits while its request is sent and
+its response not received. In a request window, a block of a stream triggered by arrival, the tasks
+of other streams whose request is not sent yet are candidates as well,
 after the tasks of the stream of the window. Outside the hours of high energy, the tasks of high
 complexity, by their own value or by that of their stream, follow all the others.
 
@@ -21,7 +24,7 @@ milestone:
 3. unblocking, under the option of the milestone graph;
 4. worth: the rank set at the cycle planning.
 
-Within a milestone, and among loose tasks, the quadrant, the importance and the riskiest mark order
+Within a milestone, and among loose tasks, the quadrant, the importance and the level of risk order
 the tasks. The result is a list of tiers: the candidates
 that the keys do not separate share a tier, and the choice among them is left to the agent.
 
@@ -32,6 +35,7 @@ Candidate, Selection
 Functions
 ---------
 marked(plan) -> tuple[Item | None, Task | None]
+dependency_done(plan, target, day) -> bool
 select(plan, day, stream, work) -> Selection
 """
 
@@ -46,7 +50,7 @@ from itertools import groupby
 from ..domain.records import Item, Plan, Task
 from .budgets import budget_status
 from .state import is_open_on, task_state
-from .time_spent import Span
+from .time_spent import Span, time_on
 
 IMPORTANT = {"highest", "high"}
 IMPORTANT_AND_URGENT = 0
@@ -113,11 +117,35 @@ def marked(plan: Plan) -> tuple[Item | None, Task | None]:
     return None, None
 
 
-def _blocked_by_dependency(plan: Plan, item: Item) -> str | None:
-    """Return the first open milestone on which `item` depends, or None."""
+def dependency_done(plan: Plan, target: str, day: date) -> bool:
+    """Whether the milestone, question or task `target` no longer holds back what depends on it.
+
+    An item counts as done once closed. A task counts as done once closed, or, when its request
+    delegates no review, once the response to its request is received. An unknown target is not
+    done, and the check reports it.
+
+    Examples
+    --------
+    >>> dependency_done(Plan(), "unknown", date(2026, 11, 16))
+    False
+    """
+    item = plan.items.get(target)
+    if item is not None:
+        return not item.is_open
+    found = plan.find_task(target)
+    if found is None:
+        return False
+    task = found[1]
+    request = task.request
+    if request is not None and request.received is not None and request.review_test is None:
+        return True
+    return not is_open_on(plan, task, day)
+
+
+def _blocked_by_dependency(plan: Plan, item: Item, day: date) -> str | None:
+    """Return the first record on which `item` depends that is not done, or None."""
     for dependency in item.depends_on:
-        other = plan.items.get(dependency)
-        if other is None or other.is_open:
+        if not dependency_done(plan, dependency, day):
             return dependency
     return None
 
@@ -151,22 +179,29 @@ class _Context:
     plan: Plan
     day: date
     work: Sequence[Span]
-    done: set[str]
     notes: list[str]
+
+    def free(self, task: Task) -> bool:
+        """Whether every record on which `task` depends is done."""
+        return all(dependency_done(self.plan, target, self.day) for target in task.depends_on)
 
 
 def _admit(item: Item | None, task: Task, context: _Context) -> bool:
     """Whether a task of the pool is a candidate; record in `notes` why an item is excluded."""
-    if not is_open_on(context.plan, task, context.day) or task.is_waiting:
+    if (
+        not is_open_on(context.plan, task, context.day)
+        or task.is_waiting
+        or _time_box_spent(task, context)
+    ):
         return False
     if item is None:
-        return all(predecessor in context.done for predecessor in task.depends_on)
+        return context.free(task)
     if not item.is_open:
         return False
     plan, notes = context.plan, context.notes
-    dependency = _blocked_by_dependency(plan, item)
+    dependency = _blocked_by_dependency(plan, item, context.day)
     if dependency is not None:
-        notes.append(f"{item.id}: waits for the milestone {dependency}")
+        notes.append(f"{item.id}: waits for {dependency}")
         return False
     status = budget_status(plan, item, context.work)
     if status.carried:
@@ -179,7 +214,20 @@ def _admit(item: Item | None, task: Task, context: _Context) -> bool:
     elif status.exhausted:
         notes.append(f"{item.id}: the budget is consumed and awaits a checkpoint decision")
         return False
-    return all(predecessor in context.done for predecessor in task.depends_on)
+    return context.free(task)
+
+
+def _time_box_spent(task: Task, context: _Context) -> bool:
+    """Whether `task` answers a question and the time spent on it has reached its budget; record
+    the exclusion in the notes."""
+    if task.produces != "answer" or task.budget is None:
+        return False
+    if time_on(context.work, {task.id}) < task.budget:
+        return False
+    context.notes.append(
+        f"{task.id}: the time box of the question is spent; renew its budget or close the task"
+    )
+    return True
 
 
 def quadrant(task: Task, day: date) -> int:
@@ -242,7 +290,7 @@ def _tiers(
             0 if release_key and task.hands_off else 1,
             quadrant(task, day),
             IMPORTANCE_ORDER.get(task.importance, IMPORTANCE_ORDER[None]),
-            0 if task.riskiest else 1,
+            task.risk_order,
         )
 
     return [list(group) for _, group in groupby(sorted(candidates, key=key), key=key)]
@@ -279,8 +327,7 @@ def select(
     selection = Selection()
     options = plan.profile.enabled_mechanisms if plan.profile else {}
     selection.notes += [note for name, note in _UNIMPLEMENTED_KEYS.items() if name in options]
-    done = {task.id for _, task in plan.tasks() if not is_open_on(plan, task, day)}
-    context = _Context(plan, day, work, done, [])
+    context = _Context(plan, day, work, [])
     candidates = [
         Candidate(item, task)
         for item, task in _pool(plan, day, stream, selection)

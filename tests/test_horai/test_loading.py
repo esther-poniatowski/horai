@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -19,6 +20,7 @@ def test_every_record_type_has_a_schema(schemas: SchemaSet) -> None:
         "configuration",
         "cycle",
         "dates",
+        "day-log",
         "decision-log",
         "deliverable",
         "deviation-log",
@@ -37,8 +39,8 @@ def test_every_record_type_has_a_schema(schemas: SchemaSet) -> None:
 def test_parties_file_holds_relations(plan_folder: Path, schemas: SchemaSet) -> None:
     path = plan_folder / "settings" / "parties.yml"
     text = path.read_text().replace(
-        "{id: supervisor, name: Thomas Hardy}",
-        "{id: supervisor, name: Thomas Hardy, relations: [reviews], "
+        "supervisor: {name: Thomas Hardy}",
+        "supervisor: {name: Thomas Hardy, relations: [reviews], "
         "class_of_service: {question: scheduled}}",
     )
     assert text != path.read_text()
@@ -188,10 +190,10 @@ def test_named_configuration_must_exist(plan_folder: Path) -> None:
 
 def test_stream_identifier_must_be_a_slug(plan_folder: Path, schemas: SchemaSet) -> None:
     path = plan_folder / "settings" / "profile.yml"
-    path.write_text(path.read_text().replace("{id: tools,", "{id: T,"))
+    path.write_text(path.read_text().replace("  tools: {", "  T: {"))
     _, issues = load_plan(plan_folder, schemas)
     assert [issue.rule for issue in issues] == ["schema/invalid"]
-    assert "streams/1/id: 'T' is not a slug" in issues[0].message
+    assert "streams: 'T' is not a slug" in issues[0].message
 
 
 # --- Distributed records ----------------------------------------------------------------------------
@@ -200,7 +202,7 @@ FIXTURE_LOOSE = {"chapter-3-exercises", "weekly-review", "daily-planning", "cycl
 
 UPKEEP = """_schema: horai:actions@1
 tasks:
-  - id: glossary-skeleton
+  glossary-skeleton:
     action: Stabilize the glossary skeleton
     stream: upkeep
     importance: high
@@ -273,3 +275,100 @@ def test_configuration_declares_the_roots(plan_folder: Path) -> None:
     (workspace / "horai.yml").write_text("_schema: horai:configuration@1\nroots: [absent]\n")
     with pytest.raises(ConfigurationError, match="root of the plan not found"):
         resolve_configuration(None, None, {}, workspace)
+
+
+def test_invalid_entry_of_a_keyed_store_is_excluded_alone(
+    plan_folder: Path, schemas: SchemaSet
+) -> None:
+    path = plan_folder / "plan" / "TODO.yml"
+    path.write_text(
+        path.read_text().replace("  ctx-rank-bound:\n", "  Rank Bound:\n")
+        + "  stray-task: {action: Stray, stream: training, held_since: 2026-11-01}\n"
+    )
+    plan, issues = load_plan(plan_folder, schemas)
+    assert sorted(i.message.split(":")[0] for i in issues) == ["milestones", "tasks/stray-task"]
+    assert "ctx-population-fit" in plan.items and "Rank Bound" not in plan.items
+    assert {"prove-rank-bound", "stray-task"} <= plan.excluded
+
+
+def test_held_task_states_its_date_and_day_log_is_read(
+    plan_folder: Path, schemas: SchemaSet
+) -> None:
+    plan, issues = load_plan(plan_folder, schemas)
+    assert issues == [] and plan.days[date(2026, 11, 13)].main == "fit-gating-model"
+    task = plan.find_task("check-small-cases")
+    assert task is not None and task[1].is_waiting and str(task[1].request.party) == "co-author A"
+    path = plan_folder / "capture" / "holding.yml"
+    path.write_text(path.read_text().replace(", held_since: 2026-10-20", ""))
+    _, issues = load_plan(plan_folder, schemas)
+    assert [(i.rule, i.path) for i in issues] == [("schema/invalid", "capture/holding.yml")]
+
+
+ANSWER_AND_DECISION = """  noise-threshold:
+    produces: answer
+    question: Which noise level breaks the gating?
+    stream: inquiry
+    record: "[[noise-threshold]]"
+  choose-venue:
+    produces: decision
+    action: Choose the venue of the article
+    stream: inquiry
+    options: [journal A, journal B]
+    record: "[decision](_decisions/venue.md)"
+"""
+
+
+def test_tasks_answer_questions_and_take_decisions(plan_folder: Path, schemas: SchemaSet) -> None:
+    path = plan_folder / "plan" / "TODO.yml"
+    path.write_text(path.read_text() + ANSWER_AND_DECISION)
+    plan, issues = load_plan(plan_folder, schemas)
+    assert issues == []
+    tasks = {task.id: task for task in plan.loose}
+    answer, decision = tasks["noise-threshold"], tasks["choose-venue"]
+    assert (answer.produces, answer.action) == ("answer", "Which noise level breaks the gating?")
+    assert decision.produces == "decision" and decision.options == ("journal A", "journal B")
+    assert tasks["chapter-3-exercises"].produces == "result"
+    assert plan.items["gating-under-noise"].title == "Does gating survive input noise?"
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (
+            ("Which noise level breaks the gating?", "Which noise level breaks the gating"),
+            "tasks/noise-threshold/question: 'Which noise level breaks the gating' is not the "
+            "question that the task answers",
+        ),
+        (
+            ("    question: Which", "    recurs: weekly\n    question: Which"),
+            "tasks/noise-threshold: Additional properties are not allowed "
+            "('recurs' was unexpected)",
+        ),
+        (
+            ("    options: [journal A, journal B]", "    answer: journal A"),
+            "tasks/choose-venue: Additional properties are not allowed ('answer' was unexpected)",
+        ),
+        (
+            ("Does gating survive input noise?", "Gating under input noise"),
+            "questions/gating-under-noise/question: 'Gating under input noise' is not the question",
+        ),
+    ],
+)
+def test_each_kind_of_task_admits_its_own_fields(
+    plan_folder: Path, schemas: SchemaSet, change: tuple[str, str], message: str
+) -> None:
+    path = plan_folder / "plan" / "TODO.yml"
+    path.write_text((path.read_text() + ANSWER_AND_DECISION).replace(*change))
+    _, issues = load_plan(plan_folder, schemas)
+    assert len(issues) == 1 and issues[0].message.startswith(message)
+
+
+def test_milestone_states_its_objective(plan_folder: Path, schemas: SchemaSet) -> None:
+    path = plan_folder / "plan" / "TODO.yml"
+    path.write_text(path.read_text().replace("    objective: Rank bound", "    title: Rank bound"))
+    plan, issues = load_plan(plan_folder, schemas)
+    assert {i.message for i in issues} == {
+        "milestones/ctx-rank-bound: Additional properties are not allowed ('title' was unexpected)",
+        "milestones/ctx-rank-bound: 'objective' is a required property",
+    }
+    assert "ctx-rank-bound" not in plan.items and "ctx-population-fit" in plan.items

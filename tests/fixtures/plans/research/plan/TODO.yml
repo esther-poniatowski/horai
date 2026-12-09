@@ -1,7 +1,7 @@
 _schema: horai:actions@1
 milestones:
-  - id: ctx-population-fit
-    title: Fit of the gating model to the recorded population
+  ctx-population-fit:
+    objective: Fit of the gating model to the recorded population
     deliverable: ctx-geometry
     stream: inquiry
     success_criteria:
@@ -12,20 +12,19 @@ milestones:
     budget: PT12H
     rank: 1
     tasks:
-      - id: fit-gating-model
+      fit-gating-model:
         action: Fit the gating model to the recordings
-        riskiest: true
-        committed_week: 2026-11-09
-        marked_for: 2026-11-13
-        main_objective: true
-      - id: compare-geometries
+        risk: {level: high, reason: the model may not reproduce the geometries}
+        planning: {committed_week: 2026-11-09}
+      compare-geometries:
         action: Compare fitted and recorded geometries
-        committed_week: 2026-11-09
-        depends_on: [fit-gating-model]
-      - id: write-methods-paragraph
+        planning: {committed_week: 2026-11-09}
+        depends_on:
+          - {on: fit-gating-model, because: the comparison needs the fitted parameters}
+      write-methods-paragraph:
         action: Write the methods paragraph of the fit
-  - id: ctx-rank-bound
-    title: Rank bound for context-gated readouts
+  ctx-rank-bound:
+    objective: Rank bound for context-gated readouts
     deliverable: ctx-geometry
     stream: inquiry
     success_criteria:
@@ -37,17 +36,22 @@ milestones:
     budget: PT6H
     rank: 2
     tasks:
-      - id: prove-rank-bound
+      prove-rank-bound:
         action: Prove the rank bound
-        committed_week: 2026-11-09
-      - id: check-small-cases
+        planning: {committed_week: 2026-11-09}
+      check-small-cases:
         action: Check the bound on the small cases
         details: with the recordings of co-author A
-        committed_week: 2026-11-09
-        follow_up: 2026-11-16
+        planning: {committed_week: 2026-11-09}
+        coordination:
+          request:
+            party: {name: co-author A}
+            expects: the recordings of the small cases
+            sent: 2026-11-09
+            follow_up: 2026-11-16
 questions:
-  - id: gating-under-noise
-    title: Does gating survive input noise
+  gating-under-noise:
+    question: Does gating survive input noise?
     deliverable: ctx-geometry
     stream: inquiry
     status: open
@@ -56,14 +60,14 @@ questions:
     budget: PT8H
     rank: 3
     tasks:
-      - id: simulate-noise
+      simulate-noise:
         action: Simulate the gated network under input noise
-        committed_week: 2026-11-09
+        planning: {committed_week: 2026-11-09}
 tasks:
-  - {id: weekly-review, action: Hold the weekly review, stream: planning, recurs: weekly}
-  - {id: daily-planning, action: Plan the day, stream: planning, recurs: daily}
-  - {id: cycle-planning, action: Plan the next cycle, stream: planning, recurs: cycle}
-  - id: chapter-3-exercises
+  weekly-review: {action: Hold the weekly review, stream: planning, recurs: weekly}
+  daily-planning: {action: Plan the day, stream: planning, recurs: daily}
+  cycle-planning: {action: Plan the next cycle, stream: planning, recurs: cycle}
+  chapter-3-exercises:
     action: Work the exercises of chapter 3
     stream: training
-    committed_week: 2026-11-09
+    planning: {committed_week: 2026-11-09}

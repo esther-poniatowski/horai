@@ -18,6 +18,7 @@ from importlib.resources import files
 from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema.exceptions import ValidationError
 from referencing import Registry
 from referencing.jsonschema import DRAFT202012
 
@@ -67,9 +68,8 @@ class SchemaSet:
         Each message starts with the path of the value at fault, such as ``tasks/0/budget``.
         """
         validator = self._validators[schema_id]
-        for error in sorted(
-            validator.iter_errors(data), key=lambda e: list(map(str, e.absolute_path))
-        ):
+        leaves = [leaf for error in validator.iter_errors(data) for leaf in _closest(error)]
+        for error in sorted(leaves, key=lambda e: list(map(str, e.absolute_path))):
             location = "/".join(str(part) for part in error.absolute_path) or "(root)"
             description = (
                 error.schema.get("description") if isinstance(error.schema, dict) else None
@@ -78,3 +78,28 @@ class SchemaSet:
                 yield f"{location}: {error.instance!r} is not {description}"
             else:
                 yield f"{location}: {error.message}"
+
+
+def _closest(error: ValidationError) -> list[ValidationError]:
+    """Return the violations to report for `error`.
+
+    A value that matches none of the alternatives of a `oneOf`, such as the variants of a task, is
+    reported by the violations of the alternative that it comes closest to: the alternative with
+    the fewest violations, each unexpected key counting as one, the first one on a tie. Any other
+    error is reported as it stands.
+    """
+    if error.validator != "oneOf" or not error.context:
+        return [error]
+    branches: dict[int, list[ValidationError]] = {}
+    for sub in error.context:
+        branches.setdefault(int(sub.relative_schema_path[0]), []).append(sub)
+    closest = min(branches.values(), key=lambda subs: sum(_weight(sub) for sub in subs))
+    return [leaf for sub in closest for leaf in _closest(sub)]
+
+
+def _weight(error: ValidationError) -> int:
+    """Count the violations that `error` states: one per unexpected key, else one."""
+    if error.validator == "additionalProperties" and isinstance(error.instance, dict):
+        declared = error.schema.get("properties", {}) if isinstance(error.schema, dict) else {}
+        return max(1, sum(1 for key in error.instance if key not in declared))
+    return 1

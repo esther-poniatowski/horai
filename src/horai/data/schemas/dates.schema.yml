@@ -8,11 +8,11 @@ required: [_schema, month]
 properties:
   _schema: {const: 'horai:dates@1'}
   month:
-    title: Month
+    title: month
     description: the month of the file, which names it
     $ref: 'urn:horai:schema:common:1#/$defs/month'
   unavailable:
-    title: Unavailable
+    title: unavailable
     description: the ranges of whole dates on which the agent is unavailable, each filed in the month of its first date
     type: array
     items:
@@ -21,21 +21,21 @@ properties:
       required: [from]
       properties:
         from:
-          title: From
+          title: from
           description: the first date of the absence
           $ref: 'urn:horai:schema:common:1#/$defs/date'
         to:
-          title: To
+          title: to
           description: the last date of the absence; the absence lasts one date when it is absent
           $ref: 'urn:horai:schema:common:1#/$defs/date'
         reason:
-          title: Reason
+          title: reason
           description: why the agent is unavailable, shown in the week view
           type: string
           minLength: 1
           x-kind: markdown-line
   days:
-    title: Days
+    title: days
     description: for each date of the month that departs from the typical week, its departures
     type: object
     propertyNames: {$ref: 'urn:horai:schema:common:1#/$defs/date'}
@@ -45,22 +45,22 @@ properties:
       minProperties: 1
       properties:
         blocks:
-          title: Blocks
+          title: blocks
           description: the blocks of the day, in place of those of the typical week
           type: array
           items: {$ref: 'urn:horai:schema:common:1#/$defs/block'}
         added_blocks:
-          title: Added blocks
+          title: added blocks
           description: blocks added to those of the typical day
           type: array
           items: {$ref: 'urn:horai:schema:common:1#/$defs/block'}
         removed_blocks:
-          title: Removed blocks
+          title: removed blocks
           description: the starts of the typical blocks removed on this date
           type: array
           items: {$ref: 'urn:horai:schema:common:1#/$defs/time'}
         appointments:
-          title: Appointments
+          title: appointments
           description: the appointments of this date only
           type: array
           items:
@@ -69,12 +69,12 @@ properties:
               - not:
                   anyOf: [{required: [from]}, {required: [every]}, {required: [occurrences_in_month]}]
         cancelled:
-          title: Cancelled
+          title: cancelled
           description: the identifiers of the recurring appointments cancelled on this date
           type: array
           items: {$ref: 'urn:horai:schema:common:1#/$defs/identifier'}
         moved:
-          title: Moved
+          title: moved
           description: the recurring appointments held at another hour on this date
           type: array
           items:
@@ -83,14 +83,14 @@ properties:
             required: [id, start]
             properties:
               id:
-                title: Identifier
+                title: identifier
                 description: the identifier of the recurring appointment whose occurrence moves
                 $ref: 'urn:horai:schema:common:1#/$defs/identifier'
               start:
-                title: Start
+                title: start
                 description: the new hour at which the occurrence starts, such as 14:00
                 $ref: 'urn:horai:schema:common:1#/$defs/time'
               length:
-                title: Length
+                title: length
                 description: the new length of the occurrence, in ISO 8601, such as PT1H, when it changes
                 $ref: 'urn:horai:schema:common:1#/$defs/duration'

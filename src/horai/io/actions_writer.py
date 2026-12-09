@@ -1,7 +1,7 @@
 """
 Writing of the milestone of a stage into the store of actions of a folder.
 
-The milestone is appended to the list `milestones` of the store, which is created when absent. The
+The milestone is appended to the mapping `milestones` of the store, created when absent. The
 rest of the file, comments included, is left as written. The new content is parsed back, and must
 hold the new milestone, before it replaces the file through a temporary file in the same folder.
 
@@ -29,7 +29,7 @@ import yaml
 from ..rules.stages import StageMilestone
 from .yaml_loader import load_yaml
 
-_MILESTONES = re.compile(r"^milestones:[ \t]*(\[[ \t]*\])?[ \t]*(#.*)?$", re.MULTILINE)
+_MILESTONES = re.compile(r"^milestones:[ \t]*(\{[ \t]*\})?[ \t]*(#.*)?$", re.MULTILINE)
 _TOP_KEY = re.compile(r"^[A-Za-z_][\w-]*:", re.MULTILINE)
 
 
@@ -38,7 +38,8 @@ class ActionsFileError(Exception):
 
 
 def milestone_entry(milestone: StageMilestone, stream: str) -> dict[str, Any]:
-    """Return the entry of the milestone of a stage, in the order of the form.
+    """Return the fields of the milestone of a stage, in the order of the form; its key is its
+    name.
 
     Examples
     --------
@@ -46,13 +47,12 @@ def milestone_entry(milestone: StageMilestone, stream: str) -> dict[str, Any]:
     >>> paper = Deliverable("ctx", "Geometry", "p", "paper", "active")
     >>> entry = milestone_entry(StageMilestone("ctx-draft", paper, Stage("draft", "delivery"),
     ...                                        "routine", "inquiry"), "inquiry")
-    >>> entry["title"], entry["status"]
+    >>> entry["objective"], entry["status"]
     ('Draft of Geometry', 'open')
     """
     stage = milestone.stage.id.replace("-", " ").capitalize()
     entry: dict[str, Any] = {
-        "id": milestone.name,
-        "title": f"{stage} of {milestone.deliverable.title}",
+        "objective": f"{stage} of {milestone.deliverable.title}",
         "deliverable": milestone.deliverable.id,
         "stage": milestone.stage.id,
         "stream": stream,
@@ -63,14 +63,14 @@ def milestone_entry(milestone: StageMilestone, stream: str) -> dict[str, Any]:
     return entry
 
 
-def _block(entry: dict[str, Any]) -> str:
-    """Write `entry` as one item of a list at the top level, indented by two spaces."""
-    text = yaml.safe_dump([entry], sort_keys=False, allow_unicode=True, width=100)
+def _block(name: str, entry: dict[str, Any]) -> str:
+    """Write `entry` under the key `name` of a mapping at the top level, indented by two spaces."""
+    text = yaml.safe_dump({name: entry}, sort_keys=False, allow_unicode=True, width=100)
     return "".join(f"  {line}\n" for line in text.splitlines())
 
 
 def _appended(text: str, block: str) -> str:
-    """Return `text` with `block` appended to its list `milestones`, which it creates if absent."""
+    """Return `text` with `block` appended to its mapping `milestones`, created if absent."""
     found = _MILESTONES.search(text)
     if found is None:
         return text + ("" if text.endswith("\n") or not text else "\n") + "milestones:\n" + block
@@ -86,10 +86,12 @@ def _appended(text: str, block: str) -> str:
 def append_stage_milestone(store: Path, milestone: StageMilestone, stream: str) -> Path:
     """Append the milestone of a stage to the store `store`, created when absent."""
     text = store.read_text(encoding="utf-8") if store.exists() else "_schema: horai:actions@1\n"
-    content = _appended(text, _block(milestone_entry(milestone, stream)))
+    if re.search(rf"^  {re.escape(milestone.name)}:", text, re.MULTILINE):
+        raise ActionsFileError(f"{store}: the milestone {milestone.name} is already recorded")
+    content = _appended(text, _block(milestone.name, milestone_entry(milestone, stream)))
     data = load_yaml(content)
-    names = [entry.get("id") for entry in (data or {}).get("milestones") or ()]
-    if not isinstance(data, dict) or names.count(milestone.name) != 1:
+    milestones = (data or {}).get("milestones") if isinstance(data, dict) else None
+    if not isinstance(milestones, dict) or milestone.name not in milestones:
         raise ActionsFileError(f"{store}: the milestone {milestone.name} cannot be appended")
     store.parent.mkdir(parents=True, exist_ok=True)
     handle, temporary = tempfile.mkstemp(dir=store.parent, suffix=".tmp")

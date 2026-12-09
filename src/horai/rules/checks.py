@@ -12,7 +12,7 @@ check_plan(plan, day) -> list[Issue]
 
 from __future__ import annotations
 
-from collections import Counter, defaultdict
+from collections import Counter
 from collections.abc import Iterator
 from datetime import date
 from graphlib import CycleError, TopologicalSorter
@@ -84,36 +84,43 @@ def _check_hierarchy(plan: Plan) -> Iterator[Issue]:
             yield _issue(plan, "reference/stream", message, item.id)
         if item.cycle is not None and item.cycle not in plan.cycles:
             yield _missing(plan, "cycle", item.cycle, item.id)
-        for dependency in item.depends_on:
-            if dependency not in plan.items:
-                yield _missing(plan, "milestone", dependency, item.id)
     for task in plan.loose:
         if plan.profile and task.stream not in streams:
             message = f"no stream {task.stream} in the profile"
             yield _issue(plan, "reference/stream", message, task.id)
 
 
-def _check_tasks(plan: Plan) -> Iterator[Issue]:
-    """A task names existing predecessors without a cycle, a recorded week and an appointment."""
-    graph = {task.id: set(task.depends_on) for task in _all_tasks(plan)}
-    appointments = set(appointment_ids(plan))
-    for _, task in plan.tasks():
-        if task.prepares is not None and task.prepares not in appointments:
-            message = f"no appointment {task.prepares} for {task.id} to prepare"
-            yield _issue(plan, "reference/appointment", message, task.id)
-        for predecessor in task.depends_on:
-            if predecessor not in graph:
-                message = f"no task named {predecessor} precedes {task.id}"
-                yield _issue(plan, "reference/task", message, task.id)
-        if task.committed_week is not None and task.committed_week not in plan.reviews:
-            message = f"no weekly review is logged on {task.committed_week}"
-            yield _issue(plan, "reference/week", message, task.id)
+def _check_dependencies(plan: Plan) -> Iterator[Issue]:
+    """A dependency names a milestone, a question or a task of the plan, and none forms a cycle."""
+    graph: dict[str, set[str]] = {item.id: set(item.depends_on) for item in plan.items.values()}
+    graph.update((task.id, set(task.depends_on)) for task in _all_tasks(plan))
+    for record, targets in graph.items():
+        for target in sorted(targets):
+            if target not in graph:
+                kind = "milestone, question or task"
+                if target in plan.excluded:
+                    yield _missing(plan, kind, target, record)
+                else:
+                    message = f"no {kind} named {target}, on which {record} depends"
+                    yield _issue(plan, "reference/dependency", message, record)
     try:
         TopologicalSorter({k: v & graph.keys() for k, v in graph.items()}).prepare()
     except CycleError as error:
         cycle = list(dict.fromkeys(error.args[1]))
         message = "the dependencies form a cycle: " + " -> ".join(cycle)
         yield _issue(plan, "reference/cycle", message, cycle[0])
+
+
+def _check_tasks(plan: Plan) -> Iterator[Issue]:
+    """A task names a recorded week and an existing appointment."""
+    appointments = set(appointment_ids(plan))
+    for _, task in plan.tasks():
+        if task.prepares is not None and task.prepares not in appointments:
+            message = f"no appointment {task.prepares} for {task.id} to prepare"
+            yield _issue(plan, "reference/appointment", message, task.id)
+        if task.committed_week is not None and task.committed_week not in plan.reviews:
+            message = f"no weekly review is logged on {task.committed_week}"
+            yield _issue(plan, "reference/week", message, task.id)
 
 
 def check_profile(plan: Plan) -> Iterator[Issue]:
@@ -174,6 +181,11 @@ def _check_parties(plan: Plan) -> Iterator[Issue]:
         and level.deadline.party is not None
         and level.deadline.party.id
     ]
+    named += [
+        (str(task.request.party), task.id)
+        for task in _all_tasks(plan)
+        if task.request is not None and task.request.party.id
+    ]
     for party, record in named:
         if party not in plan.parties:
             message = (
@@ -210,6 +222,7 @@ def _check_derived(plan: Plan) -> Iterator[Issue]:
 def check_references(plan: Plan) -> Iterator[Issue]:
     """Every reference names an existing record."""
     yield from _check_hierarchy(plan)
+    yield from _check_dependencies(plan)
     yield from _check_tasks(plan)
     yield from _check_parties(plan)
     yield from _check_derived(plan)
@@ -218,7 +231,7 @@ def check_references(plan: Plan) -> Iterator[Issue]:
 
 
 def check_marks(plan: Plan) -> Iterator[Issue]:
-    """At most one item bears the non-negotiable mark, and each day bears its permitted marks.
+    """At most one record bears the non-negotiable mark, and each day bears its permitted marks.
 
     A mark left on a closed item or a completed task is ignored by the selection, and reported.
     """
@@ -246,23 +259,27 @@ def check_marks(plan: Plan) -> Iterator[Issue]:
                 + ", ".join(marked),
                 name,
             )
+    yield from _check_days(plan)
+
+
+def _check_days(plan: Plan) -> Iterator[Issue]:
+    """A day marks at most `daily_marks` existing tasks, and its main task is among them."""
     limit = plan.profile.daily_marks if plan.profile else 3
-    per_day: dict[date, list[Task]] = defaultdict(list)
-    for task in _all_tasks(plan):
-        if task.marked_for is not None:
-            per_day[task.marked_for].append(task)
-    for day, tasks in sorted(per_day.items()):
-        if len(tasks) > limit:
-            yield _issue(
-                plan,
-                "mark/marked-for",
-                f"{len(tasks)} tasks are marked for {day}, more than daily_marks = {limit}",
-                tasks[0].id,
+    known = {task.id for task in _all_tasks(plan)}
+    for day, day_plan in sorted(plan.days.items()):
+        source = f"log/days/{day:%Y-%m}.yml"
+        if len(day_plan.marked) > limit:
+            message = (
+                f"{len(day_plan.marked)} tasks are marked for {day}, "
+                f"more than daily_marks = {limit}"
             )
-        if sum(task.main_objective for task in tasks) > 1:
-            yield _issue(
-                plan, "mark/main", f"more than one main objective is marked for {day}", tasks[0].id
-            )
+            yield Issue("mark/marked", message, source)
+        for name in day_plan.marked:
+            if name not in known:
+                yield Issue("reference/task", f"no task {name} is marked for {day}", source, name)
+        if day_plan.main is not None and day_plan.main not in day_plan.marked:
+            message = f"the main task {day_plan.main} of {day} is not among its marked tasks"
+            yield Issue("mark/main", message, source, day_plan.main)
 
 
 def check_selection(plan: Plan, day: date) -> Iterator[Issue]:
@@ -346,6 +363,40 @@ def check_task_life(plan: Plan) -> Iterator[Issue]:
                 yield _missing(plan, "milestone, question or stream", target, record)
 
 
+def check_requests(plan: Plan) -> Iterator[Issue]:
+    """The dates of a request follow its exchange, and a delegated task closes on its review.
+
+    A request is sent, then received, then accepted by its review; a task whose review states a
+    test is completed only once the review accepted the output.
+    """
+    for parent, task in plan.tasks():
+        request = task.request
+        if request is None:
+            continue
+        record = parent.id if parent else task.id
+        order = [("sent", request.sent), ("received", request.received)]
+        if request.review_test is not None:
+            order.append(("accepted", request.accepted))
+        stated = [(label, day) for label, day in order if day is not None]
+        for (first, earlier), (second, later) in zip(stated, stated[1:]):
+            if later < earlier:
+                message = (
+                    f"the request of {task.id} is {second} on {later}, before it was {first} "
+                    f"on {earlier}"
+                )
+                yield _issue(plan, "request/dates", message, record)
+        if request.accepted is not None and request.received is None:
+            message = f"the review of {task.id} is accepted, but no response is received"
+            yield _issue(plan, "request/dates", message, record)
+        if (
+            request.review_test is not None
+            and task.completed is not None
+            and request.accepted is None
+        ):
+            message = f"the task {task.id} is completed, but its review has accepted no output"
+            yield _issue(plan, "request/review", message, record, Severity.WARNING)
+
+
 def check_recurrences(plan: Plan) -> Iterator[Issue]:
     """A recurring task names a default rule, a rule of the profile, or a period."""
     for task in plan.loose:
@@ -402,14 +453,13 @@ def check_reviews(plan: Plan, day: date) -> Iterator[Issue]:
 
 
 def check_estimates(plan: Plan) -> Iterator[Issue]:
-    """Three durations replace the budget of a routine item, in increasing order."""
+    """Three durations estimate a routine item, in increasing order.
+
+    Their PERT value is the budget of an item that states none; a stated budget prevails.
+    """
     for item in plan.items.values():
         if item.estimate is None:
             continue
-        if item.budget is not None:
-            yield _issue(
-                plan, "field/estimate", "an item states either a budget or three durations", item.id
-            )
         if item.predictability == "exploratory":
             message = "an exploratory item receives an appetite, not three durations"
             yield _issue(plan, "field/estimate", message, item.id)
@@ -417,18 +467,6 @@ def check_estimates(plan: Plan) -> Iterator[Issue]:
         if not optimistic <= probable <= pessimistic:
             message = "the durations must increase from optimistic to pessimistic"
             yield _issue(plan, "field/estimate", message, item.id)
-
-
-def check_holding(plan: Plan) -> Iterator[Issue]:
-    """A task of the holding file bears the date of its entry."""
-    for task in plan.holding:
-        if task.held_since is None:
-            yield Issue(
-                "field/held-since",
-                "a task of the holding file states the date from which it is held",
-                "capture/holding.yml",
-                task.id,
-            )
 
 
 def check_clock(plan: Plan) -> Iterator[Issue]:
@@ -457,8 +495,8 @@ def check_plan(plan: Plan, day: date) -> list[Issue]:
         *check_reviews(plan, day),
         *check_committed_streams(plan, day),
         *check_recurrences(plan),
+        *check_requests(plan),
         *check_task_life(plan),
         *check_estimates(plan),
-        *check_holding(plan),
         *check_clock(plan),
     ]
