@@ -24,7 +24,7 @@ The terms "theme", "enablement", "capability", "cycle", "role" and "regime" were
 - **Instances, types and classes.** The names of outputs and of acts follow one scheme, an instance and its type on each side, and a class on the side of outputs, as the [table of outputs and activities](#outputs-and-activities) states. The workstream of a task is derived from the output class of its target output and from its direction.
 - **References.** A value names another record or entry in one of two forms:
   - a record of the plan, by its identifier, unique in the plan, as in `serves`, `depends_on`, `link` and `derived_from`;
-  - an entry of the settings, under a key that names its map, as in `attaches_to: {role: researcher}` and `declared_by: {aim: domain-competence}`.
+  - an entry of the settings, under a key that names its map, as in `attaches_to: {deliverables_of: researcher}` and `declared_by: {aim: domain-competence}`.
 
   The key is required because an entry of the settings may share its name with a record of the plan or with an entry of another map. When every value of a field comes from one map, such as the parties of `evaluated_by`, the field needs no key.
 - **Category and class of a task.** The workstream and the class of service are always written in full, and "class" alone does not name the class of service.
@@ -244,7 +244,7 @@ The decisions on [dates and urgency](dates-and-urgency.md) and on [decisions and
 | status `stopped` · `done`; event `cancelled` of a task | event `dropped` · `completed` | did the record end without its result, or was it completed? |
 | — | `trigger: schedule` · `condition` · `debt` · `fault` of a maintaining task | by which event did the issue become known? |
 | — | reserve for repairs | which reserve serves the unplanned maintaining work, the urgent repairs? |
-| `roles: {<id>: {aims}}` · `capital: {aims}` | `roles: {<id>: {description}}`, and `aims: {<id>: {type, roles, thresholds, commitment_criteria, acceptance_criteria, indicators}}` | which roles does the agent hold, and which aims, on which type, serve which roles? |
+| `roles: {<id>: {aims}}` · `capital: {aims}` | `roles: {<id>: {missions, evaluated_by, delivers, served_by}}`, and the optional `aims: {<id>: {type, thresholds, commitment_criteria, acceptance_criteria, indicators}}` | which roles does the agent hold, which types does each require or use, and which criteria do the aims state? |
 | — | `aim` of a deliverable or an asset, from which its type follows | which aim does the output serve? |
 
 ### Standing outputs and endeavors
@@ -269,9 +269,13 @@ The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.
 | the competence of the agent, untyped in four profiles | `domain-competence`, one type of asset | which asset holds a competence of the agent, in a domain or in a craft? |
 | a kind of party in the plural, such as `co-authors` or `students` | the singular, `co-author` or `student` | which kind classifies one party? |
 | — | `continued`, in the entry of a planning triggered by a gate | which endeavors did the planning continue at a gate? |
+| `roles` of an aim, then `requires` · `uses` of a role | `delivers` · `served_by` of a role | which types of deliverable does the role deliver, and which types of asset serve it? |
+| `description` of a role | `missions`, one clause per mission | which missions does the role hold? |
+| `direction` of an activity, `maintains` or `improves` | `effect` | does the work retain or restore the standard of its output, or raise it? |
+| `aim` of a deliverable or an asset, from which its type followed | `type`, with `role` when several roles require the type, and the optional `aim` | which type is the output, which role is charged, and which criteria read it? |
 | a reserve attached to no category | `attaches_to: none` | which object does a reserve that serves no category attach to? |
-| the object of a bucket, written as a bare name | `attaches_to: {role: <role>}` · `{types: [<type of asset>]}` · `{direction: maintains}` · `overhead` · `none` | does the bucket attach to a role, a set of types of asset, a direction, the overhead or no category, and to which one? |
-| — | `preparation_default`, a duration in the agent settings | how long does the preparation of an appointment take by default? |
+| the object of a bucket, written as a bare name | `attaches_to: {deliverables_of: <role>}` · `{asset_types: [<type of asset>]}` · `{effect: maintains}` · `overhead` · `none` | does the bucket attach to a role, a set of types of asset, a direction, the overhead or no category, and to which one? |
+| `preparation_default`, a duration in the agent settings | retired: the work of the deliverable expected, or the `preparation` of the appointment | — |
 | — | `type` of a threshold on a count, `{count, per, milestone, type}`, optional | which type of endeavor does the count read? |
 | — | a kind of party in `reached_by` of a template, such as `co-author` or `journal`, resolved on each deliverable | which kind of party reaches the milestone of a template? |
 | — | events of a standing output: `created`, `paused`, `retired` | which events may a standing output carry? |

@@ -28,24 +28,35 @@ The decision on [aims and targets](aims-and-targets.md) bound an aim to a delive
   - on the side of the deliverables, an aim bears on a deliverable type of a role, as before;
   - on the side of the assets, an aim bears on a type of asset. Examples of such aims are extending the network of contacts of the agent and learning one domain of mathematics a year.
 
-  An aim bears on a type, never on one deliverable or one asset. An intention on one output is stated by the acceptance criteria of an [endeavor](outputs-and-capital.md). The agent settings declare the roles apart, `roles: {<id>: {description}}`, and the aims of both sides in one list, each keyed by its identifier:
+  An aim bears on a type, never on one deliverable or one asset. An intention on one output is stated by the acceptance criteria of an [endeavor](outputs-and-capital.md). The agent settings declare the roles, and the aims of both sides in one list, each keyed by its identifier. An aim is optional: the agent declares one only to state criteria. Several aims may bear on one type, such as journal articles and preprints:
 
   ```yaml
   aims:
-    journal-articles: {type: article, roles: [researcher], thresholds: [...], commitment_criteria: {...}, acceptance_criteria: [...], indicators: {...}}
-    analysis-tools: {type: tool, roles: [researcher, teacher], thresholds: [...]}
+    journal-articles: {type: article, thresholds: [...], commitment_criteria: {...}, acceptance_criteria: [...], indicators: {...}}
+    analysis-tools: {type: tool, thresholds: [...]}
   ```
 
-  Each role names the parties that evaluate it in `evaluated_by`, a list of one or several declared parties: `roles: {<id>: {description, evaluated_by: [<party>, ...]}}`. `check` rejects an `evaluated_by` that names an undeclared party.
+  Each role names the parties that evaluate it in `evaluated_by`, a list of one or several declared parties: `roles: {<id>: {missions: [<mission>, ...], evaluated_by: [<party>, ...], delivers: [<type>, ...], served_by: [<type>, ...]}}`. The list `missions` states each mission of the role in one clause. `check` rejects an `evaluated_by` that names an undeclared party.
 
-  Every aim lists its roles under one key, `roles`. An aim on a deliverable type lists exactly one role, the parent through which the hours of its deliverables are charged. An aim on a type of asset lists the roles that its assets serve, which the review reads, whereas the hours of its assets stay with the capital and are never divided among those roles. A deliverable and an asset both name their `aim`, and their type follows from it.
+  Each role lists the types of output that it involves under two keys, so that the side of each type reads in the role:
+  - `delivers`, the types of deliverable that the role delivers to the parties that evaluate it, its end targets, to which the hours of their deliverables are charged;
+  - `served_by`, the types of asset that serve the role, which are instrumental to it and which the review reads; the hours of their assets stay with the capital and are never divided among the roles.
 
-  The two sides then align level by level, and each level charges its hours to the level above it, by the parent rule:
+  ```yaml
+  roles:
+    researcher: {missions: [advances the knowledge of the field], evaluated_by: [thesis-supervisor], delivers: [article, talk], served_by: [tool, domain-competence]}
+  ```
+
+  A deliverable and an asset name their `type`. A deliverable whose type several roles deliver also names its `role`. `check` rejects a type in `delivers` that is no type of deliverable, a type in `served_by` that is no type of asset, and a deliverable whose type no role delivers. `check` also rejects a deliverable whose type several roles deliver and that names no `role`, or names a role that does not deliver its type.
+
+  An output belongs to an aim only by naming it in its optional field `aim`, and `check` rejects an aim whose type differs from the type of the output. An output that names no aim is read by no criterion of an aim, such as a preprint that no threshold counts.
+
+  The two sides then align level by level, and each level charges its hours to the level above it, by the parent rule. An aim stands outside this chain: it states criteria on the outputs that name it.
 
   | Level | Side of the deliverables | Side of the assets |
   | --- | --- | --- |
   | standing context, with no final state | a role, a mission assigned to the user | the capital, the stock of the assets of the agent |
-  | aim, an intention with its criteria | an aim on a deliverable type | an aim on a type of asset |
+  | type of output, listed by a role | a type of deliverable, in `delivers` | a type of asset, in `served_by` |
   | standing target output | a standing deliverable, yielded to a party | an asset, kept by the user |
   | endeavor, bounded and committed, with a roadmap | a one-shot deliverable, its own target output, or an endeavor on a standing deliverable | an [endeavor](outputs-and-capital.md) on one asset |
   | checkable state along the way | a [milestone](milestones-and-roadmaps.md) | a milestone |
@@ -90,6 +101,14 @@ The decision on [aims and targets](aims-and-targets.md) bound an aim to a delive
 - **The indicators and their levels in two maps.** Rejected by the author: each indicator would appear twice.
 - **Aims nested under their roles, and the aims of the capital apart.** Rejected by the author: the two sides stood at different depths, and an asset could not name the roles that it serves.
 - **Several roles for an aim on a deliverable type.** Rejected: the hours of its deliverables would be counted twice or divided.
+- **Mandatory aims, one for each type used, which bind the type to the roles.** Replaced by the author: an aim without a criterion states no intention and repeats its type.
+- **One key `roles` on the aims of both sides.** Replaced by the author: the key named the role charged on one side and the roles served on the other.
+- **`requires` and `uses` as the names of the two lists.** Replaced by the author: `requires` read as the types needed to complete the role, and `uses` blurred with the external resources, which the agent uses without producing them.
+- **`keeps` for the types of asset.** Rejected: the agent keeps its assets in its capital, and the role does not.
+- **One `description` of a role, at the level of its mission.** Rejected by the author in favour of the list `missions`.
+- **A field that marks an aim instrumental or final.** Rejected: the class of its type already states it, and `delivers` and `served_by` show it in the role.
+- **An output member of the only aim on its type without naming it.** Rejected by the author: its membership would change when a second aim is declared on the type.
+- **A type of deliverable required by one role at most.** Rejected by the author in favour of the field `role` of the deliverable.
 - **Aims on one deliverable or one asset.** Rejected by the author: an aim bears on a type, and an intention on one output belongs to the acceptance criteria of an endeavor.
 - **The observed values in the record of the asset.** Rejected by the author: a plan record would mix declarations with a log.
 
@@ -97,5 +116,6 @@ The decision on [aims and targets](aims-and-targets.md) bound an aim to a delive
 
 - In the decision on [aims and targets](aims-and-targets.md), this decision replaces two elements: the target, by the threshold, and the restriction of aims to deliverable types. That decision keeps its admission criteria, named commitment criteria by the decision on [decisions and events](decisions-and-events.md), and its deadlines, placed by the decision on [dates and urgency](dates-and-urgency.md). Its order of admission is retired by the decision on [allocation by target output and direction](allocation-by-target-output-and-direction.md).
 - The decision on [explicit names](explicit-names.md) records the new names.
+- This decision is amended in place on 2026-11-20 and on 2026-11-21: each role lists `missions`, `delivers` and `served_by`, an aim is optional and names no role, and an output names its `type`, its `role` when several roles require its type, and optionally its `aim`.
 - The decision on [decisions and events](decisions-and-events.md) amends this decision in place: the criteria of commitment, `commitment_criteria`, and the completion of a deliverable.
 - The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) amends this decision in place: the side of the deliverables and the side of the assets, the standing deliverables in the table of levels, and the endeavors read by a count.

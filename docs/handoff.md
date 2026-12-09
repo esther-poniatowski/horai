@@ -135,6 +135,16 @@ The rule `escalate-repeated-corrections` counts the corrections of each concept 
 
   The kinds declared by each profile, and the evaluators `[authority, accountant]` of the roles of administrator, await the review of the author.
 
+  A batch opened on 2026-11-21 is recorded in the decision records and not yet in the notes:
+  - each role lists `missions`, `delivers` and `served_by`, and an aim is optional and states criteria only, as the decision on [aims, criteria and thresholds](adr/aims-criteria-and-thresholds.md) states;
+  - the keys `deliverables_of`, `asset_types` and `effect` of `attaches_to`, by the decision on [allocation by target output and direction](adr/allocation-by-target-output-and-direction.md);
+  - the field `direction` renamed `effect`, by the decision on [workstreams and direction](adr/workstreams-and-direction.md);
+  - the retirement of `preparation_default`, by the decision on the [fit of work to capacity](adr/fit-of-work-to-capacity.md).
+
+  Two models of the batch stay open, and the notes are restated once both settle:
+  - the work committed between two plannings, assessed in `.agent-tmp/assessment-entries-between-plannings.md`. The author analyzes models A and B. The term "commitment within an iteration", no condition of importance, and a blocker that inherits the date of delay of the work it blocks are ratified under model A. The attachment of the reserves, now `none`, waits for this model;
+  - the allocation of time among the types of a role, assessed in `.agent-tmp/assessment-allocation-by-type.md`.
+
   The implementation debt is listed under the step "Implementation of the redesign" of the [plan of work](../TODO.md).
 - **Members and delegation.** The decision on [members and delegation](adr/members-and-delegation.md) lists twelve open questions.
 - **Schema of a task by activity.** The decision on [answers, decisions and outputs](adr/answers-decisions-and-outputs.md) binds groups of fields to activities through the domain profile. Whether Ekphrasis offers such fields from the value of `activity`, or the schema is generated from the profile, is unchecked.

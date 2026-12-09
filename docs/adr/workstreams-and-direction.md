@@ -9,6 +9,7 @@ aliases:
   - Workstream
   - Task class
   - Direction of a task
+  - Effect of a task
 ---
 # Workstreams and direction
 
@@ -26,11 +27,11 @@ The first statement of the [graph of production](roles-outputs-and-activities.md
   - for a loose task that names a deliverable, an endeavor on a standing output or an asset, such as an entry of the register of debt, it is that deliverable, the standing output named by that endeavor, or that asset.
 
   A task inside a work package takes the target output of its work package, even when the task produces another output, such as a figure. When a loose task names no parent, or when the work package of a task names no parent, the task has no target output.
-- **Direction.** Every task whose target output is a deliverable or an asset maintains or improves:
+- **Effect.** Every task whose target output is a deliverable or an asset has one effect on the standard of that output, stated by the field `effect` of its activity, `maintains` or `improves`:
   - the task **maintains** when it retains an existing output at a standard met by the output or declared for it, or restores the output to that standard. Likewise, maintenance retains or restores an item in the note on [types of maintenance](../references/maintenance-types.md);
   - the task **improves** when it creates an output or adds to its standard.
 
-  The domain profile gives each activity one direction, and a task takes the direction of its activity: no task states a direction of its own. When the direction of an activity would vary, the activity is split into two activities, as the decision on the [vocabulary of activities](activity-vocabulary.md) states. The check reports a task that maintains and names, in its `output`, a placeholder rather than an existing output. The standard of an asset is stated by the decision on [aims, criteria and thresholds](aims-criteria-and-thresholds.md).
+  The domain profile gives each activity one effect, and a task takes the effect of its activity: no task states an effect of its own. When the effect of an activity would vary, the activity is split into two activities, as the decision on the [vocabulary of activities](activity-vocabulary.md) states. The check reports a task that maintains and names, in its `output`, a placeholder rather than an existing output. The standard of an asset is stated by the decision on [aims, criteria and thresholds](aims-criteria-and-thresholds.md). The field was named `direction` until 2026-11-21; "direction" now names only the sense of an indicator, to raise or to lower.
 - **Nature of an issue.** One test separates a fault from a weakness: whether the output fails its standard now. The standard of an output includes its implied function, that the output performs its uses as delivered, besides its declared indicators, as EN 13306 admits a required function that is expressed or implied, in the note on [types of maintenance](../references/maintenance-types.md).
   - A **fault** makes the output fail its standard now, such as a defect that breaks a use, an error in a published article or an indicator below its level. A fault is entered as a *fixing* task, served at once when it blocks work and deferred otherwise.
   - A **weakness** leaves the output within its standard, but raises the future cost of the work or the risk of a failure, such as a fragile module, a cluttered directory tree or an alert crossed. A weakness is an entry of the **register of debt**, which holds entries for every deliverable and every asset. Each entry is a loose maintaining task that names its output as its parent; an alert crossed creates such an entry with the trigger `condition`, and a weakness noticed by the agent with the trigger `debt`.
@@ -56,7 +57,7 @@ The first statement of the [graph of production](roles-outputs-and-activities.md
 
 ## Constraints that decide the design
 
-- **A workstream has a test read on recorded facts.** The parent of a work package and the activity of a task are recorded, and the activity fixes the direction, whereas the effect of the work is not recorded.
+- **A workstream has a test read on recorded facts.** The parent of a work package and the activity of a task are recorded, and the activity fixes the effect, whereas the observed result of the work is not recorded.
 - **The same verb serves different target outputs.** One activity has instances under deliverables and under assets, so the workstream belongs to the task and not to its activity.
 - **A work package mixes changes.** A release of a library may include fixes and features, as Semantic Versioning admits that a minor release "MAY include patch level changes", so the direction belongs to the task.
 - **A deliverable receives maintaining work after its completion.** An erratum to a published article and a fix to a released framework restore an output already handed over. Likewise, a defect of the Flow Framework restores a product, as the note on the [Flow Framework](../references/flow-framework.md) describes.
@@ -71,6 +72,7 @@ The first statement of the [graph of production](roles-outputs-and-activities.md
 - **"Governance and support" for the fourth category.** Rejected by the author: the category names the same work as the overhead, so one term names both.
 - **The overhead defined by its content: planning, evaluating and enabling the work.** Rejected: the planning of one deliverable is production, and the other workstreams are read on the target output.
 - **A default direction per activity, overridden on a task.** Replaced by the author: *documenting* and *refactoring*, whose direction varied, each take one direction. The activities whose direction varied with the asset are split, so that one direction per verb suffices. The first statement of this decision rejected the direction on each verb only, because of the activities now split or assigned.
+- **`direction` as the name of the field.** Replaced by the author: the word is vague for a naive reader, and names the sense of an indicator in the decision on [aims, criteria and thresholds](aims-criteria-and-thresholds.md).
 - **`restores` as the value of the direction.** Replaced: preventive work retains a standard without restoring it, and would match neither value.
 - **Refactoring as perfective maintenance, in the sense of ISO/IEC 14764.** Departed from: that standard classes the improvement of maintainability among the enhancements, whereas `horai` reads refactoring against the declared standard of the component. Refactoring maintains that standard.
 - **The direction on the work package.** Rejected: a work package reaches a milestone through many tasks, whose changes may mix fixes and features.
@@ -90,3 +92,4 @@ The first statement of the [graph of production](roles-outputs-and-activities.md
 - The schema of a task no longer admits the field `direction`, and the domain profile states the direction of each activity.
 - The week planning reports the hours of each workstream as a view.
 - The names follow the decision on [explicit names](explicit-names.md): the workstream and the class of service are always written in full.
+- This decision is amended in place on 2026-11-21: the field `direction` is renamed `effect`, in the domain profile and in the buckets of the inner side.

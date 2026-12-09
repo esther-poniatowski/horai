@@ -32,9 +32,9 @@ The decision on [buckets and capacity allocation](buckets-and-capacity-allocatio
 - **Outer side.** A bucket of the outer side attaches to the deliverables of one role, or to a set of types of asset, and receives a share. The overhead receives a reserve, and so does the work of requests, as before. The shares of the outer side cover every category that holds a target output.
 - **Inner side.** A bucket of the inner side attaches to a direction, `maintains` or `improves`, and receives a floor or a ceiling. A bucket of the inner side may name one bucket of the outer side in `within`. With `within`, the amount of the bucket of the inner side bounds the share of that direction among the hours logged in the bucket of the outer side. An example is at least 20 % of the hours of the deliverables of the researcher spent maintaining.
 - **Form of the attachment.** The value of `attaches_to` names the object of the bucket under a key, which states whether that object is a role, a set of types of asset or a direction:
-  - `{role: researcher}` names the deliverables of one role;
-  - `{types: [tool, workspace]}` names a set of types of asset;
-  - `{direction: maintains}` names a direction;
+  - `{deliverables_of: researcher}` names the deliverables of one role;
+  - `{asset_types: [tool, workspace]}` names a set of types of asset;
+  - `{effect: maintains}` names an effect of the work, the field formerly named `direction`;
   - the keywords `overhead` and `none` name the overhead and no category.
 
   Consequently, a role, a type of asset and a direction may share a name.
@@ -70,6 +70,8 @@ The decision on [buckets and capacity allocation](buckets-and-capacity-allocatio
 - **A mandatory cap, or a default value.** Rejected by the author.
 - **Preventive against corrective as the axis of the allocation.** Rejected by the author: a known fault that can wait would not be protected by the floor, whereas urgent repairs would meet it.
 - **One reserve for requests and repairs.** Rejected by the author in favour of a reserve for repairs.
+- **The keys `role` and `types`.** Replaced by the author: `role` named the owner rather than the deliverables, and `types` did not name the category of its values.
+- **The key `assets` for the types of asset.** Rejected: by the rule of references of the decision on [explicit names](explicit-names.md), a bare value names a record of the plan, so `assets: [workspace]` would name an asset and not a type.
 - **A bare value of `attaches_to`, resolved among the declared roles, types and directions.** Rejected by the author: the value would not state whether its object is a role, a type or a direction, and a name declared twice would need a report of `check`.
 - **Preventive work identified by recurrence only.** Rejected: preventive work need not be a task defined in advance, as debt shows.
 
@@ -86,4 +88,4 @@ The decision on [buckets and capacity allocation](buckets-and-capacity-allocatio
 - The decision on [decisions and events](decisions-and-events.md) amends this decision in place: the cycle that commits endeavors, and the order of commitment.
 - The floor on maintaining work has no default amount. A floor suits only planned demand that exists, and each profile proposes its own value; the band of the decision on buckets is an example.
 - The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.md) amends this decision in place: the cap counts the endeavors only, and a derived deliverable takes its own place once its source is no longer active.
-- This decision is amended in place on 2026-11-20: the value of `attaches_to` names its object under a key, and a block of repairs is sized as a request window.
+- This decision is amended in place on 2026-11-20: the value of `attaches_to` names its object under a key, and a block of repairs is sized as a request window. It is amended in place on 2026-11-21: the keys become `deliverables_of`, `asset_types` and `effect`.
