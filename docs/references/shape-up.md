@@ -7,14 +7,7 @@ aliases:
 ---
 # Shape Up
 
-Shape Up is the product-development method of Basecamp, described by Singer [singer2019]. It replaces the estimate of a piece of work by an **appetite**: the time that the result is worth, fixed in advance, with a scope shaped to fit it.
-
-## Method
-
-- **Appetite.** The question "how long will this take?" is replaced by "how much time is this worth?". Time is fixed and scope varies [singer2019].
-- **Cycle and cool-down.** Work proceeds in cycles of six weeks, each followed by a cool-down of two weeks without scheduled work.
-- **Circuit breaker.** A project that is not finished at the end of its cycle is cancelled by default, and not extended.
-- **Betting.** The work of a cycle is chosen at a meeting before it, and no backlog is maintained.
+The framework note [Shape Up](frameworks/shape-up.md) describes the method on its own terms, question by question.
 
 ## Bearing on `horai`
 
@@ -24,7 +17,7 @@ Shape Up is the product-development method of Basecamp, described by Singer [sin
   - the length of a round follows the dates of the party to whom the agent is accountable;
   - appetites apply to [exploratory work only](../adr/variance-classes.md);
   - the cool-down lies at the end of an iteration of a cycle, not after it, and is optional at every cycle, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states;
-  - every work package under a budget may draw on the cool-down when it overruns, whereas the circuit breaker extends no project. A work package that states a question never draws on the cool-down, and ends at its appetite.
+  - every work package under a budget may draw on the cool-down when it overruns, whereas the circuit breaker extends a project only in very rare cases, by a couple of weeks, when the remaining work is all must-haves and all downhill [singer2019]. A work package that states a question never draws on the cool-down, and ends at its appetite.
 
 ## Sources
 

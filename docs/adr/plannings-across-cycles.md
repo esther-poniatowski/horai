@@ -53,7 +53,7 @@ A plan is planned at four planning horizons: the day, the week, the cycle and th
 - **A commitment belongs to the planning that made it,** as the decision on [dates, reviews and recurring tasks](dates-reviews-and-recurring-tasks.md) states for the week.
 - **The stores are spread across the projects.** If a planning recorded each commitment only on its task, the planning would rewrite the stores of the projects. The decision on [keyed records, groups of fields and requests](keyed-records-groups-and-requests.md) kept the marks of the day out of the stores for that reason.
 - **Any author proposes, and one owner commits.**
-  - Kanban keeps the submitted items as options until a commitment point, as the note on [Kanban and lean pull](../references/kanban-and-lean-pull.md) states.
+  - Kanban keeps the submitted items as options until a commitment point, as the note on the [Kanban Method](../references/frameworks/kanban.md#^option) states.
   - Getting Things Done brings an item back on a date without committing it, by "date-specific triggers", as the note on [Getting Things Done and PARA](../references/getting-things-done-and-para.md) states.
   - In Scrum, outside the reference notes, "those wanting to change the Product Backlog can do so by trying to convince the Product Owner" ([Scrum Guide 2020](https://scrumguides.org/scrum-guide.html)).
 

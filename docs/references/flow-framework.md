@@ -11,43 +11,7 @@ aliases:
 ---
 # Flow Framework
 
-The Flow Framework divides the work of each software product into four kinds of flow item. Its metrics measure how these items flow through the value stream of the product. Kersten introduced it in *Project to Product*, to manage software delivery by product rather than by project [kersten2018].
-
-## Value stream and product
-
-The unit of the framework is the **value stream**: "the end-to-end set of activities performed to deliver value to a customer through a product or service". Each product has its own value stream, following the Lean principle to "identify the value stream for each product" [kersten2018].
-
-The shift from project to product makes the product, and not the project, the unit funded by the business. A project is funded for milestones defined at its start, up to a defined end date. A product is funded by its business results over its whole life cycle, including the work to maintain it [kersten2018].
-
-## Flow items
-
-A **flow item** is "a unit of business value pulled by a stakeholder through a product's value stream". The four flow items differ by their content and by the stakeholder who pulls them [kersten2018]:
-
-| Flow item | Pulled by | Description |
-| --- | --- | --- |
-| features | customers | new value added to drive a business result, visible to the customer |
-| defects | customers | fixes for quality problems that affect the customer experience |
-| risks | security and risk officers | work to address security, privacy and compliance exposures |
-| debts | architects | improvement of the software architecture and of the operational architecture |
-
-The four items are mutually exclusive and collectively exhaustive: each work item of a value stream falls in exactly one of them [kersten2018]. Therefore, the four items type the work within one value stream, and not the product.
-
-## Flow metrics
-
-Five metrics measure a value stream:
-
-- **Flow velocity**: the number of flow items completed over a period of time [kersten2021_project];
-- **Flow time**: the time elapsed from the moment at which an item enters the value stream until it is completed and in the hands of the customer [planview-safe];
-- **Flow efficiency**: the ratio of the days spent by an item in an active state to its days in active and wait states [planview-safe];
-- **Flow load**: the number of flow items in progress, the work in progress of the value stream [kersten2021_project];
-- **Flow distribution**: the ratio of the four flow items, read for one release or one sprint [kersten2021_project].
-
-The distribution of a value stream is adjusted to the needs of that value stream, and refined over time [anderson2020]. A large push on features incurs more debt and leaves fewer risks addressed [kersten2021_project].
-
-The **zero-sum argument** follows from the partition. Each work item falls in exactly one flow item. Therefore, prioritizing among the flow items is "a zero-sum game" [kersten2018]. In a talk, Kersten states the consequence: more work on one flow item means less work on another [kersten2021_project].
-
-> [!WARNING] Claims not checked
-> Two sources could not be read: the chapter of the book on flow metrics, and the pages of flowframework.org. Therefore, flow time and flow efficiency are stated from the pages of Planview, and the zero-sum argument is stated without its development in that chapter. A rule that shifts the distribution toward debt after a period of features lacks a primary source, so this note does not state it.
+The [Flow Framework](frameworks/flow-framework.md) is recorded on its own terms, under the fundamental questions, in the inventory of the frameworks.
 
 ## Bearing on `horai`
 
@@ -63,8 +27,6 @@ The **zero-sum argument** follows from the partition. Each work item falls in ex
 
 ## Sources
 
-- [kersten2018] ✓ (pp. 54–55, 70, 76–79, in the excerpt of the publisher) [Kersten, *Project to Product: How to Survive and Thrive in the Age of Digital Disruption with the Flow Framework*, IT Revolution, 2018](https://itrevolution.com/wp-content/uploads/2022/06/P2P_excerpt.pdf)
 - [kersten2021_project] ✓ [Kersten, "Project to Product: Measuring digital transformation with the Flow Framework", talk at The DEVOPS Conference 2021, transcript by Eficode](https://www.eficode.com/insights/podcast/project-to-product-flow-framework)
-- [anderson2020] ✓ [Anderson, "Understanding Flow Distribution – Getting Your Priorities Straight", Planview blog, 2020](https://blog.planview.com/?p=20900)
 - [planview-safe] ✓ [Planview, "SAFe 6 Flow Metrics: A Comprehensive Deep Dive for Enhanced Agility"](https://www.planview.com/resources/articles/deep-dive-into-safe-6-flow-metrics/)
 - [planview-metrics] ✓ [Planview, "How to Use Flow Metrics to Optimize Software Delivery"](https://www.planview.com/resources/articles/using-flow-metrics-to-optimize-software-delivery/)

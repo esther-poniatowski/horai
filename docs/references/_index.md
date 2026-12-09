@@ -9,10 +9,26 @@ aliases:
 
 Gathers the external methodologies and findings on which the method of `horai` draws. Each note states its source on its own terms, then its bearing on the method.
 
+> [!IMPORTANT] Organization of the references
+> The references are being reorganized into six kinds of note. The notes below that are not yet moved keep their place until their migration.
+>
+> - `frameworks/`: one note per prescriptive framework, read under the fundamental questions on its own terms, with no comparison with `horai`. A typology of problems is a framework.
+> - `theories/`: one note per descriptive theory, such as queueing theory, on the same template.
+> - `empirical-results/`: the measured results.
+> - `practices/`: the practices of particular domains, such as the phases of research and three-pass reading.
+> - `strategies/`: one note per fundamental question, which compares the frameworks and states the strategy of `horai`, citing the theories and the results as grounds.
+> - A concordance of terms, which matches the concepts across the frameworks.
+
+## Method of comparison
+
+- [Fundamental questions](questions.md): orders the questions that the model must answer, under which every framework is read
+- [Frameworks](frameworks/_index.md): records each reference framework on its own terms, question by question
+- [Strategies](strategies/_index.md): compares the strategies of the frameworks for each fundamental question
+
 ## Methodologies of planning
 
-- [Shape Up](shape-up.md): fixes the time of a piece of work and lets its scope vary
-- [Kanban and Lean pull](kanban-and-lean-pull.md): separates an inventory from a committed set, and limits the work in progress
+- [Shape Up](shape-up.md): traces the elements of `horai` drawn from Shape Up, and the departures of `horai` from it
+- [Kanban and Lean pull](kanban-and-lean-pull.md): states the heuristics of Lean pull, and traces the elements of `horai` drawn from Kanban
 - [Critical path and theory of constraints](critical-path-and-constraints.md): orders a known network of activities, and directs effort to the constraint of a system
 - [Time-management course](time-management-course.md): gathers the operational methods of personal organization taught to doctoral students
 - [Getting Things Done and PARA](getting-things-done-and-para.md): organizes the commitments of one person from the capture of an input to its next action, and the information that the person keeps
@@ -24,7 +40,7 @@ Gathers the external methodologies and findings on which the method of `horai` d
 
 - [Logical framework and results chains](logical-framework.md): measures each level of a chain of aims apart, from the activities to the outcome that they serve
 - [Capacity allocation by class](capacity-allocation-by-class.md): divides time or resources among classes of work, and accounts each hour by its activity and by its end
-- [Flow Framework](flow-framework.md): classifies the work of each product by its kind, and measures the share of each kind
+- [Flow Framework](flow-framework.md): traces the elements of `horai` drawn from the Flow Framework, and the departures of `horai` from it
 - [Activity-based costing](activity-based-costing.md): assigns the cost of resources to activities, and of activities to the results that consume them
 - [Cost and financial accounting](cost-and-financial-accounting.md): holds each cost of production in a product, a capital asset or the period, and divides the costs shared by products
 - [Intellectual capital](intellectual-capital.md): divides the intangible resources of an organization into human, structural and relational capital
