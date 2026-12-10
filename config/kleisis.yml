@@ -1,5 +1,6 @@
-# Inputs of the schema closure of horai, which consumers such as Geonexus pin by commit.
-_schema: kleisis:schema-resources@2
+# Configuration of Kleisis for the schemas of horai: the contracts that it exports and the owners
+# of the keywords that its schemas use. Generated files remain outside this configuration.
+_schema: kleisis:configuration@1
 
 paths:
   owned_schemas: src/horai/data/schemas

@@ -6,3 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+### Changed
+
+- The configuration of Kleisis moves from `specs/schema-resources.yml` to `config/kleisis.yml`, of format `kleisis:configuration@1`, where Kleisis finds it.
