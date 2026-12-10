@@ -26,5 +26,17 @@ exports:
   - horai:review-log@1
   - horai:typical-week@1
 
-dependencies: []
+# horai gives a meaning to no x- keyword of a schema, so it declares no keywords.
+dependencies:
+  # Ekphrasis declares the keyword x-kind, by which the schemas name the control of each field in a
+  # form. No schema of horai references a schema of Ekphrasis.
+  - id: ekphrasis
+    source:
+      kind: git
+      repository: https://github.com/esther-poniatowski/ekphrasis.git
+      commit: a726506eaeae106b50ba2a5761e85af0592d75fe
+      archive_roots:
+        - specs/schema-registry.yml
+        - specs/schemas
+    registry: specs/schema-registry.yml
 projects: []

@@ -10,3 +10,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - The configuration of Kleisis moves from `specs/schema-resources.yml` to `config/kleisis.yml`, of format `kleisis:configuration@1`, where Kleisis finds it.
+- The configuration of Kleisis declares Ekphrasis as a dependency, since Ekphrasis owns the keyword `x-kind` that the schemas use.
