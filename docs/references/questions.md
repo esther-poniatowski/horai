@@ -79,7 +79,7 @@ The introduction of the method from the current practice of the agent belongs to
 
 ## Method
 
-The questions are built and settled by the method of the meta-framework [daedala](../../../daedala/docs/methodology/_index.md), whose [lifecycle](../../../daedala/docs/methodology/lifecycle.md) orders the states of the work. The grounds of that method are stated by its [references](../../../daedala/docs/references/_index.md). This note holds only the instance of that method for `horai`.
+The questions are built and settled by the method that the meta-framework [daedala](https://github.com/esther-poniatowski/daedala/blob/d71ed86fcfc260deb96bfdbc3d89dec25eb966d2/docs/methodology/_index.md) stated on 2026-11-22. The [lifecycle](https://github.com/esther-poniatowski/daedala/blob/d71ed86fcfc260deb96bfdbc3d89dec25eb966d2/docs/methodology/lifecycle.md) of that method orders the states of the work, and its [references](https://github.com/esther-poniatowski/daedala/blob/d71ed86fcfc260deb96bfdbc3d89dec25eb966d2/docs/references/_index.md) state its grounds. Daedala retired that method on 2026-11-24 and rebuilds it in its [design workspace](../../../daedala/docs/design/_index.md). This note holds only the instance of the retired method for `horai`.
 
 > [!WARNING] Method paused
 > The author paused the work on 2026-11-22. The method restarts from its first state under the lifecycle of daedala, with the schemas, templates, checks and commands that daedala is to provide. Until then, the artifacts below are provisional.
