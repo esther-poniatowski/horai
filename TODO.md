@@ -62,6 +62,17 @@ The plan of work of horai lists the steps of each increment, with the state of e
 - [ ] **Migration**: carry the plan of the author in Geonexus to the new formats, and settle the placeholders with the author.
 - [ ] **Blocking relation**: fix the form in which a task records that it blocks the stage of an output, so that Horai takes the relation `blocked_by` from Anagraphe. The form keeps the ground of the [decision of Geonexus on generated index entries](https://github.com/esther-poniatowski/geonexus/blob/main/docs/_decisions/generated-index-entries.md): a task naming a file does not always block it.
 
+## Tracking and planning
+
+The steps follow the proposed decision on [tracking and planning](docs/adr/tracking-and-planning.md), and start once the author accepts it. Steps 2 to 4 carry the part of the implementation of the redesign that concerns `tracking`.
+
+- [ ] **1. Ratification**: settle the open questions of the decision that bind the schemas, and amend the notes that it lists.
+- [ ] **2. Schemas of `tracking`**: write the schemas of the tracked records, which a plan without settings satisfies.
+- [ ] **3. Subpackage `tracking`**: move the modules on files, time and the clock, and test that `tracking` imports no module of `planning`.
+- [ ] **4. Commands of `tracking`**: implement the commands of the first release, with the writer that changes only the edited value of a file.
+- [ ] **5. Release and adoption**: release `tracking`, raise its pin in Geonexus, and migrate the task lists by connected sets of dependencies.
+- [ ] **6. Subpackage `planning`**: implement the planning on the redesigned formats, without changing a tracked record.
+
 ## Alignment with the time-management course
 
 - [x] **Assessment**: compare the operational methods of the course with the mechanisms of horai, in a reference note with the correspondence of each method. (2026-11-13)

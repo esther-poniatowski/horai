@@ -58,6 +58,10 @@ Records the choices of method that later work on `horai` must respect, so that a
 - [Decisions and events](decisions-and-events.md): decides which decisions a planning takes on each record examined, and how each record keeps their history
 - [Standing outputs and endeavors](standing-outputs-and-endeavors.md): decides which outputs stand and which complete, and how a bounded effort names the output changed by it
 
+## Division of the software
+
+- [Tracking and planning](tracking-and-planning.md): decides which part of the software owns each field of the records, so that an agent records its work before it adopts the planning method
+
 ## Architecture of the method
 
 - [Three-layer architecture](three-layer-architecture.md): decides how the general method is separated from the values and the processes of a domain
