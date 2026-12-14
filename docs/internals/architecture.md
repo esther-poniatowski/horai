@@ -2,6 +2,9 @@
 
 The package `horai` reads the YAML records of a plan, validates them against their schemas, and computes from them what the method defines: the state of each task, the time spent, the remaining work, the selection of the next task, and the views. This note states how the package is divided, so that a change finds its single place.
 
+> [!WARNING] Division to come
+> This note describes the current code. The decision on [tracking and planning](../adr/tracking-and-planning.md) divides the package into two subpackages, and this note changes with the code.
+
 ## Layers
 
 The package is divided into five layers. Each layer imports only the layers listed before it, so that the rules of the method never depend on files, on the clock or on the command line.

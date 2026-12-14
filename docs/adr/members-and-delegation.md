@@ -26,7 +26,7 @@ The kernel counted an automated agent to which work is handed as an [external pa
 
 - **Member.** A member is an agent run that works only on tasks of the plan and writes its records, under the control of the user. A party does neither: a supervisor, a co-author, a delegated student and a computing cluster remain parties. The hours of a member are never allocated.
 - **Team file.** The record `plan/team.yml` declares the members, keyed by their short name. Each member states a `name`, an optional `description`, and the times `joined_at` and `left_at`; its status follows from these times. A member that has left stays declared, so that the tasks that name it stay valid. The identifier `user` is reserved for the user. The team file accumulates, apart from the stable file of the parties.
-- **Option.** Members belong to the option Delegation of the kernel: a plan that does not enable it declares no team file, and the `author` of its tasks is `user` by default.
+- **Option.** The option Delegation of the kernel adds the rules of the planning on members. A plan may declare a team file without that option, and the `author` of a task is `user` by default.
 - **Author and assignee.** Each task states its `author`, a member or `user`, and an optional `assignee`: `user`, a member, or none for future work.
 - **Events.** Each event of a task records its date in `on` and its actor in `by`, as the decision on [decisions and events](decisions-and-events.md) states. The events of a member hold a timestamp with its offset, in the form of ISO 8601, as the clock log does; the events of the user hold a date or a timestamp.
 - **Acknowledgement.** The **acknowledgement** of a task states whether the user has understood a task authored by another than the user, such as a member, as the decision on [decisions and events](decisions-and-events.md) states. The field `acknowledgement` stays empty until the user processes the task, and then holds `understood` or `needs_clarification`. When a task needs clarification, the task goes back to its author. A planning takes one of four decisions on each understood task of a member: it commits, defers, delegates or drops the task.
@@ -47,7 +47,7 @@ The kernel counted an automated agent to which work is handed as an [external pa
   - The sessions of the user on the task count as *delegating* before the delivery, and as *evaluating* after it; the time of *evaluating* is the time of verification that the log records.
   - The hours of the member do not consume the capacity of the user, and the charge to the target output of the work package is unchanged.
   - A question that blocks a member is answered in the conversation of the member, or recorded as a question task assigned to the user, on which the task of the member depends.
-- **Order of the work.** The selection computes the readiness of every task and the waits on members. The key "Hand-off", formerly "Hand-off to a party", also offers first the acts of the user that make a task of a member ready. Members have no capacity. An optional limit bounds the deliveries awaiting an evaluation.
+- **Order of the work.** The selection reads the readiness of every task, which `tracking` computes, and the waits on members. The key "Hand-off", formerly "Hand-off to a party", also offers first the acts of the user that make a task of a member ready. Members have no capacity. An optional limit bounds the deliveries awaiting an evaluation.
 - **Tasks of a run.** Deferred work, and work that another performer must do, enters the store when it is recorded. The other tasks of a run stay in the task tool of the harness or in one scratch file of the run. Before ending, the run completes, drops or records each of them, and deletes the file.
 - **Names.** A *hand-off* is the moment at which work passes to another performer, a party or a member. A *delegation* is the relation in which the user assigns work to a member and keeps the accountability for it. The relation `delegates` of a party keeps its name for the work handed to persons outside the plan, such as a delegated student.
 
@@ -88,6 +88,7 @@ The kernel counted an automated agent to which work is handed as an [external pa
   - the [research profile](../profiles/research.md).
 - The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) amends this decision in place: every planning may read the events of members.
 - The decision on [dates and urgency](dates-and-urgency.md) amends this decision in place: `joined` and `left` become `joined_at` and `left_at`.
+- The decision on [tracking and planning](tracking-and-planning.md) amends this decision in place: the team file without the option Delegation, and the readiness computed by `tracking`.
 - Eight notes remain to be restated with the kernel on the new objects:
   - the notes on task selection, the plannings, the views, the log, the file layout and the task record;
   - the procedures of the day planning and of the week planning.

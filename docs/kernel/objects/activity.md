@@ -20,7 +20,7 @@ aliases:
 
 ## Verb and signature
 
-An **activity** is a verb applied to an output type, such as *fixing* code or *plotting* figures: the type of a task, in the sense of [IDEF0](../../references/idef0.md) and of [activity-based costing](../../references/activity-based-costing.md). Each task states its activity, and no work package gives a default. The rules are stated in the decision on [roles, outputs and activities](../../adr/roles-outputs-and-activities.md). ^activity
+An **activity** is a verb applied to an output type, such as *fixing* code or *plotting* figures: the type of a task, in the sense of [IDEF0](../../references/idef0.md) and of [activity-based costing](../../references/activity-based-costing.md). A task states its activity at the latest once it is committed, as the decision on [tracking and planning](../../adr/tracking-and-planning.md#^activity) states, and no work package gives a default. The rules are stated in the decision on [roles, outputs and activities](../../adr/roles-outputs-and-activities.md). ^activity
 
 - **Signature.** The domain profile declares each activity by its signature: the output types consumed, each with its use, and the output type produced. The signature is written `signature: {consumed: [{type, use}], produced: <type>}`, such as *plotting*: results, data → figures. When the signature of an activity does not fix the type produced, the activity is too coarse, and is split until its signature fixes that type. ^signature
 - **Complexity.** The domain profile declares the `complexity` of each activity, `low`, `medium` or `high`, and a task may override it.

@@ -13,7 +13,7 @@ aliases:
 
 > [!QUESTION] Goal: how does an agent run to which the user delegates work enter the plan, so that the user sees each event recorded by the run?
 
-A **member** is an agent run that works only on tasks of the plan and writes its records, under the control of the user, the agent whom the plan serves. An [external party](external-party.md#^party) does neither: a supervisor, a co-author, a delegated student and a computing cluster remain parties. The hours of a member are never allocated, and members have no capacity. The rules are stated in the decision on [members and delegation](../../adr/members-and-delegation.md). Members belong to the option Delegation of the kernel: a plan that does not enable it declares no team file, and the `author` of its tasks is `user` by default. ^member
+A **member** is an agent run that works only on tasks of the plan and writes its records, under the control of the user, the agent whom the plan serves. An [external party](external-party.md#^party) does neither: a supervisor, a co-author, a delegated student and a computing cluster remain parties. The hours of a member are never allocated, and members have no capacity. The rules are stated in the decision on [members and delegation](../../adr/members-and-delegation.md). The option Delegation of the kernel adds the rules of the planning on members. A plan may declare a team file without that option, as the decision on [tracking and planning](../../adr/tracking-and-planning.md) states, and the `author` of a task is `user` by default. ^member
 
 ## Team file
 

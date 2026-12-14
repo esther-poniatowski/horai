@@ -17,6 +17,8 @@ The method risks becoming the sink that it corrects: a planning system that abso
 
 The core holds what is needed to answer the control questions of classification, allocation, placement, commitment, ordering and termination for an agent with no modulator. ^core
 
+The core rests on `tracking`, the part of the software that records the work and the time, as the decision on [tracking and planning](../../adr/tracking-and-planning.md) states. An agent may use `tracking` before it adopts the core.
+
 | Element | Objects and rules |
 | --- | --- |
 | Separation of inventory and commitment | the states `backlog`, `round` and `week` by default, with a hidden backlog |
@@ -33,7 +35,7 @@ The floors of the inner side bound a direction, as the decision on [allocation b
 
 ## Options
 
-Each option adds objects, fields, a procedure and at most one metric. The agent settings list the options turned on in their field `enabled_mechanisms`, as the decision on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) states. The agent turns an option on when a [modulator](problem-class.md#^modulators) is present, or later, when a decision of the last round lacked the information that the option gives. ^options
+Each option adds objects, fields, a procedure and at most one metric. A record may state a field of [`tracking`](../../adr/tracking-and-planning.md#^owners) without the option that reads it. The agent settings list the options turned on in their field `enabled_mechanisms`, as the decision on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) states. The agent turns an option on when a [modulator](problem-class.md#^modulators) is present, or later, when a decision of the last round lacked the information that the option gives. ^options
 
 | Option | Turned on when | Adds |
 | --- | --- | --- |

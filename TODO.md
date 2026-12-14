@@ -64,14 +64,15 @@ The plan of work of horai lists the steps of each increment, with the state of e
 
 ## Tracking and planning
 
-The steps follow the proposed decision on [tracking and planning](docs/adr/tracking-and-planning.md), and start once the author accepts it. Steps 2 to 4 carry the part of the implementation of the redesign that concerns `tracking`.
+The steps follow the decision on [tracking and planning](docs/adr/tracking-and-planning.md). Steps 3 to 5 carry the part of the implementation of the redesign that concerns `tracking`.
 
-- [ ] **1. Ratification**: settle the open questions of the decision that bind the schemas, and amend the notes that it lists.
-- [ ] **2. Schemas of `tracking`**: write the schemas of the tracked records, which a plan without settings satisfies.
-- [ ] **3. Subpackage `tracking`**: move the modules on files, time and the clock, and test that `tracking` imports no module of `planning`.
-- [ ] **4. Commands of `tracking`**: implement the commands of the first release, with the writer that changes only the edited value of a file.
-- [ ] **5. Release and adoption**: release `tracking`, raise its pin in Geonexus, and migrate the task lists by connected sets of dependencies.
-- [ ] **6. Subpackage `planning`**: implement the planning on the redesigned formats, without changing a tracked record.
+- [x] **1. Ratification**: accept the decision, and amend the notes that it lists. (2026-12-14)
+- [ ] **2. Open questions**: settle with the author the questions of the decision that bind the schemas, such as the place of the planning fields and the `kind` of a party.
+- [ ] **3. Schemas of `tracking`**: write the schemas of the tracked records, which a plan without settings satisfies.
+- [ ] **4. Subpackage `tracking`**: move the modules on files, time and the clock, and test that `tracking` imports no module of `planning`.
+- [ ] **5. Commands of `tracking`**: implement the commands of the first release, with the writer that changes only the edited value of a file.
+- [ ] **6. Release and adoption**: release `tracking`, raise its pin in Geonexus, and migrate the task lists by connected sets of dependencies.
+- [ ] **7. Subpackage `planning`**: implement the planning on the redesigned formats, without changing a tracked record.
 
 ## Alignment with the time-management course
 

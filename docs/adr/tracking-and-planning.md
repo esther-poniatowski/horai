@@ -1,7 +1,7 @@
 ---
 tags:
   - decision
-status: proposed
+status: accepted
 created: 2026-12-14
 index: "[Architecture decisions](docs/adr/_index.md)"
 aliases:
@@ -108,22 +108,22 @@ Four placements need a reason:
 - **Appointments.** The command `start` accepts an appointment in the current code. The command refuses appointments until `planning` supplies them.
 - **Close of the day.** The command that records a span from memory belongs to `tracking`, receives the span from its caller, and comes after the first release. The list of the planned blocks that no clock entry covers belongs to `planning`.
 - **Commands withdrawn.** The commands `next` and `view week` read the former formats, so they are withdrawn until `planning` is implemented. The command `stages` is withdrawn for good, since the decision on [milestones and roadmaps](milestones-and-roadmaps.md) retires it.
-- **Tasks without an activity.** A task without an activity has no direction, so its workstream is *none*. The weekly report counts its hours there.
+- **Tasks without an activity.** A task without an activity has no direction, so its workstream is *none*, unless the task belongs to the overhead. The weekly report counts its hours there.
 - **Two meanings of a division.** The proposed [three layers](three-layer-architecture.md) divide the method between a kernel, a profile and modules. The two parts divide the software. Each part keeps its own domain, files, rules and rendering, in the sense of the [architecture](../internals/architecture.md).
 
-### Notes to amend
+### Amended notes
 
-The notes below contradict this decision, and change once the author accepts it. ^amended
+This decision amends the notes below in place, except the architecture. ^amended
 
-- **Activity of a task.** These notes require an activity on every task:
+- **Activity of a task.** These notes required an activity on every task:
   - the decisions on [roles, outputs and activities](roles-outputs-and-activities.md) and on [answers, decisions and outputs](answers-decisions-and-outputs.md);
   - the kernel notes on the [activity](../kernel/objects/activity.md) and on the [hierarchy of charging](../kernel/objects/work-hierarchy.md);
-  - the [task record](../specification/task-record.md), where the workstream is also computed for every task;
+  - the [task record](../specification/task-record.md), where every task also had a workstream;
   - the [design overview](../design-overview.md) and the procedure [bootstrap](../procedures/bootstrap.md).
-- **Hidden backlog.** The [commitment state](../kernel/objects/commitment-state.md) and the [views](../specification/views.md) admit a view of the backlog during a planning. The command `horai list` replaces that view.
-- **Options of the method.** The [core and its options](../kernel/foundations/core-and-options.md) gain `tracking` as their base. An option no longer decides whether a record may state a field of `tracking`. In particular, the decision on [members and delegation](members-and-delegation.md) admits a team file only under the option Delegation.
-- **Readiness.** The decision on [members and delegation](members-and-delegation.md) and the note on the [selection of tasks](../kernel/processes/task-selection.md) state that the selection computes the readiness of a task. The selection reads the readiness that `tracking` computes.
-- **Structure of the software.** The [architecture](../internals/architecture.md) describes one package in five layers.
+- **Hidden backlog.** The [commitment state](../kernel/objects/commitment-state.md) and the [views](../specification/views.md) admitted a view of the backlog during a planning. The command `horai list` replaces that view.
+- **Options of the method.** The [core and its options](../kernel/foundations/core-and-options.md) gain `tracking` as their base. An option no longer decides whether a record may state a field of `tracking`. In particular, the decision on [members and delegation](members-and-delegation.md) and the note on the [member](../kernel/objects/member.md) admitted a team file only under the option Delegation.
+- **Readiness.** The decision on [members and delegation](members-and-delegation.md) and the note on the [selection of tasks](../kernel/processes/task-selection.md) stated that the selection computes the readiness of a task. The selection now reads the readiness that `tracking` computes.
+- **Structure of the software.** The [architecture](../internals/architecture.md) describes the current code, one package in five layers. The note changes with the code.
 
 ## Open questions
 
