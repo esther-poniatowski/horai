@@ -39,6 +39,8 @@ dependencies = [
     "typer",
     "pyyaml>=6.0",
     "jsonschema>=4.18",
+    # Hodegos resolves the root of a command and locates `horai.yml`.
+    "hodegos>=0.1,<1",
 ]
 
 

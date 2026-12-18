@@ -51,6 +51,16 @@ def test_wrong_configuration_exits_two(plan_folder: Path) -> None:
     assert result.exit_code == 2
 
 
+def test_former_place_exits_two_and_names_the_option(plan_folder: Path) -> None:
+    path = plan_folder / "config" / "tools" / "horai.yml"
+    path.parent.mkdir(parents=True)
+    path.write_text("_schema: horai:configuration@1\n")
+    root = ["--root", str(plan_folder)]
+    stopped = runner.invoke(app, ["check", *root, *DAY])
+    assert stopped.exit_code == 2 and f"--config {path}" in stopped.stderr
+    assert runner.invoke(app, ["check", *root, "--config", str(path), *DAY]).exit_code == 0
+
+
 def test_next_prints_the_tiers(plan_folder: Path) -> None:
     result = runner.invoke(app, ["next", "--stream", "inquiry", "--root", str(plan_folder), *DAY])
     assert result.exit_code == 0

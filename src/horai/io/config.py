@@ -1,9 +1,16 @@
 """
 Resolution of the root, the configuration file and the folder of a plan.
 
-The root and the configuration file are found as the conventions of the command line state, with
-one extension: the environment variable ``HORAI_CONFIG`` names a configuration file at any path, so
-that a path chosen once serves every command, and the plugin sets it from its settings.
+Hodegos locates the root and the configuration file, as its specification states:
+https://github.com/esther-poniatowski/hodegos/blob/main/docs/specification.md
+
+The file ``horai.yml`` lies at one of three places of the root: the root itself, its subfolder
+``.config/``, or its subfolder ``config/``. Horai adds one extension: the environment variable
+``HORAI_CONFIG`` names a configuration file at any path, so that a path chosen once serves every
+command, and the plugin sets it from its settings.
+
+Horai formerly searched ``config/tools/`` as well. A file left there stops the command with an
+error, so that the built-in defaults never replace it without a message.
 
 Classes
 -------
@@ -20,18 +27,24 @@ resolve_configuration(root, config, environ, cwd) -> Configuration
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from hodegos import DiscoveryError, ErrorCode, Tool, discover
+
 from .schemas import SchemaSet
 from .yaml_loader import load_yaml
 
-CONFIG_NAME = "horai.yml"
+TOOL = Tool("horai", ("yml",))
+"""Convention of Horai for Hodegos: the file ``horai.yml`` and the variable ``HORAI_ROOT``."""
+
+FORMER_PLACE = Path("config", "tools", TOOL.file_names[0])
+"""Place of the configuration below the root that Horai no longer searches."""
+
 CONFIG_SCHEMA = "horai:configuration@1"
-ROOT_VARIABLE = "HORAI_ROOT"
 CONFIG_VARIABLE = "HORAI_CONFIG"
 ACTIONS_FILE = "TODO.yml"
 
@@ -71,37 +84,38 @@ class Configuration:
     actions_file: str = ACTIONS_FILE
 
 
-def _candidates(folder: Path) -> list[Path]:
-    """Return the configuration files present in `folder`, in config/tools/ or at its level."""
-    return [
-        p for p in (folder / "config" / "tools" / CONFIG_NAME, folder / CONFIG_NAME) if p.is_file()
-    ]
+def _reject_former_place(folders: Iterable[Path]) -> None:
+    """Raise on the first of `folders` that holds a file at the former place."""
+    for folder in folders:
+        path = folder / FORMER_PLACE
+        if path.is_file():
+            raise ConfigurationError(
+                f"{path} is no longer searched: name it with --root {folder} --config {path}, "
+                f"or move it to {folder}, to its .config/ or to its config/"
+            )
 
 
-def _find_root(cwd: Path) -> Path:
-    """Return the nearest ancestor of `cwd` that holds a configuration file, or `cwd`."""
-    for folder in (cwd, *cwd.parents):
-        if _candidates(folder):
-            return folder
-    return cwd
-
-
-def _config_path(
-    config: Path | None, environ: Mapping[str, str], cwd: Path, root: Path
-) -> Path | None:
-    """Return the configuration file named by the option or the variable, or found at the root."""
-    named = config
-    if named is None and environ.get(CONFIG_VARIABLE):
-        named = Path(environ[CONFIG_VARIABLE])
-    if named is not None:
-        path = (named if named.is_absolute() else cwd / named).resolve()
-        if not path.is_file():
-            raise ConfigurationError(f"configuration file not found: {path}")
-        return path
-    found = _candidates(root)
-    if len(found) > 1:
-        raise ConfigurationError(f"two configuration files compete: {found[0]} and {found[1]}")
-    return found[0] if found else None
+def _locate(
+    root: Path | None, config: Path | None, environ: Mapping[str, str], cwd: Path
+) -> tuple[Path, Path | None]:
+    """Return the root and the configuration file, or None when the built-in defaults apply."""
+    source = "--config"
+    if config is None and environ.get(CONFIG_VARIABLE):
+        config, source = Path(environ[CONFIG_VARIABLE]), CONFIG_VARIABLE
+    try:
+        found = discover(TOOL, root=root, config=config, cwd=cwd, environ=environ)
+    except DiscoveryError as error:
+        if config is not None and error.code is ErrorCode.MISSING_CONFIG:
+            raise ConfigurationError(
+                f"configuration file not found: {cwd / config}, named by {source}"
+            ) from error
+        raise ConfigurationError(str(error)) from error
+    if found.configuration is None:
+        # A stated root is the only folder concerned; otherwise the search climbed from `cwd`.
+        stated = root is not None or bool(environ.get(TOOL.variable))
+        _reject_former_place((found.root, *(() if stated else found.root.parents)))
+        return found.root.resolve(), None
+    return found.root.resolve(), found.configuration.path
 
 
 def _read_config(path: Path | None) -> dict[str, Any]:
@@ -163,12 +177,10 @@ def resolve_configuration(
     Raises
     ------
     ConfigurationError
-        If a named file is absent, if two configuration files compete, or if the file is invalid.
+        If a named file is absent, if two places of the root hold a file, if the only file lies
+        at the former place ``config/tools/``, or if the file is invalid.
     """
-    if root is None and environ.get(ROOT_VARIABLE):
-        root = Path(environ[ROOT_VARIABLE])
-    resolved_root = (root if root is not None else _find_root(cwd)).resolve()
-    path = _config_path(config, environ, cwd, resolved_root)
+    resolved_root, path = _locate(root, config, environ, cwd)
     data = _read_config(path)
     return Configuration(
         root=resolved_root,

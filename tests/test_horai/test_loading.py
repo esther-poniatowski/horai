@@ -154,10 +154,64 @@ def test_configuration_file_found_from_a_subfolder(plan_folder: Path) -> None:
 
 def test_two_configuration_files_compete(plan_folder: Path) -> None:
     (plan_folder / "horai.yml").write_text("_schema: horai:configuration@1\n")
-    (plan_folder / "config" / "tools").mkdir(parents=True)
-    (plan_folder / "config" / "tools" / "horai.yml").write_text("_schema: horai:configuration@1\n")
-    with pytest.raises(ConfigurationError, match="compete"):
+    _configuration(plan_folder, "config")
+    with pytest.raises(ConfigurationError, match="two places hold a configuration"):
         resolve_configuration(None, None, {}, plan_folder)
+
+
+def _configuration(root: Path, place: str) -> Path:
+    """Write a configuration that names a time zone in the folder `place` of `root`."""
+    path = root / place / "horai.yml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("_schema: horai:configuration@1\ntimezone: Europe/Paris\n")
+    return path
+
+
+@pytest.mark.parametrize("place", [".", ".config", "config"])
+def test_each_place_of_hodegos_is_searched(plan_folder: Path, place: str) -> None:
+    path = _configuration(plan_folder, place)
+    configuration = resolve_configuration(None, None, {}, plan_folder / "plan")
+    assert configuration.root == plan_folder.resolve() and configuration.path == path
+    assert str(configuration.timezone) == "Europe/Paris"
+
+
+@pytest.mark.parametrize("start", [".", "plan"])
+def test_former_place_stops_instead_of_the_defaults(plan_folder: Path, start: str) -> None:
+    path = _configuration(plan_folder, "config/tools")
+    with pytest.raises(ConfigurationError) as caught:
+        resolve_configuration(None, None, {}, plan_folder / start)
+    assert f"--root {plan_folder} --config {path}" in str(caught.value)
+
+
+def test_former_place_of_a_stated_root_alone_is_examined(plan_folder: Path) -> None:
+    _configuration(plan_folder, "config/tools")
+    with pytest.raises(ConfigurationError, match="no longer searched"):
+        resolve_configuration(None, None, {"HORAI_ROOT": str(plan_folder)}, plan_folder.parent)
+    inner = resolve_configuration(plan_folder / "plan", None, {}, plan_folder)
+    assert inner.path is None and inner.root == (plan_folder / "plan").resolve()
+
+
+def test_file_at_the_former_place_is_reached_by_its_name(plan_folder: Path) -> None:
+    path = _configuration(plan_folder, "config/tools")
+    relative = Path("config/tools/horai.yml")
+    by_option = resolve_configuration(None, relative, {}, plan_folder)
+    variables = {"HORAI_ROOT": str(plan_folder), "HORAI_CONFIG": str(path)}
+    by_variables = resolve_configuration(None, None, variables, plan_folder / "plan")
+    assert by_option == by_variables
+    assert by_option.path == path and by_option.root == plan_folder.resolve()
+
+
+def test_former_place_is_ignored_beside_an_accepted_one(plan_folder: Path) -> None:
+    _configuration(plan_folder, "config/tools")
+    path = _configuration(plan_folder, "config")
+    assert resolve_configuration(None, None, {}, plan_folder).path == path
+
+
+def test_options_prevail_over_the_variables(plan_folder: Path, tmp_path: Path) -> None:
+    path = _configuration(plan_folder, "settings")
+    variables = {"HORAI_ROOT": str(tmp_path), "HORAI_CONFIG": str(tmp_path / "absent.yml")}
+    configuration = resolve_configuration(plan_folder, path, variables, tmp_path)
+    assert configuration.root == plan_folder.resolve() and configuration.path == path
 
 
 def test_configuration_at_an_arbitrary_path(plan_folder: Path, tmp_path: Path) -> None:
@@ -184,8 +238,10 @@ def test_invalid_configuration_is_an_error(plan_folder: Path, content: str) -> N
 
 
 def test_named_configuration_must_exist(plan_folder: Path) -> None:
-    with pytest.raises(ConfigurationError, match="not found"):
+    with pytest.raises(ConfigurationError, match="not found.*named by --config"):
         resolve_configuration(None, plan_folder / "absent.yml", {}, plan_folder)
+    with pytest.raises(ConfigurationError, match="not found.*named by HORAI_CONFIG"):
+        resolve_configuration(None, None, {"HORAI_CONFIG": "absent.yml"}, plan_folder)
 
 
 def test_stream_identifier_must_be_a_slug(plan_folder: Path, schemas: SchemaSet) -> None:

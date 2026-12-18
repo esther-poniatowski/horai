@@ -50,7 +50,13 @@ app.add_typer(view_app, name="view")
 ROOT_OPTION = typer.Option(
     None, "--root", "-r", help="Folder from which the configuration is found."
 )
-CONFIG_OPTION = typer.Option(None, "--config", "-c", help="Configuration file of horai.")
+CONFIG_OPTION = typer.Option(
+    None,
+    "--config",
+    "-c",
+    help="Configuration file of horai; by default the file named by HORAI_CONFIG, else horai.yml "
+    "at the root, in its .config/ or in its config/.",
+)
 DATE_OPTION = typer.Option(
     None, "--date", help="Day of the computation, in ISO 8601; today by default."
 )

@@ -19,9 +19,11 @@ The commands that read a plan accept three common options:
 
 | Option | Description | Default |
 | ------ | ----------- | ------- |
-| `--root`, `-r` | Folder from which the configuration file is searched, and against which its paths are resolved. | the environment variable `HORAI_ROOT`, then the nearest folder holding a configuration file, then the current folder |
-| `--config`, `-c` | Configuration file at any path. | the environment variable `HORAI_CONFIG`, then `config/tools/horai.yml` or `horai.yml` under the root |
+| `--root`, `-r` | Folder from which the configuration file is searched, and against which its paths are resolved. | the environment variable `HORAI_ROOT`, then the nearest folder, from the current one upwards, holding `horai.yml` at one of its places, then the current folder |
+| `--config`, `-c` | Configuration file at any path. | the environment variable `HORAI_CONFIG`, then `horai.yml` at one of its places: the root, its subfolder `.config/`, or its subfolder `config/` |
 | `--date` | Day of the computation, in ISO 8601; `start` and `stop` take the moment `--at` instead. | today, in the time zone of the configuration |
+
+The page on [configuration](configuration.md) states how both are found, and how to name a file kept in another folder.
 
 The configuration file states five keys, each optional:
 

@@ -100,6 +100,7 @@ various formats. The [citation metadata](CITATION.cff) file is also available.
 ### Third-Party Dependencies
 
 - **[Typer](https://typer.tiangolo.com/)** -- Command-line interface.
+- **[Hodegos](https://github.com/esther-poniatowski/hodegos)** -- Root of a plan and places of `horai.yml`.
 
 ---
 
