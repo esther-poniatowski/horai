@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The records in `.yaml` are read as those in `.yml`, in the folders of the plan and under the roots, in one order sorted by path. They were skipped without a message. Therefore, `check` may report defects in files that it formerly ignored. A file with a fixed name, such as `settings/parties.yml`, is still read in `.yml` alone.
+- `check` reports a second file of one type and one name as `identifier/duplicate`, such as `thesis.yml` beside `thesis.yaml`, or two deliverables of one name in two folders. The last file read replaced the others without a message.
+
 ### Changed
 
 - **Breaking:** Hodegos locates the root of a command and the file `horai.yml`, as its [specification](https://github.com/esther-poniatowski/hodegos/blob/main/docs/specification.md) states. The file lies at the root, in its subfolder `.config/`, or in its subfolder `config/`, and two places holding it are an error. `config/tools/horai.yml` is no longer read: move it to `config/`, or name it from the root with `horai check --config config/tools/horai.yml`, and from any other folder with `horai check --root <root> --config <root>/config/tools/horai.yml`. Each command that reads a plan takes the same options, and the variables `HORAI_ROOT` and `HORAI_CONFIG` replace them for every command. When the only file lies in `config/tools/`, the command stops with the status 2 and names these options, instead of applying the built-in defaults.

@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from horai.io.config import ConfigurationError, resolve_configuration
-from horai.io.loader import Discovery, load_plan
+from horai.io.loader import FOLDERS, Discovery, load_plan, record_files
 from horai.io.schemas import SchemaSet
 
 
@@ -288,6 +288,49 @@ def test_records_are_found_beside_their_folder(plan_folder: Path, schemas: Schem
     assert task.stream == "upkeep" and plan.sources[task.id] == "lexicon/TODO.yml"
     assert task.importance == "high"
     assert task.steps == (("Draft the fields", True), ("Bind the schema", False))
+
+
+def test_each_folder_of_the_plan_is_read_in_both_suffixes(
+    plan_folder: Path, schemas: SchemaSet
+) -> None:
+    expected, _ = load_plan(plan_folder, schemas)
+    renamed = [path for sub in FOLDERS for path in (plan_folder / sub).glob("*.yml")]
+    assert renamed
+    for path in renamed:
+        path.rename(path.with_suffix(".yaml"))
+    plan, issues = load_plan(plan_folder, schemas)
+    assert issues == []
+    assert plan.deliverables == expected.deliverables and plan.purposes == expected.purposes
+    assert plan.cycles == expected.cycles and plan.dates == expected.dates
+    assert plan.clock == expected.clock and plan.days == expected.days
+
+
+def test_store_in_yaml_is_found_under_a_root(plan_folder: Path, schemas: SchemaSet) -> None:
+    workspace = _workspace(plan_folder)
+    for folder in ("plan", "lexicon"):
+        (workspace / folder / "TODO.yml").rename(workspace / folder / "TODO.yaml")
+    discovery = Discovery(roots=[workspace], base=workspace, actions_file="TODO.yaml")
+    plan, issues = load_plan(workspace, schemas, discovery)
+    assert issues == [] and plan.sources["glossary-skeleton"] == "lexicon/TODO.yaml"
+
+
+def test_record_files_are_sorted_whatever_their_suffix(tmp_path: Path) -> None:
+    (tmp_path / "sub").mkdir()
+    for name in ("c.yml", "a.yml", "b.yaml", "a.yaml", "d.json", "e.yxml", "sub/b.yaml"):
+        (tmp_path / name).write_text("")
+    direct = [path.name for path in record_files(tmp_path)]
+    assert direct == ["a.yaml", "a.yml", "b.yaml", "c.yml"]
+    nested = record_files(tmp_path, recursive=True)
+    assert nested == sorted(nested) and tmp_path / "sub" / "b.yaml" in nested
+
+
+def test_two_suffixes_of_one_name_are_reported(plan_folder: Path, schemas: SchemaSet) -> None:
+    path = plan_folder / "plan" / "purposes" / "thesis.yml"
+    path.with_suffix(".yaml").write_text(path.read_text())
+    _, issues = load_plan(plan_folder, schemas)
+    assert [(i.rule, i.path, i.record) for i in issues] == [
+        ("identifier/duplicate", "plan/purposes/thesis.yml", "thesis")
+    ]
 
 
 def test_hidden_and_excluded_folders_are_skipped(plan_folder: Path, schemas: SchemaSet) -> None:

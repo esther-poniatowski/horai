@@ -14,6 +14,8 @@ Discovery
 
 Functions
 ---------
+record_files(folder, recursive) -> list[Path]
+    List the files of a folder that may hold a record, in one order.
 load_plan(folder, schemas, discovery) -> tuple[Plan, list[Issue]]
     Load every file of the plan in `folder`.
 """
@@ -57,6 +59,9 @@ from ..issues import Issue
 from .config import ACTIONS_FILE, CONFIG_SCHEMA
 from .schemas import SchemaSet
 from .yaml_loader import load_yaml
+
+RECORD_SUFFIXES = (".yml", ".yaml")
+"""Suffixes of the files in which the records are searched."""
 
 _SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 _MONTH = re.compile(r"^\d{4}-\d{2}$")
@@ -298,6 +303,36 @@ DISTRIBUTED: dict[str, str] = {
 _SCHEMA_LINE = re.compile(r"^_schema:\s*['\"]?(horai:[a-z-]+@\d+)", re.MULTILINE)
 
 
+def record_files(folder: Path, *, recursive: bool = False) -> list[Path]:
+    """List the files of `folder` that may hold a record, sorted by path.
+
+    Parameters
+    ----------
+    folder : Path
+        Folder searched.
+    recursive : bool
+        Whether the subfolders are searched as well, at any depth.
+
+    Returns
+    -------
+    list[Path]
+        The paths that end with one of `RECORD_SUFFIXES`, in one order whatever their suffix.
+
+    Examples
+    --------
+    >>> import tempfile
+    >>> with tempfile.TemporaryDirectory() as name:
+    ...     for file in ("b.yml", "a.yaml", "c.yml.bak"):
+    ...         _ = Path(name, file).write_text("")
+    ...     [path.name for path in record_files(Path(name))]
+    ['a.yaml', 'b.yml']
+    """
+    # One pattern covers every suffix, so that a large tree is walked once.
+    pattern = "*.y*ml"
+    found = folder.rglob(pattern) if recursive else folder.glob(pattern)
+    return sorted(path for path in found if path.name.endswith(RECORD_SUFFIXES))
+
+
 def _skipped(relative: PurePath, exclude: Sequence[str]) -> bool:
     """Whether a path under a root lies in a hidden or an excluded folder.
 
@@ -334,6 +369,7 @@ class _Loader:
         self.plan = Plan()
         self.issues: list[Issue] = []
         self.loaded: set[Path] = set()
+        self.named: set[tuple[str, str]] = set()
 
     def single_file(self, path: Path, relative: str, schema_id: str) -> None:
         """Load one central file of a single record."""
@@ -347,6 +383,10 @@ class _Loader:
         """Load one file of the kind that the folder `sub` holds, or record why it is excluded."""
         self.loaded.add(path.resolve())
         stem = path.stem
+        if (sub, stem) in self.named:
+            message = f"another file of the same type is already named {stem}; rename one of them"
+            self.issues.append(Issue("identifier/duplicate", message, relative, stem))
+        self.named.add((sub, stem))
         data, problems = _read(path, relative, FOLDERS[sub], self.schemas)
         if data is not None:
             problems += _name_issues(sub, stem, relative, data)
@@ -393,7 +433,7 @@ class _Loader:
     ) -> None:
         """Load the records of the hierarchy found by their `_schema` under the roots."""
         for root in roots:
-            for path in sorted(root.rglob("*.yml")):
+            for path in record_files(root, recursive=True):
                 if path.resolve() in self.loaded or _skipped(path.relative_to(root), exclude):
                     continue
                 try:
@@ -474,7 +514,7 @@ def load_plan(
     for sub in FOLDERS:
         directory = folder / sub
         if directory.is_dir():
-            for path in sorted(directory.glob("*.yml")):
+            for path in record_files(directory):
                 loading.folder_file(path, sub, f"{sub}/{path.name}")
     name = discovery.actions_file
     central = folder / "plan" / name

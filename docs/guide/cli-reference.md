@@ -30,7 +30,7 @@ The configuration file states five keys, each optional:
 | Key | Value | Default |
 | --- | --- | --- |
 | `plan` | the central folder of the plan, relative to the root | the root |
-| `roots` | the folders, relative to the root, under which the records of the hierarchy are found by their key `_schema`, beside what they concern | none |
+| `roots` | the folders, relative to the root, under which the records of the hierarchy are found by their key `_schema`, beside what they concern, in files ending in `.yml` or `.yaml` | none |
 | `exclude` | the patterns of paths, relative to a root, under which no record is sought; hidden folders are always skipped | none |
 | `actions_file` | the name of the file in which every folder keeps its actions, the same in every folder | `TODO.yml` |
 | `timezone` | the time zone of the agent, an IANA name | the local zone |
