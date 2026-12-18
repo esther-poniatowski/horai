@@ -29,4 +29,9 @@ dependencies:
   # CLI
   - typer                  # command line interface
   - rich                   # terminal output formatting
+  # Sibling tool, pinned at an exact commit
+  - pip
+  - pip:
+      # Development dependency: Kleisis generates `specs/schema-registry.yml` (`kleisis materialize`)
+      - kleisis @ git+https://github.com/esther-poniatowski/kleisis.git@e69a5ecdbd41560177803e71a724712abb62adfb
 variables:
