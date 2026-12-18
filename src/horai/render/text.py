@@ -1,11 +1,5 @@
 """
 Rendering of the results of horai as plain text.
-
-Functions
----------
-render_issues(issues) -> str
-render_selection(selection, stream) -> str
-render_week(plan, day, work) -> str
 """
 
 from __future__ import annotations

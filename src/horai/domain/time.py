@@ -3,25 +3,6 @@ Conversion of the ISO 8601 notations used by the records of a plan.
 
 The records hold dates, hours of the day, timestamps and durations as strings, which their schemas
 validate. This module converts them, once, into the types of the standard library.
-
-Functions
----------
-parse_duration(text) -> timedelta
-    Convert an ISO 8601 duration in days, hours and minutes.
-format_duration(value) -> str
-    Write a duration in the notation that `parse_duration` reads.
-parse_date(text) -> date
-    Convert an ISO 8601 date.
-parse_time(text) -> time
-    Convert an hour of the day.
-parse_timestamp(text) -> datetime
-    Convert an ISO 8601 timestamp, which must carry its offset.
-pert(optimistic, probable, pessimistic) -> timedelta
-    Compute the PERT value of three durations.
-parse_span(text) -> tuple[int, int]
-    Convert an interval of one day into its bounds, in minutes after midnight.
-minute_of_day(moment) -> int
-    Return the minutes after midnight of an hour of the day.
 """
 
 from __future__ import annotations

@@ -4,15 +4,6 @@ Writing of clock entries, the only records that this increment of horai writes.
 An entry is appended as one line to the list `entries` of the clock file of its month, so that the
 rest of the file, comments included, is left as written. The new content is parsed back before it
 replaces the file, through a temporary file and a rename in the same folder.
-
-Classes
--------
-ClockFileError
-    A clock file whose shape forbids an append.
-
-Functions
----------
-append_clock_entry(plan_folder, entry) -> Path
 """
 
 from __future__ import annotations

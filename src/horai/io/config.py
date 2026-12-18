@@ -8,18 +8,6 @@ The file ``horai.yml`` lies at one of three places of the root: the root itself,
 ``.config/``, or its subfolder ``config/``. Horai adds one extension: the environment variable
 ``HORAI_CONFIG`` names a configuration file at any path, so that a path chosen once serves every
 command, and the plugin sets it from its settings.
-
-Classes
--------
-ConfigurationError
-    A wrong command line or configuration, reported with the exit status 2.
-Configuration
-    The resolved configuration of one run.
-
-Functions
----------
-resolve_configuration(root, config, environ, cwd) -> Configuration
-    Resolve the root, the configuration file and the folder of the plan.
 """
 
 from __future__ import annotations
@@ -49,33 +37,22 @@ class ConfigurationError(Exception):
 
 @dataclass(frozen=True)
 class Configuration:
-    """The resolved configuration of one run.
-
-    Attributes
-    ----------
-    root : Path
-        Folder from which the paths of the configuration are resolved.
-    plan : Path
-        Folder of the plan.
-    timezone : ZoneInfo | None
-        Time zone of the agent, or None for the local zone of the machine.
-    path : Path | None
-        Configuration file read, or None when the built-in defaults apply.
-    roots : tuple[Path, ...]
-        Folders under which the records of the hierarchy are found by their key `_schema`.
-    exclude : tuple[str, ...]
-        Patterns of paths, relative to a root, under which no record is sought.
-    actions_file : str
-        Name of the file in which each folder keeps its actions.
-    """
+    """The resolved configuration of one run."""
 
     root: Path
+    """Folder from which the paths of the configuration are resolved."""
     plan: Path
+    """Folder of the plan."""
     timezone: ZoneInfo | None
+    """Time zone of the agent, or None for the local zone of the machine."""
     path: Path | None
+    """Configuration file read, or None when the built-in defaults apply."""
     roots: tuple[Path, ...] = ()
+    """Folders under which the records of the hierarchy are found by their key `_schema`."""
     exclude: tuple[str, ...] = ()
+    """Patterns of paths, relative to a root, under which no record is sought."""
     actions_file: str = ACTIONS_FILE
+    """Name of the file in which each folder keeps its actions."""
 
 
 def _locate(

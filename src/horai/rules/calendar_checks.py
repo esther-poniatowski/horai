@@ -4,11 +4,6 @@ The checks of the calendar: the typical week, and the departures recorded for si
 The typical week is checked against the allocation of the profile. The current week, which runs
 from the last weekly review held, is checked for what exists only in that week: the placement of
 its unplaced appointments, and the blocks that hold the preparation of its appointments.
-
-Functions
----------
-check_calendar(plan) -> Iterator[Issue]
-    Run every check of the calendar.
 """
 
 from __future__ import annotations

@@ -1,22 +1,29 @@
+<a id="api-reference"></a>
+
 # API Reference
 
-## Package Overview
-
-```{eval-rst}
-.. automodule:: horai
-   :members:
-   :undoc-members:
-```
-
-## Modules
-
-<!--
-Add one automodule directive per public module. Example:
-
-```{eval-rst}
-.. automodule:: horai.core
-   :members:
-   :undoc-members:
-   :show-inheritance:
-```
--->
+* [Top-level](top-level.md)
+  * [horai](top-level.md#horai)
+  * [Command Line](top-level.md#module-horai.cli)
+  * [Issues](top-level.md#module-horai.issues)
+* [Domain](domain.md)
+  * [Records](domain.md#module-horai.domain.records)
+  * [Time](domain.md#module-horai.domain.time)
+* [Input and Output](io.md)
+  * [Actions Writer](io.md#module-horai.io.actions_writer)
+  * [Clock Writer](io.md#module-horai.io.clock_writer)
+  * [Config](io.md#module-horai.io.config)
+  * [Loader](io.md#module-horai.io.loader)
+  * [Schemas](io.md#module-horai.io.schemas)
+  * [Yaml Loader](io.md#module-horai.io.yaml_loader)
+* [Render](render.md)
+  * [Text](render.md#module-horai.render.text)
+* [Rules](rules.md)
+  * [Budgets](rules.md#module-horai.rules.budgets)
+  * [Calendar](rules.md#module-horai.rules.calendar)
+  * [Calendar Checks](rules.md#module-horai.rules.calendar_checks)
+  * [Checks](rules.md#module-horai.rules.checks)
+  * [Selection](rules.md#module-horai.rules.selection)
+  * [Stages](rules.md#module-horai.rules.stages)
+  * [State](rules.md#module-horai.rules.state)
+  * [Time Spent](rules.md#module-horai.rules.time_spent)

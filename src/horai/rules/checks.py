@@ -3,11 +3,6 @@ The checks across records, which the schemas of single files cannot express.
 
 Each check returns the issues that it finds. A reference to a record excluded as invalid is
 reported as excluded rather than missing, since its file exists but could not be read.
-
-Functions
----------
-check_plan(plan, day) -> list[Issue]
-    Run every check on the plan, as it stands on `day`.
 """
 
 from __future__ import annotations

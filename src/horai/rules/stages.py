@@ -6,17 +6,6 @@ a deliverable may list its own. The milestone of a stage is named ``<deliverable
 names the stage in its field ``stage``. It takes the predictability of the stage, or else that of
 the type. The decision on the stages is recorded in the decision record on request windows and
 stages.
-
-Classes
--------
-StageMilestone
-    A stage reached by its deliverable and held by no milestone yet.
-
-Functions
----------
-stage_milestone_id(deliverable, stage) -> str
-missing_stages(plan, deliverable) -> list[StageMilestone]
-check_stages(plan) -> Iterator[Issue]
 """
 
 from __future__ import annotations
@@ -32,27 +21,19 @@ PHASES = ("exploration", "validation", "delivery")
 
 @dataclass(frozen=True)
 class StageMilestone:
-    """A stage reached by its deliverable and held by no milestone yet.
-
-    Attributes
-    ----------
-    name : str
-        The name of the milestone to create, ``<deliverable>-<stage>``, which is its identifier.
-    deliverable : Deliverable
-        The deliverable of the stage.
-    stage : Stage
-        The stage.
-    predictability : str | None
-        The predictability of the stage, or else that of the type of the deliverable.
-    stream : str | None
-        The stream shared by the other milestones of the deliverable, or None when they share none.
-    """
+    """A stage reached by its deliverable and held by no milestone yet."""
 
     name: str
+    """The name of the milestone to create, ``<deliverable>-<stage>``, which is its identifier."""
     deliverable: Deliverable
+    """The deliverable of the stage."""
     stage: Stage
+    """The stage."""
     predictability: str | None
+    """The predictability of the stage, or else that of the type of the deliverable."""
     stream: str | None
+    """The stream shared by the other milestones of the deliverable, or None when they share none.
+    """
 
 
 def stage_milestone_id(deliverable: str, stage: str) -> str:

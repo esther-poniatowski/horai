@@ -4,16 +4,6 @@ Writing of the milestone of a stage into the store of actions of a folder.
 The milestone is appended to the mapping `milestones` of the store, created when absent. The
 rest of the file, comments included, is left as written. The new content is parsed back, and must
 hold the new milestone, before it replaces the file through a temporary file in the same folder.
-
-Classes
--------
-ActionsFileError
-    A store of actions that the milestone cannot be appended to.
-
-Functions
----------
-milestone_entry(milestone, stream) -> dict
-append_stage_milestone(store, milestone, stream) -> Path
 """
 
 from __future__ import annotations

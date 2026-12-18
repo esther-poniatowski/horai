@@ -4,11 +4,6 @@ The JSON Schemas of the records, shipped as package data.
 Each record type has one schema file in ``horai/data/schemas``, and the definitions shared by
 several types live in ``common.schema.yml``. The schemas are the contract of the record formats:
 horai validates every file against them, and Ekphrasis builds its forms from them.
-
-Classes
--------
-SchemaSet
-    The validators of every record type, keyed by the value of `_schema`.
 """
 
 from __future__ import annotations

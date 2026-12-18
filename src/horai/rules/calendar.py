@@ -6,16 +6,6 @@ window is a block of a stream triggered by arrival. The calendar of dates may ch
 replaces its blocks, removes or adds single blocks, cancels or moves a recurring appointment, or
 adds an appointment of that date only. A range of absence makes each of its dates unavailable.
 Departures are recorded as soon as they are known, for any date.
-
-Classes
--------
-Entry, CalendarDay
-
-Functions
----------
-absence_on(plan, day) -> Absence | None
-calendar_day(plan, day) -> CalendarDay
-week_calendar(plan, starts_on) -> list[CalendarDay]
 """
 
 from __future__ import annotations

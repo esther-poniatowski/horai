@@ -6,18 +6,6 @@ converted into records. A file that fails any of these steps is reported as an i
 its identifier joins `Plan.excluded`, so that a computation that needs it reports itself undefined
 instead of running on a partial plan. In a store of actions, an invalid milestone, question or
 loose task is excluded alone, with its tasks.
-
-Classes
--------
-Discovery
-    Where the distributed records are found.
-
-Functions
----------
-record_files(folder, recursive) -> list[Path]
-    List the files of a folder that may hold a record, in one order.
-load_plan(folder, schemas, discovery) -> tuple[Plan, list[Issue]]
-    Load every file of the plan in `folder`.
 """
 
 from __future__ import annotations
@@ -462,25 +450,18 @@ class _Loader:
 
 @dataclass(frozen=True)
 class Discovery:
-    """Where the records of the hierarchy are found, outside the central folder of a plan.
-
-    Attributes
-    ----------
-    roots : Sequence[Path]
-        Folders under which the records are found by their key `_schema`.
-    exclude : Sequence[str]
-        Patterns of paths, relative to a root, under which no record is sought.
-    base : Path | None
-        Folder against which the paths of the distributed records are reported; the central
-        folder by default.
-    actions_file : str
-        Name of the file in which each folder, the central `plan/` included, keeps its actions.
-    """
+    """Where the records of the hierarchy are found, outside the central folder of a plan."""
 
     roots: Sequence[Path] = ()
+    """Folders under which the records are found by their key `_schema`."""
     exclude: Sequence[str] = ()
+    """Patterns of paths, relative to a root, under which no record is sought."""
     base: Path | None = None
+    """Folder against which the paths of the distributed records are reported; the central folder by
+    default.
+    """
     actions_file: str = ACTIONS_FILE
+    """Name of the file in which each folder, the central `plan/` included, keeps its actions."""
 
 
 def load_plan(

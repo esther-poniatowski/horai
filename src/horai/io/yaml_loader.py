@@ -5,11 +5,6 @@ PyYAML follows YAML 1.1, which reads ``2026-11-13`` as a date, ``10:00`` as the 
 ``no`` as false. The records of a plan hold dates, hours and durations as strings, which their
 schemas validate, so this loader keeps such scalars as strings. It resolves only ``true`` and
 ``false`` as booleans, and only decimal numbers as integers and floats.
-
-Functions
----------
-load_yaml(text) -> Any
-    Parse a YAML document with the scalar types of the YAML 1.2 core schema.
 """
 
 from __future__ import annotations

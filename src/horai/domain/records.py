@@ -3,24 +3,6 @@ Typed records of a plan, built from validated files.
 
 Each class mirrors one record of the specification. A record is built only from a file that its
 schema has validated, so the constructors trust the shape of their input and convert its notations.
-
-Classes
--------
-Allocation, Stream, Stage, DeliverableType, Profile, PartyRef, Party
-    Configuration of the kernel for one agent, and the parties that it deals with.
-Request, Task, Item, Deadline, Purpose, Deliverable
-    The hierarchy of work: an item is a milestone or a question; a loose task names its stream.
-Block, Appointment, Unplaced, TypicalDay, TypicalWeek, Cycle, DayChange, Absence
-    The calendar: the typical week, the departures of single dates, and the ranges of absence.
-ClockEntry, DecisionEntry, DeviationEntry, DayPlan
-    The entries of the logs.
-
-Functions
----------
-keyed(mapping) -> list[dict]
-    The entries of a mapping keyed by identifier, each with its key in the field `id`.
-Plan
-    All the records of one plan, indexed by identifier.
 """
 
 # The specification names the identifier of a record `id`, and fixes the fields of each record.
@@ -895,24 +877,7 @@ class DayPlan:
 
 @dataclass
 class Plan:
-    """All the records of one plan, indexed by identifier.
-
-    Attributes
-    ----------
-    dates : dict[date, DayChange]
-        The departures of single dates from the typical week.
-    absences : tuple[Absence, ...]
-        The ranges of dates on which the agent is unavailable.
-    reviews : tuple[date, ...]
-        The dates of the weekly reviews held, in order; each starts a week of commitment.
-    days : dict[date, DayPlan]
-        The plans of the days, written by the daily planning.
-    sources : dict[str, str]
-        For each identifier of a record or of a task, the path of its file, relative to the plan.
-    excluded : set[str]
-        Identifiers of the records whose file failed its validation. A computation that needs one
-        of them is reported as undefined instead of being computed on a partial plan.
-    """
+    """All the records of one plan, indexed by identifier."""
 
     profile: Profile | None = None
     typical_week: TypicalWeek | None = None
@@ -927,14 +892,22 @@ class Plan:
     ideas: tuple[str, ...] = ()
     cycles: dict[str, Cycle] = field(default_factory=dict)
     dates: dict[date, DayChange] = field(default_factory=dict)
+    """The departures of single dates from the typical week."""
     absences: tuple[Absence, ...] = ()
+    """The ranges of dates on which the agent is unavailable."""
     reviews: tuple[date, ...] = ()
+    """The dates of the weekly reviews held, in order; each starts a week of commitment."""
     days: dict[date, DayPlan] = field(default_factory=dict)
+    """The plans of the days, written by the daily planning."""
     clock: tuple[ClockEntry, ...] = ()
     decisions: tuple[DecisionEntry, ...] = ()
     deviations: tuple[DeviationEntry, ...] = ()
     sources: dict[str, str] = field(default_factory=dict)
+    """For each identifier of a record or of a task, the path of its file, relative to the plan."""
     excluded: set[str] = field(default_factory=set)
+    """Identifiers of the records whose file failed its validation. A computation that needs one of
+    them is reported as undefined instead of being computed on a partial plan.
+    """
 
     def tasks(self) -> list[tuple[Item | None, Task]]:
         """Return every task of a milestone or a question with its item, then every loose task."""

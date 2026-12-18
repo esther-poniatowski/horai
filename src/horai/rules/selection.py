@@ -27,16 +27,6 @@ milestone:
 Within a milestone, and among loose tasks, the quadrant, the importance and the level of risk order
 the tasks. The result is a list of tiers: the candidates
 that the keys do not separate share a tier, and the choice among them is left to the agent.
-
-Classes
--------
-Candidate, Selection
-
-Functions
----------
-marked(plan) -> tuple[Item | None, Task | None]
-dependency_done(plan, target, day) -> bool
-select(plan, day, stream, work) -> Selection
 """
 
 from __future__ import annotations
@@ -79,22 +69,15 @@ class Candidate:
 
 @dataclass
 class Selection:
-    """The result of the selection rule.
-
-    Attributes
-    ----------
-    tiers : list[list[Candidate]]
-        The candidates, from the first tier to the last; the candidates of one tier are tied.
-    marked : Item | None
-        The item marked non-negotiable, whose tasks are the only candidates, or None.
-    notes : list[str]
-        Statements of what the rule excluded or could not compute.
-    """
+    """The result of the selection rule."""
 
     tiers: list[list[Candidate]] = field(default_factory=list)
+    """The candidates, from the first tier to the last; the candidates of one tier are tied."""
     marked: Item | None = None
+    """The item marked non-negotiable, whose tasks are the only candidates, or None."""
     marked_task: Task | None = None
     notes: list[str] = field(default_factory=list)
+    """Statements of what the rule excluded or could not compute."""
 
 
 def marked(plan: Plan) -> tuple[Item | None, Task | None]:

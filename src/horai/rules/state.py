@@ -14,14 +14,6 @@ rule, ``daily``, ``weekly`` or ``cycle``, a rule named in the profile, or a peri
 or ``P2C``. A period counts days (D), weeks of commitment (W), months (M) or cycles (C). The task is
 open again once that many periods have begun since its last completion: a period begins at each
 date, at each weekly review held, on the first of each month, or at the start of each cycle.
-
-Functions
----------
-current_cycle(plan, day) -> Cycle | None
-current_week(plan, day) -> date | None
-recurrence_rule(plan, rule) -> tuple[int, str] | None
-is_open_on(plan, task, day) -> bool
-task_state(plan, item, task, day) -> str
 """
 
 from __future__ import annotations

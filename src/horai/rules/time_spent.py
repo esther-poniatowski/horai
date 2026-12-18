@@ -4,17 +4,6 @@ The time spent on each task, computed from the clock entries and stored nowhere.
 A ``start`` opens a span on its task, which the next clock entry closes, whether a ``stop`` or the
 ``start`` of another task. A span still open at the time of the computation runs until that time.
 A span that crosses midnight is split between its days, in the time zone of its start.
-
-Classes
--------
-Span
-    A period of work on one task.
-
-Functions
----------
-spans(entries, now) -> list[Span]
-time_by_task_and_day(spans) -> dict[tuple[str, date], timedelta]
-time_on(spans, identifiers, since) -> timedelta
 """
 
 from __future__ import annotations

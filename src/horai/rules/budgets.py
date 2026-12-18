@@ -10,15 +10,6 @@ An item carried into a new cycle keeps its budget until a decision entry renews 
 item counts as carried when time was spent on it before its cycle started, and no such decision is
 dated on or after the last of that time. Its budget then counts from its last earlier decision, or
 else from the first time spent on it, so that the time of the earlier cycle is not forgotten.
-
-Classes
--------
-BudgetStatus
-    The time consumed and the remaining work of one item.
-
-Functions
----------
-budget_status(plan, item, work) -> BudgetStatus
 """
 
 from __future__ import annotations
@@ -33,30 +24,20 @@ from .time_spent import Span, time_on
 
 @dataclass(frozen=True)
 class BudgetStatus:
-    """The time consumed and the remaining work of one item.
-
-    Attributes
-    ----------
-    consumed : timedelta
-        Time spent on the item and on its tasks, over its whole life.
-    since : date | None
-        Date at which the budget in force was set, or None when no date is known.
-    remaining : timedelta | None
-        Budget less the time spent since `since`, floored at zero; None without a budget.
-    exhausted : bool
-        Whether the budget in force is consumed, which calls for a checkpoint decision.
-    undefined : str | None
-        Reason for which the status cannot be computed, such as an excluded cycle.
-    carried : bool
-        Whether the item was carried into its cycle without a decision entry on its budget.
-    """
+    """The time consumed and the remaining work of one item."""
 
     consumed: timedelta
+    """Time spent on the item and on its tasks, over its whole life."""
     since: date | None
+    """Date at which the budget in force was set, or None when no date is known."""
     remaining: timedelta | None
+    """Budget less the time spent since `since`, floored at zero; None without a budget."""
     exhausted: bool
+    """Whether the budget in force is consumed, which calls for a checkpoint decision."""
     undefined: str | None = None
+    """Reason for which the status cannot be computed, such as an excluded cycle."""
     carried: bool = False
+    """Whether the item was carried into its cycle without a decision entry on its budget."""
 
 
 def budget_status(plan: Plan, item: Item, work: Sequence[Span]) -> BudgetStatus:
