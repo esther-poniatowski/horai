@@ -9,9 +9,6 @@ The file ``horai.yml`` lies at one of three places of the root: the root itself,
 ``HORAI_CONFIG`` names a configuration file at any path, so that a path chosen once serves every
 command, and the plugin sets it from its settings.
 
-Horai formerly searched ``config/tools/`` as well. A file left there stops the command with an
-error, so that the built-in defaults never replace it without a message.
-
 Classes
 -------
 ConfigurationError
@@ -27,7 +24,7 @@ resolve_configuration(root, config, environ, cwd) -> Configuration
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 from pathlib import Path
@@ -40,9 +37,6 @@ from .yaml_loader import load_yaml
 
 TOOL = Tool("horai", ("yml",))
 """Convention of Horai for Hodegos: the file ``horai.yml`` and the variable ``HORAI_ROOT``."""
-
-FORMER_PLACE = Path("config", "tools", TOOL.file_names[0])
-"""Place of the configuration below the root that Horai no longer searches."""
 
 CONFIG_SCHEMA = "horai:configuration@1"
 CONFIG_VARIABLE = "HORAI_CONFIG"
@@ -84,17 +78,6 @@ class Configuration:
     actions_file: str = ACTIONS_FILE
 
 
-def _reject_former_place(folders: Iterable[Path]) -> None:
-    """Raise on the first of `folders` that holds a file at the former place."""
-    for folder in folders:
-        path = folder / FORMER_PLACE
-        if path.is_file():
-            raise ConfigurationError(
-                f"{path} is no longer searched: name it with --root {folder} --config {path}, "
-                f"or move it to {folder}, to its .config/ or to its config/"
-            )
-
-
 def _locate(
     root: Path | None, config: Path | None, environ: Mapping[str, str], cwd: Path
 ) -> tuple[Path, Path | None]:
@@ -111,9 +94,6 @@ def _locate(
             ) from error
         raise ConfigurationError(str(error)) from error
     if found.configuration is None:
-        # A stated root is the only folder concerned; otherwise the search climbed from `cwd`.
-        stated = root is not None or bool(environ.get(TOOL.variable))
-        _reject_former_place((found.root, *(() if stated else found.root.parents)))
         return found.root.resolve(), None
     return found.root.resolve(), found.configuration.path
 
@@ -177,8 +157,8 @@ def resolve_configuration(
     Raises
     ------
     ConfigurationError
-        If a named file is absent, if two places of the root hold a file, if the only file lies
-        at the former place ``config/tools/``, or if the file is invalid.
+        If a named file is absent, if two places of the root hold a file, or if the file is
+        invalid.
     """
     resolved_root, path = _locate(root, config, environ, cwd)
     data = _read_config(path)

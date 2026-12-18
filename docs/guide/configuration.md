@@ -59,10 +59,6 @@ From any other folder, the command names the root as well:
 horai check --root ~/plan --config ~/plan/settings/horai.yml
 ```
 
-The folder `config/tools/` was a place of the file in former versions. When `horai.yml` lies there
-and at no accepted place, the command stops with the status 2, and its message gives the options
-that name the file.
-
 ### Environment Variables
 
 | Variable | Description | Default |

@@ -175,36 +175,20 @@ def test_each_place_of_hodegos_is_searched(plan_folder: Path, place: str) -> Non
     assert str(configuration.timezone) == "Europe/Paris"
 
 
-@pytest.mark.parametrize("start", [".", "plan"])
-def test_former_place_stops_instead_of_the_defaults(plan_folder: Path, start: str) -> None:
-    path = _configuration(plan_folder, "config/tools")
-    with pytest.raises(ConfigurationError) as caught:
-        resolve_configuration(None, None, {}, plan_folder / start)
-    assert f"--root {plan_folder} --config {path}" in str(caught.value)
+def test_file_in_another_folder_is_not_searched(plan_folder: Path) -> None:
+    _configuration(plan_folder, "settings")
+    configuration = resolve_configuration(None, None, {}, plan_folder)
+    assert configuration.path is None and configuration.root == plan_folder.resolve()
 
 
-def test_former_place_of_a_stated_root_alone_is_examined(plan_folder: Path) -> None:
-    _configuration(plan_folder, "config/tools")
-    with pytest.raises(ConfigurationError, match="no longer searched"):
-        resolve_configuration(None, None, {"HORAI_ROOT": str(plan_folder)}, plan_folder.parent)
-    inner = resolve_configuration(plan_folder / "plan", None, {}, plan_folder)
-    assert inner.path is None and inner.root == (plan_folder / "plan").resolve()
-
-
-def test_file_at_the_former_place_is_reached_by_its_name(plan_folder: Path) -> None:
-    path = _configuration(plan_folder, "config/tools")
-    relative = Path("config/tools/horai.yml")
+def test_file_in_another_folder_is_reached_by_its_name(plan_folder: Path) -> None:
+    path = _configuration(plan_folder, "settings")
+    relative = Path("settings/horai.yml")
     by_option = resolve_configuration(None, relative, {}, plan_folder)
     variables = {"HORAI_ROOT": str(plan_folder), "HORAI_CONFIG": str(path)}
     by_variables = resolve_configuration(None, None, variables, plan_folder / "plan")
     assert by_option == by_variables
     assert by_option.path == path and by_option.root == plan_folder.resolve()
-
-
-def test_former_place_is_ignored_beside_an_accepted_one(plan_folder: Path) -> None:
-    _configuration(plan_folder, "config/tools")
-    path = _configuration(plan_folder, "config")
-    assert resolve_configuration(None, None, {}, plan_folder).path == path
 
 
 def test_options_prevail_over_the_variables(plan_folder: Path, tmp_path: Path) -> None:
