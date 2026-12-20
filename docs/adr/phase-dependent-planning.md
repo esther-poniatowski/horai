@@ -14,8 +14,7 @@ aliases:
 The first statement of the method required a graph of 20 to 40 milestones over all projects.
 
 > [!WARNING] Partly replaced
-> The decision on [answers, decisions and outputs](answers-decisions-and-outputs.md) replaces the questions of an exploration by an exploration, a work package that states a question in place of its output.
-> The decision on [milestones and roadmaps](milestones-and-roadmaps.md) retires the phase, and places the milestones on the roadmap of every deliverable and investment.
+> The decision on [answers, decisions and outputs](answers-decisions-and-outputs.md) replaces the questions of an exploration by an exploration, a work package that states a question in place of its output. The decision on [milestones and roadmaps](milestones-and-roadmaps.md) retires the phase, and places the milestones on the roadmap of every deliverable and investment.
 
 ## Decision
 

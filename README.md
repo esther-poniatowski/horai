@@ -76,8 +76,7 @@ horai.info()
 | [Architecture](docs/internals/architecture.md) | Design strategy, module organization, layers |
 | [Plan of work](TODO.md) | Increments, their steps and their state |
 
-Full API documentation and rendered guides are also available at
-[esther-poniatowski.github.io/horai](https://esther-poniatowski.github.io/horai/).
+Full API documentation and rendered guides are also available at [esther-poniatowski.github.io/horai](https://esther-poniatowski.github.io/horai/).
 
 ---
 
@@ -93,8 +92,7 @@ Contribution guidelines are described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Author**: @esther-poniatowski
 
-For academic use, the GitHub "Cite this repository" feature generates citations in
-various formats. The [citation metadata](CITATION.cff) file is also available.
+For academic use, the GitHub "Cite this repository" feature generates citations in various formats. The [citation metadata](CITATION.cff) file is also available.
 
 ### Third-Party Dependencies
 
@@ -105,5 +103,4 @@ various formats. The [citation metadata](CITATION.cff) file is also available.
 
 ## License
 
-This project is licensed under the terms of the
-[GNU General Public License v3.0](LICENSE).
+This project is licensed under the terms of the [GNU General Public License v3.0](LICENSE).

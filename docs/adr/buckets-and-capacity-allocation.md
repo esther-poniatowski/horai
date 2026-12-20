@@ -17,8 +17,7 @@ aliases:
 The review of the first plan of the author exposed five defects. A share of the plannable week cannot state time whose amount others set, such as requests and the preparation of meetings. The worth of milestones was named by the field that carries it under one scale. Parties were free names, so a typo created a party. A finite group of loose tasks, such as the follow-up of a conference, had no parent. The energy hours, a stable property of the agent, sat in the typical week, which changes with the situation. A later review found that the stream, which received the time, mixed four attributes, as the decision on [roles, outputs and activities](roles-outputs-and-activities.md) states, and that its trigger repeated what the bound of its allocation states.
 
 > [!WARNING] Partly replaced
-> The decision on [dates, reviews and recurring tasks](dates-reviews-and-recurring-tasks.md) replaces the state `cycle` of a loose task.
-> The decision on [allocation by target output and direction](allocation-by-target-output-and-direction.md) replaces the attachments of the two sides: the outer side attaches to the deliverables of a role or to types of asset, and the inner side to a direction.
+> The decision on [dates, reviews and recurring tasks](dates-reviews-and-recurring-tasks.md) replaces the state `cycle` of a loose task. The decision on [allocation by target output and direction](allocation-by-target-output-and-direction.md) replaces the attachments of the two sides: the outer side attaches to the deliverables of a role or to types of asset, and the inner side to a direction.
 
 ## Decision
 

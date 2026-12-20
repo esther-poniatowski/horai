@@ -2,8 +2,7 @@
 
 ## Config Directory
 
-The `config/` directory of the repository of `horai` holds the settings of its development tools.
-The configuration of a plan is described under "Application Settings" below.
+The `config/` directory of the repository of `horai` holds the settings of its development tools. The configuration of a plan is described under "Application Settings" below.
 
 ### `config/tools/`
 
@@ -32,22 +31,15 @@ Word lists for the CSpell spell-checker extension:
 
 ### Configuration File
 
-The configuration of `horai` is the file `horai.yml`, whose keys are listed in the
-[CLI reference](cli-reference.md). Without `--config` and `HORAI_CONFIG`,
-[Hodegos](https://github.com/esther-poniatowski/hodegos/blob/main/docs/specification.md)
-searches three places of the root for this file:
+The configuration of `horai` is the file `horai.yml`, whose keys are listed in the [CLI reference](cli-reference.md). Without `--config` and `HORAI_CONFIG`, [Hodegos](https://github.com/esther-poniatowski/hodegos/blob/main/docs/specification.md) searches three places of the root for this file:
 
 - the root itself;
 - its subfolder `.config/`;
 - its subfolder `config/`.
 
-Two places holding the file stop the command with an error that names both. When no place holds the
-file, the built-in defaults apply. Every path written in the file is relative to the root.
+Two places holding the file stop the command with an error that names both. When no place holds the file, the built-in defaults apply. Every path written in the file is relative to the root.
 
-A file kept in any other folder is named by `--config`, relative to the current folder. Without
-`--root` and `HORAI_ROOT`, the root is then the current folder, unless the current folder or one of
-its ancestors holds `horai.yml` at one of its places. From the root of the plan, a file kept in
-`settings/` is named as follows:
+A file kept in any other folder is named by `--config`, relative to the current folder. Without `--root` and `HORAI_ROOT`, the root is then the current folder, unless the current folder or one of its ancestors holds `horai.yml` at one of its places. From the root of the plan, a file kept in `settings/` is named as follows:
 
 ```sh
 horai check --config settings/horai.yml
@@ -72,7 +64,5 @@ Set together, the two variables name a file kept in any folder once for every co
 
 Each option prevails over its variable, and each variable over the search:
 
-1. `--root`, then `HORAI_ROOT`, then the nearest folder, from the current one upwards, holding
-   `horai.yml` at one of its places, then the current folder;
-2. `--config`, then `HORAI_CONFIG`, then the file at the one place of the root that holds it, then
-   the built-in defaults.
+1. `--root`, then `HORAI_ROOT`, then the nearest folder, from the current one upwards, holding `horai.yml` at one of its places, then the current folder;
+2. `--config`, then `HORAI_CONFIG`, then the file at the one place of the root that holds it, then the built-in defaults.

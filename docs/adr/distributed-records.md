@@ -15,8 +15,7 @@ aliases:
 The research workspace Geonexus holds 39 lists of open actions, one per folder: 858 lines, of which 500 are open. Its lines carry subtasks, dependencies across lists, importance markers set by hand, and due dates, which the records of horai did not admit.
 
 > [!WARNING] Partly replaced
-> The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the standing parent that holds the loose actions of a folder.
-> The decision on [dates and urgency](dates-and-urgency.md) makes a task urgent when its `scheduled_for` or its latest start is reached. The same decision records an outside term on an action as the deadline of the task itself, in place of a deadline on its parent or a milestone of its own.
+> The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the standing parent that holds the loose actions of a folder. The decision on [dates and urgency](dates-and-urgency.md) makes a task urgent when its `scheduled_for` or its latest start is reached. The same decision records an outside term on an action as the deadline of the task itself, in place of a deadline on its parent or a milestone of its own.
 
 ## Decision
 
