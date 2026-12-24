@@ -280,7 +280,7 @@ Load the central folder of a plan, then the records found under its roots.
 The JSON Schemas of the records, shipped as package data.
 
 Each record type has one schema file in `horai/data/schemas`, and the definitions shared by
-several types live in `common.schema.yml`. The schemas are the contract of the record formats:
+several types live in `common.v1.schema.yml`. The schemas are the contract of the record formats:
 horai validates every file against them, and Ekphrasis builds its forms from them.
 
 <a id="horai.io.schemas.SchemaSet"></a>

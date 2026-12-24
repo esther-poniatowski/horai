@@ -2,7 +2,7 @@
 The JSON Schemas of the records, shipped as package data.
 
 Each record type has one schema file in ``horai/data/schemas``, and the definitions shared by
-several types live in ``common.schema.yml``. The schemas are the contract of the record formats:
+several types live in ``common.v1.schema.yml``. The schemas are the contract of the record formats:
 horai validates every file against them, and Ekphrasis builds its forms from them.
 """
 
@@ -35,7 +35,7 @@ class SchemaSet:
         registry: Registry = Registry().with_resources(resources)
         self._validators: dict[str, Draft202012Validator] = {}
         for name, document in documents.items():
-            if name == "common":
+            if name.partition(".v")[0] == "common":
                 continue
             constant = document["properties"]["_schema"]["const"]
             self._validators[constant] = Draft202012Validator(
