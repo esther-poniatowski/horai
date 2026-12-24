@@ -62,7 +62,7 @@ _schema: ktisma:configuration@2
 ```
 
 - **Identifier.** The value has the form `<owner>:<type>@<major>`. The owner names the tool or the workspace that the file serves. The type of the configuration file of a tool is `configuration`.
-- **Version.** The major number rises only when a file that was valid becomes invalid or is read differently.
+- **Version.** The major number rises with every change of the published schema of the format, an added optional key included, since a published schema file is never rewritten (section "Names of Schema Files"). A tool may read the files of several majors.
 - **Reading.** A tool compares the whole value with the identifiers that it supports. It stops with status 2 when the key is absent or holds another value, and the message names the expected value. A tool that stacks one file per folder requires the key in the outermost file only.
 - **Scope.** A format fixed by an outside standard keeps its own marker, such as the `version` of SARIF, or `$schema` in a JSON Schema document. A field that distinguishes the variants of one format, such as `kind`, is kept beside `_schema`.
 
