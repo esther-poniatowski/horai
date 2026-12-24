@@ -68,6 +68,25 @@ _schema: ktisma:configuration@2
 
 *Principle.* The identifier states the format from the content of the file, so a reader identifies the file wherever it sits, and a tool rejects the file of another tool by its type.
 
+### Names of Schema Files
+
+A schema file that binds a contract, and every support file that such a file reaches through `$ref`, carries a version number in its name:
+
+```text
+<unit>.v<N>[.<role>].schema.<ext>
+```
+
+- **Contract file.** The unit is the type of the identifier that the file fixes in its `_schema` const, and N is the major of that identifier. The file whose const is `ktisma:configuration@2` is named `configuration.v2.schema.yaml`.
+- **Support file.** A file without `_schema` carries a counter of its own, which starts at 1. The one support unit that a tool shares among its contracts is named `common.v<g>`, such as `common.v1.schema.yaml` of Obelos.
+- **Role.** A role separates two files of one unit and one version, and follows the version segment: `declaration.v1.base.schema.yaml`.
+- **Separator.** The version segment opens with `.v`, never with `-v`.
+- **Immutability.** A published numbered file is never renamed, moved or rewritten. A new major adds a file beside the files of the former majors.
+- **Identifier of the file.** A file renamed to this form takes a new `$id` whose last segment is its new name, in the form of its former `$id`, and every consumer of the former `$id` or path is updated in the same session.
+- **Exclusions.** The schema of an index type keeps its name, since Anagraphe names an index type after the last segment of its `$id`. A retained compatibility file keeps its published name.
+- **Check.** Kleisis checks the names of the owned schemas of a repository when the configuration of that repository sets the key `schemas.file_name`. The check is off by default.
+
+*Principle.* One `$id` must denote one content across commits. Kleisis rejects two files that declare one `$id`, or one shared contract, with different bytes. A file that keeps its name, and therefore its `$id`, while its content changes thus fails every closure that meets two commits of its tool. A name that holds the version also lets a reader find the file of a contract identifier without opening a file.
+
 ## Paths
 
 - A path given on the command line is relative to the current folder.
