@@ -292,7 +292,7 @@ def select(
     ----------
     plan : Plan
         The records of the plan.
-    day : date
+    day : datetime.date
         The day of the selection, which fixes the current week and cycle.
     stream : str | None
         The stream of the current block; ignored while an item is marked non-negotiable.
