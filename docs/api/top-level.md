@@ -40,7 +40,7 @@ configuration.
 
 <a id="horai.cli.ReportFormat"></a>
 
-### *class* horai.cli.ReportFormat(\*values)
+### *class* horai.cli.ReportFormat
 
 Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
 
@@ -115,7 +115,7 @@ severity decides the exit status of the check: an error fails it, a warning does
 
 <a id="horai.issues.Severity"></a>
 
-### *class* horai.issues.Severity(\*values)
+### *class* horai.issues.Severity
 
 Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
 
