@@ -477,7 +477,7 @@ Apply the selection rule on day, for the stream of the current block.
 
 * **Parameters:**
   * **plan** ([*Plan*](domain.md#horai.domain.records.Plan)) – The records of the plan.
-  * **day** (*date*) – The day of the selection, which fixes the current week and cycle.
+  * **day** ([*datetime.date*](https://docs.python.org/3/library/datetime.html#datetime.date)) – The day of the selection, which fixes the current week and cycle.
   * **stream** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* *None*) – The stream of the current block; ignored while an item is marked non-negotiable.
   * **work** (*Sequence* *[*[*Span*](#horai.rules.time_spent.Span) *]*) – The spans of work, from which the consumed budgets are computed.
   * **low_energy** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether the selection takes place outside the hours of high energy, which defers the tasks
