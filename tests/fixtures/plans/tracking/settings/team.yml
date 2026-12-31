@@ -1,0 +1,10 @@
+_schema: horai:team@1
+members:
+  coder:
+    name: Coding agent
+    description: Writes and tests the code of the tools
+    joined_at: 2026-12-01T09:00+01:00
+  reviewer:
+    name: Review agent
+    joined_at: 2026-11-01T09:00+01:00
+    left_at: 2026-12-15T18:00+01:00

@@ -39,8 +39,12 @@ dependencies = [
     "typer",
     "pyyaml>=6.0",
     "jsonschema>=4.18",
+    # ruamel.yaml rewrites a record while keeping its comments and its layout.
+    "ruamel.yaml>=0.18",
     # Hodegos resolves the root of a command and locates `horai.yml`.
     "hodegos>=0.1,<1",
+    # anagraphe-read parses the logical targets and derives the identity of a repository.
+    "anagraphe-read>=0.20,<1",
 ]
 
 
@@ -53,7 +57,7 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-horai = ["data/schemas/*.yml"]
+horai = ["data/*.yml", "data/schemas/*.yml"]
 
 # --- CLI Entry Points -----------------------------------------------------------------------------
 

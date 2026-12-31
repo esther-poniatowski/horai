@@ -1,0 +1,6 @@
+_schema: horai:configuration@1
+plan: .
+roots: [., ../repo1]
+exclude: [archive/**]
+actions_file: TODO.yml
+timezone: Europe/Paris

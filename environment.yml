@@ -9,6 +9,7 @@ dependencies:
   - types-pyyaml           # type stubs for PyYAML
   - types-jsonschema       # type stubs for jsonschema
   - jsonschema             # validation of records against their schemas
+  - ruamel.yaml            # rewriting of a record that keeps its comments and layout
   # Development tools
   - black==26.10.1         # code formatting
   - mypy==2.4.1            # static type checking
@@ -35,6 +36,10 @@ dependencies:
   - pip:
       # The root of a command and the places of horai.yml are located by Hodegos.
       - hodegos @ git+https://github.com/esther-poniatowski/hodegos.git@8b79ceea43169478ec1210c5670616b0de665b86
-      # Development dependency: Kleisis generates `specs/schema-registry.yml` (`kleisis materialize`)
+      # Kleisis generates `specs/schema-registry.yml` (`kleisis materialize`), and anagraphe-read requires it
       - kleisis @ git+https://github.com/esther-poniatowski/kleisis.git@17ffcb6fcb972c5729b318061b97a0f2a28c2d82
+      # Merismos is required by anagraphe-read; the commit is the pin of Anagraphe
+      - merismos @ git+https://github.com/esther-poniatowski/merismos.git@74267731c172676ace9cee9ea224d74d118b1f32
+      # The logical targets and the identity of a repository are read by anagraphe-read
+      - anagraphe-read @ git+https://github.com/esther-poniatowski/anagraphe.git@3be9614073b7806ccac0be4e6834b6cd6ceda37f#subdirectory=packages/read-python
 variables:

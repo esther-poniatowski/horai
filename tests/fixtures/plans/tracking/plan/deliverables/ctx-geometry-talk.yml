@@ -1,0 +1,9 @@
+_schema: horai:deliverable@1
+id: ctx-geometry-talk
+title: Ctx geometry talk
+type: talk
+completes: true
+derived_from: {id: ctx-geometry}
+acceptance_criteria: [The talk is given]
+events:
+  - {event: created, on: 2026-12-01}

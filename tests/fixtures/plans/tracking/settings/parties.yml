@@ -1,0 +1,18 @@
+_schema: horai:parties@1
+parties:
+  supervisor-a:
+    name: Supervisor A
+    kind: supervisor
+    relations: [reviews, imposes]
+  journal-x:
+    name: Journal X
+    kind: journal
+    relations: [reviews]
+  consortium:
+    name: Data consortium
+    relations: [supplies]
+  colleague-b:
+    name: Colleague B
+    relations: [requests, delegates]
+    planning:
+      response_mode: {data-request: windowed}

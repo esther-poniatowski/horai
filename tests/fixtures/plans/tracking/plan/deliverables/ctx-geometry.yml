@@ -1,0 +1,31 @@
+_schema: horai:deliverable@1
+id: ctx-geometry
+title: Ctx geometry
+type: article
+role: researcher
+aim: publications
+accountable_to: supervisor-a
+acceptance_criteria:
+  - Accepted by the journal
+  - {indicator: citations, bound: at_least, level: 1}
+milestones:
+  - id: draft
+    acceptance_criteria: [The draft is complete]
+    reached_by: agent
+    intended_by: 2027-01-31
+    reached_on: 2026-12-20
+  - id: accepted
+    acceptance_criteria: [The journal accepts the article]
+    reached_by: journal-x
+    deadline: {due_by: 2027-06-30, strictness: soft, party: supervisor-a}
+    planning:
+      scheduled_for: 2027-05-01
+      predictability: exploratory
+      estimate: PT20H
+      decides: [continue, drop]
+events:
+  - {event: created, on: 2026-11-01, by: user}
+  - {event: committed, on: 2026-11-02, by: user, in: 2026-11-02/season}
+planning:
+  indicators:
+    citations: {description: citations of the article}

@@ -1,0 +1,123 @@
+_schema: horai:actions@1
+work_packages:
+  horai-schemas:
+    output: Schemas of tracking
+    serves: {id: horai-first-release}
+    milestone: schemas
+    acceptance_criteria: [Plan A validates]
+    depends_on:
+      - {on: {id: dataset-release}, because: the fixtures use the released data}
+    supplied_by: consortium
+    events:
+      - {event: created, on: 2026-12-14, by: user}
+      - {event: committed, on: 2026-12-15, by: user, in: 2026-12-15/round}
+    planning:
+      predictability: routine
+      budget: PT6H
+      rank: 1
+      origin: chosen
+    tasks:
+      write-common:
+        action: Write the common definitions
+        activity: coding
+        creates: {type: schema-file, name: Common definitions, id: common-schema}
+        complexity: high
+        importance: high
+        risk: {level: medium, reason: the dialect may refuse a construct}
+        ready_from: 2026-12-29
+        intended_by: 2026-12-30
+        depends_on:
+          - {on: {id: conditional-form}, because: the definitions use the chosen form}
+        steps:
+          - {action: Write the event, done: true}
+          - {action: Write the task, details: The generic task with every group}
+        events:
+          - {event: created, on: 2026-12-14, by: user}
+          - {event: delegated, on: 2026-12-29, by: user, to: {member: coder}}
+          - {event: started, at: 2026-12-29T10:00+01:00, by: coder}
+          - {event: delegated, on: 2026-12-30, by: coder, to: user, reason: the coder needs a decision}
+        planning:
+          scheduled_for: 2026-12-29
+          budget: PT2H
+      choose-dialect:
+        action: Choose the form of the conditional requirement
+        activity: deciding
+        creates: {type: decision-note, name: Form of the conditional requirement, id: conditional-form}
+        options: [if and then, x-rules]
+        chosen: if and then
+        rationale: The standard keywords are checked by every validator.
+        events:
+          - {event: created, on: 2026-12-29, by: coder}
+          - {event: acknowledged, on: 2026-12-29, by: user, as: understood}
+  ctx-exploration:
+    question: Does the geometry hold across contexts?
+    serves: {id: ctx-geometry}
+    events:
+      - {event: created, on: 2026-12-01}
+    tasks:
+      fit-model:
+        question: Which kernel fits the data?
+        answer: The spectral kernel fits best.
+        details: See the notebook.
+        depends_on:
+          - {on: {repository: repo1, id: kernel-survey}, because: the survey lists the kernels}
+        events:
+          - {event: created, on: 2026-12-01}
+          - {event: delegated, on: 2026-12-01, by: user, to: {party: colleague-b}}
+          - {event: completed, on: 2026-12-03}
+tasks:
+  week-planning:
+    action: Hold the week planning
+    activity: planning
+    serves: overhead
+    recurs: week
+    trigger: schedule
+    events:
+      - {event: created, on: 2026-11-02, by: user}
+      - {event: completed, on: 2026-12-21}
+      - {event: reopened, on: 2026-12-28}
+  request-data:
+    action: Request the dataset from the consortium
+    activity: coordinating
+    serves: {id: ctx-geometry}
+    deadline: {due_by: 2027-01-15, strictness: hard, party: {name: Grant agency}}
+    coordination:
+      request:
+        party: consortium
+        sent_on: 2026-12-10
+        fallback_by: 2027-01-10
+        wait: {id: dataset-reply}
+      prepares: lab-meeting
+    depends_on:
+      - {on: {id: horai-schemas}}
+    events:
+      - {event: created, on: 2026-12-09}
+    planning:
+      proposed_for: week
+      origin: request
+      request_kind: data-request
+      non_negotiable_since: 2026-12-10
+  review-code:
+    action: Review the code of the coder
+    serves: {id: tool-suite}
+    output: {id: common-schema}
+    deadline: {due_by: 2027-03-01, strictness: soft, resource: the funds of the grant}
+    coordination:
+      request:
+        wait: {id: coder-delivery}
+        review: {test: The tests pass, accepted_on: 2026-12-28}
+    events:
+      - {event: created, on: 2026-12-20}
+      - {event: dropped, on: 2026-12-28, reason: duplicate, link: {id: write-common}}
+waits:
+  dataset-reply:
+    expects: The dataset
+    follow_up_on: 2026-12-20
+    received_on: 2026-12-22
+  coder-delivery:
+    expects: The code of the coder
+    follow_up_on: 2026-12-27
+  dataset-release:
+    party: consortium
+    expects: Release of the public dataset
+    follow_up_on: 2027-01-05
