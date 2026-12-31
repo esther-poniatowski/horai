@@ -32,7 +32,7 @@ def spans(entries: Iterable[ClockEntry], now: datetime | None = None) -> list[Sp
 
     Parameters
     ----------
-    entries : Iterable[ClockEntry]
+    entries : Iterable[~horai.domain.records.ClockEntry]
         The clock entries, in any order.
     now : datetime | None
         End of a span still open; without it, an open span is left out.

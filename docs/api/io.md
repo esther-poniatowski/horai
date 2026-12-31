@@ -92,6 +92,11 @@ The file `horai.yml` lies at one of three places of the root: the root itself, i
 `HORAI_CONFIG` names a configuration file at any path, so that a path chosen once serves every
 command, and the plugin sets it from its settings.
 
+The relative paths written in the file resolve from the root, wherever the file lies. A
+configuration that states no root reads the root of the plan as its one root. A root of the records
+missing on the machine, such as a repository not cloned there, is kept and marked missing, so that
+each loader reports it and loads the other roots.
+
 <a id="horai.io.config.TOOL"></a>
 
 ### horai.io.config.TOOL *= Tool(name='horai', extensions=('yml',), pyproject=False, stacked=False)*
@@ -101,6 +106,15 @@ the file `horai.yml` and the variable `HORAI_ROOT`.
 * **Type:**
   Convention of Horai for Hodegos
 
+<a id="horai.io.config.DEFAULT_ROOTS"></a>
+
+### horai.io.config.DEFAULT_ROOTS *= ('.',)*
+
+the root of the plan alone.
+
+* **Type:**
+  The roots of a configuration that states no key roots
+
 <a id="horai.io.config.ConfigurationError"></a>
 
 ### *exception* horai.io.config.ConfigurationError
@@ -109,9 +123,36 @@ Bases: [`Exception`](https://docs.python.org/3/builtins/exceptions.html#Exceptio
 
 A wrong command line or configuration, reported with the exit status 2.
 
+<a id="horai.io.config.RecordRoot"></a>
+
+### *class* horai.io.config.RecordRoot(path, exclude=(), missing=False)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A folder under which the records of the plan are found by their key \_schema.
+
+<a id="horai.io.config.RecordRoot.path"></a>
+
+#### path *: [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path)*
+
+The folder, resolved from the root of the plan.
+
+<a id="horai.io.config.RecordRoot.exclude"></a>
+
+#### exclude *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]* *= ()*
+
+Patterns of paths, relative to this folder, under which no record is sought, in addition to
+the global list exclude of the configuration.
+
+<a id="horai.io.config.RecordRoot.missing"></a>
+
+#### missing *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
+
+Whether the folder is absent on this machine, such as a repository not cloned there.
+
 <a id="horai.io.config.Configuration"></a>
 
-### *class* horai.io.config.Configuration(root, plan, timezone, path, roots=(), exclude=(), actions_file='TODO.yml')
+### *class* horai.io.config.Configuration(root, plan, timezone, path, record_roots=(), exclude=(), actions_file='TODO.yml')
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -141,23 +182,63 @@ Time zone of the agent, or None for the local zone of the machine.
 
 Configuration file read, or None when the built-in defaults apply.
 
-<a id="horai.io.config.Configuration.roots"></a>
+<a id="horai.io.config.Configuration.record_roots"></a>
 
-#### roots *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path), ...]* *= ()*
+#### record_roots *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[RecordRoot](#horai.io.config.RecordRoot), ...]* *= ()*
 
-Folders under which the records of the hierarchy are found by their key \_schema.
+Folders under which the records are found by their key \_schema, in the order of the
+configuration, the missing ones included; the root of the plan alone when the configuration
+states no root.
 
 <a id="horai.io.config.Configuration.exclude"></a>
 
 #### exclude *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]* *= ()*
 
-Patterns of paths, relative to a root, under which no record is sought.
+Patterns of paths, relative to each root, under which no record is sought.
 
 <a id="horai.io.config.Configuration.actions_file"></a>
 
 #### actions_file *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'TODO.yml'*
 
 Name of the file in which each folder keeps its actions.
+
+<a id="horai.io.config.is_excluded"></a>
+
+### horai.io.config.is_excluded(relative, patterns)
+
+Whether a file lies under a path that the patterns exclude of a configuration exclude.
+
+relative is the path of the file relative to a root. A pattern without a slash matches a
+folder name at any depth, as in .gitignore; a pattern with a slash matches a path from the
+root. The result depends on the folders of the file alone, never on its name.
+
+### Examples
+
+```pycon
+>>> is_excluded(PurePath("projects/x/archive/a.yml"), ["archive"])
+True
+>>> is_excluded(PurePath("utils/scripts/tests/a.yml"), ["utils/scripts/tests"])
+True
+>>> is_excluded(PurePath("conferences/a.yml"), ["archive"])
+False
+```
+
+<a id="horai.io.config.missing_root_issues"></a>
+
+### horai.io.config.missing_root_issues(roots, base)
+
+Return one warning root/missing for each root absent on the machine.
+
+The path of each warning is the path of the root relative to base, the root of the plan.
+
+### Examples
+
+```pycon
+>>> roots = [RecordRoot(Path("/p/a")), RecordRoot(Path("/b"), missing=True)]
+>>> issues = missing_root_issues(roots, Path("/p"))
+>>> [(issue.rule, issue.path, issue.severity.value) for issue in issues]
+[('root/missing', '../b', 'warning')]
+```
 
 <a id="horai.io.config.resolve_configuration"></a>
 
@@ -175,8 +256,10 @@ Resolve the root, the configuration file and the folder of the plan.
 * **Return type:**
   [Configuration](#horai.io.config.Configuration)
 * **Raises:**
-  [**ConfigurationError**](#horai.io.config.ConfigurationError) – If a named file is absent, if two places of the root hold a file, or if the file is
-      invalid.
+  [**ConfigurationError**](#horai.io.config.ConfigurationError) – If a named file is absent, if two places of the root hold a file, if the file is invalid,
+      if the folder of the plan is absent, or if a root names a file. A root absent on the machine
+      is no error: it is kept, marked missing. A configuration without the key roots has the
+      root of the plan as its one root, and an empty list roots fails the schema.
 
 <a id="module-horai.io.loader"></a>
 
@@ -233,9 +316,11 @@ Where the records of the hierarchy are found, outside the central folder of a pl
 
 <a id="horai.io.loader.Discovery.roots"></a>
 
-#### roots *: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path)]* *= ()*
+#### roots *: [Sequence](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence)[[Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path) | [RecordRoot](#horai.io.config.RecordRoot)]* *= ()*
 
-Folders under which the records are found by their key \_schema.
+Folders under which the records are found by their key \_schema. A path is a root present
+on the machine without patterns of its own; a RecordRoot carries its own patterns exclude
+and may be missing.
 
 <a id="horai.io.loader.Discovery.exclude"></a>
 
@@ -269,7 +354,7 @@ Load the central folder of a plan, then the records found under its roots.
 * **Returns:**
   The records of the valid files, and the issues of the invalid ones.
 * **Return type:**
-  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Plan](domain.md#horai.domain.records.Plan), [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Issue](top-level.md#horai.issues.Issue)]]
+  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[*Plan*](domain.md#horai.domain.records.Plan), [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Issue](top-level.md#horai.issues.Issue)]]
 
 <a id="module-horai.io.schemas"></a>
 
@@ -281,7 +366,9 @@ The JSON Schemas of the records, shipped as package data.
 
 Each record type has one schema file in `horai/data/schemas`, and the definitions shared by
 several types live in `common.v1.schema.yml`. The schemas are the contract of the record formats:
-horai validates every file against them, and Ekphrasis builds its forms from them.
+horai validates every file against them, and Ekphrasis builds its forms from them. A logical target
+references the resource `addressing.v1` of Anagraphe by its absolute `$id`; anagraphe-read
+ships that resource, which the registry of the validators holds beside the schemas of horai.
 
 <a id="horai.io.schemas.SchemaSet"></a>
 
@@ -317,7 +404,9 @@ Return the identifiers of the record types, such as `horai:actions@1`.
 
 Yield one message per violation of the schema schema_id by data.
 
-Each message starts with the path of the value at fault, such as `tasks/0/budget`.
+Each message starts with the path of the value at fault, such as `tasks/0/budget`. A
+violated pattern or format is stated by the description of its schema, and a violated
+not by the description of the negated schema, when the schema holds one.
 
 <a id="module-horai.io.yaml_loader"></a>
 

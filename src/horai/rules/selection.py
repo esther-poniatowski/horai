@@ -290,7 +290,7 @@ def select(
 
     Parameters
     ----------
-    plan : Plan
+    plan : ~horai.domain.records.Plan
         The records of the plan.
     day : datetime.date
         The day of the selection, which fixes the current week and cycle.
