@@ -10,7 +10,7 @@ The tools of the workspace name their options after the role that each option pl
 | --- | --- |
 | `-r`, `--root PATH` | Folder from which the tool finds its configuration file and resolves the paths written in that file. |
 | `-c`, `--config PATH` | Configuration file of the tool. |
-| `-o`, `--output PATH` | One output file. Without it, a text output goes to the standard output. |
+| `-o`, `--output PATH` | One output file. Without it, a text output is written to the standard output. |
 | `--output-dir PATH` | Folder that receives several output files. |
 | `--format {text,json,sarif}` | Format of a report. A tool offers the formats it can write; no tool offers a standalone `--json`. |
 | `--dry-run` | Show what the command would change, write nothing, and exit with status 0. |
@@ -66,7 +66,7 @@ _schema: ktisma:configuration@2
 - **Reading.** A tool compares the whole value with the identifiers that it supports. It stops with status 2 when the key is absent or holds another value, and the message names the expected value. A tool that stacks one file per folder requires the key in the outermost file only.
 - **Scope.** A format fixed by an outside standard keeps its own marker, such as the `version` of SARIF, or `$schema` in a JSON Schema document. A field that distinguishes the variants of one format, such as `kind`, is kept beside `_schema`.
 
-*Principle.* The identifier states the format from the content of the file, so a reader identifies the file wherever it sits, and a tool rejects the file of another tool by its type.
+*Principle.* The identifier states the format from the content of the file, so a reader identifies the file wherever it is stored, and a tool rejects the file of another tool by its type.
 
 ### Names of Schema Files
 
@@ -116,12 +116,12 @@ A tool writes two kinds of file that no researcher authors, and gives each kind 
 
 *Exceptions.* Four constructions keep another place:
 
-- the build that a tool writes for each document, in a folder beside the source of the document, such as `.ktisma_build/` of Ktisma, and the finished document that the tool routes from it: the researcher reads the log of a document where the document lies, and the routing rules of the configuration place the finished document. The name of the folder and the routes stay configurable;
+- the build that a tool writes for each document, in a folder beside the source of the document, such as `.ktisma_build/` of Ktisma, and the finished document that the tool routes from it: the researcher reads the log of a document where the document lies, and the routing rules of the configuration place the finished document. The name of the folder and the routes remain configurable;
 - a receipt or an ownership marker that describes a set of files and changes with them, such as the installation receipt of Kataskeue in `.obsidian/` or the marker `.eutaxis-owned.json` of an installed skill: it lies beside the files it describes, since the tool replaces both in one step;
 - a temporary file that a tool renames over its target after writing, which lies beside the target, since a rename replaces a file atomically only within one file system. The tool deletes it when the write fails;
 - state that belongs to the user rather than to a project, such as the commands installed by Eutaxis, which lies in `~/.<tool>/`.
 
-*Principle.* Results stay visible, under one folder that one ignore rule excludes and that can always be deleted. State stays hidden, in one folder per tool, so that a listing of the root shows only what the researcher works on, and deleting the folder of one tool resets that tool alone.
+*Principle.* Results remain visible, under one folder that one ignore rule excludes and that can always be deleted. State remains hidden, in one folder per tool, so that a listing of the root shows only what the researcher works on, and deleting the folder of one tool resets that tool alone.
 
 ## Renaming an Option
 
