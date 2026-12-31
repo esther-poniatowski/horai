@@ -1,0 +1,30 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: urn:horai:schema:asset:1
+title: asset
+description: an output kept by the agent to serve its future work, a standing output keyed by its field `id`
+type: object
+additionalProperties: false
+required: [_schema, id, title, type, events]
+properties:
+  _schema: {const: 'horai:asset@1'}
+  id:
+    title: identifier
+    description: the identifier of the asset, the slug of its name, unique in the plan; the file takes it as its name at creation, and a later rename of the file leaves it unchanged
+    $ref: 'urn:horai:schema:common:1#/$defs/identifier'
+  title:
+    description: the name of the asset, whose slug forms its identifier at creation
+    type: string
+    minLength: 1
+    x-kind: markdown-line
+  type:
+    description: a type of asset of the domain profile, stored as written, whose field `nature` states whether the asset is an artifact or an attainment
+    $ref: 'urn:horai:schema:common:1#/$defs/identifier'
+  aim:
+    description: the identifier of an aim on the type of the asset among the aims of the agent settings, whose criteria read the asset
+    $ref: 'urn:horai:schema:common:1#/$defs/identifier'
+  events:
+    description: the events of the asset, among `created`, `paused`, `resumed`, `released` and `retired` only
+    $ref: 'urn:horai:schema:common:1#/$defs/events'
+  planning:
+    description: the fields of planning of the asset, such as `indicators`
+    $ref: 'urn:horai:schema:common:1#/$defs/planning'

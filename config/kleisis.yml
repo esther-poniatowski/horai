@@ -9,25 +9,30 @@ paths:
 exports:
   - horai:actions@1
   - horai:archive@1
+  - horai:asset@1
   - horai:clock-log@1
   - horai:configuration@1
-  - horai:cycle@1
-  - horai:dates@1
-  - horai:day-log@1
-  - horai:decision-log@1
   - horai:deliverable@1
-  - horai:deviation-log@1
-  - horai:holding@1
+  - horai:endeavor@1
   - horai:ideas@1
   - horai:inbox@1
   - horai:parties@1
-  - horai:profile@1
-  - horai:purpose@1
-  - horai:review-log@1
-  - horai:typical-week@1
+  - horai:team@1
 
 # horai gives a meaning to no x- keyword of a schema, so it declares no keywords.
 dependencies:
+  # Anagraphe supplies the addressing schema that the logical targets of the references reference
+  # by its absolute $id. Its commit equals the commit of anagraphe-read that environment.yml pins,
+  # from which tracking reads the targets.
+  - id: anagraphe
+    source:
+      kind: git
+      repository: https://github.com/esther-poniatowski/anagraphe.git
+      commit: 3be9614073b7806ccac0be4e6834b6cd6ceda37f
+      archive_roots:
+        - packages/read-python/src/anagraphe_read/data/schemas
+        - specs/schema-registry.yml
+    registry: specs/schema-registry.yml
   # Ekphrasis declares the keyword x-kind, by which the schemas name the control of each field in a
   # form. No schema of horai references a schema of Ekphrasis.
   - id: ekphrasis

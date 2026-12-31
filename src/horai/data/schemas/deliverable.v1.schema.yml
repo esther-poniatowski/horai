@@ -1,50 +1,55 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: urn:horai:schema:deliverable:1
-title: Deliverable
+title: deliverable
+description: an output yielded to a party under a role, keyed by its field `id`; a one-shot deliverable states the fields of an endeavor, and a standing deliverable, of `completes` false, those of a standing output
 type: object
 additionalProperties: false
-required: [_schema, title, purpose, type, status]
+required: [_schema, id, title, type, events]
 properties:
   _schema: {const: 'horai:deliverable@1'}
+  id:
+    title: identifier
+    description: the identifier of the deliverable, the slug of its title, unique in the plan; the file takes it as its name at creation, and a later rename of the file leaves it unchanged
+    $ref: 'urn:horai:schema:common:1#/$defs/identifier'
   title:
-    title: title
-    description: the title of the deliverable, from which its identifier is formed
+    description: the title of the deliverable, whose slug forms its identifier at creation
     type: string
     minLength: 1
     x-kind: markdown-line
-  purpose:
-    title: purpose
-    description: the identifier of the one purpose that the deliverable serves
-    $ref: 'urn:horai:schema:common:1#/$defs/identifier'
   type:
-    title: type
-    description: the type of deliverable declared by the profile, which sets its defaults
+    description: a deliverable type of the domain profile, stored as written, which supplies the template of the roadmap of a one-shot deliverable
     $ref: 'urn:horai:schema:common:1#/$defs/identifier'
-  phase:
-    title: phase
-    description: the current phase; the starting phase of the type when absent
-    $ref: 'urn:horai:schema:common:1#/$defs/phase'
-  stages:
-    title: stages
-    description: the stages of the deliverable, in their order, in place of those of its type
-    $ref: 'urn:horai:schema:profile:1#/$defs/stages'
-  status:
-    title: status
-    description: the state of the deliverable in the strategic plan
-    oneOf:
-      - {const: active, title: active, description: admitted by the strategic review; its milestones and questions may be selected}
-      - {const: awaiting-admission, title: awaiting admission, description: proposed, and waiting for the strategic review to admit it}
-      - {const: stopped, title: stopped, description: stopped by a decision of the strategic review}
-      - {const: done, title: done, description: handed over, and accepted where a party consumes it}
-  derived_from:
-    title: derived from
-    description: the deliverable that this one presents, such as the article of a talk; it shares its place under the cap on active deliverables
+  role:
+    description: the identifier of the role charged with the hours of the deliverable; specify it when several roles deliver the type
     $ref: 'urn:horai:schema:common:1#/$defs/identifier'
+  aim:
+    description: the identifier of an aim of the agent settings, whose criteria read the deliverable
+    $ref: 'urn:horai:schema:common:1#/$defs/identifier'
+  completes:
+    description: true for a one-shot deliverable, false for a standing one, and true when absent; tracking reads the value from the deliverable alone, so a deliverable of a standing type states false
+    type: boolean
   accountable_to:
-    title: accountable to
-    description: the party to whom the agent answers for the deliverable
-    $ref: 'urn:horai:schema:common:1#/$defs/party'
-  deadline:
-    title: deadline
-    description: the date that a party relies on for the deliverable, with its strictness
-    $ref: 'urn:horai:schema:common:1#/$defs/deadline'
+    description: the identifier of the party to whom the agent answers for the deliverable
+    $ref: 'urn:horai:schema:common:1#/$defs/identifier'
+  derived_from:
+    description: a logical target that names the deliverable that this one presents or revises, such as the article of a talk or the first edition of a book
+    $ref: 'urn:horai:schema:common:1#/$defs/reference'
+  acceptance_criteria:
+    description: for a one-shot deliverable, the acceptance criteria of its endeavor, which take the typical criteria of its aim; the deliverable is completed when they hold
+    $ref: 'urn:horai:schema:common:1#/$defs/acceptance_criteria'
+  milestones:
+    description: for a one-shot deliverable, the roadmap of its endeavor from its commitment, supplied by the template of its type
+    $ref: 'urn:horai:schema:common:1#/$defs/milestones'
+  events:
+    description: the events of the deliverable; a standing deliverable records only `created`, `paused`, `resumed`, `released` and `retired`
+    $ref: 'urn:horai:schema:common:1#/$defs/events'
+  planning:
+    description: the fields of planning of the deliverable, such as `indicators`
+    $ref: 'urn:horai:schema:common:1#/$defs/planning'
+if:
+  required: [completes]
+  properties: {completes: {const: false}}
+then:
+  properties: {acceptance_criteria: false, milestones: false}
+else:
+  required: [acceptance_criteria]

@@ -1,14 +1,13 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: urn:horai:schema:parties:1
-title: Parties
-description: the parties that the agent deals with, each named once
+title: parties
+description: the parties that work outside the plan and that its records name, each declared once
 type: object
 additionalProperties: false
 required: [_schema, parties]
 properties:
   _schema: {const: 'horai:parties@1'}
   parties:
-    title: parties
     description: the declared parties, each keyed by the slug by which records name it
     type: object
     propertyNames: {$ref: 'urn:horai:schema:common:1#/$defs/identifier'}
@@ -18,19 +17,17 @@ properties:
       required: [name]
       properties:
         name:
-          title: name
           description: the name of the party
           type: string
           minLength: 1
           x-kind: markdown-line
+        kind:
+          description: the kind of the party, such as supervisor, co-author or journal, stored as written; planning checks it against the kinds of party of its domain profile
+          $ref: 'urn:horai:schema:common:1#/$defs/identifier'
         relations:
-          title: relations
-          description: what the party does for the agent or with its results, under the option of external parties
+          description: the role of the party in the work of the agent or in the use of its results, under the option of external parties; `delegates` names the work handed to a person outside the plan
           type: array
           items: {enum: [supplies, delegates, consumes, reviews, imposes, requests]}
-        class_of_service:
-          title: class of service
-          description: per kind of request of the party, the class of service that replaces that of the profile
-          type: object
-          propertyNames: {$ref: 'urn:horai:schema:common:1#/$defs/identifier'}
-          additionalProperties: {enum: [immediate, scheduled, windowed]}
+        planning:
+          description: the fields of planning of the party, such as `response_mode`
+          $ref: 'urn:horai:schema:common:1#/$defs/planning'

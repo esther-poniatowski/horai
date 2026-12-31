@@ -1,0 +1,36 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: urn:horai:schema:team:1
+title: team
+description: the members of the plan, the agent runs that work only on its tasks and write its records under the control of the user
+type: object
+additionalProperties: false
+required: [_schema, members]
+properties:
+  _schema: {const: 'horai:team@1'}
+  members:
+    description: the declared members, each keyed by its short name, which the fields `by` and `to` of an event write; `user` is reserved for the user
+    type: object
+    propertyNames:
+      $ref: 'urn:horai:schema:common:1#/$defs/identifier'
+      not: {const: user}
+    additionalProperties:
+      type: object
+      additionalProperties: false
+      required: [name, joined_at]
+      properties:
+        name:
+          description: the name of the member
+          type: string
+          minLength: 1
+          x-kind: markdown-line
+        description:
+          description: a statement of the work that the member serves
+          type: string
+          minLength: 1
+          x-kind: markdown-line
+        joined_at:
+          description: the time at which the member joined the team, with the offset of the time zone
+          $ref: 'urn:horai:schema:common:1#/$defs/timestamp'
+        left_at:
+          description: the time at which the member left the team; a member that has left stays declared, so that the tasks that name it stay valid
+          $ref: 'urn:horai:schema:common:1#/$defs/timestamp'

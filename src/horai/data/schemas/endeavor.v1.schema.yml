@@ -1,0 +1,36 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: urn:horai:schema:endeavor:1
+title: endeavor record
+description: a bounded effort on one standing output, a standing deliverable or an asset, keyed by its field `id`
+type: object
+additionalProperties: false
+required: [_schema, id, title, serves, acceptance_criteria, events]
+properties:
+  _schema: {const: 'horai:endeavor@1'}
+  id:
+    title: identifier
+    description: the identifier of the endeavor record, the slug of its title, unique in the plan; the file takes it as its name at creation, and a later rename of the file leaves it unchanged
+    $ref: 'urn:horai:schema:common:1#/$defs/identifier'
+  title:
+    description: the title of the endeavor, whose slug forms its identifier at creation
+    type: string
+    minLength: 1
+    x-kind: markdown-line
+  serves:
+    description: a logical target that names the standing deliverable or the asset on which the endeavor bears, and to which its hours are charged; never `overhead`
+    $ref: 'urn:horai:schema:common:1#/$defs/reference'
+  type:
+    description: the key of a type of endeavor among the `endeavors` of the type of the output named in `serves`, stored as written, whose template supplies the milestones at the commitment; without it, the endeavor record states its own milestones
+    $ref: 'urn:horai:schema:common:1#/$defs/identifier'
+  acceptance_criteria:
+    description: the acceptance criteria of the endeavor, which take the typical criteria of the aim that its output names; the endeavor is completed when they hold
+    $ref: 'urn:horai:schema:common:1#/$defs/acceptance_criteria'
+  milestones:
+    description: the roadmap of the endeavor from its commitment, its ordered list of milestones
+    $ref: 'urn:horai:schema:common:1#/$defs/milestones'
+  events:
+    description: the events of the endeavor, among them `created`, `committed`, `paused`, `dropped` and `completed`; the drop of an endeavor states its `reason`
+    $ref: 'urn:horai:schema:common:1#/$defs/events'
+  planning:
+    description: the fields of planning of the endeavor, such as `indicators`
+    $ref: 'urn:horai:schema:common:1#/$defs/planning'

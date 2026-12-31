@@ -1,49 +1,28 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: urn:horai:schema:common:1
-title: Definitions shared by the records of horai
+title: definitions shared by the records of tracking
 $defs:
   identifier:
     description: a slug, in lowercase words joined by hyphens, fixed at creation and unique in the plan
     type: string
-    pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
-  stream_id:
-    description: the identifier of a stream, a slug declared by the profile
-    $ref: '#/$defs/identifier'
+    pattern: '^[a-z0-9]+(-[a-z0-9]+)*$(?!\n)'
   date:
     description: a date in ISO 8601
     type: string
-    pattern: '^\d{4}-\d{2}-\d{2}$'
+    pattern: '^\d{4}-\d{2}-\d{2}$(?!\n)'
     format: date
   month:
     description: a month in ISO 8601
     type: string
-    pattern: '^\d{4}-\d{2}$'
+    pattern: '^\d{4}-\d{2}$(?!\n)'
   timestamp:
     description: a date and an hour in ISO 8601, with the offset of the time zone
     type: string
-    pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$'
-  time:
-    description: an hour of the day
-    type: string
-    pattern: '^([01]\d|2[0-3]):[0-5]\d$'
-  duration:
-    description: a duration in ISO 8601, in days, hours and minutes
-    type: string
-    pattern: '^P(?=\d|T\d)(\d+D)?(T(?=\d)(\d+H)?(\d+M)?)?$'
-    format: duration
-  day:
-    description: a day of the week
-    enum: [mon, tue, wed, thu, fri, sat, sun]
+    pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$(?!\n)'
 
   # --- Categorical values, each with its meaning --------------------------------------------------
-  origin:
-    description: origin of a commitment; chosen when absent
-    oneOf:
-      - {const: chosen, title: chosen, description: chosen by the agent}
-      - {const: imposed, title: imposed, description: imposed by a party, and admitted through the feasibility test}
-      - {const: request, title: request, description: converted from a request of a party by the triage}
   complexity:
-    description: the demand of a piece of work on the agent
+    description: the demand of a task on the agent
     oneOf:
       - {const: low, title: low, description: done at any hour, such as filing or a routine edit}
       - {const: medium, title: medium, description: needs attention, but not the hours of high energy}
@@ -56,139 +35,92 @@ $defs:
       - {const: medium, title: medium, description: not important; before the tasks that state no importance}
       - {const: low, title: low, description: not important; after the tasks that state no importance}
       - {const: lowest, title: lowest, description: not important, and last}
-  predictability:
-    description: the class of a piece of work, which decides whether it receives an estimate or an appetite
-    oneOf:
-      - {const: routine, title: routine, description: a kind of work done several times, which receives an estimate}
-      - {const: exploratory, title: exploratory, description: an attempt whose outcome is open, which receives an appetite and a checkpoint}
   strictness:
-    description: what missing a date costs the party that relies on it
+    description: the cost of missing the date for the party that relies on it
     oneOf:
-      - {const: hard, title: hard, description: missing the date loses the result}
-      - {const: soft, title: soft, description: missing the date only reduces the value of the result}
-  phase:
-    description: the phase of a deliverable, which states what is known of its ends and of its means
-    oneOf:
-      - {const: exploration, title: exploration, description: the result worth producing is not yet stated; the work is planned as time-boxed questions}
-      - {const: validation, title: validation, description: the result is stated, and whether it holds or can be made is unverified}
-      - {const: delivery, title: delivery, description: the result is established and the means are known; the work produces and hands over}
+      - {const: hard, title: hard, description: loss of the result if the date passes}
+      - {const: soft, title: soft, description: reduced value of the result if the date passes}
   risk_level:
-    description: how likely the task is to fail, or to show that its parent cannot be reached as planned
+    description: the likelihood of task failure or of evidence that the parent cannot be reached as planned
     oneOf:
-      - {const: high, title: high, description: a failure is likely or would change the plan of the parent; offered first within its quadrant}
-      - {const: medium, title: medium, description: a failure is possible and would be repaired within the parent}
-      - {const: low, title: low, description: a failure is unlikely; offered after the tasks that state no risk}
+      - {const: high, title: high, description: a likely failure or a failure that would change the plan of the parent; offered first within its quadrant}
+      - {const: medium, title: medium, description: a possible failure repairable within the parent}
+      - {const: low, title: low, description: an unlikely failure; offered after the tasks that state no risk}
+  trigger:
+    description: the event that revealed the issue answered by a maintaining task
+    oneOf:
+      - {const: schedule, title: schedule, description: a recurrence}
+      - {const: condition, title: condition, description: an alert crossed}
+      - {const: debt, title: debt, description: an entry of the register of debt}
+      - {const: fault, title: fault, description: a fault found by use or by inspection, or a level breached}
+  bound:
+    description: the comparison of the indicator with the level; choose a lower bound, equality or an upper bound
+    oneOf:
+      - {const: at_least, title: at least, description: a value at or above the level}
+      - {const: exact, title: exact, description: a value equal to the level}
+      - {const: at_most, title: at most, description: a value at or below the level}
+  event_name:
+    description: the past participle of the verb of an event
+    oneOf:
+      - {const: created, title: created, description: creation of the record; the actor `by` of this event is the author of a task}
+      - {const: acknowledged, title: acknowledged, description: a task by another author processed by the user; state the acknowledgement in `as`}
+      - {const: committed, title: committed, description: commitment of the record in a planning; name the entry in `in`}
+      - {const: started, title: started, description: start of work on the record}
+      - {const: deferred, title: deferred, description: deferral of the record to a later planning}
+      - {const: delegated, title: delegated, description: transfer of the record to the performer named in `to`}
+      - {const: paused, title: paused, description: a record set aside for a later offer; on a standing output, its maintenance is suspended}
+      - {const: reduced, title: reduced, description: a narrower scope for the record}
+      - {const: dropped, title: dropped, description: a record dropped from the plan}
+      - {const: completed, title: completed, description: completion of the record; for a recurring task, one completion}
+      - {const: reopened, title: reopened, description: reopening of a recurring task by its rule after the last `completed` event; record the day in `on`}
+      - {const: resumed, title: resumed, description: resumption of maintenance for a paused standing output}
+      - {const: released, title: released, description: an asset handed to a party as a standing deliverable}
+      - {const: retired, title: retired, description: end of service for a standing output}
+  acknowledgement:
+    description: the value with which the user acknowledges a task authored by another than the user
+    oneOf:
+      - {const: understood, title: understood, description: a task understood by the user}
+      - {const: needs_clarification, title: needs clarification, description: a task requiring clarification before the user can decide}
 
-  deadline:
-    description: a date that a party relies on
-    type: object
-    additionalProperties: false
-    required: [date, strictness]
+  # --- References ---------------------------------------------------------------------------------
+  reference:
+    description: a logical target of Anagraphe that names a record of the plan, `{id}` for a record of the repository that holds the citing file, or `{repository, id}` for a record of another repository of the plan; it names no unit, and its `id` is an identifier of the plan
+    $ref: 'https://github.com/esther-poniatowski/anagraphe/schemas/addressing.v1.schema.yml#/$defs/target'
+    required: [id]
+    not:
+      description: a reference to a record; omit the unit
+      required: [unit]
     properties:
-      date:
-        title: date
-        description: the date that the party relies on
-        $ref: '#/$defs/date'
-      strictness:
-        title: strictness
-        description: what missing the date costs the party
-        $ref: '#/$defs/strictness'
-      party:
-        title: party
-        description: the party that relies on the date
-        $ref: '#/$defs/party'
-  span:
-    description: an interval of one day, from its start to its end
-    type: string
-    pattern: '^([01]\d|2[0-3]):[0-5]\d-(([01]\d|2[0-3]):[0-5]\d|24:00)$'
-  spans:
-    type: array
-    items: {$ref: '#/$defs/span'}
-  block:
-    description: a block of one day, assigned to one stream
-    type: object
-    additionalProperties: false
-    required: [start, length, stream]
-    properties:
-      start:
-        title: start
-        description: the hour at which the block starts, such as 09:00
-        $ref: '#/$defs/time'
-      length:
-        title: length
-        description: the length of the block, in ISO 8601, such as PT2H
-        $ref: '#/$defs/duration'
-      stream:
-        title: stream
-        description: the one stream to which the block is assigned
-        $ref: '#/$defs/stream_id'
-  appointment:
-    description: a block of one day fixed by a party, removed from the plannable time
-    type: object
-    additionalProperties: false
-    required: [id, start, length, stream, party]
-    properties:
-      id:
-        title: identifier
-        description: a slug of the appointment, unique in the plan; an appointment held on several weekdays keeps one identifier on all of them
-        $ref: '#/$defs/identifier'
-      title:
-        title: title
-        description: the name of the appointment
-        type: string
-        minLength: 1
-        x-kind: markdown-line
-      from: true
-      every: true
-      occurrences_in_month: true
-      start:
-        title: start
-        description: the hour at which the appointment starts, such as 14:00
-        $ref: '#/$defs/time'
-      length:
-        title: length
-        description: the length of the appointment, in ISO 8601, such as PT1H
-        $ref: '#/$defs/duration'
-      stream:
-        title: stream
-        description: the stream whose time the appointment takes
-        $ref: '#/$defs/stream_id'
-      party:
-        title: party
-        description: the party that fixes the appointment, by its identifier or by its name
-        $ref: '#/$defs/party'
-      places:
-        title: places
-        description: the identifier of the unplaced appointment of the typical week that this appointment places
-        $ref: '#/$defs/identifier'
-  recurrence_period:
-    description: a number of periods, of days (D), weeks of commitment (W), months (M) or cycles (C), the one designator that horai adds to ISO 8601
-    type: string
-    pattern: '^P[1-9][0-9]*[DWMC]$'
-  recurring_appointment:
-    description: an appointment of the typical week, held on its weekday every week, every few weeks, or on some occurrences of the weekday in each month
-    allOf:
-      - {$ref: '#/$defs/appointment'}
-      - type: object
+      id: {$ref: '#/$defs/identifier'}
+  serves:
+    description: the parent of a task or of a work package, a logical target that names a deliverable, an endeavor record or an asset, or the constant `overhead`
+    anyOf:
+      - title: parent
+        description: a logical target that names the deliverable, the endeavor record or the asset served
+        $ref: '#/$defs/reference'
+      - {const: overhead, title: overhead, description: work on overhead with no output}
+  performer:
+    description: 'the performer who receives a record, `user` for the user, `{member: <key>}` for a member of the team, or `{party: <key>}` for a party; tracking checks each key against its map'
+    oneOf:
+      - {const: user, title: user, description: the user}
+      - title: member
+        description: a member of the team, by its key in the team file
+        type: object
+        additionalProperties: false
+        required: [member]
         properties:
-          from:
-            title: from
-            description: the date of the first occurrence, on the weekday of the appointment
-            $ref: '#/$defs/date'
-          every:
-            title: every
-            description: the period of the recurrence in weeks, counted from `from`
-            type: string
-            pattern: '^P[1-9][0-9]?W$'
-          occurrences_in_month:
-            title: occurrences in month
-            description: the occurrences of the weekday in each month at which the appointment is held, 1 for the first and -1 for the last
-            type: array
-            minItems: 1
-            items: {enum: [1, 2, 3, 4, 5, -1]}
-        dependentRequired:
-          every: [from]
-        not: {required: [every, occurrences_in_month]}
+          member:
+            description: the key of the member in the team file
+            $ref: '#/$defs/identifier'
+      - title: party
+        description: a party, by its key in the file of the parties
+        type: object
+        additionalProperties: false
+        required: [party]
+        properties:
+          party:
+            description: the key of the party in the file of the parties
+            $ref: '#/$defs/identifier'
   party:
     description: a party declared in the file of the parties, by its identifier, or an occasional party, by its name
     anyOf:
@@ -198,26 +130,156 @@ $defs:
         required: [name]
         properties:
           name:
-            title: name
             description: the name of an occasional party, which the file of the parties does not declare
             type: string
             minLength: 1
             x-kind: markdown-line
+
+  # --- Groups and shared structures ---------------------------------------------------------------
+  planning:
+    description: the group of the fields of planning of the record, which tracking stores without interpreting them; the schema of planning states its fields
+    type: object
+  deadline:
+    description: a date on which a party relies, or that the exhaustion of a resource fixes; a date that the agent sets for itself is never a deadline; a deadline states `party` or `resource`
+    type: object
+    additionalProperties: false
+    required: [due_by, strictness]
+    properties:
+      due_by:
+        description: the date of the deadline, the latest date of the result
+        $ref: '#/$defs/date'
+      strictness:
+        description: a hard deadline if missing it loses the result, a soft deadline if only its value decays
+        $ref: '#/$defs/strictness'
+      party:
+        description: the party that relies on the date, never the agent itself, by its identifier or by its name
+        $ref: '#/$defs/party'
+      resource:
+        description: the resource whose exhaustion fixes the date, such as the funds of a founder
+        type: string
+        minLength: 1
+        x-kind: markdown-line
+    if: {required: [party]}
+    then: {properties: {resource: false}}
+    else: {required: [resource]}
+  acceptance_criterion:
+    description: a condition that the agent checks, or an indicator at a level, read from the log of indicators
+    anyOf:
+      - title: condition
+        description: a condition that the agent checks, in one sentence
+        type: string
+        minLength: 1
+        x-kind: markdown-line
+      - title: indicator at a level
+        description: an indicator at a level, read from the log of indicators
+        type: object
+        additionalProperties: false
+        required: [indicator, bound, level]
+        properties:
+          indicator:
+            description: the key of the indicator, declared on the output that the endeavor serves or by the endeavor itself
+            $ref: '#/$defs/identifier'
+          bound:
+            description: the comparison of the value with the level; choose a lower bound, equality or an upper bound
+            $ref: '#/$defs/bound'
+          level:
+            description: the level that the value of the indicator is compared with
+            type: number
+  acceptance_criteria:
+    description: the observable states that judge the record completed, each one checkable
+    type: array
+    minItems: 1
+    items: {$ref: '#/$defs/acceptance_criterion'}
+  event:
+    description: one event of the life of a record, or one decision taken on it
+    type: object
+    additionalProperties: false
+    required: [event]
+    properties:
+      event:
+        description: the past participle of the verb of the event
+        $ref: '#/$defs/event_name'
+      'on':
+        description: the day of the event; for the event `reopened`, the day on which the rule of recurrence opened the task, not the day of the write
+        $ref: '#/$defs/date'
+      at:
+        description: the moment of the event with its offset, in ISO 8601, such as the moment of an event recorded by a member
+        $ref: '#/$defs/timestamp'
+      by:
+        description: the actor of the event, a member of the team or `user`; the actor of the event `created` is the author of the task
+        $ref: '#/$defs/identifier'
+      to:
+        description: 'on an event `delegated`, the performer who receives the task, `user`, `{member: <key>}` or `{party: <key>}`; the performer of the last event `delegated` is the assignee of the task'
+        $ref: '#/$defs/performer'
+      as:
+        description: on an event `acknowledged`, the acknowledgement; the value of the last event `acknowledged` is the acknowledgement of the task
+        $ref: '#/$defs/acknowledgement'
+      in:
+        description: for a decision of a planning, the entry of the log of plannings that took the decision, written `<date>/<cycle>`, such as `2026-11-16/week`
+        type: string
+        pattern: '^\d{4}-\d{2}-\d{2}/[a-z0-9]+(-[a-z0-9]+)*$(?!\n)'
+      reason:
+        description: the justification of the event, such as a duplicate or a change of plan for a dropped task
+        type: string
+        minLength: 1
+        x-kind: markdown-line
+      link:
+        description: a logical target that names a record that the event concerns, such as the task that replaces a dropped one
+        $ref: '#/$defs/reference'
+    allOf:
+      - if: {required: [event], properties: {event: {const: delegated}}}
+        then: {required: [to]}
+      - if: {required: [event], properties: {event: {const: acknowledged}}}
+        then: {required: [as]}
+  events:
+    description: the events of the record, in their order; the status of the record is read from its last event
+    type: array
+    items: {$ref: '#/$defs/event'}
+  milestone:
+    description: a checkable state of an endeavor, one step of its roadmap
+    type: object
+    additionalProperties: false
+    required: [id, acceptance_criteria, reached_by]
+    properties:
+      id:
+        title: identifier
+        description: the key of the milestone within its roadmap, which a work package names in its field `milestone`
+        $ref: '#/$defs/identifier'
+      acceptance_criteria:
+        description: the state to check, in the form of the acceptance criteria of an endeavor
+        $ref: '#/$defs/acceptance_criteria'
+      reached_by:
+        description: '`agent` when the work of the agent reaches the milestone, or the key of a party, such as a journal that decides on a submission'
+        $ref: '#/$defs/identifier'
+      deadline:
+        description: the deadline of the milestone
+        $ref: '#/$defs/deadline'
+      intended_by:
+        description: a date set by the user, as a margin before a deadline or as a commitment to oneself
+        $ref: '#/$defs/date'
+      reached_on:
+        description: the date at which the acceptance criteria hold, empty until then
+        $ref: '#/$defs/date'
+      planning:
+        description: the fields of planning of the milestone, such as `scheduled_for`, `predictability`, `estimate` and `decides`
+        $ref: '#/$defs/planning'
+  milestones:
+    description: the roadmap of an endeavor, its ordered list of milestones
+    type: array
+    items: {$ref: '#/$defs/milestone'}
 
   # --- Tasks --------------------------------------------------------------------------------------
   dependency:
     description: a record that must be done before the one that names it
     type: object
     additionalProperties: false
-    required: [on]
+    required: ['on']
     properties:
-      on:
-        title: on
-        description: the identifier of a milestone, a question or a task; a milestone or a question counts as done once closed, a task once closed or, without a review, once the response to its request is received
-        $ref: '#/$defs/identifier'
+      'on':
+        description: a logical target that names a work package or a task of the plan, in any parent, a wait of a store, or an output; an intermediate output is named by the identifier that its producing task gives it in `creates`
+        $ref: '#/$defs/reference'
       because:
-        title: because
-        description: why the dependency holds, in one sentence
+        description: the reason for the dependency; state it in one sentence
         type: string
         minLength: 1
         x-kind: markdown-line
@@ -232,619 +294,208 @@ $defs:
     required: [level]
     properties:
       level:
-        title: level
-        description: how likely the task is to fail, or to show that its parent cannot be reached as planned
+        description: the likelihood of task failure or of evidence that the parent cannot be reached as planned
         $ref: '#/$defs/risk_level'
       reason:
-        title: reason
-        description: what could fail, in one sentence
+        description: the possible failure; describe it in one sentence
         type: string
         minLength: 1
         x-kind: markdown-line
   request:
-    description: an exchange with a party that the task opens; the task is offered until the request is sent, waits until the response is received, and is then offered again to process the response
+    description: the exchange that a task opens with a party, or the work that it delegates to a member; the response awaited is recorded on the wait that the request names
     type: object
     additionalProperties: false
-    required: [party, expects]
     properties:
       party:
-        title: party
-        description: the party to which the request is sent, by its identifier or by its name
+        description: the party to which the request is sent, by its identifier or by its name; absent for a request to a member
         $ref: '#/$defs/party'
-      expects:
-        title: expects
-        description: what is expected in return, in a form that the party can answer without a further exchange
-        type: string
-        minLength: 1
-        x-kind: markdown-line
-      sent:
-        title: sent
+      sent_on:
         description: the date on which the request was sent; until then, the task is offered first, also in the request windows
         $ref: '#/$defs/date'
-      follow_up:
-        title: follow-up
-        description: the date at which the party is reminded, the expected date of the response
+      fallback_by:
+        description: the date from which another supplier, a reduced scope or a stated assumption replaces the response
         $ref: '#/$defs/date'
-      fallback:
-        title: fallback
-        description: the latest date at which another supplier, a reduced scope or a stated assumption replaces the response
-        $ref: '#/$defs/date'
-      received:
-        title: received
-        description: the date on which the response was received; the task is then offered again
-        $ref: '#/$defs/date'
+      wait:
+        description: a logical target that names the wait of the plan that holds the awaited response
+        $ref: '#/$defs/reference'
       review:
-        title: review
-        description: the check of the output of a delegated task, by a person or by an AI; the time spent on the task after the response counts as verification
+        description: for delegated work, the check of its output; the time spent on the task after its wait records the response counts as verification
         type: object
         additionalProperties: false
         required: [test]
         properties:
           test:
-            title: test
             description: the test by which the output is accepted, stated in the brief
             type: string
             minLength: 1
             x-kind: markdown-line
-          accepted:
-            title: accepted
-            description: the date on which the review accepted the output
+          accepted_on:
+            description: the date on which the review accepted the output; the task is then completed
             $ref: '#/$defs/date'
-    dependentRequired:
-      received: [sent]
-  lifecycle:
-    description: the dates of the life of a task, from which its status is computed
-    type: object
-    additionalProperties: false
-    properties:
-      created:
-        title: created
-        description: the date on which the task was recorded
-        $ref: '#/$defs/date'
-      started:
-        title: started
-        description: the date on which work on the task began
-        $ref: '#/$defs/date'
-      completed:
-        title: completed
-        description: the date of completion; for a recurring task, that of its last completion
-        $ref: '#/$defs/date'
-      cancelled:
-        title: cancelled
-        description: the date on which the task was dropped, with the reason, such as a duplicate or a change of plan
-        type: object
-        additionalProperties: false
-        required: [date, reason]
-        properties:
-          date:
-            title: date
-            description: the date on which the task was dropped
-            $ref: '#/$defs/date'
-          reason:
-            title: reason
-            description: why the task was dropped, in one sentence
-            type: string
-            minLength: 1
-            x-kind: markdown-line
-  planning:
-    description: the marks that the weekly review sets on a task
-    type: object
-    additionalProperties: false
-    properties:
-      committed_week:
-        title: committed week
-        description: the date of the weekly review that committed the task for its week
-        $ref: '#/$defs/date'
-      scheduled:
-        title: scheduled
-        description: a date within the week; from that date, the task is urgent within its parent
-        $ref: '#/$defs/date'
   coordination:
     description: the relations of a task with parties and with their appointments
     type: object
     additionalProperties: false
     properties:
       request:
-        title: request
-        description: the exchange with a party that the task opens
+        description: the exchange with a party that the task opens, or the work that it delegates to a member
         $ref: '#/$defs/request'
       prepares:
-        title: prepares
         description: the identifier of the appointment that the task prepares, recurring or dated, such as a meeting or the day of a talk
         $ref: '#/$defs/identifier'
-  task_fields:
-    description: the fields of a task, each variant of task listing those it admits; the identifier of a task is its key
+  output_to_create:
+    description: the output that a task creates, stated by its type and its name
     type: object
+    additionalProperties: false
+    required: [type, name]
+    properties:
+      type:
+        description: the type of the output to create
+        $ref: '#/$defs/identifier'
+      name:
+        description: the name of the output to create
+        type: string
+        minLength: 1
+        x-kind: markdown-line
+      id:
+        title: identifier
+        description: for an intermediate output, which has no record of its own, an identifier unique in the plan, by which a dependent names the output in the target `{id}`, and a later task that works on it in `output`; the output counts as completed once its producing task is completed
+        $ref: '#/$defs/identifier'
+  recurrence:
+    description: a rule of recurrence, a default rule, the key of a named rule, or a period of days (`D`), weeks (`W`) or months (`M`), such as `P2W`; a week is a calendar week beginning on Monday until `planning` supplies the weeks of commitment
+    type: string
+    anyOf:
+      - pattern: '^P[1-9][0-9]*[DWM]$(?!\n)'
+      - {$ref: '#/$defs/identifier'}
+  steps:
+    description: the checks within a task, one level deep
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [action]
+      properties:
+        action:
+          description: one brief imperative sentence
+          type: string
+          minLength: 1
+          maxLength: 90
+          x-kind: markdown-line
+        done:
+          description: completion of the step; absent for an unfinished step
+          type: boolean
+        details:
+          description: the context, the links and the remarks of the step, in Markdown
+          type: string
+          minLength: 1
+          x-kind: markdown
+  task:
+    title: task
+    description: one task, keyed by its identifier; a task states its `action`, or a `question` in its place; the author, the assignee and the acknowledgement of the task are computed from its events
+    type: object
+    additionalProperties: false
+    required: [events]
     properties:
       action:
-        title: action
-        description: one brief imperative sentence, such as 'Create the contact profile of Yusuf Helal'; details go below
+        description: one brief imperative sentence, of at most 90 characters, such as 'create the contact profile of Yusuf Helal'; the details go below
         type: string
         minLength: 1
         maxLength: 90
         x-kind: markdown-line
-      produces:
-        title: produces
-        description: what the task delivers beside a part of its result; absent for a task that produces a part of the result
-        oneOf:
-          - {const: answer, title: answer, description: the answer to a question, within the time box of the budget of the task}
-          - {const: decision, title: decision, description: a choice among options, recorded on the task or in a decision file}
       question:
-        title: question
-        description: the question that the task answers, in one interrogative sentence ending with a question mark
+        description: the question that the task answers, in one interrogative sentence ending with a question mark, in place of `action`; such a task does not recur, and its budget is a time box
         type: string
         minLength: 1
-        maxLength: 90
-        pattern: '\?$'
+        pattern: '\?$(?!\n)'
         x-kind: markdown-line
       answer:
-        title: answer
-        description: the answer found, in Markdown, unless the note named in `record` holds it
+        description: for a task that states a question, the answer found, in Markdown
         type: string
         minLength: 1
         x-kind: markdown
+      activity:
+        description: an activity of the domain profile, stored as written; required by planning once a planning commits the task to a week, and for a recurring task
+        $ref: '#/$defs/identifier'
+      output:
+        description: a logical target that names the existing output that the task works on, such as an intermediate output by the identifier that its producing task gave it in `creates`; never stated beside `creates`; without either field, the type of the output follows from the activity
+        $ref: '#/$defs/reference'
+      creates:
+        description: the output that the task creates, by its type and its name, and for an intermediate output its identifier; never stated beside `output`
+        $ref: '#/$defs/output_to_create'
       options:
-        title: options
-        description: the options weighed by the decision
+        description: of the group `decision`, bound to deciding, the options weighed
         type: array
         items: {type: string, minLength: 1, x-kind: markdown-line}
       chosen:
-        title: chosen
-        description: the option chosen
+        description: of the group `decision`, bound to deciding, the option chosen
         type: string
         minLength: 1
         x-kind: markdown-line
       rationale:
-        title: rationale
-        description: why that option was chosen
+        description: of the group `decision`, bound to deciding, why that option was chosen
         type: string
         minLength: 1
         x-kind: markdown
-      record:
-        title: record
-        description: a link to the note that records the answer or the decision, such as a file of the folder `_decisions/` of the domain
-        type: string
-        minLength: 1
-        x-kind: markdown-line
       details:
-        title: details
-        description: the context, the links and the remarks that the action needs, in Markdown
+        description: the context, the links and the remarks that the action needs, in Markdown, so that condensed views keep the action alone
         type: string
         minLength: 1
         x-kind: markdown
-      stream:
-        title: stream
-        description: the stream whose time the loose task takes
-        $ref: '#/$defs/stream_id'
-      recurs:
-        title: recurs
-        description: the rule by which a loose task recurs, a default rule (daily, weekly, cycle), a rule of the profile, or a period such as P2W or P2C; the task reopens once that many periods have begun since its last completion
-        type: string
-        anyOf:
-          - {$ref: '#/$defs/recurrence_period'}
-          - {$ref: '#/$defs/identifier'}
-      consumed_by:
-        title: consumed by
-        description: the milestones, questions or streams that the result of the loose task serves, beside the stream whose time it takes
-        type: array
-        items: {$ref: '#/$defs/identifier'}
+      serves:
+        description: for a loose task, its parent, a logical target that names a deliverable, an endeavor record or an asset, or the constant `overhead`; a loose task without it has no parent
+        $ref: '#/$defs/serves'
       complexity:
-        title: complexity
-        description: the demand of the task on the agent; the complexity of its stream when absent; outside the hours of high energy, the selection offers the tasks of high complexity last
+        description: the demand of the task on the agent; the complexity of its activity when absent; outside the hours of high energy, the selection offers the tasks of high complexity last
         $ref: '#/$defs/complexity'
       importance:
-        title: importance
         description: the importance of the task within its parent; highest and high make it important
         $ref: '#/$defs/importance'
       risk:
-        title: risk
         description: the risk of the task, by which the selection offers the riskier tasks first within a quadrant
         $ref: '#/$defs/risk'
-      budget:
-        title: budget
-        description: the time planned for the task, in ISO 8601, such as PT2H
-        $ref: '#/$defs/duration'
+      deadline:
+        description: for a task whose result a party receives on its completion, the date on which that party relies, or that a resource fixes
+        $ref: '#/$defs/deadline'
+      intended_by:
+        description: a date set by the user, as a margin before a deadline or as a commitment to oneself
+        $ref: '#/$defs/date'
+      ready_from:
+        description: the earliest date at which the task can start, set by a fact of the world; before that date, the task is not ready
+        $ref: '#/$defs/date'
+      recurs:
+        description: for a recurring loose task, its rule of recurrence, a default rule (day, week, round), a named rule, or a period such as `P2W`; the task is open again once that many periods have begun since its last completion
+        $ref: '#/$defs/recurrence'
+      trigger:
+        description: for a task that maintains, the event that revealed the issue that the task answers
+        $ref: '#/$defs/trigger'
       depends_on:
-        title: depends on
-        description: the milestones, questions or tasks that must be done before this task, each with an optional reason
+        description: the work packages, tasks, waits or outputs that must be done before this task, each with an optional reason
         $ref: '#/$defs/dependencies'
       steps:
-        title: steps
-        description: the checks within the task, one level deep; a step that needs its own date, dependency or selection is a task
-        type: array
-        items:
-          type: object
-          additionalProperties: false
-          required: [action]
-          properties:
-            action:
-              title: action
-              description: one brief imperative sentence
-              type: string
-              minLength: 1
-              maxLength: 90
-              x-kind: markdown-line
-            done:
-              title: done
-              description: whether the step is done
-              type: boolean
-              default: false
-            details:
-              title: details
-              description: the context, the links and the remarks of the step, in Markdown
-              type: string
-              minLength: 1
-              x-kind: markdown
-      lifecycle:
-        title: lifecycle
-        description: the dates on which the task was recorded, started, completed or cancelled
-        $ref: '#/$defs/lifecycle'
-      planning:
-        title: planning
-        description: the week of the commitment of the task, and the date from which it is urgent
-        $ref: '#/$defs/planning'
+        description: the checks within the task, one level deep, each with an action, a mark done and optional details; a step that needs its own date, dependency or selection is a task
+        $ref: '#/$defs/steps'
       coordination:
-        title: coordination
-        description: the request that the task sends to a party, and the appointment that it prepares
+        description: the request that the task opens, and the appointment that it prepares
         $ref: '#/$defs/coordination'
-      origin:
-        title: origin
-        description: where the commitment comes from; chosen when absent
-        $ref: '#/$defs/origin'
-      request_kind:
-        title: kind of request
-        description: the kind of request, declared by the profile, from which the task was converted
-        type: string
-        minLength: 1
-      non_negotiable_since:
-        title: non-negotiable since
-        description: the date on which the agent marked the task non-negotiable; at most one record of the plan bears the mark, and every block serves it
-        $ref: '#/$defs/date'
-      held_since:
-        title: held since
-        description: the date on which the task entered the holding file
-        $ref: '#/$defs/date'
-  task:
-    description: a task of a milestone or a question, which takes the stream of its parent
-    type: object
-    oneOf:
-      - {$ref: '#/$defs/task_result'}
-      - {$ref: '#/$defs/task_answer'}
-      - {$ref: '#/$defs/task_decision'}
-  task_result:
-    title: result
-    description: a task that produces a part of its result, in one action
-    type: object
-    additionalProperties: false
-    required: [action]
-    properties:
-      action: {$ref: '#/$defs/task_fields/properties/action'}
-      details: {$ref: '#/$defs/task_fields/properties/details'}
-      complexity: {$ref: '#/$defs/task_fields/properties/complexity'}
-      importance: {$ref: '#/$defs/task_fields/properties/importance'}
-      risk: {$ref: '#/$defs/task_fields/properties/risk'}
-      budget: {$ref: '#/$defs/task_fields/properties/budget'}
-      depends_on: {$ref: '#/$defs/task_fields/properties/depends_on'}
-      steps: {$ref: '#/$defs/task_fields/properties/steps'}
-      lifecycle: {$ref: '#/$defs/task_fields/properties/lifecycle'}
-      planning: {$ref: '#/$defs/task_fields/properties/planning'}
-      coordination: {$ref: '#/$defs/task_fields/properties/coordination'}
-      origin: {$ref: '#/$defs/task_fields/properties/origin'}
-      request_kind: {$ref: '#/$defs/task_fields/properties/request_kind'}
-      non_negotiable_since: {$ref: '#/$defs/task_fields/properties/non_negotiable_since'}
-  task_answer:
-    title: answer
-    description: a task that answers a question, within the time box of its budget
-    type: object
-    additionalProperties: false
-    required: [produces, question]
-    properties:
-      produces: {$ref: '#/$defs/task_fields/properties/produces', const: answer}
-      question: {$ref: '#/$defs/task_fields/properties/question'}
-      details: {$ref: '#/$defs/task_fields/properties/details'}
-      answer: {$ref: '#/$defs/task_fields/properties/answer'}
-      record: {$ref: '#/$defs/task_fields/properties/record'}
-      complexity: {$ref: '#/$defs/task_fields/properties/complexity'}
-      importance: {$ref: '#/$defs/task_fields/properties/importance'}
-      risk: {$ref: '#/$defs/task_fields/properties/risk'}
-      budget: {$ref: '#/$defs/task_fields/properties/budget'}
-      depends_on: {$ref: '#/$defs/task_fields/properties/depends_on'}
-      steps: {$ref: '#/$defs/task_fields/properties/steps'}
-      lifecycle: {$ref: '#/$defs/task_fields/properties/lifecycle'}
-      planning: {$ref: '#/$defs/task_fields/properties/planning'}
-      coordination: {$ref: '#/$defs/task_fields/properties/coordination'}
-      origin: {$ref: '#/$defs/task_fields/properties/origin'}
-      request_kind: {$ref: '#/$defs/task_fields/properties/request_kind'}
-      non_negotiable_since: {$ref: '#/$defs/task_fields/properties/non_negotiable_since'}
-  task_decision:
-    title: decision
-    description: a task that chooses among options
-    type: object
-    additionalProperties: false
-    required: [produces, action]
-    properties:
-      produces: {$ref: '#/$defs/task_fields/properties/produces', const: decision}
-      action: {$ref: '#/$defs/task_fields/properties/action'}
-      details: {$ref: '#/$defs/task_fields/properties/details'}
-      options: {$ref: '#/$defs/task_fields/properties/options'}
-      chosen: {$ref: '#/$defs/task_fields/properties/chosen'}
-      rationale: {$ref: '#/$defs/task_fields/properties/rationale'}
-      record: {$ref: '#/$defs/task_fields/properties/record'}
-      complexity: {$ref: '#/$defs/task_fields/properties/complexity'}
-      importance: {$ref: '#/$defs/task_fields/properties/importance'}
-      risk: {$ref: '#/$defs/task_fields/properties/risk'}
-      budget: {$ref: '#/$defs/task_fields/properties/budget'}
-      depends_on: {$ref: '#/$defs/task_fields/properties/depends_on'}
-      steps: {$ref: '#/$defs/task_fields/properties/steps'}
-      lifecycle: {$ref: '#/$defs/task_fields/properties/lifecycle'}
-      planning: {$ref: '#/$defs/task_fields/properties/planning'}
-      coordination: {$ref: '#/$defs/task_fields/properties/coordination'}
-      origin: {$ref: '#/$defs/task_fields/properties/origin'}
-      request_kind: {$ref: '#/$defs/task_fields/properties/request_kind'}
-      non_negotiable_since: {$ref: '#/$defs/task_fields/properties/non_negotiable_since'}
-  loose_task:
-    description: a task that serves no milestone and no question, and names its stream
-    type: object
-    oneOf:
-      - {$ref: '#/$defs/loose_task_result'}
-      - {$ref: '#/$defs/loose_task_answer'}
-      - {$ref: '#/$defs/loose_task_decision'}
-    if: {required: [recurs]}
-    then:
-      properties:
-        planning: {not: {required: [committed_week]}}
-  loose_task_result:
-    title: result
-    description: a task that produces a part of its result, in one action
-    type: object
-    additionalProperties: false
-    required: [action, stream]
-    properties:
-      action: {$ref: '#/$defs/task_fields/properties/action'}
-      details: {$ref: '#/$defs/task_fields/properties/details'}
-      stream: {$ref: '#/$defs/task_fields/properties/stream'}
-      recurs: {$ref: '#/$defs/task_fields/properties/recurs'}
-      consumed_by: {$ref: '#/$defs/task_fields/properties/consumed_by'}
-      complexity: {$ref: '#/$defs/task_fields/properties/complexity'}
-      importance: {$ref: '#/$defs/task_fields/properties/importance'}
-      risk: {$ref: '#/$defs/task_fields/properties/risk'}
-      budget: {$ref: '#/$defs/task_fields/properties/budget'}
-      depends_on: {$ref: '#/$defs/task_fields/properties/depends_on'}
-      steps: {$ref: '#/$defs/task_fields/properties/steps'}
-      lifecycle: {$ref: '#/$defs/task_fields/properties/lifecycle'}
-      planning: {$ref: '#/$defs/task_fields/properties/planning'}
-      coordination: {$ref: '#/$defs/task_fields/properties/coordination'}
-      origin: {$ref: '#/$defs/task_fields/properties/origin'}
-      request_kind: {$ref: '#/$defs/task_fields/properties/request_kind'}
-      non_negotiable_since: {$ref: '#/$defs/task_fields/properties/non_negotiable_since'}
-  loose_task_answer:
-    title: answer
-    description: a task that answers a question, within the time box of its budget
-    type: object
-    additionalProperties: false
-    required: [produces, question, stream]
-    properties:
-      produces: {$ref: '#/$defs/task_fields/properties/produces', const: answer}
-      question: {$ref: '#/$defs/task_fields/properties/question'}
-      details: {$ref: '#/$defs/task_fields/properties/details'}
-      answer: {$ref: '#/$defs/task_fields/properties/answer'}
-      record: {$ref: '#/$defs/task_fields/properties/record'}
-      stream: {$ref: '#/$defs/task_fields/properties/stream'}
-      consumed_by: {$ref: '#/$defs/task_fields/properties/consumed_by'}
-      complexity: {$ref: '#/$defs/task_fields/properties/complexity'}
-      importance: {$ref: '#/$defs/task_fields/properties/importance'}
-      risk: {$ref: '#/$defs/task_fields/properties/risk'}
-      budget: {$ref: '#/$defs/task_fields/properties/budget'}
-      depends_on: {$ref: '#/$defs/task_fields/properties/depends_on'}
-      steps: {$ref: '#/$defs/task_fields/properties/steps'}
-      lifecycle: {$ref: '#/$defs/task_fields/properties/lifecycle'}
-      planning: {$ref: '#/$defs/task_fields/properties/planning'}
-      coordination: {$ref: '#/$defs/task_fields/properties/coordination'}
-      origin: {$ref: '#/$defs/task_fields/properties/origin'}
-      request_kind: {$ref: '#/$defs/task_fields/properties/request_kind'}
-      non_negotiable_since: {$ref: '#/$defs/task_fields/properties/non_negotiable_since'}
-  loose_task_decision:
-    title: decision
-    description: a task that chooses among options
-    type: object
-    additionalProperties: false
-    required: [produces, action, stream]
-    properties:
-      produces: {$ref: '#/$defs/task_fields/properties/produces', const: decision}
-      action: {$ref: '#/$defs/task_fields/properties/action'}
-      details: {$ref: '#/$defs/task_fields/properties/details'}
-      options: {$ref: '#/$defs/task_fields/properties/options'}
-      chosen: {$ref: '#/$defs/task_fields/properties/chosen'}
-      rationale: {$ref: '#/$defs/task_fields/properties/rationale'}
-      record: {$ref: '#/$defs/task_fields/properties/record'}
-      stream: {$ref: '#/$defs/task_fields/properties/stream'}
-      recurs: {$ref: '#/$defs/task_fields/properties/recurs'}
-      consumed_by: {$ref: '#/$defs/task_fields/properties/consumed_by'}
-      complexity: {$ref: '#/$defs/task_fields/properties/complexity'}
-      importance: {$ref: '#/$defs/task_fields/properties/importance'}
-      risk: {$ref: '#/$defs/task_fields/properties/risk'}
-      budget: {$ref: '#/$defs/task_fields/properties/budget'}
-      depends_on: {$ref: '#/$defs/task_fields/properties/depends_on'}
-      steps: {$ref: '#/$defs/task_fields/properties/steps'}
-      lifecycle: {$ref: '#/$defs/task_fields/properties/lifecycle'}
-      planning: {$ref: '#/$defs/task_fields/properties/planning'}
-      coordination: {$ref: '#/$defs/task_fields/properties/coordination'}
-      origin: {$ref: '#/$defs/task_fields/properties/origin'}
-      request_kind: {$ref: '#/$defs/task_fields/properties/request_kind'}
-      non_negotiable_since: {$ref: '#/$defs/task_fields/properties/non_negotiable_since'}
-  held_task:
-    description: a task that names neither a parent nor a stream, kept in the holding file until a cycle planning selects it or the orphan rule archives it
-    type: object
-    oneOf:
-      - {$ref: '#/$defs/held_task_result'}
-      - {$ref: '#/$defs/held_task_answer'}
-      - {$ref: '#/$defs/held_task_decision'}
-  held_task_result:
-    title: result
-    description: a task that produces a part of its result, in one action
-    type: object
-    additionalProperties: false
-    required: [action, held_since]
-    properties:
-      action: {$ref: '#/$defs/task_fields/properties/action'}
-      details: {$ref: '#/$defs/task_fields/properties/details'}
-      held_since: {$ref: '#/$defs/task_fields/properties/held_since'}
-      complexity: {$ref: '#/$defs/task_fields/properties/complexity'}
-      importance: {$ref: '#/$defs/task_fields/properties/importance'}
-      risk: {$ref: '#/$defs/task_fields/properties/risk'}
-      budget: {$ref: '#/$defs/task_fields/properties/budget'}
-      depends_on: {$ref: '#/$defs/task_fields/properties/depends_on'}
-      steps: {$ref: '#/$defs/task_fields/properties/steps'}
-      lifecycle: {$ref: '#/$defs/task_fields/properties/lifecycle'}
-      planning: {$ref: '#/$defs/task_fields/properties/planning'}
-      coordination: {$ref: '#/$defs/task_fields/properties/coordination'}
-      origin: {$ref: '#/$defs/task_fields/properties/origin'}
-      request_kind: {$ref: '#/$defs/task_fields/properties/request_kind'}
-      non_negotiable_since: {$ref: '#/$defs/task_fields/properties/non_negotiable_since'}
-  held_task_answer:
-    title: answer
-    description: a task that answers a question, within the time box of its budget
-    type: object
-    additionalProperties: false
-    required: [produces, question, held_since]
-    properties:
-      produces: {$ref: '#/$defs/task_fields/properties/produces', const: answer}
-      question: {$ref: '#/$defs/task_fields/properties/question'}
-      details: {$ref: '#/$defs/task_fields/properties/details'}
-      answer: {$ref: '#/$defs/task_fields/properties/answer'}
-      record: {$ref: '#/$defs/task_fields/properties/record'}
-      held_since: {$ref: '#/$defs/task_fields/properties/held_since'}
-      complexity: {$ref: '#/$defs/task_fields/properties/complexity'}
-      importance: {$ref: '#/$defs/task_fields/properties/importance'}
-      risk: {$ref: '#/$defs/task_fields/properties/risk'}
-      budget: {$ref: '#/$defs/task_fields/properties/budget'}
-      depends_on: {$ref: '#/$defs/task_fields/properties/depends_on'}
-      steps: {$ref: '#/$defs/task_fields/properties/steps'}
-      lifecycle: {$ref: '#/$defs/task_fields/properties/lifecycle'}
-      planning: {$ref: '#/$defs/task_fields/properties/planning'}
-      coordination: {$ref: '#/$defs/task_fields/properties/coordination'}
-      origin: {$ref: '#/$defs/task_fields/properties/origin'}
-      request_kind: {$ref: '#/$defs/task_fields/properties/request_kind'}
-      non_negotiable_since: {$ref: '#/$defs/task_fields/properties/non_negotiable_since'}
-  held_task_decision:
-    title: decision
-    description: a task that chooses among options
-    type: object
-    additionalProperties: false
-    required: [produces, action, held_since]
-    properties:
-      produces: {$ref: '#/$defs/task_fields/properties/produces', const: decision}
-      action: {$ref: '#/$defs/task_fields/properties/action'}
-      details: {$ref: '#/$defs/task_fields/properties/details'}
-      options: {$ref: '#/$defs/task_fields/properties/options'}
-      chosen: {$ref: '#/$defs/task_fields/properties/chosen'}
-      rationale: {$ref: '#/$defs/task_fields/properties/rationale'}
-      record: {$ref: '#/$defs/task_fields/properties/record'}
-      held_since: {$ref: '#/$defs/task_fields/properties/held_since'}
-      complexity: {$ref: '#/$defs/task_fields/properties/complexity'}
-      importance: {$ref: '#/$defs/task_fields/properties/importance'}
-      risk: {$ref: '#/$defs/task_fields/properties/risk'}
-      budget: {$ref: '#/$defs/task_fields/properties/budget'}
-      depends_on: {$ref: '#/$defs/task_fields/properties/depends_on'}
-      steps: {$ref: '#/$defs/task_fields/properties/steps'}
-      lifecycle: {$ref: '#/$defs/task_fields/properties/lifecycle'}
-      planning: {$ref: '#/$defs/task_fields/properties/planning'}
-      coordination: {$ref: '#/$defs/task_fields/properties/coordination'}
-      origin: {$ref: '#/$defs/task_fields/properties/origin'}
-      request_kind: {$ref: '#/$defs/task_fields/properties/request_kind'}
-      non_negotiable_since: {$ref: '#/$defs/task_fields/properties/non_negotiable_since'}
+      events:
+        description: the events of the task; for a recurring task, each completion adds an event `completed`, and each reopening an event `reopened`
+        $ref: '#/$defs/events'
+      planning:
+        description: the fields of planning of the task, such as `proposed_for`, `scheduled_for`, `budget`, `origin`, `request_kind` and `non_negotiable_since`
+        $ref: '#/$defs/planning'
+    dependentRequired:
+      answer: [question]
+    not:
+      description: a task with `output` or `creates`; specify at most one
+      required: [output, creates]
+    if: {required: [question]}
+    then: {properties: {action: false, recurs: false}}
+    else: {required: [action]}
   tasks:
-    description: the tasks of a milestone or a question, keyed by their identifiers, which take the stream of their parent
+    description: the loose tasks of a store of actions or of the archive, keyed by their identifiers
     type: object
     propertyNames: {$ref: '#/$defs/identifier'}
     additionalProperties: {$ref: '#/$defs/task'}
-  loose_tasks:
-    description: the tasks that serve no milestone and name their stream, keyed by their identifiers
-    type: object
-    propertyNames: {$ref: '#/$defs/identifier'}
-    additionalProperties: {$ref: '#/$defs/loose_task'}
-  held_tasks:
-    description: the tasks that name neither a parent nor a stream, keyed by their identifiers
-    type: object
-    propertyNames: {$ref: '#/$defs/identifier'}
-    additionalProperties: {$ref: '#/$defs/held_task'}
-  estimate:
-    description: three durations of a routine item, whose PERT value is its budget when it states none
-    type: object
-    additionalProperties: false
-    required: [optimistic, probable, pessimistic]
-    properties:
-      optimistic:
-        title: optimistic
-        description: the optimistic duration of the item, in ISO 8601, such as PT6H
-        $ref: '#/$defs/duration'
-      probable:
-        title: probable
-        description: the probable duration of the item, in ISO 8601, weighted four times in the PERT value
-        $ref: '#/$defs/duration'
-      pessimistic:
-        title: pessimistic
-        description: the pessimistic duration of the item, in ISO 8601
-        $ref: '#/$defs/duration'
-  energy:
-    description: the spans of high energy, for every day or per weekday
-    type: object
-    additionalProperties: false
-    required: [high]
-    properties:
-      high:
-        title: high energy
-        description: the spans of high energy, as one list for every day or as one list per weekday
-        anyOf:
-          - {$ref: '#/$defs/spans'}
-          - type: object
-            propertyNames: {$ref: '#/$defs/day'}
-            additionalProperties: {$ref: '#/$defs/spans'}
-  allocation:
-    description: the time that a stream receives; reserves are removed first, and shares divide the remainder
-    type: object
-    additionalProperties: false
-    required: [mode, bound, amount]
-    properties:
-      mode:
-        title: mode
-        description: whether the stream receives a fraction of the plannable time or a duration
-        oneOf:
-          - {const: share, title: share, description: a fraction of the plannable time, left once the reserves are removed}
-          - {const: reserve, title: reserve, description: a duration, removed from the plannable time first}
-      bound:
-        title: bound
-        description: whether the stream receives at least, at most or exactly the amount
-        oneOf:
-          - {const: at_least, title: at least, description: a minimum, protected by the position of its blocks and never traded for another stream}
-          - {const: at_most, title: at most, description: a maximum, which the blocks of the stream never exceed}
-          - {const: exact, title: exact, description: the amount, within the tolerance of the profile}
-      amount:
-        title: amount
-        description: a fraction for a share, such as 0.4, or a duration for a reserve, such as PT6H
-        anyOf:
-          - {type: number, exclusiveMinimum: 0, maximum: 1}
-          - {$ref: '#/$defs/duration'}
-      per:
-        title: per
-        description: the period to which the amount applies; week when absent
-        oneOf:
-          - {const: day, title: day, description: the amount applies to each day}
-          - {const: week, title: week, description: the amount applies to each week}
-          - {const: cycle, title: cycle, description: the amount applies to each cycle}
-          - {const: event, title: event, description: the amount applies to each prepared appointment of the stream}
-      events:
-        title: events
-        description: with per event, the appointments that the reserve concerns; every prepared appointment of the stream when absent
-        type: array
-        items: {$ref: '#/$defs/identifier'}
-    allOf:
-      - if: {properties: {mode: {const: share}}}
-        then: {properties: {amount: {type: number}, per: {const: week}}}
-      - if: {properties: {mode: {const: reserve}}}
-        then: {properties: {amount: {type: string}}}
-      - if: {required: [events]}
-        then: {required: [per], properties: {per: {const: event}}}
   entries_of_text:
     type: array
     items: {type: string, minLength: 1, x-kind: markdown-line}

@@ -1,6 +1,6 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: urn:horai:schema:ideas:1
-title: Ideas file
+title: ideas file
 type: object
 additionalProperties: false
 required: [_schema, entries]

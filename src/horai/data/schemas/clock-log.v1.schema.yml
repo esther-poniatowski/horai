@@ -1,17 +1,15 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: urn:horai:schema:clock-log:1
-title: Clock entries of one month
+title: clock entries of one month
 type: object
 additionalProperties: false
 required: [_schema, month, entries]
 properties:
   _schema: {const: 'horai:clock-log@1'}
   month:
-    title: month
     description: the month of the entries, which names the file
     $ref: 'urn:horai:schema:common:1#/$defs/month'
   entries:
-    title: entries
     description: the clock entries of the month, one for each mark of the start or the stop of work
     type: array
     items:
@@ -20,22 +18,18 @@ properties:
       required: [at, event]
       properties:
         at:
-          title: at
           description: the date and the hour of the mark, with the offset of the time zone, recorded by the tool
           $ref: 'urn:horai:schema:common:1#/$defs/timestamp'
         event:
-          title: event
           description: start when the work begins, stop when it ends; starting a task stops the task under way
           oneOf:
-            - {const: start, title: start, description: work on the named task begins, and the task under way stops}
-            - {const: stop, title: stop, description: the work under way stops}
+            - {const: start, title: start, description: start of work on the named task; stop any task under way}
+            - {const: stop, title: stop, description: end of the work under way}
         task:
-          title: task
-          description: for a start, the identifier of the task, of a milestone or a question for work without a task, or of an appointment for attending it
-          $ref: 'urn:horai:schema:common:1#/$defs/identifier'
+          description: for a start, a logical target that names a task, or a work package for work without a task; planning adds the appointments
+          $ref: 'urn:horai:schema:common:1#/$defs/reference'
         recalled:
-          title: recalled
-          description: whether the span was stated from memory instead of marked live
+          description: a flag for a span stated from memory instead of marked live
           type: boolean
       if: {properties: {event: {const: start}}}
       then: {required: [task]}
