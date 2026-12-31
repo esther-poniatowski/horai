@@ -731,6 +731,60 @@ def test_keyed_mappings_cover_every_keyed_property_of_the_schemas() -> None:
     assert found == {schema_id: set(names) for schema_id, names in KEYED.items()}
 
 
+# --- Events admitted by each kind of output ----------------------------------------------------
+
+ASSET_WITH = "_schema: horai:asset@1\nid: notebook\ntitle: Notebook\ntype: tool\nevents:\n"
+DELIVERABLE_WITH = (
+    "_schema: horai:deliverable@1\nid: dataset\ntitle: Dataset\ntype: data\n{completes}events:\n"
+)
+ENDEAVOR_WITH = (
+    "_schema: horai:endeavor@1\nid: second-release\ntitle: Second release\n"
+    "serves: {{id: horai}}\nacceptance_criteria: [Published]\nevents:\n"
+)
+
+
+@pytest.mark.parametrize(
+    ("relative", "content", "valid"),
+    [
+        ("assets/notebook.yml", ASSET_WITH + "  - {event: committed}\n", False),
+        ("assets/notebook.yml", ASSET_WITH + "  - {event: released}\n", True),
+        (
+            "deliverables/dataset.yml",
+            DELIVERABLE_WITH.format(completes="completes: false\n") + "  - {event: completed}\n",
+            False,
+        ),
+        (
+            "deliverables/dataset.yml",
+            DELIVERABLE_WITH.format(completes="completes: false\n") + "  - {event: released}\n",
+            True,
+        ),
+        (
+            "deliverables/dataset.yml",
+            DELIVERABLE_WITH.format(completes="acceptance_criteria: [Released]\n")
+            + "  - {event: completed}\n",
+            True,
+        ),
+        ("endeavors/second-release.yml", ENDEAVOR_WITH.format() + "  - {event: dropped}\n", False),
+        (
+            "endeavors/second-release.yml",
+            ENDEAVOR_WITH.format() + "  - {event: dropped, reason: superseded}\n",
+            True,
+        ),
+    ],
+)
+def test_schema_states_the_events_that_each_kind_of_output_admits(
+    tmp_path: Path, schemas: SchemaSet, relative: str, content: str, valid: bool
+) -> None:
+    """An asset and a standing deliverable admit only the five events of a standing output, a
+    one-shot deliverable admits `completed`, and an endeavor record dropped states its reason."""
+    root = _plan_a(tmp_path)
+    _write(root / "plan" / relative, content)
+    _, issues = _load(root, schemas)
+    expected = [] if valid else [("schema/invalid", f"plan/{relative}", Severity.ERROR)]
+    assert _rules(issues) == expected
+    assert all("events/0" in issue.message for issue in issues)
+
+
 # --- List of the formats not read --------------------------------------------------------------
 
 

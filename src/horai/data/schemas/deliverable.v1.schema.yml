@@ -50,6 +50,14 @@ if:
   required: [completes]
   properties: {completes: {const: false}}
 then:
-  properties: {acceptance_criteria: false, milestones: false}
+  properties:
+    acceptance_criteria: false
+    milestones: false
+    events:
+      items:
+        properties:
+          event:
+            description: an event of a standing deliverable, `created`, `paused`, `resumed`, `released` or `retired`
+            enum: [created, paused, resumed, released, retired]
 else:
   required: [acceptance_criteria]

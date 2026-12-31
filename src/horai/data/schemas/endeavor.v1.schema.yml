@@ -31,6 +31,11 @@ properties:
   events:
     description: the events of the endeavor, among them `created`, `committed`, `paused`, `dropped` and `completed`; the drop of an endeavor states its `reason`
     $ref: 'urn:horai:schema:common:1#/$defs/events'
+    items:
+      if: {required: [event], properties: {event: {const: dropped}}}
+      then:
+        description: the drop of an endeavor, which states its `reason`
+        required: [reason]
   planning:
     description: the fields of planning of the endeavor, such as `indicators`
     $ref: 'urn:horai:schema:common:1#/$defs/planning'

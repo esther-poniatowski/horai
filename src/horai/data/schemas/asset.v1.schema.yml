@@ -25,6 +25,11 @@ properties:
   events:
     description: the events of the asset, among `created`, `paused`, `resumed`, `released` and `retired` only
     $ref: 'urn:horai:schema:common:1#/$defs/events'
+    items:
+      properties:
+        event:
+          description: an event of a standing output, `created`, `paused`, `resumed`, `released` or `retired`
+          enum: [created, paused, resumed, released, retired]
   planning:
     description: the fields of planning of the asset, such as `indicators`
     $ref: 'urn:horai:schema:common:1#/$defs/planning'

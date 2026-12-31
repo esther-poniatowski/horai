@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -13,6 +14,17 @@ from horai.cli import app
 
 runner = CliRunner()
 DAY = ["--date", "2026-11-13"]
+PLAN_A = Path(__file__).parents[1] / "fixtures" / "plans" / "tracking"
+PLAN_A_DAY = ["--date", "2026-12-31"]
+
+
+@pytest.fixture(name="plan_a_folder")
+def fixture_plan_a_folder(tmp_path: Path) -> Path:
+    """A copy of plan A beside an empty folder `repo1`, the second root of its configuration."""
+    target = tmp_path / "tracking"
+    shutil.copytree(PLAN_A, target)
+    (tmp_path / "repo1").mkdir()
+    return target
 
 
 @pytest.mark.parametrize("flag", ["-v", "--version"])
@@ -31,19 +43,24 @@ def test_usage_error_exits_two(arguments: list[str]) -> None:
     assert runner.invoke(app, arguments).exit_code == 2
 
 
-def test_check_passes_on_the_fixture(plan_folder: Path) -> None:
-    result = runner.invoke(app, ["check", "--root", str(plan_folder), *DAY])
+def test_check_passes_on_the_fixture(plan_a_folder: Path) -> None:
+    """Plan A draws warnings only, so `check` exits 0."""
+    result = runner.invoke(app, ["check", "--root", str(plan_a_folder), *PLAN_A_DAY])
     assert result.exit_code == 0, result.stdout
-    assert "0 error(s)" in result.stdout
+    assert "0 error(s), 2 warning(s)" in result.stdout
 
 
-def test_check_fails_with_status_one_and_reports_json(plan_folder: Path) -> None:
-    path = plan_folder / "plan" / "deliverables" / "ctx-geometry.yml"
-    path.write_text(path.read_text().replace("purpose: thesis", "purpose: absent"))
-    result = runner.invoke(app, ["check", "--root", str(plan_folder), "--format", "json", *DAY])
+def test_check_fails_with_status_one_and_reports_json(plan_a_folder: Path) -> None:
+    """An undeclared party is an error: `check` exits 1, and the report names the rule and the
+    record."""
+    path = plan_a_folder / "plan" / "TODO.yml"
+    path.write_text(path.read_text().replace("supplied_by: consortium", "supplied_by: absent"))
+    root = ["--root", str(plan_a_folder)]
+    result = runner.invoke(app, ["check", *root, "--format", "json", *PLAN_A_DAY])
     assert result.exit_code == 1
     issues = json.loads(result.stdout)
-    assert [(i["rule"], i["record"]) for i in issues] == [("reference/missing", "ctx-geometry")]
+    errors = [(i["rule"], i["record"], i["path"]) for i in issues if i["severity"] == "error"]
+    assert errors == [("reference/party", "horai-schemas", "plan/TODO.yml")]
 
 
 def test_wrong_configuration_exits_two(plan_folder: Path) -> None:
@@ -51,13 +68,14 @@ def test_wrong_configuration_exits_two(plan_folder: Path) -> None:
     assert result.exit_code == 2
 
 
-def test_configuration_in_another_folder_is_read_only_when_named(plan_folder: Path) -> None:
-    path = plan_folder / "settings" / "horai.yml"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("_schema: horai:unknown@1\n")
-    root = ["--root", str(plan_folder)]
-    assert runner.invoke(app, ["check", *root, *DAY]).exit_code == 0
-    assert runner.invoke(app, ["check", *root, "--config", str(path), *DAY]).exit_code == 2
+def test_configuration_in_another_folder_is_read_only_when_named(plan_a_folder: Path) -> None:
+    """An invalid configuration outside the three places is skipped by the loader, and read only
+    when `--config` names it."""
+    path = plan_a_folder / "settings" / "horai.yml"
+    path.write_text("_schema: horai:configuration@1\nunknown_key: true\n")
+    root = ["--root", str(plan_a_folder)]
+    assert runner.invoke(app, ["check", *root, *PLAN_A_DAY]).exit_code == 0
+    assert runner.invoke(app, ["check", *root, "--config", str(path), *PLAN_A_DAY]).exit_code == 2
 
 
 def test_next_prints_the_tiers(plan_folder: Path) -> None:

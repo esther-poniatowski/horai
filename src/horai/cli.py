@@ -38,10 +38,11 @@ from .issues import Issue, Severity
 from .render.text import render_issues, render_selection, render_week
 from .rules.calendar import calendar_day
 from .rules.calendar_checks import appointment_ids
-from .rules.checks import check_plan
 from .rules.selection import marked, select
 from .rules.stages import missing_stages
 from .rules.time_spent import spans
+from .tracking.checks import check_tracking
+from .tracking.loader import load_plan as load_tracking
 
 app = typer.Typer(add_completion=False, no_args_is_help=True)
 view_app = typer.Typer(no_args_is_help=True, help="Print a view of the plan.")
@@ -121,8 +122,8 @@ def cli_check(
 ) -> None:
     """Validate the files of the plan and the references between its records."""
     configuration = _configure(root, config)
-    plan, issues = _load(configuration)
-    issues += check_plan(plan, _day(day, configuration))
+    loaded, found = load_tracking(configuration, SchemaSet.load())
+    issues = check_tracking(loaded, found, _day(day, configuration), _now(configuration))
     if report is ReportFormat.JSON:
         typer.echo(json.dumps([vars(issue) for issue in issues], indent=2, default=str))
     else:

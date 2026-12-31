@@ -11,6 +11,8 @@ import pytest
 
 from horai.io.config import resolve_configuration
 from horai.io.schemas import SchemaSet
+from horai.issues import Issue, Severity
+from horai.tracking.checks import check_tracking
 from horai.tracking.loader import Family, LoadedPlan, load_plan
 from horai.tracking.performers import acknowledgement, assignee, author
 from horai.tracking.placement import plan_tasks
@@ -114,3 +116,18 @@ def test_performers_of_plan_a(loaded: LoadedPlan) -> None:
     assert acknowledgement(tasks["choose-dialect"]) is Acknowledgement.UNDERSTOOD
     fit_model = loaded.plan.work_packages["ctx-exploration"].tasks["fit-model"]
     assert assignee(fit_model) == Performer(party="colleague-b")
+
+
+def test_check_of_plan_a(loaded: LoadedPlan) -> None:
+    """Plan A draws two warnings and no error; the issues of the loader come first; two runs
+    give the same list."""
+    moment = datetime(2026, 12, 31, 12, tzinfo=PARIS)
+    found = check_tracking(loaded, [], DAY, moment)
+    assert [(issue.rule, issue.path, issue.record, issue.severity) for issue in found] == [
+        ("reference/unresolved", "plan/TODO.yml", "fit-model", Severity.WARNING),
+        ("status/completion-due", "plan/TODO.yml", "ctx-exploration", Severity.WARNING),
+    ]
+    loader = [Issue("root/missing", "the root is missing", "../repo2", "", Severity.WARNING)]
+    with_loader = check_tracking(loaded, loader, DAY, moment)
+    assert with_loader == [*loader, *found]
+    assert with_loader == check_tracking(loaded, loader, DAY, moment)

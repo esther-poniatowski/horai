@@ -117,6 +117,7 @@ waits:
   coder-delivery:
     expects: The code of the coder
     follow_up_on: 2026-12-27
+    received_on: 2026-12-27
   dataset-release:
     party: consortium
     expects: Release of the public dataset
