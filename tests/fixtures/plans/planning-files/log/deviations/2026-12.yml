@@ -1,0 +1,3 @@
+_schema: horai:deviation-log@1
+entries:
+  - {date: 2026-12-15, policy: daily-marks, deviation: four tasks marked for one day, round: 2026-r6}

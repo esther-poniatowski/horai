@@ -1,0 +1,8 @@
+_schema: horai:actions@1
+tasks:
+  plan-the-week:
+    action: Hold the week planning
+    serves: overhead
+    recurs: week
+    events:
+      - {event: created, on: 2026-11-02, by: user}

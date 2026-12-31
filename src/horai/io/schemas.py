@@ -3,7 +3,9 @@ The JSON Schemas of the records, shipped as package data.
 
 Each record type has one schema file in ``horai/data/schemas``, and the definitions shared by
 several types live in ``common.v1.schema.yml``. The schemas are the contract of the record formats:
-horai validates every file against them, and Ekphrasis builds its forms from them.
+horai validates every file against them, and Ekphrasis builds its forms from them. A logical target
+references the resource ``addressing.v1`` of Anagraphe by its absolute ``$id``; `anagraphe-read`
+ships that resource, which the registry of the validators holds beside the schemas of horai.
 """
 
 from __future__ import annotations
@@ -12,6 +14,7 @@ from collections.abc import Iterator
 from importlib.resources import files
 from typing import Any
 
+from anagraphe_read import ADDRESSING_ID, addressing_schema
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import ValidationError
 from referencing import Registry
@@ -32,6 +35,7 @@ class SchemaSet:
 
     def __init__(self, documents: dict[str, dict[str, Any]]) -> None:
         resources = [(doc["$id"], DRAFT202012.create_resource(doc)) for doc in documents.values()]
+        resources.append((ADDRESSING_ID, DRAFT202012.create_resource(addressing_schema())))
         registry: Registry = Registry().with_resources(resources)
         self._validators: dict[str, Draft202012Validator] = {}
         for name, document in documents.items():
@@ -60,7 +64,9 @@ class SchemaSet:
     def errors(self, schema_id: str, data: Any) -> Iterator[str]:
         """Yield one message per violation of the schema `schema_id` by `data`.
 
-        Each message starts with the path of the value at fault, such as ``tasks/0/budget``.
+        Each message starts with the path of the value at fault, such as ``tasks/0/budget``. A
+        violated `pattern` or `format` is stated by the description of its schema, and a violated
+        `not` by the description of the negated schema, when the schema holds one.
         """
         validator = self._validators[schema_id]
         leaves = [leaf for error in validator.iter_errors(data) for leaf in _closest(error)]
@@ -69,8 +75,11 @@ class SchemaSet:
             description = (
                 error.schema.get("description") if isinstance(error.schema, dict) else None
             )
+            negated = error.validator_value if error.validator == "not" else None
             if error.validator in ("pattern", "format") and description:
                 yield f"{location}: {error.instance!r} is not {description}"
+            elif isinstance(negated, dict) and negated.get("description"):
+                yield f"{location}: {negated["description"]}"
             else:
                 yield f"{location}: {error.message}"
 

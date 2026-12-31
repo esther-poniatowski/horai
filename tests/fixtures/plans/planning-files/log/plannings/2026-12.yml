@@ -1,0 +1,5 @@
+_schema: horai:planning-log@1
+2026-12-28:
+  week:
+    committed: [{id: request-data}]
+    deferred: [{id: review-code}]

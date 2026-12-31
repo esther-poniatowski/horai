@@ -1,0 +1,11 @@
+_schema: horai:typical-week@1
+predictable: true
+poor_week: PT28H
+unplaced:
+  - {id: supervision, title: Supervision, length: PT1H, party: supervisor-a}
+days:
+  mon:
+    spans: ["10:00-15:30"]
+    blocks:
+      - {start: "10:00", length: PT45M, serves: overhead}
+      - {start: "10:45", length: PT2H15M, serves: research}

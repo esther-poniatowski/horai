@@ -1,0 +1,6 @@
+_schema: horai:actions@1
+tasks:
+  archived-reading:
+    action: Read the archived survey
+    events:
+      - {event: created, on: 2026-09-01, by: user}

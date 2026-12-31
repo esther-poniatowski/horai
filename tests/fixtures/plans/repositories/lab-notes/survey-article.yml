@@ -1,0 +1,7 @@
+_schema: horai:deliverable@1
+id: survey-article
+title: Survey article
+type: article
+acceptance_criteria: [Accepted by the journal]
+events:
+  - {event: created, on: 2026-12-01, by: user}

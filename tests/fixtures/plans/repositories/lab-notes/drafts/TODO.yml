@@ -1,0 +1,7 @@
+_schema: horai:actions@1
+tasks:
+  sketch-figures:
+    action: Sketch the figures of the survey
+    serves: {id: survey-article}
+    events:
+      - {event: created, on: 2026-12-02, by: user}

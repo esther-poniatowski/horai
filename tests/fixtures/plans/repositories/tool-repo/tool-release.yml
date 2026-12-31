@@ -1,0 +1,7 @@
+_schema: horai:endeavor@1
+id: tool-release
+title: First release of the analysis tool
+serves: {id: analysis-tool}
+acceptance_criteria: [The tool is published]
+events:
+  - {event: created, on: 2026-12-05, by: user}

@@ -102,7 +102,7 @@ def _load(configuration: Configuration) -> tuple[Plan, list[Issue]]:
         configuration.plan,
         SchemaSet.load(),
         Discovery(
-            configuration.roots,
+            configuration.record_roots,
             configuration.exclude,
             configuration.root,
             configuration.actions_file,

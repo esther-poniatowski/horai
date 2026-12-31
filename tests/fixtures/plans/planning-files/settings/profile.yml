@@ -1,0 +1,4 @@
+_schema: horai:profile@1
+name: research
+streams:
+  inquiry: {description: advances the results of the research projects, yields: [results], triggered_by: selection}

@@ -1,0 +1,3 @@
+_schema: horai:adjustment-log@1
+entries:
+  - {date: 2026-12-18, deadline: request-data, adjustment: the scope is reduced to one dataset, displaces: review-code}

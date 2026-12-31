@@ -1,0 +1,5 @@
+_schema: horai:parties@1
+parties:
+  journal-x:
+    name: Journal X
+    relations: [reviews]

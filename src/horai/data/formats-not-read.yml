@@ -1,0 +1,36 @@
+# The formats of horai that the part tracking recognizes and does not read. The loader of tracking
+# names each file of these formats in a warning, so that a plan that holds them passes, and reports
+# any other value of _schema of the owner horai as an error. The list lives in the data of tracking,
+# so that tracking imports no module of planning.
+#
+# planning: the formats of the part planning, which the first release does not read.
+# retired: the formats that a decision record retires, or whose schema has left the package; a
+# file of a plan may still name them.
+planning:
+  - horai:adjustment-log@1
+  - horai:agent-settings@1
+  - horai:dates@1
+  - horai:decision-log@1
+  - horai:deviation-log@1
+  - horai:domain-profile@1
+  - horai:indicator-log@1
+  - horai:iteration@1
+  - horai:planning-log@1
+  - horai:request-log@1
+  - horai:typical-week@1
+retired:
+  - horai:appointment@1
+  - horai:availability@1
+  - horai:cycle@1
+  - horai:day-log@1
+  - horai:holding@1
+  - horai:investment@1
+  - horai:milestone@1
+  - horai:profile@1
+  - horai:purpose@1
+  - horai:question@1
+  - horai:review-log@1
+  - horai:standing@1
+  - horai:task-list@1
+  - horai:week@1
+  - horai:week-template@1

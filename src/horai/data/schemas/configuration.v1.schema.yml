@@ -1,30 +1,46 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: urn:horai:schema:configuration:1
-title: Configuration of horai
+title: configuration of horai
 type: object
 additionalProperties: false
 required: [_schema]
 properties:
   _schema: {const: 'horai:configuration@1'}
   plan:
-    title: plan folder
-    description: folder of the plan, relative to the root
+    title: central folder
+    description: the central folder of the plan, which holds its declarations, its clock log and its capture files, relative to the root of the plan
     type: string
   roots:
-    title: roots
-    description: folders, relative to the root, under which the records of the hierarchy are found
+    description: the folders under which the records of the plan are found, each relative to the root of the plan; a root may lie in a vault or in a Git repository outside it, and a root missing on the machine draws a warning; without this key, the root of the plan is the one root, as [.] states, and the list names at least one root, since the central folder of the plan lies under one root
     type: array
-    items: {type: string}
+    minItems: 1
+    items:
+      oneOf:
+        - title: path of a root
+          description: the folder of the root, relative to the root of the plan
+          type: string
+        - title: root with its own exclusions
+          type: object
+          additionalProperties: false
+          required: [path]
+          properties:
+            path:
+              description: the folder of the root, relative to the root of the plan
+              type: string
+            exclude:
+              title: excluded paths of the root
+              description: patterns of paths, relative to this root, under which no record is sought, in addition to the list exclude of the configuration
+              type: array
+              items: {type: string}
   exclude:
     title: excluded paths
-    description: patterns of paths, relative to a root, under which no record is sought
+    description: patterns of paths, relative to each root, under which no record is sought under any root
     type: array
     items: {type: string}
   actions_file:
-    title: actions file
-    description: the name of the file in which each folder keeps its actions, the same in every folder; TODO.yml when absent
+    description: the name of the file that holds the store of actions of each folder, the same in every folder; `TODO.yml` when absent
     type: string
-    pattern: '^[^/]+\.ya?ml$'
+    pattern: '^[^/]+\.ya?ml$(?!\n)'
   timezone:
     title: time zone
     description: IANA name of the time zone of the agent; the local zone when absent

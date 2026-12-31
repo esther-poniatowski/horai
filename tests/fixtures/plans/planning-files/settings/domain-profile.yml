@@ -1,0 +1,16 @@
+_schema: horai:domain-profile@1
+name: research
+output_types:
+  article: {nature: artifact}
+  tool:
+    description: serves the projects or the team as one tool or framework
+    nature: artifact
+party_kinds: [supervisor, journal, colleague]
+deliverable_types:
+  article:
+    description: reports established results to the field
+    predictability: exploratory
+    milestones:
+      - id: draft
+        reached_by: agent
+        acceptance_criteria: ["every part of the article is written"]

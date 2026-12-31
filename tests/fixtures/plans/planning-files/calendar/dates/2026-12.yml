@@ -1,0 +1,4 @@
+_schema: horai:dates@1
+month: 2026-12
+unavailable:
+  - {from: 2026-12-24, to: 2026-12-26, reason: holidays}

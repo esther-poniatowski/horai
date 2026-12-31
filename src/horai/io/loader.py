@@ -13,7 +13,6 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 import re
-from fnmatch import fnmatch
 from collections.abc import Callable, Sequence
 from pathlib import Path, PurePath
 from typing import Any
@@ -44,7 +43,7 @@ from ..domain.records import (
 )
 from ..domain.time import parse_date
 from ..issues import Issue
-from .config import ACTIONS_FILE, CONFIG_SCHEMA
+from .config import ACTIONS_FILE, CONFIG_SCHEMA, RecordRoot, is_excluded, missing_root_issues
 from .schemas import SchemaSet
 from .yaml_loader import load_yaml
 
@@ -322,31 +321,17 @@ def record_files(folder: Path, *, recursive: bool = False) -> list[Path]:
 
 
 def _skipped(relative: PurePath, exclude: Sequence[str]) -> bool:
-    """Whether a path under a root lies in a hidden or an excluded folder.
-
-    A pattern without a slash matches a folder name at any depth, as in `.gitignore`; a pattern
-    with a slash matches a path from the root.
+    """Whether a path under a root lies in a hidden folder or under a path excluded by `exclude`.
 
     Examples
     --------
-    >>> _skipped(PurePath("projects/x/archive/a.yml"), ["archive"])
+    >>> _skipped(PurePath(".obsidian/a.yml"), [])
     True
-    >>> _skipped(PurePath("utils/scripts/tests/a.yml"), ["utils/scripts/tests"])
+    >>> _skipped(PurePath("x/archive/a.yml"), ["archive"])
     True
-    >>> _skipped(PurePath("conferences/a.yml"), ["archive"])
-    False
     """
-    folders = relative.parts[:-1]
-    if any(part.startswith(".") for part in folders):
-        return True
-    posix = relative.as_posix()
-    for pattern in exclude:
-        if "/" not in pattern.strip("/"):
-            if any(fnmatch(part, pattern.strip("/")) for part in folders):
-                return True
-        elif fnmatch(posix, pattern.rstrip("/") + "/*"):
-            return True
-    return False
+    hidden = any(part.startswith(".") for part in relative.parts[:-1])
+    return hidden or is_excluded(relative, exclude)
 
 
 class _Loader:
@@ -417,12 +402,22 @@ class _Loader:
         _store_actions(self.plan, data, relative, invalid)
 
     def discover(
-        self, roots: Sequence[Path], exclude: Sequence[str], base: Path, actions_file: str
+        self, roots: Sequence[RecordRoot], exclude: Sequence[str], base: Path, actions_file: str
     ) -> None:
-        """Load the records of the hierarchy found by their `_schema` under the roots."""
-        for root in roots:
-            for path in record_files(root, recursive=True):
-                if path.resolve() in self.loaded or _skipped(path.relative_to(root), exclude):
+        """Load the records of the hierarchy found by their `_schema` under the roots.
+
+        A root missing on the machine draws a warning. A file is skipped when a root that holds it
+        excludes it, through the global patterns `exclude` or through the patterns of that root.
+        """
+        self.issues += missing_root_issues(roots, base)
+        present = [root for root in roots if not root.missing]
+        for root in present:
+            for path in record_files(root.path, recursive=True):
+                holders = [held for held in present if path.is_relative_to(held.path)]
+                if path.resolve() in self.loaded or any(
+                    _skipped(path.relative_to(held.path), (*exclude, *held.exclude))
+                    for held in holders
+                ):
                     continue
                 try:
                     match = _SCHEMA_LINE.search(path.read_text(encoding="utf-8")[:2048])
@@ -452,8 +447,10 @@ class _Loader:
 class Discovery:
     """Where the records of the hierarchy are found, outside the central folder of a plan."""
 
-    roots: Sequence[Path] = ()
-    """Folders under which the records are found by their key `_schema`."""
+    roots: Sequence[Path | RecordRoot] = ()
+    """Folders under which the records are found by their key `_schema`. A path is a root present
+    on the machine without patterns of its own; a `RecordRoot` carries its own patterns `exclude`
+    and may be missing."""
     exclude: Sequence[str] = ()
     """Patterns of paths, relative to a root, under which no record is sought."""
     base: Path | None = None
@@ -480,7 +477,7 @@ def load_plan(
 
     Returns
     -------
-    tuple[Plan, list[Issue]]
+    tuple[~horai.domain.records.Plan, list[Issue]]
         The records of the valid files, and the issues of the invalid ones.
     """
     loading = _Loader(schemas)
@@ -501,7 +498,8 @@ def load_plan(
     central = folder / "plan" / name
     if central.is_file():
         loading.actions_file(central, f"plan/{name}", name)
-    loading.discover(discovery.roots, discovery.exclude, discovery.base or folder, name)
+    roots = [root if isinstance(root, RecordRoot) else RecordRoot(root) for root in discovery.roots]
+    loading.discover(roots, discovery.exclude, discovery.base or folder, name)
     for task in loading.plan.holding:
         loading.plan.sources.setdefault(task.id, "capture/holding.yml")
     return loading.plan, loading.issues

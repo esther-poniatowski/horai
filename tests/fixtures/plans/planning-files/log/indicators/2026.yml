@@ -1,0 +1,3 @@
+_schema: horai:indicator-log@1
+entries:
+  - {on: 2026-12-31, declared_by: {id: tool-suite}, indicator: tools-released, value: 2}

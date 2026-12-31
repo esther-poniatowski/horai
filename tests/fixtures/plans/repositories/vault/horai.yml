@@ -1,0 +1,5 @@
+_schema: horai:configuration@1
+plan: planning
+roots: [., ../lab-notes, {path: ../tool-repo, exclude: [drafts]}]
+exclude: [archive]
+actions_file: TODO.yml

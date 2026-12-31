@@ -1,0 +1,3 @@
+_schema: horai:request-log@1
+entries:
+  - {arrived_at: 2026-12-10T09:00+01:00, party: colleague-b, kind: data-request, response_mode: windowed, outcome: respond}

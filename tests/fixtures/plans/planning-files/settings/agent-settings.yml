@@ -1,0 +1,18 @@
+_schema: horai:agent-settings@1
+roles:
+  researcher:
+    missions:
+      - advances the knowledge of the field
+    evaluated_by: [supervisor-a]
+    delivers: [article]
+    served_by: [tool]
+aims:
+  publications:
+    type: article
+    thresholds: [{count: 1, per: P1Y, milestone: accepted}]
+buckets:
+  research:
+    attaches_to: {deliverables_of: researcher}
+    mode: share
+    bound: exact
+    amount: 0.5
