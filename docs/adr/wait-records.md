@@ -19,7 +19,7 @@ The decision on [keyed records, groups of fields and requests](keyed-records-gro
 - **Wait.** A wait is a keyed record of a store of actions, under the mapping `waits`, beside the tasks of that store. A wait states what it `expects`, the date of its follow-up in `follow_up_on`, and the date of the response in `received_on`.
 - **Opening.** A wait is opened by the request of a task, or by no task, for an event that the agent did not request.
 - **Request.** The request of a task names its wait, and keeps `party`, `sent_on`, `fallback_by` and `review`. A request addressed to a member names its wait in the same way.
-- **Dependents.** A task that needs the response states `depends_on: {on: <key of the wait>}`.
+- **Dependents.** A task that needs the response states `depends_on: [{on: {id: <key of the wait>}}]`, a logical target, by the rule on [references](tracking-and-planning.md#^references).
 
 ## Constraints that decide the design
 
@@ -30,7 +30,7 @@ The decision on [keyed records, groups of fields and requests](keyed-records-gro
 
 - **The wait inside the request of the sending task.** Rejected by the author: the agent would have to create a task only to hold the wait of an event that no task opened.
 - **A task that receives the event, with a request that states no `sent_on` date.** Rejected by the author in favour of a record of the wait itself.
-- **All the waits of a plan in one file.** Rejected: the waits would sit apart from the tasks that depend on them.
+- **All the waits of a plan in one file.** Rejected: the waits would be stored apart from the tasks that depend on them.
 
 ## Consequences
 
@@ -39,7 +39,5 @@ The decision on [keyed records, groups of fields and requests](keyed-records-gro
 - The schema of the store of actions gains the mapping `waits`, and the kernel note on the external party and the task record follow.
 - A wait that no request opens states its `party`, as the [explicit names](explicit-names.md) fix.
 - The decision on [dates and urgency](dates-and-urgency.md) amends this decision in place: `follow_up` becomes `follow_up_on`, `sent` becomes `sent_on`, `received` becomes `received_on`, and `fallback` becomes `fallback_by`.
-- Three questions remain open:
-  - when a wait counts as completed for the tasks that depend on it;
-  - whether the sending task still counts as completed for its dependents once the response is received;
-  - which planning lists a wait whose `follow_up_on` has passed.
+- The rule on the [completion of a wait](tracking-and-planning.md#^wait-done), of 2026-12-30, settles two questions: a wait counts as completed once it records `received_on`, and the sending task counts as completed for its dependents once it is completed or dropped.
+- One question remains open: which planning lists a wait whose `follow_up_on` has passed.

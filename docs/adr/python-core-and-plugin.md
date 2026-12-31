@@ -12,6 +12,9 @@ aliases:
 
 > [!QUESTION] Goal: where does a plan live, and how are its rules computed and its views shown, for one researcher working on desktop machines?
 
+> [!WARNING] Partly replaced
+> The decision on [tracking and planning](tracking-and-planning.md#^plan-place) replaces the rule "a vault of its own": a plan is the set of records under the roots of its configuration, which may lie in a vault dedicated to it or shared with its projects, and in Git repositories outside that vault.
+
 ## Decision
 
 - **Own vault.** A plan lives in a vault of its own, separate from the other notes of the agent.

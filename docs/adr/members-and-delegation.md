@@ -25,11 +25,11 @@ The kernel counted an automated agent to which work is handed as an [external pa
 ## Decision
 
 - **Member.** A member is an agent run that works only on tasks of the plan and writes its records, under the control of the user. A party does neither: a supervisor, a co-author, a delegated student and a computing cluster remain parties. The hours of a member are never allocated.
-- **Team file.** The record `plan/team.yml` declares the members, keyed by their short name. Each member states a `name`, an optional `description`, and the times `joined_at` and `left_at`; its status follows from these times. A member that has left stays declared, so that the tasks that name it stay valid. The identifier `user` is reserved for the user. The team file accumulates, apart from the stable file of the parties.
-- **Option.** The option Delegation of the kernel adds the rules of the planning on members. A plan may declare a team file without that option, and the `author` of a task is `user` by default.
-- **Author and assignee.** Each task states its `author`, a member or `user`, and an optional `assignee`: `user`, a member, or none for future work.
+- **Team file.** The record `settings/team.yml` declares the members, keyed by their short name. Each member states a `name`, an optional `description`, and the times `joined_at` and `left_at`. Its status follows from `left_at` alone, and `joined_at` records the time at which it joined, as the decision on [tracking and planning](tracking-and-planning.md#^amended) states since 2026-12-31. A member that has left remains declared, so that the tasks that name it remain valid. The identifier `user` is reserved for the user. The team file accumulates, apart from the stable file of the parties.
+- **Option.** The option Delegation of the kernel adds the rules of the planning on members. A plan may declare a team file without that option, and the author of a task is the user by default.
+- **Author and assignee.** The author of a task is a member or the user, and its assignee is the user, a member or a party. Since 2026-12-29, both are computed from the events of the task, as the decision on [tracking and planning](tracking-and-planning.md#^performers) states: the author is the actor of `created`, and the assignee the performer `to` of the last `delegated`. A task never delegated is performed by its author.
 - **Events.** Each event of a task records its date in `on` and its actor in `by`, as the decision on [decisions and events](decisions-and-events.md) states. The events of a member hold a timestamp with its offset, in the form of ISO 8601, as the clock log does; the events of the user hold a date or a timestamp.
-- **Acknowledgement.** The **acknowledgement** of a task states whether the user has understood a task authored by another than the user, such as a member, as the decision on [decisions and events](decisions-and-events.md) states. The field `acknowledgement` stays empty until the user processes the task, and then holds `understood` or `needs_clarification`. When a task needs clarification, the task goes back to its author. A planning takes one of four decisions on each understood task of a member: it commits, defers, delegates or drops the task.
+- **Acknowledgement.** The **acknowledgement** of a task states whether the user has understood a task authored by another than the user, such as a member, as the decision on [decisions and events](decisions-and-events.md) states. The acknowledgement remains empty until the user processes the task, and then holds `understood` or `needs_clarification`, as the value `as` of the event `acknowledged`. When a task needs clarification, the task returns to its author. A planning takes one of four decisions on each understood task of a member: it commits, defers, delegates or drops the task.
   - The log entry of the planning lists each decision under `committed`, `deferred`, `delegated` or `dropped`, and the task records the decision as an event. These lists replace `not_acknowledged`, and the events replace the field `acknowledged`.
   - When a planning commits a task for the user, it commits time of the user. When a planning commits a task for a member, it commits no time of the user, since the tasks of members never enter the allocation of time. That commitment states that the work of the member may proceed. When a member has already performed and closed a task, a planning decides the task after the fact.
   - Reading the events decides nothing. A task needs a decision when a member recorded an event on it after its last decision.
@@ -48,12 +48,12 @@ The kernel counted an automated agent to which work is handed as an [external pa
   - The hours of the member do not consume the capacity of the user, and the charge to the target output of the work package is unchanged.
   - A question that blocks a member is answered in the conversation of the member, or recorded as a question task assigned to the user, on which the task of the member depends.
 - **Order of the work.** The selection reads the readiness of every task, which `tracking` computes, and the waits on members. The key "Hand-off", formerly "Hand-off to a party", also offers first the acts of the user that make a task of a member ready. Members have no capacity. An optional limit bounds the deliveries awaiting an evaluation.
-- **Tasks of a run.** Deferred work, and work that another performer must do, enters the store when it is recorded. The other tasks of a run stay in the task tool of the harness or in one scratch file of the run. Before ending, the run completes, drops or records each of them, and deletes the file.
+- **Tasks of a run.** Deferred work, and work that another performer must do, enters the store when it is recorded. The other tasks of a run remain in the task tool of the harness or in one scratch file of the run. Before ending, the run completes, drops or records each of them, and deletes the file.
 - **Names.** A *hand-off* is the moment at which work passes to another performer, a party or a member. A *delegation* is the relation in which the user assigns work to a member and keeps the accountability for it. The relation `delegates` of a party keeps its name for the work handed to persons outside the plan, such as a delegated student.
 
 ## Constraints that decide the design
 
-- **A party is external.** A party works outside the plan, and the file of the parties stays stable, whereas members change with each run.
+- **A party is external.** A party works outside the plan, and the file of the parties remains stable, whereas members change with each run.
 - **One attention is allocated.** The method divides the time of the user, and the hours of an agent run do not consume it.
 - **Dependencies cross the performers.** A task of a member may wait on an act of the user, and the reverse, so the order of the work reads both.
 - **A missing closure records nothing.** Only a rule applied before a run ends can catch a task that the run finished without closing.
@@ -73,7 +73,7 @@ The kernel counted an automated agent to which work is handed as an [external pa
 - **Three tasks per delegation: the task of the member, a task of delegating and a task of evaluating.** Rejected: the decision on [keyed records, groups of fields and requests](keyed-records-groups-and-requests.md) rejects a hand-off and its wait on two tasks, and the records of a delegation would triple.
 - **A blocking question of a member as a request.** Rejected: a request comes from a party, and the question belongs to the delegated task.
 - **Two mechanisms of urgency, for the user and for the members.** Rejected: the test reads the same facts on both.
-- **Members scheduled with a capacity.** Rejected: such a schedule wins only when members are scarce and slow, and deadlines fall on chains of tasks of members.
+- **Members scheduled with a capacity.** Rejected: such a schedule is preferable only when members are scarce and slow, and deadlines fall on chains of tasks of members.
 - **The tasks of a run in a handoff file, or in a section of the store per run.** Rejected: both reproduce the accumulation of misplaced tasks observed in the pilot.
 
 ## Consequences
@@ -95,7 +95,7 @@ The kernel counted an automated agent to which work is handed as an [external pa
 - The author replaced the watermark `acknowledged` of the entry of a day planning by a decision of a planning on each task of a member. A decision, and not a reading, then settles each task.
 - The decision on [decisions and events](decisions-and-events.md) amends this decision in place: the acknowledgement as the understanding of a task, the four decisions, the lists of the log entry and the events. The decision on [dates and urgency](dates-and-urgency.md) amends it in place by the name `follow_up_on`.
 - Twelve questions remain open:
-  - whether the actor of the event `created` replaces the field `author`;
+  - whether the actor of the event `created` replaces the field `author`, settled on 2026-12-29: it does;
   - a claim of a task by its assignee, after a fresh read of the store;
   - which tasks a member completes, and which it only delivers to the acceptance of the user;
   - a check that reports the open tasks assigned to a member that has left;

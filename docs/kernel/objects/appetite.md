@@ -35,6 +35,6 @@ Continuation without a decision is excluded. At the `drop_overruns`-th consecuti
 
 ## Appetite, deadline and value
 
-- **Under an imposed deadline,** an appetite is admissible when the [cumulative slack](deadline.md#^slack) stays non-negative with that appetite included in the work. The appetite is part of the demand that the test checks, so the bound is not circular.
+- **Under an imposed deadline,** an appetite is admissible when the [cumulative slack](deadline.md#^slack) remains non-negative with that appetite included in the work. The appetite is part of the demand that the test checks, so the bound is not circular.
 - **A drop on the path of a hard deadline is an adjustment.** When a drop would leave a hard deadline unmet, the drop opens the [adjustments](deadline.md#^adjustment-order) of that deadline, beginning with its scope, and is not recorded silently.
 - **Under a cardinal worth,** the checkpoint compares the expected worth of continuing with its expected cost, as the [drop by value](../processes/uncertainty-control.md#^drop-by-value) states.

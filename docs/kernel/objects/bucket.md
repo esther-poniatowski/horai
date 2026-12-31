@@ -22,14 +22,14 @@ A **bucket** is a named amount of time. The decision on [buckets and capacity al
 
 ## Attachment
 
-A bucket is named by its key under `buckets` in the agent settings. Its field `attaches_to` names its object, one of four, as the decision on [allocation by target output and direction](../../adr/allocation-by-target-output-and-direction.md) states. ^sides
+A bucket is named by its key under `buckets` in the agent settings. Its field `attaches_to` names its object, one of four, as the decision on [allocation by target output and effect](../../adr/allocation-by-target-output-and-effect.md) states. A key states which object the bucket attaches to: a role, a set of types of asset or an effect. Therefore, a role, a type of asset and an effect may share a name. ^sides
 
-- **Outer side.** On the outer side, a bucket attaches to the deliverables of one role, written `{role: researcher}`, or to a set of types of asset, written `{types: [tool, workspace]}`, and receives a share. The outer side divides the time along the [target output](output.md#^target-output) of the work.
-- **Inner side.** On the inner side, a bucket attaches to a [direction](activity.md#^direction), written `{direction: maintains}` or `{direction: improves}`, and receives a floor or a ceiling. The inner side bounds the time along the direction of the work.
+- **Outer side.** On the outer side, a bucket attaches to the deliverables of one role, written `{deliverables_of: researcher}`, or to a set of types of asset, written `{asset_types: [tool, workspace]}`, and receives a share. The outer side divides the time along the [target output](output.md#^target-output) of the work.
+- **Inner side.** On the inner side, a bucket attaches to an [effect](activity.md#^effect), written `{effect: maintains}` or `{effect: improves}`, and receives a floor or a ceiling. The inner side bounds the time along the effect of the work.
 - **Overhead.** A bucket may attach to the [overhead](work-hierarchy.md#^levels), written `overhead`, and receives a reserve.
 - **No category.** The reserve that serves requests and the [reserve for repairs](#^maintenance-band) attach to no category, written `attaches_to: none`, since the category of their work is unknown when their time is set aside.
 
-A bucket of the inner side without `within` bounds the hours of its direction over the plannable time. A bucket of the inner side may name one bucket of the outer side in `within`. In that case, its amount bounds the share of its direction among the hours logged in that bucket. For example, at least 20 % of the hours of the deliverables of the researcher are spent maintaining. The buckets of the outer side are disjoint, so that no hour counts twice on that side. The buckets of the inner side that name no bucket in `within` are disjoint. When a bucket names a bucket of the outer side in `within`, it may overlap another bucket of the inner side on the same direction. For example, two floors count the maintaining hours of the researcher. One floor bounds maintaining work over the plannable time, and the other bounds maintaining work within the bucket of the researcher. ^within
+A bucket of the inner side without `within` bounds the hours of its effect over the plannable time. A bucket of the inner side may name one bucket of the outer side in `within`. In that case, its amount bounds the share of its effect among the hours logged in that bucket. For example, at least 20 % of the hours of the deliverables of the researcher are spent maintaining. The buckets of the outer side are disjoint, so that no hour counts twice on that side. The buckets of the inner side that name no bucket in `within` are disjoint. When a bucket names a bucket of the outer side in `within`, it may overlap another bucket of the inner side on the same effect. For example, two floors count the maintaining hours of the researcher. One floor bounds maintaining work over the plannable time, and the other bounds maintaining work within the bucket of the researcher. ^within
 
 The [workstreams](activity.md#^workstream) are the cells of the grid formed by the two sides, and no bucket attaches to them. The tasks without a target output are served only by a reserve.
 
@@ -60,13 +60,13 @@ A bucket of the outer side may state `active_max`, the number of its [endeavors]
   - the planning of the cycle that allocates on the outer side, the round by default.
 - **Commitment.** The cap bounds the [commitment of endeavors](../processes/plannings.md#^endeavor-commitment), and not the hours of the bucket. The rule of commitment also states the order of the candidates when they outnumber the free places.
 
-The global cap `active_deliverables_max` is retired by the decision on [allocation by target output and direction](../../adr/allocation-by-target-output-and-direction.md).
+The global cap `active_deliverables_max` is retired by the decision on [allocation by target output and effect](../../adr/allocation-by-target-output-and-effect.md).
 
 ## Band on maintaining work
 
-Maintaining work is classified by its **service**, by whether its issue is a [fault or a weakness](activity.md#^fault-and-weakness), and by the [trigger](activity.md#^trigger) of its task. The allocation reads only the service, and the other two classifications are stated with the activities. The rules are stated in the decision on [allocation by target output and direction](../../adr/allocation-by-target-output-and-direction.md). ^maintenance-band
+Maintaining work is classified by its **service**, by whether its issue is a [fault or a weakness](activity.md#^fault-and-weakness), and by the [trigger](activity.md#^trigger) of its task. The allocation reads only the service, and the other two classifications are stated with the activities. The rules are stated in the decision on [allocation by target output and effect](../../adr/allocation-by-target-output-and-effect.md). ^maintenance-band
 
-- **Planned maintaining work.** Maintaining work is planned when a planning commits it before its iteration. Planned maintaining work is bounded by a **band**: a floor and a ceiling on `maintains`, optionally `within` a bucket of the outer side. The band includes the deferred fixes.
+- **Planned maintaining work.** Maintaining work is planned when a planning commits it before its iteration. Planned maintaining work is bounded by a **band**: a floor and a ceiling on `{effect: maintains}`, optionally `within` a bucket of the outer side. The band includes the deferred fixes.
 - **Unplanned maintaining work.** Maintaining work is unplanned when it enters a plan laterally because it cannot wait, such as an urgent repair. Unplanned maintaining work draws on the **reserve for repairs**, a reserve of its own beside the [reserve that serves requests](#^reserves). The reserve for repairs is sized from the logged load of the repairs.
 - **Sources of a floor.** The floor on maintaining work draws its tasks from four sources of planned work:
   - the recurring tasks;

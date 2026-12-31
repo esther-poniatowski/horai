@@ -13,18 +13,18 @@ The levels below are qualitative judgments, and none is measured. The columns na
 
 ## Buckets by attachment
 
-Each row groups the [buckets](../kernel/objects/bucket.md) that share an attachment, under the decision on [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md). The last row groups the appointments. An appointment is removed from the plannable time, and the bucket that receives its hours remains open in the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md).
+Each row groups the [buckets](../kernel/objects/bucket.md) that share an attachment, under the decision on [allocation by target output and effect](../adr/allocation-by-target-output-and-effect.md). The last row groups the appointments. An appointment is removed from the plannable time, and the bucket that receives its hours remains open in the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md).
 
 | Attachment | Research | Teacher | Platform administrator | Solo founder | Independent developer | Author | Consultant |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Outer: the deliverables of the main role | articles, abstracts, posters, talks, software; chapters and thesis, or grant proposals, supervisions and reviews, by variant | courses | the platform, tutorials | offers, the product | the library | chapters, articles | proposals, engagements, retainers |
-| Outer: the types of asset of the nature artifact | — | banks of materials | scripts | internal tooling | build and infrastructure | note system, toolchain | templates, processes |
-| Outer: the type `domain-competence`, of the nature attainment | competence | competence | competence | new skills | new techniques | craft | upskilling |
-| Outer: the type `field-knowledge`, of the nature attainment | state of the art, open problems | the subject and its teaching, needs of the students | tools and practices, needs of the team | market, needs of customers | ecosystem, needs of users | — | market, needs of clients |
-| Outer: the deliverables of the role of administrator | — | — | — | administration | — | administration | accounting |
-| Inner: a floor on the direction `maintains`, for planned maintaining work | over the whole plan: recurring tasks, reconnecting, debt | `within` the courses: update of the materials, debt | `within` the platform: review of the permissions, alerts, debt | `within` the product: dependencies, debt | `within` the releases: dependencies, debt | over the whole plan: debt | over the whole plan: debt |
-| Inner: a floor on the direction `maintains` `within` the knowledge of the field | *watching* | *watching* | *watching* | *watching* | *watching* | — | *watching* |
-| Inner: a ceiling on the direction `maintains`, the upper side of the band | — | — | — | — | — | `within` the tools | — |
+| Outer: the deliverables of the main role, `deliverables_of` | articles, abstracts, posters, talks, software; chapters and thesis, or grant proposals, supervisions and reviews, by variant | courses | the platform, tutorials | offers, the product | the library | chapters, articles | proposals, engagements, retainers |
+| Outer: `asset_types`, the types of asset of the nature artifact | — | banks of materials | scripts | internal tooling | build and infrastructure | note system, toolchain | templates, processes |
+| Outer: `asset_types: [domain-competence]`, of the nature attainment | competence | competence | competence | new skills | new techniques | craft | upskilling |
+| Outer: `asset_types: [field-knowledge]`, of the nature attainment | state of the art, open problems | the subject and its teaching, needs of the students | tools and practices, needs of the team | market, needs of customers | ecosystem, needs of users | — | market, needs of clients |
+| Outer: `deliverables_of: administrator` | — | — | — | administration | — | administration | accounting |
+| Inner: a floor on `effect: maintains`, for planned maintaining work | over the whole plan: recurring tasks, reconnecting, debt | `within` the courses: update of the materials, debt | `within` the platform: review of the permissions, alerts, debt | `within` the product: dependencies, debt | `within` the releases: dependencies, debt | over the whole plan: debt | over the whole plan: debt |
+| Inner: a floor on `effect: maintains` `within` the knowledge of the field | *watching* | *watching* | *watching* | *watching* | *watching* | — | *watching* |
+| Inner: a ceiling on `effect: maintains`, the upper side of the band | — | — | — | — | — | `within` the tools | — |
 | Urgent repairs, served by the reserve for repairs | faults that block work | errors in the materials of the next lesson | faults that block the team | outages | defects that break a use | faults of the toolchain that block the writing | errors reported by clients |
 | Reserve that serves requests | correspondence; questions of the group, by variant | office hours, questions of pupils and parents | requests of access, questions, incidents | customer support | issues, contributions | correspondence | client requests |
 | Reserve of the overhead | planning | planning | planning | planning | planning | planning | planning |
@@ -67,13 +67,13 @@ Each instance has its form of the displacement of ends by means, and a second fa
 
 | Profile | Means displace ends | Second failure | Rule of the kernel that bears on it |
 | --- | --- | --- | --- |
-| Research | tools built for days without a result | learning and reading receive no time; for a principal investigator, supervision and grants displace writing | [pull rule](../kernel/processes/tooling.md#^pull-rule), the shares `at_least` of the competence and of the knowledge of the field, and the [floor](../adr/allocation-by-target-output-and-direction.md) on maintaining work within the knowledge of the field |
+| Research | tools built for days without a result | learning and reading receive no time; for a principal investigator, supervision and grants displace writing | [pull rule](../kernel/processes/tooling.md#^pull-rule), the shares `at_least` of the competence and of the knowledge of the field, and the [floor](../adr/allocation-by-target-output-and-effect.md) on maintaining work within the knowledge of the field |
 | Teacher | materials polished beyond the needs of the assessment | grading under deadlines absorbs the time left by the lessons | [early milestone](../kernel/objects/milestone.md#^early-milestone), [feasibility test](../kernel/processes/imposed-deadlines.md) |
-| Platform administrator | automation built instead of the changes needed by the team | the requests of the team leave no time for the standard of the platform | [reserve and triage](../kernel/processes/reactive-work.md), the [floor](../adr/allocation-by-target-output-and-direction.md) on maintaining work within the platform |
+| Platform administrator | automation built instead of the changes needed by the team | the requests of the team leave no time for the standard of the platform | [reserve and triage](../kernel/processes/reactive-work.md), the [floor](../adr/allocation-by-target-output-and-effect.md) on maintaining work within the platform |
 | Solo founder | a platform built before the product is wanted | discovery stops once building starts | [early milestone](../kernel/objects/milestone.md#^early-milestone), [drop by value](../kernel/processes/uncertainty-control.md#^drop-by-value), the share `at_least` of the knowledge of the field |
 | Independent developer | an engine built instead of the application | the queue of issues decides the content of the releases | [reserve and triage](../kernel/processes/reactive-work.md) |
 | Author | a note system refined instead of the text | reading without end before drafting | [pull rule](../kernel/processes/tooling.md#^pull-rule), [early milestone](../kernel/objects/milestone.md#^early-milestone) |
-| Consultant | templates polished between engagements | all capacity is sold, and the floors receive no time | [feasibility test](../kernel/processes/imposed-deadlines.md), [floors](../adr/allocation-by-target-output-and-direction.md) |
+| Consultant | templates polished between engagements | all capacity is sold, and the floors receive no time | [feasibility test](../kernel/processes/imposed-deadlines.md), [floors](../adr/allocation-by-target-output-and-effect.md) |
 
 ## Domains at the boundary
 

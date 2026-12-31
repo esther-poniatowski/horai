@@ -6,11 +6,11 @@ created: 2026-11-17
 index: "[Architecture decisions](docs/adr/_index.md)"
 aliases:
   - Vocabulary of activities
-  - Direction of an activity
+  - Effect of an activity
 ---
 # Vocabulary of activities
 
-> [!QUESTION] Goal: which activities does the default domain profile declare, so that each activity has a precise signature and one direction?
+> [!QUESTION] Goal: which activities does the default domain profile declare, so that each activity has a precise signature and one effect?
 
 An [activity](roles-outputs-and-activities.md) is a verb applied to a type of output, declared by its signature. The vocabulary of the research profile held activities without a precise signature. *Coding* produced simulations and libraries, *maintaining* named no change, and *teaching* named an appointment. *Networking* named the aim served, and *administering* named a role. *Planning* named both the plan of a week and the work packages of one deliverable.
 
@@ -51,7 +51,7 @@ An [activity](roles-outputs-and-activities.md) is a verb applied to a type of ou
   - `low` for *corresponding*, *clearing*, *watching*, *triaging* and *configuring*.
 
   *Grading* takes the complexity of *evaluating*, and *reconnecting* the complexity of *corresponding*, `low`.
-- **Directions.** Each activity has one direction, and every task of the activity takes that direction, as the decision on [workstreams and direction](workstreams-and-direction.md) states:
+- **Effects.** Each activity has one effect, and every task of the activity takes that effect, as the decision on [workstreams and effect](workstreams-and-effect.md) states:
   - *fixing*, *clearing*, *refactoring*, *documenting* and *watching* maintain. *Refactoring* brings a component to its declared standard. *Documenting* makes a working component usable by a reader new to it, without adding to what it can do. The documentation of a new component belongs to the task that develops it;
   - three activities are added. *Recalling* retains a competence and maintains. *Reconnecting* keeps a contact of the network active and maintains. *Discovering* identifies the needs of the parties served or the open problems of a field, and improves.
   - the other activities improve, among them *training*, *surveying* and *corresponding*.
@@ -76,7 +76,7 @@ An [activity](roles-outputs-and-activities.md) is a verb applied to a type of ou
 
 ## Consequences
 
-- The default domain profile, shipped with `horai` as the decision on [settings, profiles and records](settings-and-profiles.md) states, declares this vocabulary with the signatures, the complexities and the directions.
+- The default domain profile, shipped with `horai` as the decision on [settings, profiles and records](settings-and-profiles.md) states, declares this vocabulary with the signatures, the complexities and the effects.
 - The research profile restates its vocabulary of activities with signatures.
 - The fields of a task that an activity calls for, such as the fields of a decision, follow the decision on [answers, decisions and outputs](answers-decisions-and-outputs.md).
 - The research profile links to the seven signatures above, in place of its proposals.

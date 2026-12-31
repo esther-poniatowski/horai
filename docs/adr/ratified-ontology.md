@@ -21,13 +21,13 @@ aliases:
 
 The author ratifies the objects below, with the changes stated for each.
 
-- **Classification.** Work is classified by roles, by the output class and by the workstream, as the decisions on [roles, outputs and activities](roles-outputs-and-activities.md), on [outputs and capital](outputs-and-capital.md) and on [workstreams and direction](workstreams-and-direction.md) state. Work receives its time through buckets, as the decisions on [buckets and capacity allocation](buckets-and-capacity-allocation.md) and on [allocation by target output and direction](allocation-by-target-output-and-direction.md) state. The streams, with their roles and their regimes, are retired. The *cycle* kept its name, until the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) renamed it the round.
+- **Classification.** Work is classified by roles, by the output class and by the workstream, as the decisions on [roles, outputs and activities](roles-outputs-and-activities.md), on [outputs and capital](outputs-and-capital.md) and on [workstreams and effect](workstreams-and-effect.md) state. Work receives its time through buckets, as the decisions on [buckets and capacity allocation](buckets-and-capacity-allocation.md) and on [allocation by target output and effect](allocation-by-target-output-and-effect.md) state. The streams, with their roles and their regimes, are retired. The *cycle* kept its name, until the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) renamed it the round.
 - **Levels of work.** A [role](roles-outputs-and-activities.md), an [aim](aims-criteria-and-thresholds.md), a deliverable, an asset, an [investment](outputs-and-capital.md), a [milestone](milestones-and-roadmaps.md), a work package, and a task. A work package serves the deliverable, the asset or the overhead that it names, or no parent. An *item* is a work package; a work package states an output or, in its place, a question. A task serves one work package, or the [overhead](stores-of-actions-and-task-life.md) for a loose task of an activity of the overhead, or no parent for any other loose task.
 - **Time.** The round, the week, the block, the window and the marks of the day. The *block*, formerly the theme, is a contiguous span of a day, and `theme_length` becomes `block_length`. A block is labelled with one bucket of the outer side or with the overhead, or is left general. The reserve that serves requests is placed in request windows between blocks, as the decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) states.
 - **Capture.** The inbox, the ideas file and the archive, as the [capture record](../specification/capture-record.md) states.
   - The week planning empties the inbox: each entry becomes a task, an entry of the ideas file, or nothing. The holding file and the field `held_since` are retired.
   - The ideas file holds the deliverables and work packages not yet admitted, and the readings not yet committed, reviewed at the season planning and never archived.
-  - The orphan rule counts iterations of the cycle that commits the work packages, the round by default. At each planning of that cycle, a one-off loose task that no planning has committed for `orphan_iterations` iterations goes to the archive, unless it waits on a party, or another open task depends on it.
+  - The orphan rule counts iterations of the cycle that commits the work packages, the round by default. At each planning of that cycle, a one-off loose task that no planning has committed for `orphan_iterations` iterations is moved to the archive, unless it waits on a party, or another open task depends on it.
 - **Observation.** Three entries of the [log record](../specification/log-record.md):
   - the *clock entry*, which replaces the time entry: the tool writes one when the agent marks the start or the stop of a task. The *time spent* per task and per day is computed from the clock entries and stored nowhere, and the close of the day prompts for the spans left unmarked;
   - the *decision entry*, formerly the outcome entry, whose rationale is required except for `done`;
@@ -52,7 +52,7 @@ The author ratifies the objects below, with the changes stated for each.
 
 ## Options weighed
 
-- **The kind `resource`, with a date computed from a rate of consumption.** Rejected: a date revised by hand serves the same use, with one kind fewer.
+- **The kind `resource`, with a date computed from a rate of consumption.** Rejected: a date revised by the agent serves the same use, with one kind fewer.
 - **The rule *manual first*.** Rejected: the count of manual repetitions delays a means that the agent already judges worth building.
 - **Evidence note kept as an option.** Rejected for the third constraint.
 - **A holding file for tasks without a parent.** Rejected: no step placed its tasks, and its expiry missed the uncommitted loose tasks, which are the tasks that pile up.

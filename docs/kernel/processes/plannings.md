@@ -52,11 +52,11 @@ A **candidate** is a record taken in by step 3: a [proposal](#^proposal) for the
 A planning takes one of four decisions on each candidate that it examines, an endeavor, a work package or a task, whoever its author, as the decision on [decisions and events](../../adr/decisions-and-events.md) states: ^four-decisions
 
 - **Commit.** The record enters the plan: an endeavor for as long as it lasts, and a work package or a task for the iteration of the planning. For a task that a member carries out itself, commit means that its work may proceed.
-- **Defer.** The record waits for a later planning. A deferred proposal keeps its `proposed_for`, so that each planning of that cycle offers it again until it is committed, delegated or dropped. The planning may set a new `proposed_for` or a `ready_from`. A deferred or dropped task stays in its store.
-- **Delegate.** The record passes to another performer, named in its `assignee`.
+- **Defer.** The record waits for a later planning. A deferred proposal keeps its `proposed_for`, so that each planning of that cycle offers it again until it is committed, delegated or dropped. The planning may set a new `proposed_for` or a `ready_from`. A deferred or dropped task remains in its store.
+- **Delegate.** The record passes to another performer, named in the field `to` of the event `delegated`.
 - **Drop.** The record will not be carried out, and keeps its history.
 
-Neither commit nor defer requires a date. A record enters a plan only by the decision *commit*, for endeavors as for work packages and tasks. A record ends for good only by the decision *drop*, which replaces stop, cancel, refuse and decline.
+Neither commit nor defer requires a date. A record enters a plan only by the decision *commit*, for endeavors as for work packages and tasks. A record ends permanently only by the decision *drop*, which replaces stop, cancel, refuse and decline.
 
 ## Operations
 
@@ -109,10 +109,10 @@ Every planning may read the events of members to plan the coming iterations, as 
 The **commitment** of an [endeavor](../objects/milestone.md#^endeavor), a one-shot deliverable or an endeavor record, makes it active. A standing output takes no place under a cap. The planning of the cycle that commits endeavors, the season planning by default, takes that decision at its step of commitment. The operation *admit* is retired, and its rules apply at that step. A candidate is committed when three conditions hold: ^endeavor-commitment
 
 - a place is free under the [cap](../objects/bucket.md#^cap) of the bucket of the outer side that holds the candidate, when that bucket states a cap. The cap states the place of a derived deliverable;
-- the candidate meets the `commitment_criteria` of its aim, when the aim states them, as the [role and aim](../objects/role-and-aim.md#^commitment-criteria) state;
+- the candidate meets the `commitment_criteria` of the aim that its output names, when the output names an aim that states them, as the [role and aim](../objects/role-and-aim.md#^commitment-criteria) state;
 - the [feasibility test](imposed-deadlines.md#^feasibility-test), which belongs to the operation *assess*, passes with its deadlines.
 
-**Order of commitment.** When the candidates of a bucket outnumber its free places, the candidate with the earliest deadline comes first. Among the others, the agent chooses. The planning records that choice under `selections` in its log entry, one record per bucket, `{bucket, selected, over, reason}`: the endeavors selected, the candidates passed over, and the reason. The order that put first the candidates of a bucket without active work is retired, as the decision on [allocation by target output and direction](../../adr/allocation-by-target-output-and-direction.md) states. ^order-of-commitment
+**Order of commitment.** When the candidates of a bucket outnumber its free places, the candidate with the earliest deadline comes first. Among the others, the agent chooses. The planning records that choice under `selections` in its log entry, one record per bucket, `{bucket, selected, over, reason}`: the endeavors selected, the candidates passed over, and the reason. The order that put first the candidates of a bucket without active work is retired, as the decision on [allocation by target output and effect](../../adr/allocation-by-target-output-and-effect.md) states. ^order-of-commitment
 
 The candidates include the endeavors whose last [event](../objects/milestone.md#^computed-status) is `paused`, since the planning that commits endeavors offers them again. A committed endeavor holds its own [roadmap](../objects/milestone.md#^roadmap) from its commitment, from the template of its type when the type gives one.
 
@@ -129,8 +129,8 @@ The planning of the cycle that commits the work packages, the round planning by 
 
 ## Rules of consistency
 
-- **Downward by default.** A chosen record enters the plan of a cycle only from the plan of the cycle above. By default, a task enters the week only from the round, and the round only from the season plan. Work that arises during a block goes to the inbox, which the week planning empties. A run of a [member](../objects/member.md) records in the store only deferred work and work that another performer must do.
-- **Lateral entries are listed.** By default, a record reaches the plan of a cycle only by being drawn from the plan of the cycle above, as the rule *Downward by default* states: a task reaches the week from the round, and the round from the season. A **lateral entry** is a task that reaches the plan of a cycle directly, without being drawn from the plan of the cycle above, because a rule of the kernel requires it before the next planning of that cycle, such as a request with a promised date or a fault that blocks work. Each lateral entry is listed below with the rule that generates it, is decided by the operation *take in*, and is recorded in the log entry of the planning that takes it in, so that the plan of the cycle above stays the only source of every other task. Nine kinds of lateral entry exist: ^lateral-entries
+- **Downward by default.** A chosen record enters the plan of a cycle only from the plan of the cycle above. By default, a task enters the week only from the round, and the round only from the season plan. Work that arises during a block is captured in the inbox, which the week planning empties. A run of a [member](../objects/member.md) records in the store only deferred work and work that another performer must do.
+- **Lateral entries are listed.** By default, a record reaches the plan of a cycle only by being drawn from the plan of the cycle above, as the rule *Downward by default* states: a task reaches the week from the round, and the round from the season. A **lateral entry** is a task that reaches the plan of a cycle directly, without being drawn from the plan of the cycle above, because a rule of the kernel requires it before the next planning of that cycle, such as a request with a promised date or a fault that blocks work. Each lateral entry is listed below with the rule that generates it, is decided by the operation *take in*, and is recorded in the log entry of the planning that takes it in, so that the plan of the cycle above remains the only source of every other task. Nine kinds of lateral entry exist: ^lateral-entries
   1. an [imposed commitment](../objects/commitment-state.md#^origin), through the feasibility test;
   2. a request converted by the [triage](reactive-work.md#^triage);
   3. a slice of blocking tooling, under the [constraint rule](tooling.md#^constraint-rule);
@@ -151,13 +151,12 @@ The planning of the cycle that commits the work packages, the round planning by 
 
 ## Open questions
 
-The decision on [plannings across cycles](../../adr/plannings-across-cycles.md) leaves five questions of this process open:
+The decision on [plannings across cycles](../../adr/plannings-across-cycles.md) leaves four questions of this process open:
 
 - which planning lists a task proposed for a date not yet past;
 - the effect of a task proposed for the season planning;
 - whether a proposal that a member records is an event that calls for a decision;
-- the order, at the week planning, of the proposals and of the unfinished tasks of the ending week;
-- the group of fields of a task that holds `proposed_for`.
+- the order, at the week planning, of the proposals and of the unfinished tasks of the ending week.
 
 The decision on [cycles, horizons and operations](../../adr/cycles-horizons-and-operations.md) leaves seven further questions of this process open:
 

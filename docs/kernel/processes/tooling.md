@@ -14,7 +14,7 @@ aliases:
 A work package depends on an [artifact, not on its generator](../objects/dependency.md#^artifact-dependency). Four rules follow for the work on means, such as tools, templates and the code of a simulation.
 
 1. **Pull rule.** No task of tooling exists without a named work package that consumes its output. The task is completed when that work package is unblocked, not when the means is complete. ^pull-rule
-2. **Thin slice.** The work implements the smallest end-to-end path that serves the consumer. Each deferred generalization of the means goes to the [register of debt](#^debt). ^thin-slice
+2. **Thin slice.** The work implements the smallest end-to-end path that serves the consumer. Each deferred generalization of the means is entered in the [register of debt](#^debt). ^thin-slice
 3. **Constraint rule.** A means that blocks a committed work package is the constraint of the system. The means is driven without interruption to a thin slice, under a fixed [appetite](../objects/appetite.md). The slice is charged as its work package states, by the rule on a [declared asset](#^declared-asset). A ceiling on the improving work within the [bucket](../objects/bucket.md) that holds the means applies only to the work that blocks nothing. ^constraint-rule
 4. **No overrun outward.** The former rule forbade a block of a stream of means to extend into the block of another stream, since work on means absorbed whole days by that route. Its restatement on buckets remains [open](capacity-allocation.md#^overrun).
 

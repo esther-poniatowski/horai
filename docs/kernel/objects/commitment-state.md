@@ -28,9 +28,9 @@ The state of a task is computed from its parent and from the planning that commi
 3. Any other task is in the state `backlog`, including a [loose task](work-hierarchy.md#^loose-tasks) that no planning has committed.
 
 - **A week ends at the next week planning.** A task left undone in the state `week` returns to the state `round` or `backlog` when the next week planning is held, unless that planning commits it again. A postponed week planning leaves the commitments of the week in force.
-- **A recurring task is never promised again.** It stays in the state `week`, and its completion closes it until its rule counts enough days, weeks, months or iterations begun since then; only its drop closes it for good.
+- **A recurring task is never promised again.** It remains in the state `week`, and its completion closes it until its rule counts enough days, weeks, months or iterations begun since then; only its drop closes it permanently.
 - **The backlog is hidden from the views.** No view displays it, which removes the permanent competition among recorded tasks. A planning lists the backlog by the command `horai list`, as the decision on [tracking and planning](../../adr/tracking-and-planning.md#^listing) states.
-- **Priority is derived.** The order of the tasks of a week follows from the [selection rule](../processes/task-selection.md#^selection-rule), so a priority assigned by hand has meaning only within its parent, as the importance of a task.
+- **Priority is derived.** The order of the tasks of a week follows from the [selection rule](../processes/task-selection.md#^selection-rule), so a priority assigned by the agent has meaning only within its parent, as the importance of a task.
 - **The task of the day is a mark, not a state.** The [day planning](../../procedures/day-planning.md) marks at most `daily_marks` tasks of the week by the operation *focus*, and the marks commit nothing.
 
 ## Origin

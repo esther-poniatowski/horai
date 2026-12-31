@@ -31,7 +31,7 @@ A deadline is recorded on a [milestone](milestone.md#^milestone) or on a task, i
 
 - **Task.** A task carries a deadline when the party receives the result of that task itself, such as grades returned to students or a check run for a supervisor. A task under a deadline must state its budget.
 - **Work package.** A [work package](work-package.md) states no deadline. The work package derives the earliest deadline of its tasks, which the [selection of the next task](../processes/task-selection.md#^selection-rule) reads.
-- **Endeavor.** The deadline of an [endeavor](milestone.md#^endeavor) is the deadline of its last milestone. A deadline shared by several endeavors sits on an [umbrella milestone](milestone.md#^umbrella-milestone).
+- **Endeavor.** The deadline of an [endeavor](milestone.md#^endeavor) is the deadline of its last milestone. A deadline shared by several endeavors is placed on an [umbrella milestone](milestone.md#^umbrella-milestone).
 - **Preparation.** A task that prepares an appointment reads the start of the appointment as a derived deadline.
 
 [Rolling-wave planning](milestone.md#^rolling-wave) creates the work packages of the next milestone only, and each later milestone may state a prior estimate in `estimate`. Therefore, the **work** $w$ of a deadline is the sum of two terms:

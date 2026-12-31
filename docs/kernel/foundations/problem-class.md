@@ -22,7 +22,7 @@ A situation belongs to the class when four conditions hold. ^conditions
 1. **Heterogeneous delay of payoff.** Some work pays off soon and visibly, other work later and indirectly, so no single scale of priority ranks both.
 2. **Unbounded inflow of options.** The work that could be done always exceeds the capacity.
 3. **Discretion.** The agent decides the allocation of at least a stated fraction of its capacity, the parameter `discretion_min` of the [parameters](parameters.md#^parameter-table). Below it, commitment and stopping are imposed from outside, and the method has little to decide. ^discretion
-4. **Separated time scales.** The roles and their aims span months or years, and the execution spans hours.
+4. **Separated time scales.** The roles and the aims span months or years, and the execution spans hours.
 
 ## Modulators
 

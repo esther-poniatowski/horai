@@ -181,10 +181,10 @@
 > - **Consistency**: Components should adhere to a uniform structure and predictable behavior across the project.
 > - **Complexity**: Code should remain as lightweight as possible to achieve its purpose, limiting the number of components, layers or interconnection.
 > - **No Duplication (Don't Repeat Yourself, DRY)**: Redundant code should be avoided by abstracting common logic into a central component.
-> - **Clarity / Readability**: Code should be easy to read and understand, minimizing ambiguity in purpose, logic, control flow.
+> - **Clarity / Readability**: Code should be readable and understandable, minimizing ambiguity in purpose, logic, control flow.
 > - **Explicitness**: Code should avoid implicit behaviors or hidden dependencies, making all assumptions and operations clear.
 > - **Style**: Code should leverage language features and idiomatic constructs to achieve a visually appealing and compact syntax, reducing verbosity while maintaining expressiveness.
-> - **Usability**: The API, interface, or system should be intuitive and predictable, facilitating efficient interaction for developers or end users. It should be easy to use and learnable, minimize errors, provide feedback.
+> - **Usability**: The API, interface, or system should be intuitive and predictable, facilitating efficient interaction for developers or end users. It should be usable and learnable, minimize errors, provide feedback.
 > - **Encapsulation / Abstraction**: Implementation details should be hidden within modules or classes, exposing only necessary interfaces to external components.
 > - **Flexibility**: Code should be adaptable to changing requirements without significant restructuring.
 > - **Extensibility**: The design should allow new features and adaptations to new environments without modifying core logic (e.g. achieved through Open/Closed Principle (OCP)).

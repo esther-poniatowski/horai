@@ -60,7 +60,7 @@ The decision on [plannings across horizons](plannings-across-cycles.md) made one
   - A failure that a cycle cannot absorb passes to its parent.
   - An unscheduled planning writes its own entry in the log of plannings.
 - **Events of members.** Every planning may read the events of members to plan the coming iterations.
-- **Placement of a planning.** Each cycle declares where its planning sits in its iteration, independently of any cool-down. Plannings that fall on one date are held from the longest cycle to the shortest.
+- **Placement of a planning.** Each cycle declares where its planning takes place in its iteration, independently of any cool-down. Plannings that fall on one date are held from the longest cycle to the shortest.
 - **Time of a planning.** A cycle longer than the week reserves the duration of its planning in the week that holds the planning. The reserve is set aside before the shares are divided, as the budget of a preparation is, and belongs to the overhead. The reserve of the overhead per week covers the day plannings, the week planning and the close of each day, `PT1H25M` by default.
 - **Cool-down.** A **cool-down** is one span at the end of each iteration of a cycle, served by the reserves placed there. Each such reserve keeps the form of a bucket and adds only its placement. A cool-down is optional at every cycle, the round included.
   - A cool-down serves the work on debt, and absorbs overrun.
@@ -76,9 +76,9 @@ The decision on [plannings across horizons](plannings-across-cycles.md) made one
 
 - **One process at every cycle.** The author requires a process as uniform as possible across the agents, the users and the cycles.
 - **The log of plannings already names the cycle.** The entry of the log of plannings is keyed by its date and its cycle, and a committed record names that entry. Therefore, a declared cycle changes neither the form of a log entry nor that of a committed record.
-- **A rule follows the kind of record committed, not the length of the period.** The marks of the day commit nothing. A committed endeavor stays committed until it is paused, dropped or completed, as the decision on [milestones and roadmaps](milestones-and-roadmaps.md) states. A recurring task is always in the state `week`. Moreover, two default cycles already commit tasks: the week planning commits the tasks of the week, and the day planning commits the urgent tasks that it takes into the week.
+- **A rule follows the kind of record committed, not the length of the period.** The marks of the day commit nothing. A committed endeavor remains committed until it is paused, dropped or completed, as the decision on [milestones and roadmaps](milestones-and-roadmaps.md) states. A recurring task is always in the state `week`. Moreover, two default cycles already commit tasks: the week planning commits the tasks of the week, and the day planning commits the urgent tasks that it takes into the week.
 - **A property is stated once.** A cool-down that restated an amount, a bound and buckets would duplicate the form of a bucket.
-- **The method stays separate from the values of a domain,** as the decision on the [three-layer architecture](three-layer-architecture.md) states, so the cycles of a domain are declared, not built into the method.
+- **The method contains no value of a domain,** as the decision on the [three-layer architecture](three-layer-architecture.md) states, so the cycles of a domain are declared, not built into the method.
 - **A term of the references is kept where one exists,** as the [explicit names](explicit-names.md) state. In operations research, the planning horizon is the span that a plan covers, and a plan redone at each period over a longer horizon is a rolling horizon. Outside the reference notes, see Sethi and Sorger, "A theory of rolling horizon decision making", *Annals of Operations Research* 29 (1991), pages 387 to 415.
 
 ## Options weighed

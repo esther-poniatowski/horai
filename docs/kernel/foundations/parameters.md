@@ -51,7 +51,7 @@ All values are defaults without a source, unless a reference is named. The agent
 
 The decision on [cycles, horizons and operations](../../adr/cycles-horizons-and-operations.md) retires the parameters `cycle_length` and `ritual_durations`, since the declaration of each cycle states its period and the duration of its planning. The same decision renames `stall_cycles` and `orphan_cycles` to `stall_iterations` and `orphan_iterations`. That decision leaves open the names of the fields of a declaration.
 
-The decision on [allocation by target output and direction](../../adr/allocation-by-target-output-and-direction.md) retires the global cap `active_deliverables_max`, whose default was 3. Each bucket of the outer side may state its own cap, `active_max`, with no default. The same decision gives the floor on maintaining work no default amount: each profile proposes its own value. The same decision sizes the reserve for repairs from the logged load of the repairs, and states no default amount for it.
+The decision on [allocation by target output and effect](../../adr/allocation-by-target-output-and-effect.md) retires the global cap `active_deliverables_max`, whose default was 3. Each bucket of the outer side may state its own cap, `active_max`, with no default. The same decision gives the floor on maintaining work no default amount: each profile proposes its own value. The same decision sizes the reserve for repairs from the logged load of the repairs, and states no default amount for it.
 
 The decision on [decisions and events](../../adr/decisions-and-events.md) renames `stop_overruns` to `drop_overruns`. The verb drop replaces stop, cancel, refuse and decline.
 

@@ -12,18 +12,18 @@ aliases:
 ---
 # Buckets and capacity allocation
 
-> [!QUESTION] Goal: how does a class of work receive its time, which records hold the tasks that serve no deliverable, and where do the parties and the energy of the agent sit?
+> [!QUESTION] Goal: how does a class of work receive its time, which records hold the tasks that serve no deliverable, and where are the parties and the energy of the agent declared?
 
 The review of the first plan of the author exposed five defects. A share of the plannable week cannot state time whose amount others set, such as requests and the preparation of meetings. The worth of milestones was named by the field that carries it under one scale. Parties were free names, so a typo created a party. A finite group of loose tasks, such as the follow-up of a conference, had no parent. The energy hours, a stable property of the agent, sat in the typical week, which changes with the situation. A later review found that the stream, which received the time, mixed four attributes, as the decision on [roles, outputs and activities](roles-outputs-and-activities.md) states, and that its trigger repeated what the bound of its allocation states.
 
 > [!WARNING] Partly replaced
-> The decision on [dates, reviews and recurring tasks](dates-reviews-and-recurring-tasks.md) replaces the state `cycle` of a loose task. The decision on [allocation by target output and direction](allocation-by-target-output-and-direction.md) replaces the attachments of the two sides: the outer side attaches to the deliverables of a role or to types of asset, and the inner side to a direction.
+> The decision on [dates, reviews and recurring tasks](dates-reviews-and-recurring-tasks.md) replaces the state `cycle` of a loose task. The decision on [allocation by target output and effect](allocation-by-target-output-and-effect.md) replaces the attachments of the two sides: the outer side attaches to the deliverables of a role or to types of asset, and the inner side to a direction.
 
 ## Decision
 
 - **Bucket.** A **bucket** is a named amount of time. A bucket attaches to one of four objects:
   - on the **outer side**, a set of types of [final output](roles-outputs-and-activities.md), deliverable types or types of asset, such as articles and posters without slides, or tools. A task of a work package that names a deliverable or an asset inherits the type of that final output, and a task without a final output falls in the category **without final output**;
-  - on the **inner side**, a set of tasks stated by a filter on their [task class](workstreams-and-direction.md), their activity and the type of output that they produce. Examples are maintenance, the activities *surveying* and *watching*, and the tasks that produce figures;
+  - on the **inner side**, a set of tasks stated by a filter on their [task class](workstreams-and-effect.md), their activity and the type of output that they produce. Examples are maintenance, the activities *surveying* and *watching*, and the tasks that produce figures;
   - the [overhead](stores-of-actions-and-task-life.md);
   - no category, for the reserve that serves requests.
 - **Capacity allocation.** The **capacity allocation** follows one mechanism:
@@ -74,7 +74,7 @@ The review of the first plan of the author exposed five defects. A share of the 
   - The week planning fills the duration of preparation by default from the allocation, and the agent may adjust it; the check reports a duration that departs from the default.
 - **Worth.** The settings state `worth: {scale}`, where `scale` is `ordinal` or `cardinal`. A cardinal worth also states its `unit` and its `worth_per_hour`. Under an ordinal worth, the field `rank` of an item carries the order.
 - **Parties.** A file `parties.yml` declares each party with an identifier and a name. A field `party` or `accountable_to` names a declared party by its identifier, or an occasional party by a mapping `{name: ...}`. An undeclared identifier is an error.
-- **Loose tasks.** A loose task names its parent as the decision on [stores of actions and the life of a task](stores-of-actions-and-task-life.md) states. A folder keeps its loose tasks in its store of actions, beside the files that they touch. Captured work without a parent stays in the inbox until the week planning, as the decision on the [ratified ontology](ratified-ontology.md) states.
+- **Loose tasks.** A loose task names its parent as the decision on [stores of actions and the life of a task](stores-of-actions-and-task-life.md) states. A folder keeps its loose tasks in its store of actions, beside the files that they touch. Captured work without a parent remains in the inbox until the week planning, as the decision on the [ratified ontology](ratified-ontology.md) states.
 - **Finite work outside a deliverable.** A work package that names no parent, such as the follow-up of a conference, closes by its acceptance criteria, or by the closure of its tasks when it states none.
 - **Order of loose tasks.** Within a block, a loose task that is important and urgent precedes the work packages of the block. The other loose tasks follow the ranked work packages, in the order of their quadrant and of their importance.
 - **Planning.** The planning rituals are tasks of the overhead, whose reserve per week, at most `PT1H25M` by default, replaces the parameter `overhead_budget`. A cycle longer than the week reserves the duration of its planning in the week that holds the planning. That reserve belongs to the overhead, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states. The typical week gives the overhead its blocks.

@@ -30,8 +30,8 @@ The four features are [modulators](../kernel/foundations/problem-class.md#^modul
 
 ## Constraints that decide the principles
 
-- **One agent.** The method allocates one attention. The assignment of work among several persons is a different problem, with its own literature, and stays outside; the tasks of members enter the order of the work only.
-- **Arrivals must not be ranked against plans,** or the last arrival wins, as the [diagnosis](../kernel/foundations/diagnosis.md) states.
+- **One agent.** The method allocates one attention. The assignment of work among several persons is a different problem, with its own literature, and is excluded from the method; the tasks of members enter the order of the work only.
+- **Arrivals must not be ranked against plans,** or the last arrival takes precedence, as the [diagnosis](../kernel/foundations/diagnosis.md) states.
 - **A latency is not work.** The time of a party runs in parallel with the work of the agent, so it is an edge of the graph and not an item of the plan.
 - **Deferred payoff has no observable price.** A comparison in a unit starves the roles sensing and capability, which is the failure that the method corrects.
 

@@ -15,11 +15,11 @@ aliases:
 
 The week planning reads three core metrics, computed from the [log records](../../specification/log-record.md). ^core-metrics
 
-1. **Hours per bucket**, each compared with its amount according to its bound, as the [form of a bucket](capacity-allocation.md#^bucket-form) states. The time of verification of a delegated output, reported apart, is the time of the sessions of the user on the delegated task after the delivery or the response. That time counts as *evaluating*, as the decision on [members and delegation](../../adr/members-and-delegation.md) states. ^verification-time
+1. **Hours per bucket**, each compared with its amount according to its bound, as the [form of a bucket](capacity-allocation.md#^bucket-form) states. The time of verification of a delegated output, reported apart, is the time of the [sessions](../../specification/log-record.md#^session) of the user on the delegated task that start on or after the day of the delivery or the response, which its wait records in `received_on`. That time counts as *evaluating*, as the decision on [members and delegation](../../adr/members-and-delegation.md) states. ^verification-time
 2. **Ratio of time consumed to budget**, by [class of calibration](uncertainty-control.md#^calibration), with its median and its quantile.
 3. **Overhead of the method**, the hours of the tasks of the overhead over the week, against the reserve of the overhead.
 
-The week planning also reports the hours of each [workstream](../objects/activity.md#^workstream) as a view, as the decision on [workstreams and direction](../../adr/workstreams-and-direction.md) states.
+The week planning also reports the hours of each [workstream](../objects/activity.md#^workstream) as a view, as the decision on [workstreams and effect](../../adr/workstreams-and-effect.md) states.
 
 The values of the [indicators](../objects/role-and-aim.md#^indicator) of the standing outputs, the endeavors and the aims are stated by the agent, and not computed from the log records. The agent records each value in the [log of indicators](../../specification/log-record.md#^indicator-entry), `log/indicators/<year>.yml`, and `horai` computes none. When an indicator of a standing output states a level, it belongs to the standard of that output. An indicator with a level may also serve as an acceptance criterion or as a [threshold](../objects/role-and-aim.md#^threshold). An indicator without a level is only reported at the review, as the decision on [aims, criteria and thresholds](../../adr/aims-criteria-and-thresholds.md) states.
 

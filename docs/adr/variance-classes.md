@@ -23,7 +23,7 @@ Work is assigned to one of two [classes of variance](../kernel/objects/appetite.
 ## Constraints that decide the classes
 
 - **The Pareto assumption has no support for tasks.** Observed ratios of actual to estimated duration are close to log-normal, as the [distributions of duration](../references/duration-distributions.md) report.
-- **Under a log-normal law, the conclusion depends on the variance.** The [mean residual life](../kernel/processes/uncertainty-control.md#^mrl) stays near half a budget at $\sigma = 0.5$, and exceeds the budget and grows at $\sigma = 1$.
+- **Under a log-normal law, the conclusion depends on the variance.** The [mean residual life](../kernel/processes/uncertainty-control.md#^mrl) remains near half a budget at $\sigma = 0.5$, and exceeds the budget and grows at $\sigma = 1$.
 
 ## Options weighed
 

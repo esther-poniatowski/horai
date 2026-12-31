@@ -11,7 +11,7 @@ aliases:
 ---
 # Settings, profiles and records
 
-> [!QUESTION] Goal: where do the settings of a plan sit apart from its records, and which file declares the vocabulary of a domain apart from the situation of the agent?
+> [!QUESTION] Goal: where are the settings of a plan stored apart from its records, and which file declares the vocabulary of a domain apart from the situation of the agent?
 
 The tree of a plan mixed settings with records: `calendar/` held the typical week, which the rules read as a parameter, beside the cycles and the dates, which are records. The profile then mixed two kinds of content. The types of deliverable and their stages hold for any agent of a domain, whereas the allocation of time and the hours of energy belong to one agent. The yields of a stream named an effect of the work, not a property recorded on it, and no rule read them.
 

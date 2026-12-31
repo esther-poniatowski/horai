@@ -36,7 +36,7 @@ An **output** is an artifact or an attainment produced by the work, with a stand
 
 The [activities](activity.md) and their outputs form a bipartite **graph of production**. At its entry, the activities consume external resources. At its end, they yield the deliverables. Between the two, they produce outputs used by other activities. The graph may hold cycles, such as a draft revised after a review. ^graph-of-production
 
-- **Instance, type and class.** An output is an instance. Its output type is the type stated in the signatures of the activities, and its output class is its category below. The acts have an instance and a type, the task and the activity, and no class. The [workstream](activity.md#^workstream) of a task is derived from its target output and its direction, as the decision on [explicit names](../../adr/explicit-names.md) tabulates.
+- **Instance, type and class.** An output is an instance. Its output type is the type stated in the signatures of the activities, and its output class is its category below. The acts have an instance and a type, the task and the activity, and no class. The [workstream](activity.md#^workstream) of a task is derived from its target output and its effect, as the decision on [explicit names](../../adr/explicit-names.md) tabulates.
 - **Grain of the types.** The domain profile declares the output types under `output_types`, at the grain needed to state the signatures, not at the grain of each file. The domain profile also proposes predefined types of asset, grouped by nature, artifact or attainment, as stated below.
 - **A type carries no class.** A type such as code has instances under deliverables and under assets. A type may list the output classes admitted by its instances, in `output_classes`, as the types of management output admit only their own.
 
@@ -50,7 +50,7 @@ The **output class** of an output is one of five categories. ^output-class
 
 | Output class | [Target output](#^target-output) | Definition | Examples |
 | --- | --- | --- | --- |
-| deliverable | yes | an output yielded to a party under a role, one instance of an [aim](role-and-aim.md#^aim) | an article, a course, a released framework |
+| deliverable | yes | an output yielded to a party under a role, of a type that the role delivers | an article, a course, a released framework |
 | intermediate output | no | an output used only inside another output, and charged to that output; it may be shipped with that output | the data of a simulation, a figure of an article, a figure of the documentation of a library |
 | asset | yes | an output kept by the agent to serve its future work | a tool, a template, a grading scale, a competence, the network of contacts |
 | management output | yes | an output charged to the [overhead](work-hierarchy.md#^levels) | a plan of a period, a review of a period, the settings |
@@ -76,7 +76,7 @@ The charge of an output reused across deliverables or shared between roles is st
 
 ## Target output
 
-A **target output** is an output not embedded in another output: a deliverable, an asset or a management output. The target output of a task is the output to which its hours are charged. That output is read from the parent of the task, as the decision on [workstreams and direction](../../adr/workstreams-and-direction.md) states. ^target-output
+A **target output** is an output not embedded in another output: a deliverable, an asset or a management output. The target output of a task is the output to which its hours are charged. That output is read from the parent of the task, as the decision on [workstreams and effect](../../adr/workstreams-and-effect.md) states. ^target-output
 
 - A task of a work package that names a deliverable or an asset takes that target output. The rule holds even when the task produces another output, such as a figure.
 - A task of a work package that names an [endeavor record](#^endeavor-record) takes the standing output named in the `serves` of that endeavor.
@@ -89,10 +89,10 @@ A **target output** is an output not embedded in another output: a deliverable, 
 A target output either completes or stands, as the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) states. ^standing
 
 - **One-shot deliverable.** A one-shot deliverable completes once its acceptance criteria hold, such as an article. Its record fuses the output with its single [endeavor](milestone.md#^endeavor).
-- **Standing deliverable.** A type of deliverable states `completes`, `true` by default, and a type with `completes: false` is standing. A standing deliverable never completes, states a [standard](role-and-aim.md#^standard) of indicators, and receives maintaining work, such as the platform of a team or a course taught each year. A deliverable may override the value of its type, since the type `software` holds both a script and a maintained library.
+- **Standing deliverable.** A type of deliverable states `completes`, `true` by default, and a type with `completes: false` is standing. A standing deliverable never completes, states a [standard](role-and-aim.md#^standard) of indicators, and receives maintaining work, such as the platform of a team or a course taught each year. The value may differ between the deliverables of a type, since the type `software` holds both a script and a maintained library. `tracking` reads the value from the deliverable alone, and an absent value means `true`, as the rule on the [completion of a deliverable](../../adr/tracking-and-planning.md#^completes) states. Therefore, a deliverable of a standing type states `completes: false`.
 - **Asset.** Every asset is a standing output, and states a standard.
 - **Declaration.** A standing deliverable is declared, as an asset is, and only its [endeavors](milestone.md#^endeavor) are committed.
-- **No change of kind.** A one-shot deliverable stays one-shot, and no deliverable passes from one kind to the other. A new edition is a new one-shot deliverable, which names the former edition in `derived_from`.
+- **No change of kind.** A one-shot deliverable remains one-shot, and no deliverable passes from one kind to the other. A new edition is a new one-shot deliverable, which names the former edition in `derived_from`.
 - **End of a standing output.** When the service of a standing output ends, the output is **retired**, by the [events of a standing output](milestone.md#^standing-output-events). When an effort will not be carried out, the effort is dropped instead, by the [events of an endeavor](milestone.md#^computed-status).
 
 ## Nature
@@ -142,7 +142,7 @@ The published works of others remain external resources.
 
 ## Release of an asset
 
-When the agent hands an asset to a party, such as a tool released as a framework, the record of the asset stays and changes class. From that release, the output is a standing deliverable of a role, as the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) states. The record keeps its identifier and its events, and moves from `plan/assets/` to `plan/deliverables/`. After the move, the record takes the schema of a deliverable, `horai:deliverable@1`, and states `completes: false`. Its field `aim` names an aim on a type of standing deliverable, from which the role follows. The record adds the event `released`, among the [events of a standing output](milestone.md#^standing-output-events). A change of class is no change of [kind](#^standing), since the kind separates one-shot outputs from standing outputs. The released output stands before and after its release. ^release
+When the agent hands an asset to a party, such as a tool released as a framework, the record of the asset remains and changes class. From that release, the output is a standing deliverable of a role, as the decision on [standing outputs and endeavors](../../adr/standing-outputs-and-endeavors.md) states. The record keeps its identifier and its events, and moves from `plan/assets/` to `plan/deliverables/`. After the move, the record takes the schema of a deliverable, `horai:deliverable@1`, and states `completes: false`. Its field `type` names a type of standing deliverable delivered by a role. The record adds the event `released`, among the [events of a standing output](milestone.md#^standing-output-events). A change of class is no change of [kind](#^standing), since the kind separates one-shot outputs from standing outputs. The released output stands before and after its release. ^release
 
 ## Open questions
 

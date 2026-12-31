@@ -14,7 +14,7 @@ aliases:
 ---
 # Dates and urgency
 
-> [!QUESTION] Goal: which records carry which kinds of date, who sets each date, and which rule reads it, so that urgency stays meaningful?
+> [!QUESTION] Goal: which records carry which kinds of date, who sets each date, and which rule reads it, so that urgency remains meaningful?
 
 The decision on [milestones and roadmaps](milestones-and-roadmaps.md) placed every deadline on a milestone. An assessment against the reference frameworks found four defects in that placement:
 

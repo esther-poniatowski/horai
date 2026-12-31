@@ -17,13 +17,13 @@ The method risks becoming the sink that it corrects: a planning system that abso
 
 The core holds what is needed to answer the control questions of classification, allocation, placement, commitment, ordering and termination for an agent with no modulator. ^core
 
-The core rests on `tracking`, the part of the software that records the work and the time, as the decision on [tracking and planning](../../adr/tracking-and-planning.md) states. An agent may use `tracking` before it adopts the core.
+The core rests on `tracking`, the part of the software that records the work and the time, as the decision on [tracking and planning](../../adr/tracking-and-planning.md) states. An agent may use `tracking` before it adopts the core. `tracking` also holds the deliverables, the assets and the endeavor records. Therefore, such an agent can name the parent of each task, and read the time spent per output.
 
 | Element | Objects and rules |
 | --- | --- |
 | Separation of inventory and commitment | the states `backlog`, `round` and `week` by default, with a hidden backlog |
-| Classification | the roles, the aims on the deliverable types of the roles and on the types of asset, the output class of each target output, and the activity, the direction and the workstream of each task |
-| Allocation by bucket | the shares of the outer side on the deliverables of each role and on the types of asset, the floors and ceilings of the inner side on each direction, and the reserves of the overhead, of the urgent repairs and of the work without a target output |
+| Classification | the roles, with the types of deliverable that each role delivers and the types of asset that serve it, the optional aims on these types, the output class of each target output, and the activity, the effect and the workstream of each task |
+| Allocation by bucket | the shares of the outer side on the deliverables of each role and on the types of asset, the floors and ceilings of the inner side on each effect, and the reserves of the overhead, of the urgent repairs and of the work without a target output |
 | Placement | the appointments and the reserves of their preparations, removed from the plannable time, and the blocks |
 | Results | the roadmaps of milestones of the [endeavors](../objects/milestone.md#^endeavor), one-shot deliverables and endeavor records, work packages for the next milestone, each with its output or its question and optional acceptance criteria, and question tasks |
 | Termination | appetites for exploratory work, estimates for routine work, the time box of a question task, a checkpoint at any consumed budget, and the drop by default |
@@ -31,7 +31,7 @@ The core rests on `tracking`, the part of the software that records the work and
 | Observation | the clock entries on tasks, from which the time spent is computed, the decision entries, and the deviation entries |
 | Plannings | the season planning, the round planning, the week planning and the day planning, one for each default [cycle](../objects/cycle.md), each writing one entry in the log of plannings |
 
-The floors of the inner side bound a direction, as the decision on [allocation by target output and direction](../../adr/allocation-by-target-output-and-direction.md) states. The floor on maintaining work has no default amount, since a floor suits only planned demand that exists, and each profile proposes its own value. The band of the inner side bounds the planned maintaining work, deferred fixes included. The urgent repairs draw on the reserve for repairs. That reserve belongs to the core, since every plan holds outputs that can fail.
+The floors of the inner side bound an effect, as the decision on [allocation by target output and effect](../../adr/allocation-by-target-output-and-effect.md) states. The floor on maintaining work has no default amount, since a floor suits only planned demand that exists, and each profile proposes its own value. The band of the inner side bounds the planned maintaining work, deferred fixes included. The urgent repairs draw on the reserve for repairs. That reserve belongs to the core, since every plan holds outputs that can fail.
 
 ## Options
 
@@ -56,7 +56,7 @@ The core costs 85 minutes in a week that holds no planning of a longer cycle, as
 
 - **Options add their own time.** The feasibility test, the review of waits and the reading of buffers add about 10 to 20 minutes a week each when their option is on. A full configuration, such as the [consultant profile](../../profiles/consultant.md) as an example, reaches about 2.5 hours a week on average. The average spreads the round planning and the season planning over their periods, $60/6 + 120/12 = 20$ minutes a week, over the core of 85 minutes.
 - **Work is not overhead.** The triage of a request is reactive work and is charged to the reserve that serves requests. The checkpoint of a work package is charged to the work package.
-- **Tooling removes the rest.** The computation of the views, the metrics, the percentiles, the timestamps of requests and the feasibility test is done by `horai`, and not by hand.
+- **Tooling removes the rest.** The computation of the views, the metrics, the percentiles, the timestamps of requests and the feasibility test is done by `horai`, and not by the agent.
 - **The overhead is measured.** The plannings are the recurring loose tasks `day-planning`, `week-planning`, `round-planning` and `season-planning` of the [overhead](../../adr/stores-of-actions-and-task-life.md), and the typical week gives the overhead its blocks. The time of the plannings is clocked like any work.
 - **The overhead is bounded by a reserve.** The overhead receives the [reserve of the plannings](../processes/capacity-allocation.md#^planning-reserve). The default amount of that reserve is the cost of the core above, in a week that holds no planning of a longer cycle. When a profile turns on options, the agent may raise the reserve, in its agent settings, by the time added by those options.
 - **An overrun of the reserve is a deviation.** When the tasks of the overhead exceed its reserve over an iteration of the cycle that allocates on the outer side, the round by default, an option is turned off or a planning shortened.

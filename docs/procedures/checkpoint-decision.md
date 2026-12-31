@@ -23,4 +23,4 @@ The decision applies the rules of [uncertainty control](../kernel/processes/unce
 7. **Log.** Record the decision entry, whose ratio is censored for a drop or a reduction, for the [calibration](../kernel/processes/uncertainty-control.md#^calibration).
 
 > [!WARNING]
-> Renewal is the easy outcome. Its rationale must name a fact that was unknown when the first budget was set.
+> Renewal is the outcome that changes nothing in the plan. Its rationale must name a fact that was unknown when the first budget was set.

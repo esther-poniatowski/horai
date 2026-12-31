@@ -12,7 +12,7 @@ aliases:
 
 > [!QUESTION] Goal: which names do the fields of the records and their values take, so that an author reads a record without the glossary?
 
-The terms "theme", "enablement", "capability", "cycle", "role" and "regime" were each questioned by the author, and the first four were corrected one at a time. The defect is one class: a name that states a category of the method instead of the question that the field answers, such as `role`, `regime`, `kind` or `options`, or an everyday word given a meaning of its own, such as `floor`, `standing`, `held` or `releases`.
+The terms "theme", "enablement", "capability", "cycle", "role" and "regime" were each questioned by the author, and the first four were corrected one at a time. The defect is one class in two forms. The first form is a name that states a category of the method instead of the question that the field answers, such as `role: production`, `regime: pulled`, the deadline `kind: hard` or `options`. The second form is an everyday word given a meaning of its own, such as `floor`, `standing`, `held` or `releases`. The defect belongs to the field and not to the word. Therefore, the tables of this decision adopt `role` of a deliverable and `kind` of a party. The value of each names an object declared in the settings: a role of the agent, or a kind of party in the domain profile.
 
 > [!WARNING] Partly replaced
 > The decision on [buckets and capacity allocation](buckets-and-capacity-allocation.md) replaces the names `worth: {by}` and `permanent-area`, and the forms of allocation. The decision on [properties apart from the trigger](properties-apart-from-the-trigger.md) replaces the placement of energy by trigger, which justified the removal of `slots`. The decision on [dates, reviews and recurring tasks](dates-reviews-and-recurring-tasks.md) retires the record of the week and its field `starts_on`. The decision on [settings, profiles and records](settings-and-profiles.md) retires `yields`. The decision on [keyed records, groups of fields and requests](keyed-records-groups-and-requests.md) replaces `marked_for`, `main_objective`, `follow_up`, `awaits`, `hands_off` and `riskiest`. The decisions on [roles, outputs and activities](roles-outputs-and-activities.md) and on [buckets and capacity allocation](buckets-and-capacity-allocation.md) retire the names of the stream, `yields` and `triggered_by` included.
@@ -21,9 +21,9 @@ The terms "theme", "enablement", "capability", "cycle", "role" and "regime" were
 
 - **Criterion.** A field name, read with its value in a record, states what the value means without the glossary. The criterion binds the keys and the values alike. It complements the rule of terms of the [alignment with the time-management course](time-management-alignment.md), which takes a term of the references where one exists.
 - **Renames.** The names of the tables below replace the current ones. A name absent from the tables is kept, such as `title`, `deadline`, `budget`, `importance`, `steps`, `depends_on`, `prepares`, `non_negotiable` and `overhead`.
-- **Instances, types and classes.** The names of outputs and of acts follow one scheme, an instance and its type on each side, and a class on the side of outputs, as the [table of outputs and activities](#outputs-and-activities) states. The workstream of a task is derived from the output class of its target output and from its direction.
+- **Instances, types and classes.** The names of outputs and of acts follow one scheme, an instance and its type on each side, and a class on the side of outputs, as the [table of outputs and activities](#outputs-and-activities) states. The workstream of a task is derived from the output class of its target output and from its effect.
 - **References.** A value names another record or entry in one of two forms:
-  - a record of the plan, by its identifier, unique in the plan, as in `serves`, `depends_on`, `link` and `derived_from`;
+  - a record of the plan, by a logical target of Anagraphe that holds its identifier, unique in the plan, as in `serves`, the `on` of `depends_on`, `link` and `derived_from`, by the rule on [references](tracking-and-planning.md#^references);
   - an entry of the settings, under a key that names its map, as in `attaches_to: {deliverables_of: researcher}` and `declared_by: {aim: domain-competence}`.
 
   The key is required because an entry of the settings may share its name with a record of the plan or with an entry of another map. When every value of a field comes from one map, such as the parties of `evaluated_by`, the field needs no key.
@@ -77,15 +77,15 @@ The decisions on [aims and targets](aims-and-targets.md), on [answers, decisions
 
 ### Outputs and activities
 
-The decisions on [roles, outputs and activities](roles-outputs-and-activities.md), on [workstreams and direction](workstreams-and-direction.md), on the [vocabulary of activities](activity-vocabulary.md) and on [answers, decisions and outputs](answers-decisions-and-outputs.md) adopt the names below.
+The decisions on [roles, outputs and activities](roles-outputs-and-activities.md), on [workstreams and effect](workstreams-and-effect.md), on the [vocabulary of activities](activity-vocabulary.md) and on [answers, decisions and outputs](answers-decisions-and-outputs.md) adopt the names below.
 
 | Level | Output side | Side of acts |
 | --- | --- | --- |
 | instance | output | task |
 | type | output type | activity, a verb applied to an output type |
-| class | output class | none: the workstream is derived from the output class and the direction |
+| class | output class | none: the workstream is derived from the output class and the effect |
 
-The use of an output belongs to an edge of the graph of production, the signature to the activity, and the direction to the task.
+The use of an output belongs to an edge of the graph of production, and the signature and the effect to the activity, from which a task takes its effect.
 
 | Current | New | Question answered |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ The decision on [members and delegation](members-and-delegation.md) adopts the n
 
 | Current | New | Question answered |
 | --- | --- | --- |
-| automated agent, as a party of the relation `delegates` | member, declared in `plan/team.yml` under `members` | which agent run works on the tasks of the plan under the control of the user? |
+| automated agent, as a party of the relation `delegates` | member, declared in `settings/team.yml` under `members` | which agent run works on the tasks of the plan under the control of the user? |
 | — | `name`, `description`, `joined`, `left` of a member | how is the member called, what is it for, and when did it join and leave the team? |
 | — | `author` · `assignee` of a task, with `user` reserved for the user | who recorded the task, and who acts on it next? |
 | — | `acknowledged` of a task, replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | when did a planning last accept that the task must be carried out? |
@@ -130,7 +130,7 @@ The author ratified the names below for content that the decisions had ratified 
 | --- | --- | --- |
 | file of the agent settings | `settings/agent-settings.yml`, of type `horai:agent-settings@1` | which file declares the roles, the aims and the buckets of the agent? |
 | file of the domain profile | `settings/domain-profile.yml`, of type `horai:domain-profile@1`, formerly `settings/profile.yml` | which file adds to or overrides the default domain profile? |
-| file of the team | `plan/team.yml`, of type `horai:team@1` | which file declares the members? |
+| file of the team | `settings/team.yml`, of type `horai:team@1` | which file declares the members? |
 | file of an asset | `plan/assets/<id>.yml`, of type `horai:asset@1` | which record holds one asset? |
 | file of the log of plannings | `log/plannings/<month>.yml`, of type `horai:planning-log@1` | where are the plannings held in a month logged? |
 | types of output of the domain profile | `output_types: {<id>: {description, output_classes}}` | which types of output does the domain declare, and which output classes do their instances admit? |
@@ -144,7 +144,7 @@ The author ratified the names below for content that the decisions had ratified 
 | a threshold on an indicator | `{indicator: active-collaborations, bound: at_least, level: 20, per: P1Y}` | which level must the indicator reach by the close of each period? |
 | admission criteria of an aim | `admission: {ready_when, active_during}`, replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | which recorded facts must hold, and within which period may a deliverable of the aim be active? |
 | name and attachment of a bucket | the key of the bucket under `buckets`, and `attaches_to` | how is the bucket named, and which object does it attach to? |
-| role of a deliverable | `role` | which role requires the deliverable? |
+| role of a deliverable | `role` | which role delivers the deliverable, and receives its hours? |
 | completion of a deliverable | `completed`, replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | on which date did the deliverable become done? |
 | fields of an asset | `title`, `type`, and `indicators`, whose entries with a level form its standard | what is the asset, of which type, and which standard does it meet? |
 | parent of a work package or of a loose task | `serves`: a deliverable, an investment, an asset or `overhead`; the investment is replaced by the names of [standing outputs and endeavors](#standing-outputs-and-endeavors) | which target output does the work serve? |
@@ -171,7 +171,7 @@ The decision on [cycles, horizons and operations](cycles-horizons-and-operations
 | readjust · readjustment | *adjust* · unscheduled planning | which operation restores a plan, and which planning does an event trigger? |
 | record of a cycle `horai:cycle@1`, under `calendar/cycles/` | record of an iteration `horai:iteration@1`, under `calendar/iterations/` | which iteration of which declared cycle does the record date? |
 | `cycle_length` | retired: the period stated in the declaration of the round | how long is a round? |
-| `stall_cycles` · `orphan_cycles` | `stall_iterations` · `orphan_iterations` | over how many iterations of the cycle that commits the work packages does a deliverable stall, or a loose task stay uncommitted? |
+| `stall_cycles` · `orphan_cycles` | `stall_iterations` · `orphan_iterations` | over how many iterations of the cycle that commits the work packages does a deliverable stall, or a loose task remain uncommitted? |
 | `recurs`: `daily` · `weekly` · `cycle`; the designator `C`, as in `P2C` | the key of a declared cycle, or a count of the iterations of a named cycle | how often does the task come back? |
 | commitment state `cycle` | the key of the cycle that commits the record: `round` by default | to which cycle is the record committed? |
 | `ritual_durations` with `day_planning`, `week_planning`, `round_planning` and `season_planning` | retired: the duration stated in the declaration of each cycle | how long may each planning last? |
@@ -183,8 +183,8 @@ Five decisions adopt the names below:
 - the decision on [outputs and capital](outputs-and-capital.md);
 - the decision on [aims, criteria and thresholds](aims-criteria-and-thresholds.md);
 - the decision on [milestones and roadmaps](milestones-and-roadmaps.md);
-- the decision on [allocation by target output and direction](allocation-by-target-output-and-direction.md);
-- the decision on [workstreams and direction](workstreams-and-direction.md).
+- the decision on [allocation by target output and effect](allocation-by-target-output-and-effect.md);
+- the decision on [workstreams and effect](workstreams-and-effect.md).
 
 | Current | New | Question answered |
 | --- | --- | --- |
@@ -209,11 +209,11 @@ Five decisions adopt the names below:
 | set aside | `paused`, a status of a deliverable or an investment, where the investment is replaced by the names of [standing outputs and endeavors](#standing-outputs-and-endeavors), beside `awaiting-admission`, `active`, `stopped` and `done`; the statuses are replaced by the names of [dates, decisions and events](#dates-decisions-and-events) | is the deliverable or the investment set aside, to be offered again? |
 | view "Roadmap" | view "Milestones" | which view lists the milestones of the plan? |
 | `stall_iterations`, counted while the phase of a deliverable does not advance | `stall_iterations`, counted while a roadmap reaches no milestone, for a signal that calls for a decision | over how many iterations does a roadmap stall before a decision is called for? |
-| bucket of the outer side on types of final output; filter of the inner side on the task class, the activity and the type produced | bucket of the outer side on the deliverables of a role or on types of asset; bucket of the inner side on a direction, `maintains` or `improves`, optionally `within` a bucket of the outer side | which object does the bucket attach to? |
+| bucket of the outer side on types of final output; filter of the inner side on the task class, the activity and the type produced | bucket of the outer side on the deliverables of a role or on types of asset; bucket of the inner side on an effect, `maintains` or `improves`, optionally `within` a bucket of the outer side | which object does the bucket attach to? |
 
 ### Dates, decisions and events
 
-The decisions on [dates and urgency](dates-and-urgency.md) and on [decisions and events](decisions-and-events.md), and the amendments of the decisions on [workstreams and direction](workstreams-and-direction.md), on [allocation by target output and direction](allocation-by-target-output-and-direction.md), on [aims, criteria and thresholds](aims-criteria-and-thresholds.md) and on [milestones and roadmaps](milestones-and-roadmaps.md), adopt the names below.
+The decisions on [dates and urgency](dates-and-urgency.md) and on [decisions and events](decisions-and-events.md), and the amendments of the decisions on [workstreams and effect](workstreams-and-effect.md), on [allocation by target output and effect](allocation-by-target-output-and-effect.md), on [aims, criteria and thresholds](aims-criteria-and-thresholds.md) and on [milestones and roadmaps](milestones-and-roadmaps.md), adopt the names below.
 
 | Current | New | Question answered |
 | --- | --- | --- |
@@ -226,7 +226,7 @@ The decisions on [dates and urgency](dates-and-urgency.md) and on [decisions and
 | `follow_up` of a wait | `follow_up_on` | on which day is the party reminded? |
 | `sent` of a request | `sent_on` | on which day was the request sent? |
 | `received` of a wait | `received_on` | on which day did the response arrive? |
-| `joined` · `left` of a member | `joined_at` · `left_at` | on which day did the member join the team, and on which day did it leave? |
+| `joined` · `left` of a member | `joined_at` · `left_at` | at which moment did the member join the team, and at which moment did it leave? |
 | `accepted` of the review of a request | `accepted_on` | on which day did the review accept the delegated output? |
 | `arrived` · `responded` of a request entry | `arrived_at` · `responded_at` | when did the request arrive, and when was it answered? |
 | `start` · `end` of an iteration | `starts_on` · `ends_on` | on which day does the iteration start, and on which day does it end? |
@@ -244,8 +244,8 @@ The decisions on [dates and urgency](dates-and-urgency.md) and on [decisions and
 | status `stopped` · `done`; event `cancelled` of a task | event `dropped` · `completed` | did the record end without its result, or was it completed? |
 | — | `trigger: schedule` · `condition` · `debt` · `fault` of a maintaining task | by which event did the issue become known? |
 | — | reserve for repairs | which reserve serves the unplanned maintaining work, the urgent repairs? |
-| `roles: {<id>: {aims}}` · `capital: {aims}` | `roles: {<id>: {missions, evaluated_by, delivers, served_by}}`, and the optional `aims: {<id>: {type, thresholds, commitment_criteria, acceptance_criteria, indicators}}` | which roles does the agent hold, which types does each require or use, and which criteria do the aims state? |
-| — | `aim` of a deliverable or an asset, from which its type follows | which aim does the output serve? |
+| `roles: {<id>: {aims}}` · `capital: {aims}` | `roles: {<id>: {missions, evaluated_by, delivers, served_by}}`, and the optional `aims: {<id>: {type, thresholds, commitment_criteria, acceptance_criteria, indicators}}` | which roles does the agent hold, which types does each deliver or is served by, and which criteria do the aims state? |
+| — | `aim` of a deliverable or an asset, from which its type follows, replaced by the row on the type of an output below | which aim does the output serve? |
 
 ### Standing outputs and endeavors
 
@@ -257,7 +257,7 @@ The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.
 | `milestones` of a type of asset, the template of the endeavors on its assets | `endeavors: {<type>: {milestones, predictability, ...}}` of a type of standing output, a type of asset or a standing type of deliverable; the type of a one-shot deliverable is the type of its endeavor | which types of endeavor change the outputs of the type, and with which template, predictability and defaults? |
 | — | `type` of an endeavor record, optional, the key of a type of endeavor among the `endeavors` of the type of the output named in `serves`; an endeavor record without a type states its own milestones | from which type does the endeavor read the template of its roadmap? |
 | entry `{on, asset, indicator, value}` of the log of indicators | `{on, output, indicator, value}`, where `output` names a standing deliverable or an asset, beside `{on, aim, indicator, value}` | which standing output does an observed value of an indicator measure? |
-| investment, a plan record `plan/investments/<id>.yml` | endeavor on a standing output, a plan record `plan/endeavors/<id>.yml` of type `horai:endeavor@1`, with `title`, `serves`, `acceptance_criteria`, `milestones` and `events`; `serves` replaces `asset`; a one-shot deliverable stays a deliverable record that carries the fields of an endeavor | which record holds one bounded effort? |
+| investment, a plan record `plan/investments/<id>.yml` | endeavor on a standing output, a plan record `plan/endeavors/<id>.yml` of type `horai:endeavor@1`, with `title`, `serves`, `acceptance_criteria`, `milestones` and `events`; `serves` replaces `asset`; a one-shot deliverable remains a deliverable record that carries the fields of an endeavor | which record holds one bounded effort? |
 | investment, for a bounded effort on an asset | retired: an endeavor on an asset, whose side follows from `serves` | — |
 | side of a role · side of the capital | side of the deliverables · side of the assets | is the output yielded to a party, or kept by the agent for its future work? |
 | — | flow · stock | does a rule count the endeavors over a period, or measure the standing outputs at a date? |
@@ -265,16 +265,21 @@ The decision on [standing outputs and endeavors](standing-outputs-and-endeavors.
 | — | event `retired` of a standing output | on which date did the service of a standing output end? |
 | knowledge of the state of the art · knowledge of needs and open problems, two assets | `field-knowledge`, one type of asset whose standard holds one indicator for each | which asset holds the knowledge of the agent about its field? |
 | gate of an endeavor | `decides: [continue, drop]` on a milestone, among `continue`, `pause`, `reduce` and `drop` | which decisions does the planning take when the milestone is reached? |
-| `output` · `aim` of an entry of the log of indicators, formerly `asset` | `declared_by: <identifier>` · `declared_by: {aim: <key>}` | which record declares the indicator whose value is logged? |
+| `output` · `aim` of an entry of the log of indicators, formerly `asset` | `declared_by: {id: <identifier>}`, a logical target · `declared_by: {aim: <key>}` | which record declares the indicator whose value is logged? |
 | the competence of the agent, untyped in four profiles | `domain-competence`, one type of asset | which asset holds a competence of the agent, in a domain or in a craft? |
 | a kind of party in the plural, such as `co-authors` or `students` | the singular, `co-author` or `student` | which kind classifies one party? |
 | — | `continued`, in the entry of a planning triggered by a gate | which endeavors did the planning continue at a gate? |
 | `roles` of an aim, then `requires` · `uses` of a role | `delivers` · `served_by` of a role | which types of deliverable does the role deliver, and which types of asset serve it? |
 | `description` of a role | `missions`, one clause per mission | which missions does the role hold? |
 | `direction` of an activity, `maintains` or `improves` | `effect` | does the work retain or restore the standard of its output, or raise it? |
-| `aim` of a deliverable or an asset, from which its type followed | `type`, with `role` when several roles require the type, and the optional `aim` | which type is the output, which role is charged, and which criteria read it? |
+| `aim` of a deliverable or an asset, from which its type followed | `type`, with `role` when several roles deliver the type, and the optional `aim` | which type is the output, which role is charged, and which criteria read it? |
+| `author` · `assignee` · `acknowledgement` of a task | computed from the events `created`, `delegated` and `acknowledged` | who created the task, who performs it, and has the user understood it? |
+| — | `to` of the event `delegated` · `as` of the event `acknowledged` | to whom does a delegation pass the task, and with which value is it acknowledged? |
+| `completes` of a deliverable, inherited from its type | `completes` stated on the deliverable, `true` when absent | does the deliverable complete, or does it stand? |
+| the key of the wait of a request, under no fixed name | `wait: {id: <key>}`, a logical target, in `coordination.request` | which wait holds the response that the request awaits? |
+| — | event `reopened` of a recurring task, on the day on which its rule opened it | on which day was the recurring task open again? |
 | a reserve attached to no category | `attaches_to: none` | which object does a reserve that serves no category attach to? |
-| the object of a bucket, written as a bare name | `attaches_to: {deliverables_of: <role>}` · `{asset_types: [<type of asset>]}` · `{effect: maintains}` · `overhead` · `none` | does the bucket attach to a role, a set of types of asset, a direction, the overhead or no category, and to which one? |
+| the object of a bucket, written as a bare name | `attaches_to: {deliverables_of: <role>}` · `{asset_types: [<type of asset>]}` · `{effect: maintains}` · `overhead` · `none` | does the bucket attach to a role, a set of types of asset, an effect, the overhead or no category, and to which one? |
 | `preparation_default`, a duration in the agent settings | retired: the work of the deliverable expected, or the `preparation` of the appointment | — |
 | — | `type` of a threshold on a count, `{count, per, milestone, type}`, optional | which type of endeavor does the count read? |
 | — | a kind of party in `reached_by` of a template, such as `co-author` or `journal`, resolved on each deliverable | which kind of party reaches the milestone of a template? |

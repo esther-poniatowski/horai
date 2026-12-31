@@ -23,7 +23,7 @@ Records the choices of method that later work on `horai` must respect, so that a
 - [Ratified commitments](ratified-commitments.md): records which commitments of the method the author ratified, and the non-negotiable mark
 - [Ratified ontology](ratified-ontology.md): records the objects that the software manipulates
 - [Record formats](record-formats.md): decides in which files and notations the records of a plan are stored
-- [Distributed records](distributed-records.md): decides how the records of a plan sit beside the projects and folders that they concern
+- [Distributed records](distributed-records.md): decides where the records of a plan are stored among the projects and folders that they concern
 - [Alignment with the time-management course](time-management-alignment.md): decides which methods of the course the method takes up, and how its terms relate to theirs
 - [Typical week and types of deliverable](typical-week-and-deliverable-types.md): decides how the time of the agent and the kinds of its results are recorded
 - [Explicit names](explicit-names.md): decides the names of the fields of the records and of their values
@@ -36,13 +36,13 @@ Records the choices of method that later work on `horai` must respect, so that a
 - [Strategic review and recurrence rules](strategic-review-and-recurrence-rules.md): decides the procedure of the strategic review, and the rules by which a task recurs
 - [Keyed records, groups of fields and requests](keyed-records-groups-and-requests.md): decides how the records of a store are identified, and how a task states its dates, risk, dependencies, exchanges and marks of the day
 - [Answers, decisions and outputs](answers-decisions-and-outputs.md): decides how a task states the output that it produces and the fields that its activity calls for, and how a work package names its result
-- [Settings, profiles and records](settings-and-profiles.md): decides where the settings of a plan sit apart from its records, and which file declares the vocabulary of a domain
+- [Settings, profiles and records](settings-and-profiles.md): decides where the settings of a plan are stored apart from its records, and which file declares the vocabulary of a domain
 - [Parties, derived deliverables and the lifetimes of the profile](parties-and-derived-deliverables.md): decides where a party is described, how a derived deliverable counts under the cap, and whether the situation carries a date
 - [Uniform selection and recurrence](uniform-selection-and-recurrence.md): decides the single rule by which a cycle selects its items, the time of every stream with committed work, and the periods of appointments
 - [Ratified core rules](ratified-core-rules.md): fixes the rules of the core before the first increment, and ratifies the amendments of its documentation gate
 - [Roles, outputs and activities](roles-outputs-and-activities.md): decides how a piece of work is classified by its role, its outputs and its activities
-- [Workstreams and direction](workstreams-and-direction.md): decides how the relation of a task to the capacity of the agent follows from its target output and its direction
-- [Vocabulary of activities](activity-vocabulary.md): decides which activities the default domain profile declares, with their signatures and default directions
+- [Workstreams and effect](workstreams-and-effect.md): decides how the relation of a task to the capacity of the agent follows from its target output and its effect
+- [Vocabulary of activities](activity-vocabulary.md): decides which activities the default domain profile declares, with their signatures and their effects
 - [Aims and targets](aims-and-targets.md): decides what an aim states, and how the season planning compares each role with its targets and admits its deliverables
 - [Classes of service](classes-of-service.md): decides what the class of service of a task names, and how the response to a request is named
 - [Members and delegation](members-and-delegation.md): decides how the AI agent runs to which the user delegates work enter a plan
@@ -53,7 +53,7 @@ Records the choices of method that later work on `horai` must respect, so that a
 - [Outputs and capital](outputs-and-capital.md): decides into which classes the outputs of the work fall, and which bounded effort serves an asset
 - [Aims, criteria and thresholds](aims-criteria-and-thresholds.md): decides on which objects an aim bears, and which kinds of criterion it states
 - [Milestones and roadmaps](milestones-and-roadmaps.md): decides how the way of an endeavor to its completion is recorded and planned
-- [Allocation by target output and direction](allocation-by-target-output-and-direction.md): decides along which axes the capacity allocation divides and bounds the time of the agent
+- [Allocation by target output and effect](allocation-by-target-output-and-effect.md): decides along which axes the capacity allocation divides and bounds the time of the agent
 - [Dates and urgency](dates-and-urgency.md): decides which records carry which dates, who sets each date, and which rule reads it
 - [Decisions and events](decisions-and-events.md): decides which decisions a planning takes on each record examined, and how each record keeps their history
 - [Standing outputs and endeavors](standing-outputs-and-endeavors.md): decides which outputs stand and which complete, and how a bounded effort names the output changed by it

@@ -24,7 +24,7 @@ aliases:
 ## Constraints that decide the terms
 
 - **A conventional term keeps its definition,** as the rule of terms of the [alignment with the time-management course](time-management-alignment.md) requires.
-- **A field is read by a rule.** A class stated by hand would repeat the deadlines and the origin of the task.
+- **A field is read by a rule.** A class stated by the agent would repeat the deadlines and the origin of the task.
 
 ## Options weighed
 

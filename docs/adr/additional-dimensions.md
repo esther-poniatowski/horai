@@ -31,7 +31,7 @@ The kernel adds:
 ## Constraints that decide the additions
 
 - **Each addition was required by a tested domain,** as the [comparison of instances](../profiles/comparison.md) records.
-- **One agent remains the subject.** The direction of a team stays outside: delegation is handled as an external dependency that the agent verifies, and the allocation of the work of others is not planned.
+- **One agent remains the subject.** The direction of a team is excluded from the method: delegation is handled as an external dependency that the agent verifies, and the allocation of the work of others is not planned.
 
 ## Options weighed
 

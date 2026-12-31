@@ -35,7 +35,7 @@ Two default declarations list *take in* among the operations of their planning, 
 
 1. **Inbox.** The user empties the inbox: each entry becomes a task, becomes an entry of the ideas file, or is discarded, as the decision on the [ratified ontology](../../adr/ratified-ontology.md) states. A new task names its parent by the [parent rule](../../kernel/objects/work-hierarchy.md#^parent-rule).
 2. **Scheduled requests.** The user processes each request whose [response mode](../../kernel/processes/reactive-work.md#^response-modes) is `scheduled`.
-3. **Waits due.** The tool prints the follow-ups and the fallbacks due (`horai view week`, with a date of the new week in `--date`), as the [command reference](../../guide/cli-reference.md) documents.
+3. **Waits due.** The tool lists the waits whose `follow_up_on` and the requests whose `fallback_by` fall within the new week (`horai list`, with a filter on the awaited responses), by the rule on [listing](../../adr/tracking-and-planning.md#^listing).
 4. **Follow-ups.** For each [wait](../../adr/wait-records.md) whose `follow_up_on` date falls within the week, the user schedules the follow-up. Which planning lists a wait whose `follow_up_on` date has passed remains open in the decision on wait records.
 5. **Fallbacks.** The user applies the fallback of each request whose latest date has passed. Without the option of external parties, step 5 is skipped, since the core records no latest date.
 

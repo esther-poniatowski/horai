@@ -24,16 +24,16 @@ Reading the events decides no task. When the day planning leaves a task of a mem
 ## Records
 
 - **Read:**
-  - the `events` and the field `acknowledgement` of each task, in the [task record](../../specification/task-record.md);
+  - the `events` of each task, its events `acknowledged` included, in the [task record](../../specification/task-record.md);
   - the entry of the last day planning, in the [log record](../../specification/log-record.md);
   - the members, in the [team record](../../specification/team-record.md).
 - **Written:**
-  - the field `acknowledgement` of each task processed, `understood` or `needs_clarification`, and the event `acknowledged`, in the task record.
+  - the event `acknowledged` of each task processed, with `as: understood` or `as: needs_clarification`, in the task record.
 
 ## Steps at the day
 
 1. **Digest.** The user reads the digest of the events recorded by members since the last day planning.
-2. **Acknowledgement.** For each task proposed for the day and authored by a member, the user records `understood` when the task is understood. Otherwise, the user records `needs_clarification`, and the task goes back to its author.
+2. **Acknowledgement.** For each task proposed for the day and authored by a member, the user records `understood` when the task is understood. Otherwise, the user records `needs_clarification`, and the task returns to its author.
 3. **Decision.** The operation [take in](take-in.md) decides each understood task proposed for the day, by the [test of urgency](../../kernel/processes/plannings.md#^urgency-test). The other tasks of members wait for a decision.
 
 ## Steps at the week

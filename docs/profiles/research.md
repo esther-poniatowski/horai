@@ -12,26 +12,29 @@ aliases:
 
 ## Roles and aims
 
-The profile holds one role, `researcher`, in two variants. The two variants differ by the parties that evaluate the role and by the types of deliverable that the role requires:
+The profile holds one role, `researcher`, in two variants. The two variants differ by the parties that evaluate the role and by the types of deliverable that the role delivers, listed in `delivers`:
 
-- **Early-career researcher.** A doctoral or postdoctoral researcher is accountable to a supervisor or to a principal investigator, a party of the kind `supervisor`, which the role lists in `evaluated_by`, such as `evaluated_by: [thesis-supervisor]`. The role requires abstracts, articles, posters, talks and software, and, for a doctoral researcher, the chapters of a thesis and the thesis itself.
-- **Principal investigator.** A principal investigator leads a group, and is accountable to its institution and to its funders. The role lists in `evaluated_by` one party of the kind `institution` and one party of the kind `funder` for each funder, such as `evaluated_by: [university, research-council]`. The role adds grant proposals, the supervision of students and the reviews of manuscripts to the types of the early-career variant, except the chapters and the thesis.
+- **Early-career researcher.** A doctoral or postdoctoral researcher is accountable to a supervisor or to a principal investigator, a party of the kind `supervisor`, which the role lists in `evaluated_by`, such as `evaluated_by: [thesis-supervisor]`. The role delivers `abstract`, `article`, `poster`, `talk` and `software`, and, for a doctoral researcher, `chapter` and `thesis`.
+- **Principal investigator.** A principal investigator leads a group, and is accountable to its institution and to its funders. The role lists in `evaluated_by` one party of the kind `institution` and one party of the kind `funder` for each funder, such as `evaluated_by: [university, research-council]`. The role adds `grant-proposal`, `supervision` and `review` to the types of the early-career variant, except `chapter` and `thesis`.
 
-When the researcher also teaches, this profile merges with the [teacher profile](teacher.md). The role `teacher`, its aims and its buckets are then added, and an aim on a type of asset may list both roles.
+In both variants, the types of asset `domain-competence`, `network` and `field-knowledge` serve the role, listed in `served_by`. The profile proposes the mission "advances the knowledge of the field" in `missions`.
 
-The agent settings declare the role apart and every aim in one list, in the form stated by the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md). The aims proposed below bear on the types of deliverable of the section [types of deliverable](#types-of-deliverable) and on three types of asset:
+When the researcher also teaches, this profile merges with the [teacher profile](teacher.md). The merge adds the role `teacher`, the aims of the teacher profile and its buckets, and both roles may list one type of asset in `served_by`.
+
+The agent settings declare the roles and the aims in the form stated by the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md). The agent declares an aim only to state criteria. Therefore, the profile proposes aims on the types below only, and the other types of deliverable and of asset take no aim:
 
 | Aim | Type | Variant | Proposed criteria |
 | --- | --- | --- | --- |
 | `articles` | `article` | both | in `commitment_criteria`, a criterion `ready_when` that names an existing result; an indicator without a level, the impact factor of the venues, reported at the review; no [threshold](../kernel/objects/role-and-aim.md#^threshold) proposed; `{count: 2, per: P1Y, milestone: accepted}` is an example value |
 | `talks` | `talk` | both | in `commitment_criteria`, a criterion `ready_when` that names an accepted abstract |
-| `abstracts`, `posters`, `software` | one type each | both | none proposed |
-| `chapters`, `thesis` | one type each | early career, doctoral | none proposed |
-| `grant-proposals`, `reviews` | one type each | principal investigator | none proposed |
-| `supervisions` | `supervision` | principal investigator | the standard of each supervision, stated in the section [types of deliverable](#types-of-deliverable) |
 | `domain-competence` | `domain-competence`, of the nature `attainment` | both | an example value: `{count: 1, per: P1Y, milestone: mastered, type: domain}`, a [threshold](../kernel/objects/role-and-aim.md#^threshold) that counts the endeavors of the type `domain` that reach their milestone `mastered` within a year |
-| `network` | `network`, of the nature `attainment` | both | an indicator `active-collaborations`; in the [standard](../kernel/objects/role-and-aim.md#^standard), at least one exchange a year with each active contact, with an [`alert`](../kernel/objects/role-and-aim.md#^alert) |
-| `field` | `field-knowledge`, of the nature `attainment` | both | a standard of two indicators, one on the state of the art and one on the needs and open problems of the field |
+| `network` | `network`, of the nature `attainment` | both | an indicator `active-collaborations`, reported at the review |
+
+The [standards](../kernel/objects/role-and-aim.md#^standard) proposed belong to the outputs, and not to the aims:
+
+- the standard of the network holds at least one exchange a year with each active contact, with an [`alert`](../kernel/objects/role-and-aim.md#^alert);
+- the standard of the knowledge of the field holds two indicators, one on the state of the art and one on the needs and open problems of the field;
+- the standard of each supervision is stated in the section [types of deliverable](#types-of-deliverable).
 
 The three types of asset are standing outputs, as the decision on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) states. Each bounded effort on one of these assets is an endeavor. The endeavor names the asset in `serves`, and its hours are charged to that asset. The mastery of one domain is an endeavor on the competence. The competence is an attainment, so the acceptance criteria of that endeavor, and those of each milestone of its roadmap, are indicators at a level, as the [nature of an output](../kernel/objects/output.md#^nature) requires. The type `domain-competence` declares one type of endeavor, `domain`, whose template states two milestones:
 
@@ -46,18 +49,18 @@ When a recorded value of the exchanges with the network crosses its alert, a tas
 
 The shares assume a plannable capacity of about 30 hours a week, the time left once the appointments and the reserves are removed. ^shares
 
-Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision on [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md) states:
+Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision on [allocation by target output and effect](../adr/allocation-by-target-output-and-effect.md) states:
 
 | Bucket | Attachment | Allocation | Distribution |
 | --- | --- | --- | --- |
-| `research` | outer: the deliverables of the role `researcher` | a share, `exact`, 45%; a cap `active_max: 3` | the longest blocks, at the hours of high energy |
-| `competence` | outer: the type `domain-competence` | an example value: a share, `at_least`, 20% | an example value: a daily block at a fixed hour, plus one longer fixed block |
-| `field` | outer: the type `field-knowledge` | a share, `at_least`; no amount proposed | one session of *watching* a week, as the [bibliography module](../modules/bibliography/reading-pipeline.md) proposes |
-| `watch` | inner: the direction `maintains`, `within` the bucket `field` | a share, `at_least`, a floor; no amount proposed | the session of *watching* |
-| `maintenance` | inner: the direction `maintains`, over the whole plan | a share, `at_least`, a floor; no amount proposed | the blocks outside the hours of high energy |
+| `research` | outer: `{deliverables_of: researcher}` | a share, `exact`, 45%; a cap `active_max: 3` | the longest blocks, at the hours of high energy |
+| `competence` | outer: `{asset_types: [domain-competence]}` | an example value: a share, `at_least`, 20% | an example value: a daily block at a fixed hour, plus one longer fixed block |
+| `field` | outer: `{asset_types: [field-knowledge, network]}` | a share, `at_least`; no amount proposed | one session of *watching* a week, as the [bibliography module](../modules/bibliography/reading-pipeline.md) proposes |
+| `watch` | inner: `{effect: maintains}`, `within` the bucket `field` | a share, `at_least`, a floor; no amount proposed | the session of *watching* |
+| `maintenance` | inner: `{effect: maintains}`, over the whole plan | a share, `at_least`, a floor; no amount proposed | the blocks outside the hours of high energy |
 | `requests` | `none`: the reserve that serves requests | a reserve, `exact`, `PT1H30M` per week for the early-career variant, larger for a principal investigator; a prior that the logged load replaces | one request window a day, a block labelled with the reserve `requests` |
 | `repairs` | `none`: the reserve for repairs | a reserve; no prior proposed, since the logged load of the repairs sizes it | — |
-| `overhead` | the overhead | a reserve, `at_most`, `PT1H25M` per week | the blocks of the week planning and of the day plannings |
+| `overhead` | `overhead` | a reserve, `at_most`, `PT1H25M` per week | the blocks of the week planning and of the day plannings |
 
 The values are [policies](../kernel/foundations/parameters.md#^parameter-kinds): the logs report deviations from them, and only the season planning changes them. The reserves are removed before the shares divide the plannable time, and so is the reserve of a preparation, in the weeks in which its tasks are committed.
 
@@ -68,14 +71,14 @@ The values are [policies](../kernel/foundations/parameters.md#^parameter-kinds):
 
   When a fault blocks work, its fix is an urgent repair, drawn from the reserve `repairs`. Another fault is deferred, and its fix counts under the floor. The profile proposes no amount for the floor, since the floor has no default, and the round planning runs the [check of the floors](../kernel/processes/capacity-allocation.md#^floor-check).
 - **Knowledge of the field.** The reading that a work package needs is charged to the target output of that work package. The reading with a deferred payoff serves the asset of the type `field-knowledge`. *Watching* maintains that asset, under the floor `watch`, whereas *surveying* and *discovering* improve it, under the share of `field`.
-- **Coverage of the outer side.** The shares of the outer side must cover all of its categories. The profile proposes no amount for `field`, and no bucket for the network or for other types of asset, such as templates. The share of 15% formerly proposed for the tools stays free, and no other share is raised. The division of the plannable time left after the shares of `research` and `competence` remains open.
+- **Coverage of the outer side.** The shares of the outer side must cover all of its categories. The profile proposes no amount for `field`, which holds both the knowledge of the field and the network, and no bucket for other types of asset, such as templates. The share of 15% formerly proposed for the tools remains unallocated, and no other share is raised. The division of the plannable time left after the shares of `research` and `competence` remains open.
 - **One bucket for every deliverable of the role.** A bucket of the outer side attaches to the deliverables of one role. Therefore, the bucket `research` holds the grant proposals, the supervisions and the reviews of a principal investigator beside the articles. No bucket bounds the time of supervision against the time of writing.
 - **Caps.** The cap `active_max: 3` of `research` counts its endeavors, and the standing supervisions take no place. A talk or a poster derived from an active article shares the place of that article.
-- **Appointments.** The supervision meetings, the meetings of the group and the seminars are appointments, removed from the plannable time. An appointment may state the type of deliverable expected for it and the duration of its preparation. The profile proposes `preparation_default: PT3H` in the [agent settings](../specification/agent-settings-record.md), since the kernel gives that default no value, as the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) states. Each task of a preparation reads the start of its appointment as a derived deadline. The bucket that receives the hours of an appointment remains open in the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md).
+- **Appointments.** The supervision meetings, the meetings of the group and the seminars are appointments, removed from the plannable time. An appointment may state the type of deliverable expected for it, such as a talk at a seminar, and the work of that deliverable prepares the appointment. Any other appointment, such as a supervision meeting, states the duration of its preparation when it needs one, as the [preparation of an appointment](../kernel/processes/capacity-allocation.md#^preparation) states. Each task of a preparation reads the start of its appointment as a derived deadline. The bucket that receives the hours of an appointment remains open in the decision on [buckets and capacity allocation](../adr/buckets-and-capacity-allocation.md).
 
 ## Activities
 
-The profile uses the activities of the default domain profile, and declares no activity of its own. The decision on the [vocabulary of activities](../adr/activity-vocabulary.md) states the signature, the complexity and the direction of each activity. Each task takes the direction of its activity, as the decision on [workstreams and direction](../adr/workstreams-and-direction.md) states.
+The profile uses the activities of the default domain profile, and declares no activity of its own. The decision on the [vocabulary of activities](../adr/activity-vocabulary.md) states the signature, the complexity and the effect of each activity. Each task takes the effect of its activity, as the decision on [workstreams and effect](../adr/workstreams-and-effect.md) states.
 
 ## Types of deliverable
 
@@ -97,8 +100,8 @@ Each one-shot type states a [roadmap](../kernel/objects/milestone.md#^roadmap) t
 The [work packages](../kernel/objects/work-package.md) of a deliverable are created for its next milestone only, by [rolling-wave planning](../kernel/objects/milestone.md#^rolling-wave). A second round of revision appends a repeated milestone to the roadmap of the article. The argument plan establishes the messages and the arguments before any writing. Then, the writing projects them.
 
 - **Code.** The typical researcher keeps no tool suite: the code of the analyses is an [intermediate output](../kernel/objects/output.md#^output-class) of the articles that use it, and is charged to them. When a researcher maintains a library, the researcher declares that library as a new standing deliverable of the type `software`, by `completes: false` on the deliverable, or as an asset of a type of its own.
-- **Software.** A framework is one-shot by default, and a released framework stays one-shot. A library maintained after a release is a new standing deliverable, declared by the researcher, since no deliverable passes from one-shot to standing, as the decision on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) states. Each new version of a maintained library is an endeavor of the type of endeavor `release`, and names the library in `serves`. The type `software` declares that type of endeavor in `endeavors`, for its deliverables marked `completes: false`, with the template: prototype running end to end, a [gate](../kernel/objects/milestone.md#^gate) with `decides: [continue, drop]` · documentation complete · released.
-- **Thesis.** The deadline of the thesis spans several endeavors, the chapters, so it sits on an [umbrella milestone](../kernel/objects/milestone.md#^umbrella-milestone). The milestone `submitted` of the thesis depends on the milestones `revised` of its chapters through `depends_on`.
+- **Software.** A framework is one-shot by default, and a released framework remains one-shot. A library maintained after a release is a new standing deliverable, declared by the researcher, since no deliverable passes from one-shot to standing, as the decision on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) states. Each new version of a maintained library is an endeavor of the type of endeavor `release`, and names the library in `serves`. The type `software` declares that type of endeavor in `endeavors`, for its deliverables marked `completes: false`, with the template: prototype running end to end, a [gate](../kernel/objects/milestone.md#^gate) with `decides: [continue, drop]` · documentation complete · released.
+- **Thesis.** The deadline of the thesis spans several endeavors, the chapters, so it is placed on an [umbrella milestone](../kernel/objects/milestone.md#^umbrella-milestone). The milestone `submitted` of the thesis depends on the milestones `revised` of its chapters through `depends_on`.
 
 ## Cadences
 
@@ -148,7 +151,7 @@ The latency of a party is logged per party. Below `latency_min_samples`, the wai
 
 - **Dates on tasks.** A quick check run for the supervisor carries `deadline: {due_by, strictness, party}`, whose party is the supervisor, since the supervisor receives the completed task. A letter of recommendation carries a deadline whose party is the student. The budget of a task under a deadline is required, as the decision on [dates and urgency](../adr/dates-and-urgency.md) states.
 - **Margins before deadlines.** The profile proposes an `intended_by` on the milestone `draft complete` of an article, as a margin before the deadline of its submission. The planning reads that date when it sets `scheduled_for`, and the adjustments of the test of feasibility never read it.
-- **Review loops.** The submission of an article is a milestone reached by the agent, and the decision of the journal a milestone reached by the journal. A [wait](../adr/wait-records.md) stays open between the two, and the latency serves another article. The work packages of the revision are created once the decision fixes their scope.
+- **Review loops.** The submission of an article is a milestone reached by the agent, and the decision of the journal a milestone reached by the journal. A [wait](../adr/wait-records.md) remains open between the two, and the latency serves another article. The work packages of the revision are created once the decision fixes their scope.
 - **Decisions on invitations.** An invitation to review, or a request of a student, is a candidate of a planning. The planning commits, defers, delegates or drops the candidate, as the decision on [decisions and events](../adr/decisions-and-events.md) states.
 - **Ends.** An article abandoned is dropped, and its event `started` records whether work began. A supervision is retired, by the event `retired`, when the student leaves the group, and so is a library whose maintenance stops.
 - **Delegation to agents.** Each task delegated to an AI agent run has a brief with a test of acceptance, and the time spent verifying the output is [logged apart](../kernel/processes/feedback.md#^verification-time).

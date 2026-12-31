@@ -21,7 +21,7 @@ The method was submitted on 2026-11-11 to two adversarial reviews. The first tra
 | Mechanism | Source | Level |
 | --- | --- | --- |
 | Inventory and commitment, hidden backlog | [Kanban](../../references/kanban-and-lean-pull.md) | P |
-| Buckets and allocation by target output and direction | [strategic buckets](../../references/capacity-allocation-by-class.md), [Flow Framework](../../references/flow-framework.md) | P |
+| Buckets and allocation by target output and effect | [strategic buckets](../../references/capacity-allocation-by-class.md), [Flow Framework](../../references/flow-framework.md) | P |
 | Graph of work packages for precedence and latency | [critical path and constraints](../../references/critical-path-and-constraints.md) | P |
 | Pull rule, artifact dependency | [Lean pull](../../references/kanban-and-lean-pull.md) | P |
 | Constraint logic for blocking tooling | [theory of constraints](../../references/critical-path-and-constraints.md) | P |

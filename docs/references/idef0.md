@@ -101,7 +101,7 @@ The diagram applies the rules stated above.
   - an **asset** is kept by the agent for its future work, for any use of its edges: a template is typically a control, and a tool or a competence a mechanism. The assets include the competence of the agent, as the mechanisms of IDEF0 include persons;
   - a **deliverable** is an output on the boundary of A-0, such as the article;
   - an **external resource** is a boundary arrow whose source lies outside the model, such as the literature.
-- The [workstream](../adr/workstreams-and-direction.md) of a task follows from the output class of the target output that its work package names and from the direction of the task, not from the arrows of its activity. An improving task under a deliverable is production, even when it produces code or a style written for that deliverable. A maintaining task is maintenance, under a deliverable or an asset, and an improving task under an asset is capability building.
+- The [workstream](../adr/workstreams-and-effect.md) of a task follows from the output class of the target output that its work package names and from the effect of the task, not from the arrows of its activity. An improving task under a deliverable is production, even when it produces code or a style written for that deliverable. A maintaining task is maintenance, under a deliverable or an asset, and an improving task under an asset is capability building.
 - The graph of production states no sequence, as the arrows of IDEF0 state none above the lowest levels of detail. The graph may hold cycles, as the feedback arrows of the example do.
 
 `horai` departs from IDEF0 on four points.

@@ -15,30 +15,30 @@ aliases:
 
 ## Roles and aims
 
-The agent settings declare the roles apart and their aims in one list. Each aim on a type of deliverable lists its one role in `roles`, as the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md) states.
+The agent settings declare the roles and the aims in the form stated by the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md). Each role lists its missions in `missions`, the types of deliverable that it delivers in `delivers`, and the types of asset that serve it in `served_by`. The agent declares an aim only to state criteria, and the profile proposes no aim.
 
-- **Author.** The editor evaluates this role, and the role lists that party in `evaluated_by`, a party of the kind `editor`, such as `evaluated_by: [series-editor]`. The role holds one aim for each type of deliverable below: the chapters of the book and the articles drawn from it.
-- **Administrator.** An authority and the accountant of the agent evaluate this role. The role lists in `evaluated_by` one party of the kind `authority` and one party of the kind `accountant`, such as `evaluated_by: [authority, accountant]`, an example value. The bucket `administration` attaches to the types of deliverable of this role. The role and its aims are example values: contracts and invoices.
+- **Author.** The editor evaluates this role, and the role lists that party in `evaluated_by`, a party of the kind `editor`, such as `evaluated_by: [series-editor]`. The role delivers the types `chapter` and `article`, the chapters of the book and the articles drawn from it. The types of asset of the tools of the agent and the type `domain-competence` serve the role. The profile proposes the mission "advances the book to the text delivered to the editor" in `missions`.
+- **Administrator.** An authority and the accountant of the agent evaluate this role. The role lists in `evaluated_by` one party of the kind `authority` and one party of the kind `accountant`, such as `evaluated_by: [authority, accountant]`, an example value. The bucket `administration` attaches to the deliverables of this role. The role and the types that it delivers are example values: contracts and invoices. No type of asset serves the role. The profile proposes the mission "discharges the administrative obligations of the agent" in `missions`.
 
 ## Buckets
 
-Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision on [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md) states.
+Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision on [allocation by target output and effect](../adr/allocation-by-target-output-and-effect.md) states.
 
 | Bucket | Attachment | Allocation |
 | --- | --- | --- |
-| `book` | outer: the deliverables of the role of author | a share, `exact`, the largest of the profiles |
-| `tools` | outer: the types of asset of the nature artifact that hold the tools of the agent, such as the note system and the toolchain | a share, `at_most`, low |
-| `craft` | outer: the type `domain-competence` | a share, `at_least` |
-| `administration` | outer: the deliverables of the role of administrator | no amount proposed; the blocks outside the hours of high energy |
-| `maintenance` | inner, proposed: the direction `maintains`, over the whole plan | a share, `at_least`, a floor; no amount proposed |
-| `tools-maintenance` | inner, proposed: the direction `maintains`, `within` the bucket `tools` | a share, `at_most`, a ceiling; no amount proposed |
+| `book` | outer: `{deliverables_of: author}` | a share, `exact`, the largest of the profiles |
+| `tools` | outer: `{asset_types: [...]}`, the types of asset of the nature artifact that hold the tools of the agent, such as the note system and the toolchain | a share, `at_most`, low |
+| `craft` | outer: `{asset_types: [domain-competence]}` | a share, `at_least` |
+| `administration` | outer: `{deliverables_of: administrator}` | no amount proposed; the blocks outside the hours of high energy |
+| `maintenance` | inner, proposed: `{effect: maintains}`, over the whole plan | a share, `at_least`, a floor; no amount proposed |
+| `tools-maintenance` | inner, proposed: `{effect: maintains}`, `within` the bucket `tools` | a share, `at_most`, a ceiling; no amount proposed |
 | `requests` | `none`: the reserve that serves requests | a reserve, small |
 | `repairs` | `none`: the reserve for repairs, drawn on by the urgent repairs | a reserve, sized from the logged load of the repairs |
-| `overhead` | the overhead | a reserve per week, of at most `PT1H25M` by default |
+| `overhead` | `overhead` | a reserve per week, of at most `PT1H25M` by default |
 
 The other types of asset, such as templates and the type `field-knowledge`, have no bucket in this sketch, although the shares of the outer side must cover all of its categories. The sketch holds no bucket on reading, since the decision on allocation retires the buckets on activities.
 
-The sketch bounds the planned maintaining work, deferred fixes included, by the two sides of a [band](../adr/allocation-by-target-output-and-direction.md), on two scopes:
+The sketch bounds the planned maintaining work, deferred fixes included, by the two sides of a [band](../adr/allocation-by-target-output-and-effect.md), on two scopes:
 
 - the floor `maintenance`, over the whole plan, bounds that work from below. Its sources include the entries of the [register of debt](../kernel/processes/tooling.md#^debt) on a chapter or on the note system, whose tasks state `trigger: debt`;
 - the ceiling `tools-maintenance` bounds the planned maintaining work on the tools, since a refined note system displaces the text.
@@ -47,7 +47,7 @@ A fault of the toolchain is fixed at once when it blocks work on the text, as an
 
 The floor on maintaining work has no default amount, as the decision on allocation states, and the sketch proposes no amount yet.
 
-The meetings with the editor and the events of publicity are appointments, removed from the plannable time. An appointment may state the type of deliverable expected for it and the duration of its preparation. That duration replaces the bound per appointment of the former profile. The budget of a preparation is reserved in the weeks in which its tasks are committed, as the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) states. Its hours count against that reserve, not against the shares. Each task of a preparation reads the start of its appointment as a derived deadline, as the decision on [dates and urgency](../adr/dates-and-urgency.md) states. The bucket that receives the hours of an appointment remains open in the decision on buckets.
+The meetings with the editor and the events of publicity are appointments, removed from the plannable time. An appointment may state the type of deliverable expected for it, and the work of that deliverable prepares the appointment, as the [preparation of an appointment](../kernel/processes/capacity-allocation.md#^preparation) states. Any other appointment states the duration of its preparation when it needs one. That duration replaces the bound per appointment of the former profile. The budget of a preparation is reserved in the weeks in which its tasks are committed, as the decision on the [fit of work to capacity](../adr/fit-of-work-to-capacity.md) states. Its hours count against that reserve, not against the shares. Each task of a preparation reads the start of its appointment as a derived deadline, as the decision on [dates and urgency](../adr/dates-and-urgency.md) states. The bucket that receives the hours of an appointment remains open in the decision on buckets.
 
 ## Types of deliverable
 
@@ -84,7 +84,7 @@ The latency of the editor on a chapter is a few weeks, and each publication has 
 
 ## Notes specific to the domain
 
-- **One buffer for the manuscript.** The deadline of the manuscript spans every chapter, so it sits on an umbrella milestone, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The manuscript is then a deliverable of its own, whose milestone of delivery carries the date and depends on the milestones of the chapters through `depends_on`. The sketch does not yet propose the type of the manuscript or its roadmap template. The [buffer](../kernel/objects/deadline.md#^buffer) of that deadline pools the margins of all chapters, and the deliveries of parts are tested with it in the [cumulative test](../kernel/processes/imposed-deadlines.md#^feasibility-test).
+- **One buffer for the manuscript.** The deadline of the manuscript spans every chapter, so it is placed on an umbrella milestone, as the decision on [milestones and roadmaps](../adr/milestones-and-roadmaps.md) states. The manuscript is then a deliverable of its own, whose milestone of delivery carries the date and depends on the milestones of the chapters through `depends_on`. The sketch does not yet propose the type of the manuscript or its roadmap template. The [buffer](../kernel/objects/deadline.md#^buffer) of that deadline pools the margins of all chapters, and the deliveries of parts are tested with it in the [cumulative test](../kernel/processes/imposed-deadlines.md#^feasibility-test).
 - **Dates set by the author.** The author may set itself a date for a chapter before the deadline of the manuscript. That date is no deadline, but an `intended_by` on the milestone `delivered to the editor` of the chapter. The planning reads that date when it places the work, and the adjustments of the test of feasibility never read it, as the decision on [dates and urgency](../adr/dates-and-urgency.md) states.
 - **Reading has no natural end.** The plan of a chapter is its early milestone on the product. The reading that precedes the plan is bounded by the budget of its work package and by the checkpoint, as the decision on milestones and roadmaps states. The reading that a chapter needs is a task of a work package of the chapter, charged to `book`. The reading with a deferred payoff serves the asset of the type `field-knowledge`, of the nature attainment, as the decision on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) states. This sketch holds no bucket for that asset.
 - **Pieces and editions.** An article drawn from a chapter names that chapter in `derived_from`. A second edition of the book is a new one-shot deliverable, which names the first edition in `derived_from`, as the decision on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) states.

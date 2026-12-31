@@ -27,9 +27,9 @@ The default declaration of the day alone lists *focus* among the operations of i
 
 ## Steps
 
-1. **Calendar.** The tool prints the calendar of the current week (`horai view week`), as the [command reference](../../guide/cli-reference.md) documents. The user reads the blocks, the request windows and the appointments of the day.
-2. **Main task.** For the longest block, the tool applies the [selection rule](../../kernel/processes/task-selection.md#^selection-rule) to the tasks committed for the week, and prints the candidates in tiers (`horai next`). The option `--stream` names that block when the block does not hold the current moment. The user marks the first task as the main task, and chooses among the candidates left tied by the rule.
-3. **Other marks.** The user marks further tasks, one per remaining block, up to `daily_marks`, from the candidates that the tool prints for each block.
+1. **Calendar.** `planning` computes the calendar of the current week: the typical week changed by the departures of the week. The user reads the blocks, the request windows and the appointments of the day.
+2. **Main task.** For the longest block, the tool applies the [selection rule](../../kernel/processes/task-selection.md#^selection-rule) to the tasks committed for the week, and lists the candidates in tiers. When that block does not hold the current moment, the selection receives the block as its argument. The user marks the first task as the main task, and chooses among the candidates left tied by the rule.
+3. **Other marks.** The user marks further tasks, one per remaining block, up to `daily_marks`, from the candidates that `planning` lists for each block.
 4. **Check.** The tool checks the marks of the day (`horai check`). As the log record states, the check reports three defects:
    - a day that marks more than `daily_marks` tasks;
    - a marked task absent from the plan;

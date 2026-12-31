@@ -30,12 +30,12 @@ The first plan of the author, drafted for the pilot in Geonexus, exposed four de
   - its template of stages, the milestones with which a new deliverable of the type starts.
 
   A deliverable names its type, and may override its starting phase and its template of stages.
-- **Labels.** The profile fields `levels` and `phases` are retired, and the method uses its own terms. A purpose may hold a `description` that no rule reads. Its deadline stays operational.
+- **Labels.** The profile fields `levels` and `phases` are retired, and the method uses its own terms. A purpose may hold a `description` that no rule reads. Its deadline remains operational.
 
 ## Constraints that decide the formats
 
 - **A field is authored only when a rule reads it, or when the author needs it to read the record.** A label that renames a term of the method fails both conditions.
-- **The typical week has one source.** Spans, meetings and blocks are read together, and the check of a block against the free spans stays within one file. What is given to the agent and what the agent chooses are distinguished by the kind of entry, not by the file.
+- **The typical week has one source.** Spans, meetings and blocks are read together, and the check of a block against the free spans remains within one file. What is given to the agent and what the agent chooses are distinguished by the kind of entry, not by the file.
 - **The feasibility test needs the future meetings and absences,** so a change known in advance must be recordable before its week opens.
 
 ## Options weighed

@@ -36,7 +36,7 @@ A plan is planned at four planning horizons: the day, the week, the cycle and th
   6. Write one entry in the log of plannings.
   7. Record each decision as an event of its record, whose field `in` names that entry.
 - **Declaration of a cycle.** The plannings differ by the declaration of their cycle. The declaration replaces the six parameters first stated here, as the decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) states.
-- **Rules specific to a cycle.** The marks of the day stay marks, not commitments. A recurring task is always in the state `week`, and no planning commits it. The commitment of an endeavor at the season planning does not expire at the next season planning. The commitment holds until the endeavor is paused, dropped or completed, as the decision on [milestones and roadmaps](milestones-and-roadmaps.md) states.
+- **Rules specific to a cycle.** The marks of the day remain marks, not commitments. A recurring task is always in the state `week`, and no planning commits it. The commitment of an endeavor at the season planning does not expire at the next season planning. The commitment holds until the endeavor is paused, dropped or completed, as the decision on [milestones and roadmaps](milestones-and-roadmaps.md) states.
 - **Log of plannings.** Each planning held writes one entry in the log of plannings, keyed by its date and its cycle, since two plannings of different cycles may fall on one date.
   - The entry lists the decided records under `committed`, `deferred`, `delegated` and `dropped`, beside `selections`. These lists replace `not_committed`, and `not_committed` had replaced `refused`.
   - Each decided record keeps the event of the decision, whose field `in` names the entry, so that the form of the record shows its commitment. The events replace the field `committed_in`.
@@ -44,7 +44,7 @@ A plan is planned at four planning horizons: the day, the week, the cycle and th
 - **Proposal.** Any author, the user or a member, may state on a task `proposed_for`: a date, or the key of a cycle, `day`, `week`, `round` or `season` by default.
   - A task may be proposed for every cycle. At the round planning, a proposed task prompts the creation or the choice of a work package.
   - Each planning lists first the tasks proposed for its cycle. Only a planning commits a task, and only a planning sets `scheduled_for`.
-  - When a planning does not commit a proposal, its log entry records the proposal under the decision taken. A deferred proposal keeps its `proposed_for`, so that each planning of that cycle offers it again, and the planning may set a new one, as the decision on [decisions and events](decisions-and-events.md) states. The task stays in its store.
+  - When a planning does not commit a proposal, its log entry records the proposal under the decision taken. A deferred proposal keeps its `proposed_for`, so that each planning of that cycle offers it again, and the planning may set a new one, as the decision on [decisions and events](decisions-and-events.md) states. The task remains in its store.
 - **Urgent tasks.** The candidates that the day planning lists first, under the decision on [members and delegation](members-and-delegation.md), are the proposals of the day. A member signals an urgent task by `proposed_for` and by the importance of the task.
 
 ## Constraints that decide the design
@@ -85,6 +85,6 @@ A plan is planned at four planning horizons: the day, the week, the cycle and th
   - the effect of a task proposed for the season planning;
   - whether a proposal that a member records is an event that calls for a decision;
   - the order, at the week planning, of the proposals and of the unfinished tasks of the ending week;
-  - the group of fields of a task that holds `proposed_for`;
+  - the group of fields of a task that holds `proposed_for`, settled on 2026-12-29 by the [group `planning`](tracking-and-planning.md#^planning-group);
   - the check that compares a log entry with the references on the committed records, and which of the two prevails;
   - the expiry of a commitment at each cycle, such as a task committed into the week by a day planning.

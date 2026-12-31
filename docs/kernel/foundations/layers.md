@@ -14,7 +14,7 @@ The method is stated in three layers, as the decision on the [three-layer archit
 
 | Layer | Content | Test of membership |
 | --- | --- | --- |
-| Kernel | objects, rules, and the forms of the parameters | the statement stays true when each term of a domain is replaced by the role that it plays, and it contains no number |
+| Kernel | objects, rules, and the forms of the parameters | the statement remains true when each term of a domain is replaced by the role that it plays, and it contains no number |
 | Profile | the vocabulary of one domain with its defaults, in a domain profile, and the values of one agent, in its agent settings | the statement names a value of a dimension or of a parameter that the kernel declares |
 | Module | a process attached to the activities or the types of output of one kind of work | the process exists only for that kind of work, and only in some domains |
 

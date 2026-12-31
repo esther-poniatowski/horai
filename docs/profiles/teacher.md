@@ -20,34 +20,40 @@ The profile holds one role, `teacher`, in two variants. The two variants differ 
 - **University lecturer.** A lecturer teaches courses over a term, gives its lectures as appointments, and prepares the materials and the assessments of each course. The lecturer grades under deadlines owed to the students, and answers the questions of the students in office hours. The department evaluates the role, and the role lists that party in `evaluated_by`, a party of the kind `department`, such as `evaluated_by: [mathematics-department]`.
 - **School teacher.** A school teacher teaches classes on a weekly timetable, plans its lessons and marks the work of its pupils, within the calendar of the school. The teacher writes the reports of each term to the parents. The school evaluates the role, and the role lists that party in `evaluated_by`, a party of the kind `school`, such as `evaluated_by: [school]`.
 
+In both variants, the role delivers the type of deliverable `course`, listed in `delivers`. The types of asset `materials`, `domain-competence` and `field-knowledge` serve the role, listed in `served_by`. The profile proposes the mission "teaches its subjects to its students" in `missions`.
+
 A researcher who teaches merges this profile with the [research profile](research.md).
 
-The agent settings declare the role apart and every aim in one list, in the form stated by the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md):
+The agent settings declare the role and the aims in the form stated by the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md). The agent declares an aim only to state criteria. Therefore, the profile proposes aims on the types below only, and the types `materials` and `field-knowledge` take no aim:
 
 | Aim | Type | Variant | Proposed criteria |
 | --- | --- | --- | --- |
-| `courses` | `course` | both | a standard proposed for each course, declared as the default `indicators` of the type `course`; in `commitment_criteria`, a criterion `active_during` that allows the commitment of an endeavor on a course only before its term |
-| `materials` | `materials`, of the nature `artifact` | both | a standard per bank of materials, such as every exercise stated with its solution |
+| `courses` | `course` | both | in `commitment_criteria`, a criterion `active_during` that allows the commitment of an endeavor on a course only before its term |
 | `domain-competence` | `domain-competence`, of the nature `attainment` | both | a threshold that counts the endeavors on the competence completed in a year |
-| `field` | `field-knowledge`, of the nature `attainment` | both | a standard of two indicators, one on the state of the art of the subject and of its teaching, and one on the needs of the students |
 
-A course taught each year is a standing deliverable, `completes: false`, as the decision on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) states. A bounded change of a course, such as a new course or the revision of a course, is an endeavor that names the course in `serves`. Its hours are charged to the course. A bank of materials kept by the teacher for several courses, such as exercises and their solutions, is an asset, under `materials`.
+The [standards](../kernel/objects/role-and-aim.md#^standard) proposed belong to the outputs, and not to the aims:
+
+- the standard of each course is declared as the default `indicators` of the type `course`;
+- the standard of each bank of materials holds every exercise stated with its solution;
+- the standard of the knowledge of the field holds two indicators, one on the state of the art of the subject and of its teaching, and one on the needs of the students.
+
+A course taught each year is a standing deliverable, `completes: false`, as the decision on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) states. A bounded change of a course, such as a new course or the revision of a course, is an endeavor that names the course in `serves`. Its hours are charged to the course. A bank of materials kept by the teacher for several courses, such as exercises and their solutions, is an asset of the type `materials`.
 
 ## Buckets
 
-Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision on [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md) states:
+Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision on [allocation by target output and effect](../adr/allocation-by-target-output-and-effect.md) states:
 
 | Bucket | Attachment | Allocation | Distribution |
 | --- | --- | --- | --- |
-| `teaching` | outer: the deliverables of the role `teacher` | a share, `exact`, the largest of the plan; a cap `active_max: 1` | the blocks outside the lessons, in the weeks of the term |
-| `materials` | outer: the type `materials` | a share, `at_most`, low | the weeks outside the term |
-| `competence` | outer: the type `domain-competence` | a share, `at_least` | — |
-| `field` | outer: the type `field-knowledge` | a share, `at_least`; no amount proposed | one session of *watching* a week |
-| `watch` | inner: the direction `maintains`, `within` the bucket `field` | a share, `at_least`, a floor; no amount proposed | the session of *watching* |
-| `maintenance` | inner: the direction `maintains`, `within` the bucket `teaching` | a share, `at_least`, a floor; no amount proposed | — |
+| `teaching` | outer: `{deliverables_of: teacher}` | a share, `exact`, the largest of the plan; a cap `active_max: 1` | the blocks outside the lessons, in the weeks of the term |
+| `materials` | outer: `{asset_types: [materials]}` | a share, `at_most`, low | the weeks outside the term |
+| `competence` | outer: `{asset_types: [domain-competence]}` | a share, `at_least` | — |
+| `field` | outer: `{asset_types: [field-knowledge]}` | a share, `at_least`; no amount proposed | one session of *watching* a week |
+| `watch` | inner: `{effect: maintains}`, `within` the bucket `field` | a share, `at_least`, a floor; no amount proposed | the session of *watching* |
+| `maintenance` | inner: `{effect: maintains}`, `within` the bucket `teaching` | a share, `at_least`, a floor; no amount proposed | — |
 | `requests` | `none`: the reserve that serves requests | a reserve, the office hours of the lecturer or the time given to the questions of pupils and parents | the office hours, as request windows, blocks labelled with the reserve `requests` |
 | `repairs` | `none`: the reserve for repairs | a reserve, sized from the logged load of the repairs | — |
-| `overhead` | the overhead | a reserve per week, of at most `PT1H25M` by default | the blocks of the week planning and of the day plannings |
+| `overhead` | `overhead` | a reserve per week, of at most `PT1H25M` by default | the blocks of the week planning and of the day plannings |
 
 - **Band on maintaining work.** The floor `maintenance` bounds from below the planned maintaining work on the courses, deferred fixes included. Its sources are the recurring update of the materials of a course before its term, of `trigger: schedule`. They also include the entries of the [register of debt](../kernel/processes/tooling.md#^debt), such as an exercise whose statement misleads the students. The profile proposes no ceiling. When the next lesson relies on materials that hold an error, the fix is an urgent repair, drawn from the reserve `repairs`.
 - **Cap.** The cap `active_max: 1` of `teaching` counts the endeavors on the courses, and the standing courses take no place. Therefore, one new or revised course is prepared at a time.

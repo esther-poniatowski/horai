@@ -17,33 +17,38 @@ aliases:
 
 The profile holds one role, `platform-administrator`, evaluated by the team and by its lead. The role lists them in `evaluated_by` as two parties, of the kinds `team` and `team-lead`, such as `evaluated_by: [team, team-lead]`. The platform holds the organization of the repositories of the team, the permissions, the automated workflows, and the framework and the tools with which the team organizes its meetings. The persons of the team are parties of the plan, and not [members](../kernel/objects/member.md) of its team.
 
-The agent settings declare the role apart and every aim in one list, in the form stated by the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md):
+The role delivers the types of deliverable `platform` and `tutorial`, listed in `delivers`. The types of asset `script`, `domain-competence` and `field-knowledge` serve the role, listed in `served_by`. The profile proposes the mission "serves the team with its platform" in `missions`.
+
+The agent settings declare the role and the aims in the form stated by the decision on [aims, criteria and thresholds](../adr/aims-criteria-and-thresholds.md). The agent declares an aim only to state criteria. Therefore, the profile proposes aims on the types below only, and the types `platform`, `script` and `field-knowledge` take no aim:
 
 | Aim | Type | Proposed criteria |
 | --- | --- | --- |
-| `platform` | `platform` | a standard proposed for the platform, declared as the default `indicators` of the type `platform` |
 | `tutorials` | `tutorial` | a [threshold](../kernel/objects/role-and-aim.md#^threshold) `{count: 1, per: P3M, milestone: published}` |
-| `automation` | `script`, of the nature `artifact` | a standard per script, such as an indicator `failing-tests`, `{bound: at_most, level: 0}` |
 | `domain-competence` | `domain-competence`, of the nature `attainment` | a threshold that counts the endeavors on the competence completed in a year |
-| `field` | `field-knowledge`, of the nature `attainment` | a standard of two indicators, one on the state of the art of the tools and of their practices, and one on the needs of the team |
 
-The platform is a standing deliverable, `completes: false`, as the decision on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) states. Each change of the platform, such as a migration of the workflows or a new scheme of permissions, is an endeavor that names the platform in `serves`. The endeavor names its type among the types of endeavor of the platform, and its hours are charged to the platform. The scripts kept by the administrator for its own work are assets, under `automation`.
+The [standards](../kernel/objects/role-and-aim.md#^standard) proposed belong to the outputs, and not to the aims:
+
+- the standard of the platform is declared as the default `indicators` of the type `platform`;
+- the standard of each script holds indicators such as `failing-tests`, `{bound: at_most, level: 0}`;
+- the standard of the knowledge of the field holds two indicators, one on the state of the art of the tools and of their practices, and one on the needs of the team.
+
+The platform is a standing deliverable, `completes: false`, as the decision on [standing outputs and endeavors](../adr/standing-outputs-and-endeavors.md) states. Each change of the platform, such as a migration of the workflows or a new scheme of permissions, is an endeavor that names the platform in `serves`. The endeavor names its type among the types of endeavor of the platform, and its hours are charged to the platform. The scripts kept by the administrator for its own work are assets of the type `script`.
 
 ## Buckets
 
-Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision on [allocation by target output and direction](../adr/allocation-by-target-output-and-direction.md) states:
+Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision on [allocation by target output and effect](../adr/allocation-by-target-output-and-effect.md) states:
 
 | Bucket | Attachment | Allocation | Distribution |
 | --- | --- | --- | --- |
-| `platform` | outer: the deliverables of the role `platform-administrator` | a share, `exact`; a cap `active_max: 2` | the blocks outside the request windows |
-| `automation` | outer: the type `script` | a share, `at_most`, low; a cap `active_max: 1` | — |
-| `competence` | outer: the type `domain-competence` | a share, `at_least` | — |
-| `field` | outer: the type `field-knowledge` | a share, `at_least`; no amount proposed | one session of *watching* a week |
-| `watch` | inner: the direction `maintains`, `within` the bucket `field` | a share, `at_least`, a floor; no amount proposed | the session of *watching* |
-| `maintenance` | inner: the direction `maintains`, `within` the bucket `platform` | a share, `at_least`, a floor; no amount proposed | — |
+| `platform` | outer: `{deliverables_of: platform-administrator}` | a share, `exact`; a cap `active_max: 2` | the blocks outside the request windows |
+| `automation` | outer: `{asset_types: [script]}` | a share, `at_most`, low; a cap `active_max: 1` | — |
+| `competence` | outer: `{asset_types: [domain-competence]}` | a share, `at_least` | — |
+| `field` | outer: `{asset_types: [field-knowledge]}` | a share, `at_least`; no amount proposed | one session of *watching* a week |
+| `watch` | inner: `{effect: maintains}`, `within` the bucket `field` | a share, `at_least`, a floor; no amount proposed | the session of *watching* |
+| `maintenance` | inner: `{effect: maintains}`, `within` the bucket `platform` | a share, `at_least`, a floor; no amount proposed | — |
 | `requests` | `none`: the reserve that serves requests | a reserve, the largest of the plan, a prior that the logged load replaces | several request windows a day, blocks labelled with the reserve `requests` |
 | `repairs` | `none`: the reserve for repairs | a reserve, larger than in the other profiles, sized from the logged load of the repairs | — |
-| `overhead` | the overhead | a reserve per week, of at most `PT1H25M` by default | the blocks of the week planning and of the day plannings |
+| `overhead` | `overhead` | a reserve per week, of at most `PT1H25M` by default | the blocks of the week planning and of the day plannings |
 
 - **Band on maintaining work.** The floor `maintenance` bounds from below the planned maintaining work on the platform, deferred fixes included. Its sources are three:
   - the recurring tasks of `trigger: schedule`, such as the review of the permissions each quarter and the updates of the actions used by the workflows;
@@ -57,7 +62,7 @@ Each [bucket](../kernel/objects/bucket.md) attaches to one side, as the decision
 
 ## Activities
 
-The profile uses the activities of the default domain profile, and proposes one activity of its own, *provisioning*. Its proposed signature is a request of access and the rules of permissions, as control → the permissions of the platform. *Configuring* is not that activity, since its signature produces the settings of the agent, an output of the overhead. The profile proposes the direction `improves` for *provisioning*. Restoring an access lost by a person of the team is *fixing*, whose direction is `maintains`.
+The profile uses the activities of the default domain profile, and proposes one activity of its own, *provisioning*. Its proposed signature is a request of access and the rules of permissions, as control → the permissions of the platform. *Configuring* is not that activity, since its signature produces the settings of the agent, an output of the overhead. The profile proposes the effect `improves` for *provisioning*. Restoring an access lost by a person of the team is *fixing*, whose effect is `maintains`.
 
 ## Types of deliverable
 

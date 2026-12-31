@@ -16,7 +16,7 @@ Documents the fields of each record of a plan and the views computed from them.
 > The records below state what the method requires of any implementation. The files that hold them, and the conventions of every file, are stated in the [file layout](file-layout.md). A field marked with an option is required only when that option is turned on.
 
 > [!IMPORTANT] Authored and computed fields
-> Each field is either **authored**, a judgment or a fact that the agent records, or **computed**, a value that the tool derives from authored fields by a rule stated in the kernel. A computed field is never edited by hand. A tool never sets an authored field by a rule. A tool writes an authored field only to transcribe a value that the agent states, to record an observed fact such as a timestamp, or to assign a new identifier. The column *Kind* of each table states which. ^authored-computed
+> Each field is either **authored**, a judgment or a fact that the agent records, or **computed**, a value that the tool derives from authored fields by a rule stated in the kernel. A computed field is never edited by the user. A tool never sets an authored field by a rule. A tool writes an authored field only to transcribe a value that the agent states, to record an observed fact such as a timestamp, or to assign a new identifier. The column *Kind* of each table states which. ^authored-computed
 
 ## Files
 
