@@ -3,7 +3,14 @@
 The package `horai` reads the YAML records of a plan, validates them against their schemas, and computes from them what the method defines: the state of each task, the time spent, the remaining work, the selection of the next task, and the views. This note states how the package is divided, so that a change finds its single place.
 
 > [!WARNING] Division to come
-> This note describes the current code. The decision on [tracking and planning](../adr/tracking-and-planning.md) divides the package into two subpackages, and this note changes with the code.
+> This note describes the code that the command line runs. The decision on [tracking and planning](../adr/tracking-and-planning.md) divides the package into two subpackages. The subpackage `horai.tracking` already holds four parts of `tracking`:
+>
+> - the records, in the folder `tracking/records/`;
+> - the loader, in the module `tracking/loader.py`;
+> - the reopening of a recurring task, in the module `tracking/recurrence.py`;
+> - the resolution of a target, in the module `tracking/resolution.py`.
+>
+> No command reads these parts yet. This note changes once the command line reads them.
 
 ## Layers
 
@@ -12,8 +19,8 @@ The package is divided into five layers. Each layer imports only the layers list
 | Layer | Modules | Responsibility |
 | --- | --- | --- |
 | Domain | `domain/time.py`, `domain/records.py`, `issues.py` | the ISO 8601 notations, the typed records of a plan, and the issue reported by a check |
-| Input and output | `io/yaml_loader.py`, `io/schemas.py`, `io/config.py`, `io/loader.py`, `io/clock_writer.py` | the reading of YAML, the validation against the schemas, the resolution of the configuration, the loading of a plan, and the appending of clock entries |
-| Rules | `rules/state.py`, `rules/time_spent.py`, `rules/budgets.py`, `rules/selection.py`, `rules/calendar.py`, `rules/checks.py`, `rules/calendar_checks.py` | pure computations on a loaded plan, given an explicit day or moment |
+| Input and output | `io/yaml_loader.py`, `io/schemas.py`, `io/config.py`, `io/loader.py`, `io/clock_writer.py`, `io/actions_writer.py` | the reading of YAML, the validation against the schemas, the resolution of the configuration, the loading of a plan, the appending of clock entries, and the appending of the milestones of stages |
+| Rules | `rules/state.py`, `rules/time_spent.py`, `rules/budgets.py`, `rules/selection.py`, `rules/calendar.py`, `rules/checks.py`, `rules/calendar_checks.py`, `rules/stages.py` | pure computations on a loaded plan, given an explicit day or moment |
 | Rendering | `render/text.py` | the text of the reports and of the views |
 | Command line | `cli.py` | the commands, their options and their exit statuses |
 
@@ -29,7 +36,7 @@ A plan is loaded in three steps, and a file that fails one of them is excluded:
 2. the key `_schema` must name the type that the folder of the file expects, and the content must satisfy that schema;
 3. the name of the file must agree with the layout: a slug for a titled record, the month for a log or for the dates of a month.
 
-The central folder is read at the paths of the layout. Under the roots that the configuration declares, a file is read only when its first lines name a schema of `horai`, so that the other YAML records of a workspace are not parsed. A record of the hierarchy found there is loaded as if it sat in its default folder; a central record found there is reported as misplaced.
+The central folder is read at the paths of the layout. A root missing on the machine draws a warning, and the other roots are read. Both loaders call one function of `io/config.py` to decide whether a path lies under a pattern of `exclude`, global or of its root. Under the roots that the configuration declares, a file is read only when its first lines name a schema of `horai`, so that the other YAML records of a workspace are not parsed. A record of the hierarchy found there is loaded as if it sat in its default folder; a central record found there is reported as misplaced.
 
 A file under a root whose key `_schema` names a type of horai that the tool does not know is reported, and is not read.
 
@@ -41,4 +48,4 @@ Each rule receives the plan and an explicit day, or the spans of work computed f
 
 ## Writing
 
-The only writer of this version is `io/clock_writer.py`. It appends one line to the list `entries` of the clock file of the month, parses the result back, and replaces the file through a temporary file in the same folder. It refuses a file whose list `entries` is not the last key, so that a file edited by hand is never rewritten.
+Two modules write the files of a plan. Each writer parses its result back, then replaces the file through a temporary file in the same folder. The clock writer `io/clock_writer.py` appends one line to the list `entries` of the clock file of the month. The clock writer refuses a file whose list `entries` is not the last key, so that it never rewrites a file whose layout the user changed. The actions writer `io/actions_writer.py` appends the milestone of a stage to the mapping `milestones` of a store of actions, and creates that mapping when the store lacks it. The rest of the store keeps its text, comments included.

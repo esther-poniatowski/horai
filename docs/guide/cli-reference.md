@@ -30,17 +30,17 @@ The configuration file states five keys, each optional:
 | Key | Value | Default |
 | --- | --- | --- |
 | `plan` | the central folder of the plan, relative to the root | the root |
-| `roots` | the folders, relative to the root, under which the records of the hierarchy are found by their key `_schema`, beside what they concern, in files ending in `.yml` or `.yaml` | none |
-| `exclude` | the patterns of paths, relative to a root, under which no record is sought; hidden folders are always skipped | none |
+| `roots` | the folders, relative to the root, under which the records of the hierarchy are found by their key `_schema`, beside what they concern, in files ending in `.yml` or `.yaml`. An entry is a path, or a mapping `{path, exclude}` whose list `exclude` adds patterns read from that root. A root missing on the machine draws a warning, and the other roots are read. An empty list is an error, since the central folder is located under one root at least | the root, as `[.]` |
+| `exclude` | the patterns of paths under which no record is sought, read from each root and applied to every root; hidden folders are always skipped | none |
 | `actions_file` | the name of the file in which every folder keeps its actions, the same in every folder | `TODO.yml` |
 | `timezone` | the time zone of the agent, an IANA name | the local zone |
 
-The configuration below serves a workspace whose central folder is `planning/`, and whose folders each ship their own records:
+The configuration below serves a workspace whose central folder is `planning/`, whose folders each ship their own records, and whose plan also covers a repository beside the workspace, without its drafts:
 
 ```yaml
 _schema: horai:configuration@1
 plan: planning
-roots: [.]
+roots: [., {path: ../tool-repo, exclude: [drafts]}]
 exclude: [archive, templates]
 timezone: Europe/Paris
 ```
@@ -85,7 +85,7 @@ While an item is marked non-negotiable, the candidates are its own tasks, and th
 
 ### `view week`
 
-The week view prints the calendar of the current week, which is the typical week changed by the departures of the week, then the committed tasks grouped by stream, with the remaining work of each item, the loose tasks, the marks of the day read from the log of days, and the state of each request, then the follow-ups and the fallbacks due, the time spent against each reserve per week, and the task under way.
+The week view prints the calendar of the current week, which is the typical week changed by the departures of the week, then the committed tasks grouped by stream, with the remaining work of each item, the loose tasks, the marks of the day read from the log of days, and the state of each request, then the follow-ups and the fallbacks due, the time spent against each reserve per week, and the running task.
 
 ```sh
 horai view week [--date DATE]
@@ -93,7 +93,7 @@ horai view week [--date DATE]
 
 ### `start`
 
-The start mark records that work begins on a task, on a milestone or a question for work without a task, or on an appointment, for attending it. Starting a task stops the task under way; starting the task already under way changes nothing.
+The start mark records that work begins on a task, on a milestone or a question for work without a task, or on an appointment, for attending it. Starting a task stops the running task; starting the task already running changes nothing.
 
 ```sh
 horai start TASK [--at MOMENT]
@@ -107,7 +107,7 @@ The mark is appended to the clock file of its month, `log/clock/<month>.yml`, wh
 
 ### `stop`
 
-The stop mark records that work ends on the task under way. Without a task under way, the command changes nothing.
+The stop mark records that work ends on the running task. Without a running task, the command changes nothing.
 
 ```sh
 horai stop [--at MOMENT]
