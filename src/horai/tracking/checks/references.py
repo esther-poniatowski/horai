@@ -4,9 +4,11 @@ Checks of the references between the records of `tracking`.
 - **Dependencies.** An entry of `depends_on` of a task or of a work package whose target resolves
   to no record draws a warning, since the dependency counts as not completed; the entries that
   resolve must form no cycle.
-- **Parents.** A `serves` of a task or of a work package that resolves to no record draws a warning,
-  since the record has no target output; a `serves` that names a record of another family, and the
-  `serves` of an endeavor record that names no standing output, draw a warning too.
+- **Parents.** A `serves` of a task, of a work package or of an endeavor record that resolves to no
+  record draws a warning, since the record has no target output, and neither have the tasks and the
+  work packages that serve an endeavor record without one; a `serves` that names a record of
+  another family, and the `serves` of an endeavor record that names no standing output, draw a
+  warning too.
 - **Derived deliverables.** A `derived_from` names a deliverable, and the sources form no cycle;
   chains are admitted.
 - **Parties and members.** A party named by its key is declared in the file of the parties, and a
@@ -14,15 +16,15 @@ Checks of the references between the records of `tracking`.
 - **Milestones.** The `milestone` of a work package names a milestone of the roadmap of the record
   that its `serves` names.
 
-Each target resolves from the repository of the file that states it.
+Each target resolves from the repository of the file that states it. In every position, a field
+that names an excluded identifier draws the warning `reference/excluded`, located at the record
+that holds the field.
 """
 
 from __future__ import annotations
 
 from collections.abc import Iterator, Mapping, Sequence
-from dataclasses import dataclass, replace
-
-from anagraphe_read import Target
+from dataclasses import dataclass
 
 from horai.issues import Issue, Severity
 
@@ -30,11 +32,11 @@ from ..loader import Family
 from ..performers import USER
 from ..placement import plan_tasks, task_family, work_package_of
 from ..records.actors import PartyRef
-from ..records.outputs import Asset, Deliverable, EndeavorRecord
-from ..records.work import Dependency, Overhead, Serves, Task, WorkPackage
+from ..records.outputs import AGENT, Asset, Deliverable, EndeavorRecord
+from ..records.work import Dependency, Overhead, Task, WorkPackage
 from ..resolution import Named, Status
 from ..target_output import OutputMark, TargetOutput, task_output, work_package_output
-from .context import CheckContext, records_with_events, unresolved, written
+from .context import CheckContext, excluded, records_with_events, unresolved, written
 
 Node = tuple[str, str]
 """A record of the graph of dependencies: its family and its key."""
@@ -202,28 +204,21 @@ def check_dependency_cycles(context: CheckContext) -> Iterator[Issue]:
 
 
 def _serves_issue(
-    context: CheckContext, family: Family, key: str, serves: Serves | None, output: TargetOutput
+    context: CheckContext, family: Family, key: str, output: TargetOutput
 ) -> Issue | None:
     """Return the warning that the mark of the target output of the record `key` draws, or None.
 
-    The mark of an endeavor record whose `serves` names another family than a standing output is
-    reported once, on the endeavor record, by `check_endeavor_serves`.
+    The marks of an endeavor record whose own `serves` resolves to no record, or names another
+    family than a standing output, are reported once, on the endeavor record, by
+    `check_endeavor_serves`.
     """
     resolution = output.resolution
     if output.mark is None or resolution is None:
         return None
     if output.mark is OutputMark.UNRESOLVED_SERVES:
-        issue = unresolved(
+        return unresolved(
             context, resolution, (family, key), "serves", f"the {family} has no target output"
         )
-        return None if issue is None else replace(issue, rule="reference/unresolved")
-    if output.mark is OutputMark.UNRESOLVED_ENDEAVOR and isinstance(serves, Target):
-        endeavor = str(serves.id)
-        consequence = f"the {family} {key}, which serves this endeavor record, has no target output"
-        issue = unresolved(context, resolution, (Family.ENDEAVOR, endeavor), "serves", consequence)
-        if issue is None:
-            return None
-        return context.issue("reference/unresolved", issue.message, family, key, Severity.WARNING)
     if output.mark is OutputMark.SERVES_OTHER_FAMILY and resolution.named is not None:
         named = resolution.named
         message = (
@@ -236,9 +231,9 @@ def _serves_issue(
 
 
 def check_unresolved_serves(context: CheckContext) -> Iterator[Issue]:
-    """A loose task or a work package whose `serves`, or the `serves` of the endeavor record that it
-    names, resolves to no record draws `reference/unresolved`; a `serves` that names a record of
-    another family draws `output/serves`; both are warnings.
+    """A loose task or a work package whose `serves` names a missing record draws
+    `reference/unresolved`, one that names an excluded identifier `reference/excluded`, and one
+    that names a record of another family `output/serves`; all three are warnings.
 
     A task of a work package takes the target output of its work package, which is checked once,
     on the work package.
@@ -249,12 +244,12 @@ def check_unresolved_serves(context: CheckContext) -> Iterator[Issue]:
             continue
         family = task_family(loaded.plan, task.key)
         output = task_output(task, loaded, context.index)
-        issue = _serves_issue(context, family, task.key, task.serves, output)
+        issue = _serves_issue(context, family, task.key, output)
         if issue is not None:
             yield issue
     for package in loaded.plan.work_packages.values():
         output = work_package_output(package, loaded, context.index)
-        issue = _serves_issue(context, Family.WORK_PACKAGE, package.key, package.serves, output)
+        issue = _serves_issue(context, Family.WORK_PACKAGE, package.key, output)
         if issue is not None:
             yield issue
 
@@ -273,16 +268,24 @@ def _standing(named: Named) -> bool:
 
 
 def check_endeavor_serves(context: CheckContext) -> Iterator[Issue]:
-    """The `serves` of an endeavor record that names a record other than a standing deliverable or
-    an asset draws the warning `output/serves`, located at the endeavor record.
-
-    An endeavor record whose `serves` resolves to no record is reported on each task and work
-    package that names it, by `check_unresolved_serves`.
+    """The `serves` of an endeavor record that names a missing record draws `reference/unresolved`,
+    one that names an excluded identifier `reference/excluded`, and one that names a record other
+    than a standing deliverable or an asset `output/serves`; each is a warning located at the
+    endeavor record, whether or not a task or a work package serves that endeavor.
     """
     loaded = context.loaded
     for endeavor in loaded.plan.endeavors.values():
         repository = loaded.repository(Family.ENDEAVOR, endeavor.id)
         resolution = context.index.resolve(endeavor.serves, repository)
+        issue = unresolved(
+            context,
+            resolution,
+            (Family.ENDEAVOR, endeavor.id),
+            "serves",
+            "the tasks and the work packages that serve the endeavor record have no target output",
+        )
+        if issue is not None:
+            yield issue
         named = resolution.named
         if resolution.status is not Status.FOUND or named is None or _standing(named):
             continue
@@ -363,7 +366,8 @@ PartyUse = tuple[Family, str, str, PartyRef]
 
 
 def _output_parties(context: CheckContext) -> Iterator[PartyUse]:
-    """Yield the parties that the outputs name: `accountable_to` and the deadlines of milestones."""
+    """Yield the parties that the outputs name: `accountable_to`, and the deadline and the
+    `reached_by` of each milestone, unless `reached_by` names the agent."""
     plan = context.loaded.plan
     for deliverable in plan.deliverables.values():
         if deliverable.accountable_to is not None:
@@ -378,6 +382,9 @@ def _output_parties(context: CheckContext) -> Iterator[PartyUse]:
             if milestone.deadline is not None and milestone.deadline.party is not None:
                 field = f"deadline of the milestone {milestone.id}"
                 yield family, output.id, field, milestone.deadline.party
+            if milestone.reached_by != AGENT:
+                field = f"reached_by of the milestone {milestone.id}"
+                yield family, output.id, field, PartyRef(key=milestone.reached_by)
 
 
 def _work_parties(context: CheckContext) -> Iterator[PartyUse]:
@@ -413,26 +420,28 @@ def _party_references(context: CheckContext) -> Iterator[PartyUse]:
 
 def check_parties(context: CheckContext) -> Iterator[Issue]:
     """A party named by its key is declared in `settings/parties.yml`; an occasional party, written
-    `{name: ...}`, is exempt. An undeclared key is an error `reference/party`."""
+    `{name: ...}`, is exempt. An undeclared key is an error `reference/party`, and a key whose
+    entry the loader excluded draws the warning `reference/excluded`."""
     loaded = context.loaded
     for family, key, field, reference in _party_references(context):
         party = reference.key
         if party is None or party in loaded.plan.parties:
             continue
         if (Family.PARTY, party) in loaded.excluded:
-            reason = "whose entry in settings/parties.yml is excluded as invalid"
-        else:
-            reason = (
-                "which settings/parties.yml does not declare; an occasional party is written "
-                "{name: ...}"
-            )
-        message = f"the {field} of the {family} {key} names the party {party}, {reason}"
+            consequence = "the record names no declared party"
+            yield excluded(context, (family, key), field, party, consequence)
+            continue
+        message = (
+            f"the {field} of the {family} {key} names the party {party}, which "
+            "settings/parties.yml does not declare; an occasional party is written {name: ...}"
+        )
         yield context.issue("reference/party", message, family, key)
 
 
 def check_members(context: CheckContext) -> Iterator[Issue]:
     """The field `by` of every event names `user` or a declared member, and `to: {member: <key>}`
-    names a declared member; a key absent from the team is an error `reference/member`."""
+    names a declared member; a key absent from the team is an error `reference/member`, and a key
+    whose entry the loader excluded draws the warning `reference/excluded`."""
     loaded = context.loaded
     for family, key, events in records_with_events(context):
         for event in events:
@@ -442,13 +451,14 @@ def check_members(context: CheckContext) -> Iterator[Issue]:
             for field, member in named:
                 if member is None or member in loaded.plan.members:
                     continue
+                where = f"{field} of the event {event.event}"
                 if (Family.MEMBER, member) in loaded.excluded:
-                    reason = "whose entry in settings/team.yml is excluded as invalid"
-                else:
-                    reason = "which settings/team.yml does not declare"
+                    consequence = "the event names no declared member"
+                    yield excluded(context, (family, key), where, member, consequence)
+                    continue
                 message = (
-                    f"the {field} of the event {event.event} of the {family} {key} names the "
-                    f"member {member}, {reason}"
+                    f"the {where} of the {family} {key} names the member {member}, which "
+                    "settings/team.yml does not declare"
                 )
                 yield context.issue("reference/member", message, family, key)
 

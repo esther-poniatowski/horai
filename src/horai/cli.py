@@ -20,7 +20,8 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import date, datetime
+import re
+from datetime import date, datetime, time, timedelta
 from enum import StrEnum
 from pathlib import Path
 
@@ -61,6 +62,13 @@ CONFIG_OPTION = typer.Option(
 DATE_OPTION = typer.Option(
     None, "--date", help="Day of the computation, in ISO 8601; today by default."
 )
+COMPUTATION_AT_OPTION = typer.Option(
+    None,
+    "--at",
+    help="Moment of the computation: a time of day such as 14:00 on the day of --date, or a "
+    "moment in ISO 8601, which fixes its own day; by default the end of the day, or now when "
+    "earlier.",
+)
 
 
 class ReportFormat(StrEnum):
@@ -97,6 +105,76 @@ def _day(value: str | None, configuration: Configuration) -> date:
         raise _fail(f"--date: {error}") from error
 
 
+_TIME_OF_DAY = re.compile(r"\d{2}:\d{2}(:\d{2})?")
+"""A time of day, `HH:MM` or `HH:MM:SS`, without an offset."""
+_FULL_MOMENT = re.compile(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}")
+"""The start of a full moment in ISO 8601: a date and an hour."""
+
+
+def _in_zone(naive: datetime, configuration: Configuration) -> datetime:
+    """Return a moment without an offset in the time zone of the configuration, or in the local
+    time zone when the configuration names none."""
+    zone = configuration.timezone
+    return naive.replace(tzinfo=zone) if zone else naive.astimezone()
+
+
+def _point_in_time(
+    day_text: str | None, at_text: str | None, configuration: Configuration, now: datetime
+) -> tuple[date, datetime]:
+    """Return the day and the moment of a command that computes, from `--date` and `--at`.
+
+    The day is that of `--date`, today by default. `--at` holds a time of day, `HH:MM` or
+    `HH:MM:SS`, which combines with that day in the time zone of the configuration, or a full
+    moment in ISO 8601, which fixes its own day; a full moment without an offset takes the time
+    zone of the configuration. Without `--at`, the moment is the end of the day, the start of the
+    next day in the time zone of the configuration, or `now` when that end is later.
+
+    Parameters
+    ----------
+    day_text : str | None
+        The value of `--date`.
+    at_text : str | None
+        The value of `--at`.
+    configuration : Configuration
+        The configuration, whose time zone applies to a moment without an offset.
+    now : datetime
+        The current moment, in the time zone of the configuration, which the caller reads.
+
+    Raises
+    ------
+    typer.Exit
+        With status 2, for a value that is neither a date nor a moment, and for a full moment on
+        another day than `--date`.
+    """
+    try:
+        given = parse_date(day_text) if day_text else None
+    except ValueError as error:
+        raise _fail(f"--date: {error}") from error
+    day = now.date() if given is None else given
+    if at_text is None:
+        end = _in_zone(datetime.combine(day + timedelta(days=1), time()), configuration)
+        return day, min(end, now)
+    if _TIME_OF_DAY.fullmatch(at_text):
+        try:
+            return day, _in_zone(datetime.combine(day, time.fromisoformat(at_text)), configuration)
+        except ValueError as error:
+            raise _fail(f"--at: {error}") from error
+    if not _FULL_MOMENT.match(at_text):
+        raise _fail(
+            f"--at: {at_text!r} is neither a time of day such as 14:00 nor a moment in ISO 8601 "
+            "such as 2026-12-31T14:00+01:00"
+        )
+    try:
+        moment = datetime.fromisoformat(at_text)
+    except ValueError as error:
+        raise _fail(f"--at: {error}") from error
+    if moment.tzinfo is None:
+        moment = _in_zone(moment, configuration)
+    if given is not None and moment.date() != given:
+        raise _fail(f"--at: the moment {at_text} falls on another day than --date {given}")
+    return moment.date(), moment
+
+
 def _load(configuration: Configuration) -> tuple[Plan, list[Issue]]:
     """Load the plan named by the configuration."""
     return load_plan(
@@ -116,14 +194,16 @@ def cli_check(
     root: Path | None = ROOT_OPTION,
     config: Path | None = CONFIG_OPTION,
     day: str | None = DATE_OPTION,
+    at: str | None = COMPUTATION_AT_OPTION,
     report: ReportFormat = typer.Option(
         ReportFormat.TEXT, "--format", help="Format of the report."
     ),
 ) -> None:
     """Validate the files of the plan and the references between its records."""
     configuration = _configure(root, config)
+    asked, moment = _point_in_time(day, at, configuration, _now(configuration))
     loaded, found = load_tracking(configuration, SchemaSet.load())
-    issues = check_tracking(loaded, found, _day(day, configuration), _now(configuration))
+    issues = check_tracking(loaded, found, asked, moment)
     if report is ReportFormat.JSON:
         typer.echo(json.dumps([vars(issue) for issue in issues], indent=2, default=str))
     else:

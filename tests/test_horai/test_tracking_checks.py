@@ -16,7 +16,7 @@ from horai.tracking.placement import plan_tasks, task_family
 from horai.tracking.records.actors import Member, Party, PartyRef
 from horai.tracking.records.clock import ClockEntry, ClockEvent, ClockLog
 from horai.tracking.records.events import Event, EventName, Performer
-from horai.tracking.records.outputs import Asset, Deliverable, EndeavorRecord, Milestone
+from horai.tracking.records.outputs import AGENT, Asset, Deliverable, EndeavorRecord, Milestone
 from horai.tracking.records.plan import Plan
 from horai.tracking.records.work import (
     Coordination,
@@ -218,14 +218,6 @@ def test_serves_of_a_loose_task(serves: Target | Overhead, expected: Found) -> N
     assert _found(plan) == expected
 
 
-def test_excluded_serves_keeps_the_rule_of_an_unresolved_serves() -> None:
-    """An excluded `serves` draws `reference/unresolved`, whose message names the excluded key."""
-    plan = Plan(tasks={"t": Task(key="t", serves=Target(id="gone"))})
-    found = check_tracking(_loaded(plan, frozenset({(Family.TASK, "gone")})), [], DAY, MOMENT)
-    assert [(issue.rule, issue.record) for issue in found] == [("reference/unresolved", "t")]
-    assert "excluded identifier gone" in found[0].message
-
-
 def test_task_of_a_work_package_takes_the_parent_of_its_work_package() -> None:
     """The own `serves` of a task of a work package is not read."""
     task = Task(key="t", serves=Target(id="absent"))
@@ -237,7 +229,7 @@ def test_task_of_a_work_package_takes_the_parent_of_its_work_package() -> None:
 @pytest.mark.parametrize(
     ("served", "expected"),
     [
-        (Target(id="absent"), [("reference/unresolved", "p", W)]),
+        (Target(id="absent"), [("reference/unresolved", "plan", W)]),
         (Target(id="notebook"), []),
         (Target(id="library"), []),
         (Target(id="article"), [("output/serves", "plan", W)]),
@@ -246,8 +238,8 @@ def test_task_of_a_work_package_takes_the_parent_of_its_work_package() -> None:
     ids=["missing", "asset", "standing", "one-shot", "wait"],
 )
 def test_serves_of_an_endeavor_record(served: Target, expected: Found) -> None:
-    """An unresolved `serves` of the endeavor is reported on the work package that names it; a
-    `serves` that names no standing output is reported once, on the endeavor record."""
+    """An unresolved `serves` of the endeavor and a `serves` that names no standing output are each
+    reported once, on the endeavor record, and never on the work package that serves it."""
     endeavor = EndeavorRecord(id="plan", title="Plan", serves=served)
     package = WorkPackage(key="p", serves=Target(id="plan"), tasks={"t": Task(key="t")})
     plan = Plan(
@@ -258,6 +250,45 @@ def test_serves_of_an_endeavor_record(served: Target, expected: Found) -> None:
         endeavors={"plan": endeavor},
     )
     assert _found(plan) == expected
+
+
+@pytest.mark.parametrize(
+    ("served", "excluded", "expected"),
+    [
+        (Target(id="absent"), frozenset(), "reference/unresolved"),
+        (Target(id="gone"), frozenset({(Family.ASSET, "gone")}), "reference/excluded"),
+        (Target(id="notebook"), frozenset(), ""),
+    ],
+    ids=["missing", "excluded", "resolved"],
+)
+def test_serves_of_an_endeavor_record_is_checked_without_any_task(
+    served: Target, excluded: frozenset[tuple[Family, str]], expected: str
+) -> None:
+    """An endeavor record that no task and no work package names is still checked, at the record,
+    and the message states that the work that serves it has no target output."""
+    plan = Plan(
+        assets={"notebook": ASSET},
+        endeavors={"plan": EndeavorRecord(id="plan", title="Plan", serves=served)},
+    )
+    issues = check_tracking(_loaded(plan, excluded), [], DAY, MOMENT)
+    assert [(issue.rule, issue.record, issue.path) for issue in issues] == (
+        [(expected, "plan", "plan/endeavors/plan.yml")] if expected else []
+    )
+    assert all(
+        "the tasks and the work packages that serve the endeavor record have no target output"
+        in issue.message
+        for issue in issues
+    )
+
+
+def test_loose_task_of_an_unresolved_endeavor_draws_no_warning_of_its_own() -> None:
+    """The mark of the target output of a loose task that serves an unresolved endeavor draws no
+    warning on the task; the endeavor record alone is reported."""
+    plan = Plan(
+        tasks={"t": Task(key="t", serves=Target(id="plan"))},
+        endeavors={"plan": EndeavorRecord(id="plan", title="Plan", serves=Target(id="absent"))},
+    )
+    assert _found(plan) == [("reference/unresolved", "plan", W)]
 
 
 # --- Item 7: status marks -----------------------------------------------------------------------
@@ -449,14 +480,6 @@ def test_source_of_a_derived_deliverable(
     assert _found(Plan(deliverables=deliverables, assets={"notebook": ASSET})) == expected
 
 
-def test_excluded_source_of_a_derived_deliverable() -> None:
-    """An excluded source draws `reference/excluded`."""
-    plan = Plan(deliverables=_derived(talk="gone"))
-    assert _found(plan, frozenset({(Family.DELIVERABLE, "gone")})) == [
-        ("reference/excluded", "talk", W)
-    ]
-
-
 def test_cycle_of_sources_is_reported_once_from_its_first_deliverable() -> None:
     """A deliverable that leads into a cycle is not a member of it, and the cycle is reported
     once."""
@@ -474,11 +497,10 @@ PARTIES = {"consortium": Party(key="consortium", name="Consortium")}
 
 
 def _naming(party: PartyRef) -> list[tuple[Plan, str]]:
-    """Return one plan per field that names a party, with the record that states the field; the
-    last two fields take a key alone."""
+    """Return one plan per field naming a party, and its record; the last three take a key alone."""
     deadline = Deadline(due_by=date(2027, 1, 15), strictness=Strictness.HARD, party=party)
     milestone = Milestone(
-        id="m", acceptance_criteria=("Done",), reached_by="agent", deadline=deadline
+        id="m", acceptance_criteria=("Done",), reached_by=AGENT, deadline=deadline
     )
     request = Coordination(request=Request(party=party))
     plans = [
@@ -500,17 +522,20 @@ def _naming(party: PartyRef) -> list[tuple[Plan, str]]:
         accountable = Deliverable(id="d", title="D", type="t", accountable_to=party.key)
         plans.append((Plan(tasks={"t": Task(key="t", events=(delegated,))}), "t"))
         plans.append((Plan(deliverables={"d": accountable}), "d"))
+        reached = Milestone(id="r", acceptance_criteria=("Accepted",), reached_by=party.key)
+        reaching = Deliverable(id="d", title="D", type="t", milestones=(reached,))
+        plans.append((Plan(deliverables={"d": reaching}), "d"))
     return [(replace(plan, parties=PARTIES), record) for plan, record in plans]
 
 
-@pytest.mark.parametrize("case", range(7))
+@pytest.mark.parametrize("case", range(8))
 def test_undeclared_party_is_an_error(case: int) -> None:
     """Each field that names a party by an undeclared key draws `reference/party`."""
     plan, record = _naming(PartyRef(key="absent"))[case]
     assert _found(plan) == [("reference/party", record, E)]
 
 
-@pytest.mark.parametrize("case", range(7))
+@pytest.mark.parametrize("case", range(8))
 def test_declared_party_is_accepted(case: int) -> None:
     """Each field that names a declared party draws nothing."""
     plan, _ = _naming(PartyRef(key="consortium"))[case]
@@ -524,12 +549,28 @@ def test_occasional_party_is_exempt(case: int) -> None:
     assert _found(plan) == []
 
 
-def test_party_whose_entry_is_excluded_is_named_so() -> None:
-    """A key whose entry the loader excluded is an error that says so."""
-    plan, _ = _naming(PartyRef(key="gone"))[0]
+PARTY_FIELDS = (
+    "supplied_by",
+    "party of the request",
+    "party of the deadline",
+    "party",
+    "deadline of the milestone m",
+    "to of the event delegated",
+    "accountable_to",
+    "reached_by of the milestone r",
+)
+"""The field of each plan of `_naming`, as the messages write it."""
+
+
+@pytest.mark.parametrize("case", range(8))
+def test_party_whose_entry_is_excluded_is_a_warning(case: int) -> None:
+    """Each field that names a party whose entry the loader excluded draws `reference/excluded`,
+    a warning whose message names the field and the record."""
+    plan, record = _naming(PartyRef(key="gone"))[case]
     issues = check_tracking(_loaded(plan, frozenset({(Family.PARTY, "gone")})), [], DAY, MOMENT)
-    assert [(issue.rule, issue.severity) for issue in issues] == [("reference/party", E)]
-    assert "excluded as invalid" in issues[0].message
+    assert [(i.rule, i.record, i.severity) for i in issues] == [("reference/excluded", record, W)]
+    assert issues[0].message.startswith(f"the {PARTY_FIELDS[case]} of the ")
+    assert f" {record} names the excluded identifier gone, " in issues[0].message
 
 
 # --- Item 13: members ---------------------------------------------------------------------------
@@ -561,6 +602,26 @@ def test_member_named_by_an_event(event: Event, expected: Found) -> None:
     assert _found(plan) == expected
 
 
+@pytest.mark.parametrize(
+    "event",
+    [
+        Event(event=EventName.CREATED, by="gone"),
+        Event(event=EventName.DELEGATED, to=Performer(member="gone")),
+    ],
+    ids=["by", "to"],
+)
+def test_member_whose_entry_is_excluded_is_a_warning(event: Event) -> None:
+    """A `by` or a `to` that names a member whose entry the loader excluded draws
+    `reference/excluded`, a warning whose message names the field and the record."""
+    plan = Plan(tasks={"t": Task(key="t", events=(event,))}, members=MEMBERS)
+    issues = check_tracking(_loaded(plan, frozenset({(Family.MEMBER, "gone")})), [], DAY, MOMENT)
+    assert [(i.rule, i.record, i.severity) for i in issues] == [("reference/excluded", "t", W)]
+    field = "by" if event.by else "to"
+    assert issues[0].message.startswith(
+        f"the {field} of the event {event.event} of the task t names the excluded identifier gone"
+    )
+
+
 def test_member_named_on_a_record_of_output() -> None:
     """The events of a record of output are checked as those of a task."""
     asset = Asset(
@@ -572,10 +633,68 @@ def test_member_named_on_a_record_of_output() -> None:
     assert _found(Plan(assets={"notebook": asset})) == [("reference/member", "notebook", E)]
 
 
+# --- Member who has left -------------------------------------------------------------------------
+
+
+LEFT = Member(
+    key="reviewer",
+    name="Reviewer",
+    joined_at=datetime(2026, 11, 1, tzinfo=PARIS),
+    left_at=datetime(2026, 12, 15, 18, tzinfo=PARIS),
+)
+LEAVING = replace(LEFT, key="leaving", left_at=datetime(2026, 12, 31, 18, tzinfo=PARIS))
+TEAM = {**MEMBERS, "reviewer": LEFT, "leaving": LEAVING}
+
+
+def _delegated(member: str, *closing: EventName) -> tuple[Event, ...]:
+    delegated = Event(event=EventName.DELEGATED, to=Performer(member=member))
+    return (delegated, *(Event(event=name, on=date(2026, 12, 20)) for name in closing))
+
+
+@pytest.mark.parametrize(
+    ("events", "expected"),
+    [
+        (_delegated("reviewer"), [("member/left", "t", W)]),
+        (_delegated("reviewer", EventName.PAUSED), [("member/left", "t", W)]),
+        ((Event(event=EventName.CREATED, by="reviewer"),), [("member/left", "t", W)]),
+        (_delegated("leaving"), []),
+        (_delegated("coder"), []),
+        (_delegated("reviewer", EventName.COMPLETED), []),
+        (_delegated("reviewer", EventName.DROPPED), []),
+        ((*_delegated("reviewer"), Event(event=EventName.DELEGATED, to=Performer())), []),
+    ],
+    ids=[
+        "delegated",
+        "paused",
+        "author-never-delegated",
+        "not-yet-left",
+        "active",
+        "completed",
+        "dropped",
+        "delegated-again",
+    ],
+)
+def test_open_task_of_a_member_who_has_left(events: tuple[Event, ...], expected: Found) -> None:
+    """An open task whose assignee has left at the moment of the check warns, at the task; a
+    member who leaves after the moment, an active member, a closed task and a task delegated again
+    draw nothing."""
+    plan = Plan(tasks={"t": Task(key="t", events=events)}, members=TEAM)
+    assert _found(plan) == expected
+
+
+def test_message_of_a_member_who_has_left_names_the_member_and_the_moment() -> None:
+    """The message names the member, the moment at which it left, and the two remedies."""
+    plan = Plan(tasks={"t": Task(key="t", events=_delegated("reviewer"))}, members=TEAM)
+    assert _messages(plan) == [
+        "the task t is open, but its assignee, the member reviewer, left the team at "
+        "2026-12-15T18:00:00+01:00; delegate the task again or drop it"
+    ]
+
+
 # --- Item 14: milestone of a work package -------------------------------------------------------
 
 
-ROADMAP = (Milestone(id="draft", acceptance_criteria=("Drafted",), reached_by="agent"),)
+ROADMAP = (Milestone(id="draft", acceptance_criteria=("Drafted",), reached_by=AGENT),)
 
 
 @pytest.mark.parametrize(
@@ -742,6 +861,117 @@ def test_each_unresolved_start_is_named_with_its_time_and_its_log() -> None:
         ("clock/unresolved", "log/clock/2026-12.yml"),
     ]
     assert "1:30:00" in issues[0].message and "1:00:00" in issues[1].message
+
+
+def test_unresolved_start_is_read_from_the_entries_whatever_the_moment() -> None:
+    """A start later than the moment of the check, whose span the time spent does not count, still
+    warns, and its message states that no span is counted."""
+    plan = Plan(clock_logs=_clocked(("2026-12-31T13:00+01:00", ClockEvent.START, "absent")))
+    issues = check_tracking(_loaded(plan), [], DAY, MOMENT)
+    assert [(issue.rule, issue.record) for issue in issues] == [("clock/unresolved", "2026-12")]
+    assert issues[0].message == (
+        "the target {id: absent} of the start of 2026-12-31T13:00:00+01:00 names no record in the "
+        "repository vault, neither a task nor a work package; the time spent counts no span for it"
+    )
+
+
+# --- Excluded identifiers -------------------------------------------------------------------------
+
+
+GONE = Target(id="gone")
+EXCLUDED_TASK = frozenset({(Family.TASK, "gone")})
+SENT_TO_GONE = Request(sent_on=date(2026, 12, 10), wait=GONE)
+"""A request sent on 2026-12-10 whose wait names the identifier `gone`."""
+
+EXCLUDING: dict[str, tuple[Plan, frozenset[tuple[Family, str]], str, str]] = {
+    "depends_on of a task": (
+        Plan(tasks={"t": Task(key="t", depends_on=_on("gone"))}),
+        EXCLUDED_TASK,
+        "t",
+        "entry of depends_on {id: gone} of the task t",
+    ),
+    "depends_on of a work package": (
+        Plan(work_packages={"p": WorkPackage(key="p", depends_on=_on("gone"))}),
+        EXCLUDED_TASK,
+        "p",
+        "entry of depends_on {id: gone} of the work-package p",
+    ),
+    "derived_from": (
+        Plan(deliverables=_derived(talk="gone")),
+        EXCLUDED_TASK,
+        "talk",
+        "derived_from {id: gone} of the deliverable talk",
+    ),
+    "serves of a task": (
+        Plan(tasks={"t": Task(key="t", serves=GONE)}),
+        EXCLUDED_TASK,
+        "t",
+        "serves {id: gone} of the task t",
+    ),
+    "serves of a work package": (
+        Plan(work_packages={"p": WorkPackage(key="p", serves=GONE)}),
+        EXCLUDED_TASK,
+        "p",
+        "serves {id: gone} of the work-package p",
+    ),
+    "serves of an endeavor record": (
+        Plan(endeavors={"e": EndeavorRecord(id="e", title="E", serves=GONE)}),
+        EXCLUDED_TASK,
+        "e",
+        "serves {id: gone} of the endeavor e",
+    ),
+    "wait of a request": (
+        Plan(tasks={"t": Task(key="t", coordination=Coordination(request=SENT_TO_GONE))}),
+        EXCLUDED_TASK,
+        "t",
+        "wait of the request {id: gone} of the task t",
+    ),
+    "party": (
+        Plan(work_packages={"p": WorkPackage(key="p", supplied_by=PartyRef(key="gone"))}),
+        frozenset({(Family.PARTY, "gone")}),
+        "p",
+        "supplied_by of the work-package p",
+    ),
+    "member": (
+        Plan(tasks={"t": Task(key="t", events=(Event(event=EventName.CREATED, by="gone"),))}),
+        frozenset({(Family.MEMBER, "gone")}),
+        "t",
+        "by of the event created of the task t",
+    ),
+    "target of a clock entry": (
+        Plan(
+            clock_logs=_clocked(
+                ("2026-12-29T10:00+01:00", ClockEvent.START, "gone"),
+                ("2026-12-29T11:30+01:00", ClockEvent.STOP, None),
+            )
+        ),
+        EXCLUDED_TASK,
+        "2026-12",
+        "target {id: gone} of the start of 2026-12-29T10:00:00+01:00 of the clock-log 2026-12",
+    ),
+}
+"""For each position of a reference, a plan whose field there names the excluded identifier
+`gone`, the excluded key, the record that holds the field, and the field as the message writes
+it."""
+
+
+@pytest.mark.parametrize("position", EXCLUDING)
+def test_excluded_identifier_draws_one_rule_in_every_position(position: str) -> None:
+    """A field that names an excluded identifier draws the warning `reference/excluded`, located at
+    the record that holds the field, whose message names the field and that record."""
+    plan, excluded, record, field = EXCLUDING[position]
+    issues = check_tracking(_loaded(plan, excluded), [], DAY, MOMENT)
+    assert [(i.rule, i.record, i.severity) for i in issues] == [("reference/excluded", record, W)]
+    assert issues[0].message.startswith(f"the {field} names the excluded identifier gone, ")
+
+
+def test_excluded_target_of_a_clock_entry_names_its_time() -> None:
+    """The time spent counts the span of the entry, so the message names its time."""
+    plan, excluded, _, _ = EXCLUDING["target of a clock entry"]
+    issues = check_tracking(_loaded(plan, excluded), [], DAY, MOMENT)
+    assert issues[0].message.endswith(
+        "the entry names no task and no work package; its 1:30:00 are unresolved time"
+    )
 
 
 # --- Location and composition -------------------------------------------------------------------

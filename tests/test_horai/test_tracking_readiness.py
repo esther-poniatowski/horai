@@ -10,6 +10,7 @@ from anagraphe_read import Target
 
 from horai.tracking.loader import Family, LoadedPlan, Origin
 from horai.tracking.readiness import (
+    PauseMark,
     WaitMark,
     Waiting,
     completed_for_dependents,
@@ -259,6 +260,58 @@ def test_task_with_completed_entries_is_ready() -> None:
     """A task whose entries are all completed and which states no `ready_from` is ready."""
     answer = readiness(_dependent("task-dropped", "wait-received"), LOADED, INDEX, STARTS, DAY)
     assert answer.ready and not answer.blocking
+
+
+# --- Pause --------------------------------------------------------------------------------------
+
+
+def _paused_plan(task: tuple[EventName, ...], package: tuple[EventName, ...] | None) -> LoadedPlan:
+    """Return a plan that holds the task `t`, in the work package `p` when `package` is given."""
+    inner = {"t": Task(key="t", action="Act", events=_events(*task))}
+    if package is None:
+        return LoadedPlan(Plan(tasks=inner), {})
+    return LoadedPlan(
+        Plan(work_packages={"p": WorkPackage(key="p", events=_events(*package), tasks=inner)}), {}
+    )
+
+
+@pytest.mark.parametrize(
+    ("task", "package", "paused"),
+    [
+        ((EventName.CREATED, EventName.PAUSED), None, PauseMark.TASK),
+        ((EventName.PAUSED, EventName.RESUMED), None, None),
+        ((EventName.STARTED,), (EventName.COMMITTED, EventName.PAUSED), PauseMark.WORK_PACKAGE),
+        ((EventName.STARTED,), (EventName.PAUSED, EventName.RESUMED), None),
+        ((EventName.PAUSED,), (EventName.PAUSED,), PauseMark.TASK),
+        ((EventName.PAUSED, EventName.RESUMED), (EventName.PAUSED,), PauseMark.WORK_PACKAGE),
+    ],
+    ids=[
+        "paused-task",
+        "resumed-task",
+        "paused-package",
+        "resumed-package",
+        "both-paused",
+        "resumed-task-of-a-paused-package",
+    ],
+)
+def test_paused_task_or_work_package_holds_the_task_back(
+    task: tuple[EventName, ...], package: tuple[EventName, ...] | None, paused: PauseMark | None
+) -> None:
+    """A task whose status is `paused`, or whose work package has that status, is not ready, with
+    the mark of the paused record; the event `resumed` ends the pause."""
+    loaded = _paused_plan(task, package)
+    found = loaded.plan.tasks.get("t") or loaded.plan.work_packages["p"].tasks["t"]
+    answer = readiness(found, loaded, NameIndex(loaded), STARTS, DAY)
+    assert (answer.paused, answer.ready) == (paused, paused is None)
+    assert not answer.blocking and answer.not_before is None
+
+
+def test_paused_task_stays_open_for_its_dependents() -> None:
+    """A paused task, as a paused work package, does not release the records that depend on it."""
+    loaded = _paused_plan((EventName.PAUSED,), None)
+    index = NameIndex(loaded)
+    assert not completed_for_dependents(index.resolve(Target(id="t"), None), STARTS, DAY)
+    assert not _done("package-paused")
 
 
 # --- Waiting ------------------------------------------------------------------------------------

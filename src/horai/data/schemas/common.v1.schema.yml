@@ -68,12 +68,12 @@ $defs:
       - {const: started, title: started, description: start of work on the record}
       - {const: deferred, title: deferred, description: deferral of the record to a later planning}
       - {const: delegated, title: delegated, description: transfer of the record to the performer named in `to`}
-      - {const: paused, title: paused, description: a record set aside for a later offer; on a standing output, its maintenance is suspended}
+      - {const: paused, title: paused, description: 'a record set aside until the event `resumed`; a paused task, and every task of a paused work package, is not ready; on a standing output, its maintenance is suspended'}
       - {const: reduced, title: reduced, description: a narrower scope for the record}
       - {const: dropped, title: dropped, description: a record dropped from the plan}
       - {const: completed, title: completed, description: completion of the record; for a recurring task, one completion}
       - {const: reopened, title: reopened, description: reopening of a recurring task by its rule after the last `completed` event; record the day in `on`}
-      - {const: resumed, title: resumed, description: resumption of maintenance for a paused standing output}
+      - {const: resumed, title: resumed, description: the end of a pause; a paused record returns to its work, and a paused standing output to its maintenance}
       - {const: released, title: released, description: an asset handed to a party as a standing deliverable}
       - {const: retired, title: retired, description: end of service for a standing output}
   acknowledgement:
@@ -235,6 +235,47 @@ $defs:
     description: the events of the record, in their order; the status of the record is read from its last event
     type: array
     items: {$ref: '#/$defs/event'}
+
+  # --- Events that each kind of record admits -----------------------------------------------------
+  # Each rule below constrains one entry of a list `events`, beside the definition `event`, and is
+  # stated once; a record names the definition of its kind in `items` of its list `events`.
+  no_standing_output_event:
+    description: an event of a record other than a standing output, which is neither `released` nor `retired`
+    not:
+      description: an event `released` or `retired` on a record other than a standing output; only an asset or a deliverable of `completes` false records them
+      required: [event]
+      properties: {event: {enum: [released, retired]}}
+  no_reopening:
+    description: an event of a record that does not recur, which is not `reopened`
+    not:
+      description: an event `reopened` on a record that states no `recurs`; only a recurring loose task records it
+      required: [event]
+      properties: {event: {const: reopened}}
+  drop_reason:
+    description: an event of a work package, of an endeavor record or of a one-shot deliverable, whose drop states its `reason`
+    not:
+      description: an event `dropped` without `reason` on a work package, an endeavor record or a one-shot deliverable; state why the record is dropped
+      required: [event]
+      properties: {event: {const: dropped}}
+      not: {required: [reason]}
+  effort_event:
+    description: an event of an effort, a work package, an endeavor record or a one-shot deliverable, any event but `reopened`, `released` and `retired`, whose drop states its `reason`
+    allOf:
+      - {$ref: '#/$defs/no_standing_output_event'}
+      - {$ref: '#/$defs/no_reopening'}
+      - {$ref: '#/$defs/drop_reason'}
+  standing_output_event:
+    description: an event of a standing output, an asset or a deliverable of `completes` false, among `created`, `paused`, `resumed`, `released` and `retired` only, whose retirement states its `reason`
+    allOf:
+      - not:
+          description: an event of a standing output other than `created`, `paused`, `resumed`, `released` and `retired`
+          required: [event]
+          properties: {event: {not: {enum: [created, paused, resumed, released, retired]}}}
+      - not:
+          description: an event `retired` without `reason` on a standing output; state why its service ends
+          required: [event]
+          properties: {event: {const: retired}}
+          not: {required: [reason]}
   milestone:
     description: a checkable state of an endeavor, one step of its roadmap
     type: object
@@ -478,8 +519,9 @@ $defs:
         description: the request that the task opens, and the appointment that it prepares
         $ref: '#/$defs/coordination'
       events:
-        description: the events of the task; for a recurring task, each completion adds an event `completed`, and each reopening an event `reopened`
+        description: the events of the task, any event but `released` and `retired`, and `reopened` only on a recurring task; for a recurring task, each completion adds an event `completed`, and each reopening an event `reopened`
         $ref: '#/$defs/events'
+        items: {$ref: '#/$defs/no_standing_output_event'}
       planning:
         description: the fields of planning of the task, such as `proposed_for`, `scheduled_for`, `budget`, `origin`, `request_kind` and `non_negotiable_since`
         $ref: '#/$defs/planning'
@@ -491,6 +533,10 @@ $defs:
     if: {required: [question]}
     then: {properties: {action: false, recurs: false}}
     else: {required: [action]}
+    allOf:
+      - description: a task that states no `recurs` records no event `reopened`
+        if: {required: [recurs]}
+        else: {properties: {events: {items: {$ref: '#/$defs/no_reopening'}}}}
   tasks:
     description: the loose tasks of a store of actions or of the archive, keyed by their identifiers
     type: object

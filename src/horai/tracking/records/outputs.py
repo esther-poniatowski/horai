@@ -23,6 +23,9 @@ from ._convert import date_or_none, readonly, target_or_none
 from .events import Event, events_from
 from .work import AcceptanceCriterion, Deadline, criteria_from, deadline_or_none
 
+AGENT = "agent"
+"""The value of `reached_by` that names the work of the agent; every other value is a party key."""
+
 
 @dataclass(frozen=True, kw_only=True)
 class Milestone:
@@ -33,7 +36,7 @@ class Milestone:
     acceptance_criteria: tuple[AcceptanceCriterion, ...]
     """The state to check."""
     reached_by: str
-    """`agent`, or the key of a party, as written."""
+    """`AGENT`, or the key of a party, as written."""
     deadline: Deadline | None = None
     """The deadline of the milestone."""
     intended_by: date | None = None

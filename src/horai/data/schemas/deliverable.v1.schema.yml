@@ -41,7 +41,7 @@ properties:
     description: for a one-shot deliverable, the roadmap of its endeavor from its commitment, supplied by the template of its type
     $ref: 'urn:horai:schema:common:1#/$defs/milestones'
   events:
-    description: the events of the deliverable; a standing deliverable records only `created`, `paused`, `resumed`, `released` and `retired`
+    description: the events of the deliverable; a one-shot deliverable records the events of an endeavor record, and a standing deliverable only `created`, `paused`, `resumed`, `released` and `retired`, its retirement with its `reason`
     $ref: 'urn:horai:schema:common:1#/$defs/events'
   planning:
     description: the fields of planning of the deliverable, such as `indicators`
@@ -54,10 +54,9 @@ then:
     acceptance_criteria: false
     milestones: false
     events:
-      items:
-        properties:
-          event:
-            description: an event of a standing deliverable, `created`, `paused`, `resumed`, `released` or `retired`
-            enum: [created, paused, resumed, released, retired]
+      items: {$ref: 'urn:horai:schema:common:1#/$defs/standing_output_event'}
 else:
   required: [acceptance_criteria]
+  properties:
+    events:
+      items: {$ref: 'urn:horai:schema:common:1#/$defs/effort_event'}

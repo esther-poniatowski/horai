@@ -3,8 +3,9 @@ The checks of `tracking`: every defect that `horai check` finds in the records o
 
 `check_tracking` returns the issues of the loader, followed by the issues of each check below, in
 the order of the list `CHECKS`. Each check reads only values of `tracking`, the day and the moment;
-none reads the system clock, a file, the environment, or a value of `planning`. A warning never
-fails the check; an error does.
+none reads the system clock, a file, the environment, or a value of `planning`. The moment is an
+argument, which the command computes from its options. A warning never fails the check; an error
+does.
 
 The rules that the schema of a record states, such as the events that each kind of output admits,
 are not checked again here, and neither are the defects that the loader reports: the duplicate
@@ -26,6 +27,7 @@ from ..time_spent import TimeSpent
 from .clock import check_clock_targets, check_stops
 from .context import CheckContext
 from .life import (
+    check_assignees,
     check_completion_due,
     check_event_order,
     check_recurrence,
@@ -59,6 +61,7 @@ CHECKS: tuple[Check, ...] = (
     check_derived_deliverables,
     check_parties,
     check_members,
+    check_assignees,
     check_milestones,
     check_task_start,
     check_event_order,
@@ -82,7 +85,8 @@ def check_tracking(
     day : datetime.date
         The day of the check, which the status, the waiting and the reviews read.
     moment : datetime.datetime
-        The moment of the check, with the offset of its time zone, the end of a span still open.
+        The moment of the check, with the offset of its time zone: the end of a span still open,
+        and the moment at which the status of a member is read.
 
     Examples
     --------

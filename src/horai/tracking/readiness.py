@@ -16,10 +16,12 @@ A record named by an entry of `depends_on` counts as completed by its family alo
 - an excluded or missing target never.
 
 A task is ready once every entry of its own `depends_on`, and of the `depends_on` of its work
-package, counts as completed, and once its `ready_from`, when stated, is not later than the day. A
-task is waiting from the `sent_on` of its request, inclusive, until the wait that `request.wait`
-names records `received_on`. The waiting is a value apart from the readiness, and does not enter
-it.
+package, counts as completed, once its `ready_from`, when stated, is not later than the day, and
+while neither the task nor its work package has the status `paused`. The event `resumed` ends the
+pause, since the status is read from the last event alone. A paused work package stays open for its
+dependents, as the rule of completion above states. A task is waiting from the `sent_on` of its
+request, inclusive, until the wait that `request.wait` names records `received_on`. The waiting is
+a value apart from the readiness, and does not enter it.
 
 A work package is waiting when it holds an open waiting task, and when each of its open tasks is
 waiting, depends on a wait that records no `received_on` up to the day, or depends on a task of the
@@ -42,7 +44,7 @@ from .records.outputs import Asset, Deliverable, EndeavorRecord
 from .records.work import Dependency, Task, Wait, WorkPackage
 from .recurrence import PeriodStarts
 from .resolution import Named, NameIndex, Resolution, Status
-from .status import last_event, task_status
+from .status import last_event, record_status, task_status
 
 CLOSED = frozenset({EventName.COMPLETED, EventName.DROPPED})
 """The statuses of a task, a work package, a one-shot deliverable or an endeavor record that
@@ -159,6 +161,15 @@ class BlockingEntry:
     """The key of the work package that states the entry; None for an entry of the task itself."""
 
 
+class PauseMark(StrEnum):
+    """Which paused record holds a task back, whatever the entries of its `depends_on`."""
+
+    TASK = "task"
+    """The task itself has the status `paused`."""
+    WORK_PACKAGE = "work-package"
+    """The work package of the task has the status `paused`."""
+
+
 @dataclass(frozen=True)
 class Readiness:
     """The readiness of a task on one day."""
@@ -168,18 +179,35 @@ class Readiness:
     package, each in the order of the entries."""
     not_before: date | None = None
     """The `ready_from` of the task, when it is later than the day asked."""
+    paused: PauseMark | None = None
+    """The paused record that holds the task back: the task itself, else its work package; None
+    when neither has the status `paused`."""
 
     @property
     def ready(self) -> bool:
-        """Whether no entry blocks the task and its `ready_from` is reached."""
-        return not self.blocking and self.not_before is None
+        """Whether no entry blocks the task, its `ready_from` is reached, and neither the task nor
+        its work package is paused."""
+        return not self.blocking and self.not_before is None and self.paused is None
+
+
+def _pause(
+    task: Task, package: WorkPackage | None, starts: PeriodStarts, day: date
+) -> PauseMark | None:
+    """Return the paused record that holds a task back on `day`: the task, else its work package,
+    each read from its status; None when neither is paused."""
+    if task_status(task, starts, day).value is EventName.PAUSED:
+        return PauseMark.TASK
+    if package is not None and record_status(package).value is EventName.PAUSED:
+        return PauseMark.WORK_PACKAGE
+    return None
 
 
 def readiness(
     task: Task, loaded: LoadedPlan, index: NameIndex, starts: PeriodStarts, day: date
 ) -> Readiness:
     """Return the readiness of a task on `day`, from the entries of its own `depends_on`, from
-    those of its work package, and from its `ready_from`.
+    those of its work package, from its `ready_from`, and from the status of the task and of its
+    work package.
 
     The entries of the task resolve from the repository of the file of the task, and the entries of
     its work package from the repository of the file of the work package.
@@ -200,7 +228,7 @@ def readiness(
         if not completed_for_dependents(resolution, starts, day)
     )
     not_before = task.ready_from if task.ready_from is not None and task.ready_from > day else None
-    return Readiness(blocking, not_before)
+    return Readiness(blocking, not_before, _pause(task, package, starts, day))
 
 
 class WaitMark(StrEnum):

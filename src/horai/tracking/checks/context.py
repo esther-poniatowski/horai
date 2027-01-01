@@ -7,6 +7,11 @@ system clock, a file or the environment, so two runs on one context give the sam
 
 An issue is located at the file that holds its record, read from the origins of the loaded plan,
 and at the key of that record.
+
+A field that names an excluded identifier draws the warning `reference/excluded` in every position,
+a logical target, a party, a member or the target of a clock entry, since the loader excluded the
+record that held the identifier, or every holder of a duplicate; `excluded` states that warning
+once.
 """
 
 from __future__ import annotations
@@ -40,7 +45,8 @@ class CheckContext:
     day: date
     """The day of the check."""
     moment: datetime
-    """The moment of the check, the end of a span still open."""
+    """The moment of the check: the end of a span still open, and the moment at which the status of
+    a member is read."""
     time: TimeSpent
     """The spans of the plan up to `moment`, each charged to its task, parent and output."""
 
@@ -74,6 +80,26 @@ def records_with_events(context: CheckContext) -> Iterator[tuple[Family, str, tu
         yield Family.ENDEAVOR, endeavor.id, endeavor.events
 
 
+def excluded(
+    context: CheckContext,
+    subject: tuple[Family, str],
+    field: str,
+    identifier: str,
+    consequence: str,
+) -> Issue:
+    """Return the warning `reference/excluded` on a field that names an excluded identifier.
+
+    The `subject` is the family and the key of the record whose `field` names the identifier, and
+    the issue is located at that record.
+    """
+    family, key = subject
+    message = (
+        f"the {field} of the {family} {key} names the excluded identifier {identifier}, held by an "
+        f"invalid record or by several records; {consequence}"
+    )
+    return context.issue("reference/excluded", message, family, key, Severity.WARNING)
+
+
 def unresolved(
     context: CheckContext,
     resolution: Resolution,
@@ -91,16 +117,14 @@ def unresolved(
         return None
     target = written(resolution.target)
     if resolution.status is Status.EXCLUDED:
-        rule = "reference/excluded"
-        reason = (
-            f"names the excluded identifier {resolution.target.id}, held by an invalid record or "
-            "by several records"
+        return excluded(
+            context, subject, f"{field} {target}", str(resolution.target.id), consequence
         )
-    else:
-        rule = "reference/unresolved"
-        reason = f"names no record in the repository {resolution.repository}"
-    message = f"the {field} {target} of the {family} {key} {reason}; {consequence}"
-    return context.issue(rule, message, family, key, Severity.WARNING)
+    message = (
+        f"the {field} {target} of the {family} {key} names no record in the repository "
+        f"{resolution.repository}; {consequence}"
+    )
+    return context.issue("reference/unresolved", message, family, key, Severity.WARNING)
 
 
 def written(target: Target) -> str:

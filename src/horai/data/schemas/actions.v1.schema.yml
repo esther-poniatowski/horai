@@ -56,8 +56,9 @@ $defs:
         description: the party on which the work package depends, for an external dependency
         $ref: 'urn:horai:schema:common:1#/$defs/party'
       events:
-        description: the events of the work package, among them `created`, `committed`, `deferred`, `reduced`, `dropped` and `completed`; each commitment names its entry of the log of plannings in `in`
+        description: the events of the work package, any event but `reopened`, `released` and `retired`, among them `created`, `committed`, `deferred`, `reduced`, `paused`, `resumed`, `dropped` and `completed`; the drop of a work package states its `reason`; each commitment names its entry of the log of plannings in `in`
         $ref: 'urn:horai:schema:common:1#/$defs/events'
+        items: {$ref: 'urn:horai:schema:common:1#/$defs/effort_event'}
       planning:
         description: the fields of planning of the work package, such as `predictability`, `budget`, `estimate`, `rank`, `value`, `cost_of_delay`, `origin` and `non_negotiable_since`
         $ref: 'urn:horai:schema:common:1#/$defs/planning'

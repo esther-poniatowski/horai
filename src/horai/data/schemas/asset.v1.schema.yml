@@ -23,13 +23,9 @@ properties:
     description: the identifier of an aim on the type of the asset among the aims of the agent settings, whose criteria read the asset
     $ref: 'urn:horai:schema:common:1#/$defs/identifier'
   events:
-    description: the events of the asset, among `created`, `paused`, `resumed`, `released` and `retired` only
+    description: the events of the asset, among `created`, `paused`, `resumed`, `released` and `retired` only; its retirement states its `reason`
     $ref: 'urn:horai:schema:common:1#/$defs/events'
-    items:
-      properties:
-        event:
-          description: an event of a standing output, `created`, `paused`, `resumed`, `released` or `retired`
-          enum: [created, paused, resumed, released, retired]
+    items: {$ref: 'urn:horai:schema:common:1#/$defs/standing_output_event'}
   planning:
     description: the fields of planning of the asset, such as `indicators`
     $ref: 'urn:horai:schema:common:1#/$defs/planning'

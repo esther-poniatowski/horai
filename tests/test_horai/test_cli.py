@@ -4,13 +4,17 @@ from __future__ import annotations
 
 import json
 import shutil
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pytest
+import typer
 from typer.testing import CliRunner
 
-from horai import __version__
+from horai import __version__, cli
 from horai.cli import app
+from horai.io.config import resolve_configuration
 
 runner = CliRunner()
 DAY = ["--date", "2026-11-13"]
@@ -61,6 +65,94 @@ def test_check_fails_with_status_one_and_reports_json(plan_a_folder: Path) -> No
     issues = json.loads(result.stdout)
     errors = [(i["rule"], i["record"], i["path"]) for i in issues if i["severity"] == "error"]
     assert errors == [("reference/party", "horai-schemas", "plan/TODO.yml")]
+
+
+# --- Day and moment of the check ---------------------------------------------------------------
+
+PARIS = ZoneInfo("Europe/Paris")
+NOW = datetime(2027, 1, 1, 10, 0, tzinfo=PARIS)
+PLAN_A_CONFIGURATION = resolve_configuration(PLAN_A, None, {}, PLAN_A)
+
+
+@pytest.mark.parametrize(
+    ("day", "at", "expected"),
+    [
+        (None, None, (date(2027, 1, 1), NOW)),
+        ("2026-12-31", None, (date(2026, 12, 31), datetime(2027, 1, 1, tzinfo=PARIS))),
+        ("2027-01-01", None, (date(2027, 1, 1), NOW)),
+        ("2027-01-05", None, (date(2027, 1, 5), NOW)),
+        ("2026-07-01", None, (date(2026, 7, 1), datetime(2026, 7, 2, tzinfo=PARIS))),
+        (None, "14:00", (date(2027, 1, 1), datetime(2027, 1, 1, 14, tzinfo=PARIS))),
+        (None, "14:00:30", (date(2027, 1, 1), datetime(2027, 1, 1, 14, 0, 30, tzinfo=PARIS))),
+        ("2026-12-31", "09:30", (date(2026, 12, 31), datetime(2026, 12, 31, 9, 30, tzinfo=PARIS))),
+        (
+            None,
+            "2026-12-30T08:00+01:00",
+            (date(2026, 12, 30), datetime(2026, 12, 30, 8, tzinfo=PARIS)),
+        ),
+        (None, "2026-12-30T08:00", (date(2026, 12, 30), datetime(2026, 12, 30, 8, tzinfo=PARIS))),
+        (
+            "2026-12-30",
+            "2026-12-30T08:00+01:00",
+            (date(2026, 12, 30), datetime(2026, 12, 30, 8, tzinfo=PARIS)),
+        ),
+    ],
+    ids=[
+        "now",
+        "past-day-ends-at-midnight",
+        "today-bounded-by-now",
+        "later-day-bounded-by-now",
+        "offset-of-the-zone-on-the-day",
+        "time-of-today",
+        "time-with-seconds",
+        "time-of-the-day",
+        "full-moment",
+        "full-moment-without-offset",
+        "full-moment-on-the-day",
+    ],
+)
+def test_day_and_moment_of_a_command_that_computes(
+    day: str | None, at: str | None, expected: tuple[date, datetime]
+) -> None:
+    """`--at` combines a time of day with the day of `--date`, today by default, or gives a full
+    moment that fixes its own day; without it, the moment is the end of the day, or now when
+    earlier. The current moment is given, never read."""
+    assert cli._point_in_time(day, at, PLAN_A_CONFIGURATION, NOW) == expected
+
+
+@pytest.mark.parametrize(
+    ("day", "at"),
+    [
+        ("2026-12-31", "2026-12-30T08:00+01:00"),
+        (None, "2pm"),
+        (None, "2026-12-30"),
+        (None, "14:00+01:00"),
+        (None, "25:00"),
+        ("31-12-2026", None),
+    ],
+    ids=["moment-on-another-day", "words", "date-alone", "offset-on-a-time", "hour", "date"],
+)
+def test_wrong_day_or_moment_is_an_error_of_the_arguments(day: str | None, at: str | None) -> None:
+    """A full moment on another day than `--date`, and a value of neither form, exit with 2."""
+    with pytest.raises(typer.Exit) as raised:
+        cli._point_in_time(day, at, PLAN_A_CONFIGURATION, NOW)
+    assert raised.value.exit_code == 2
+
+
+def test_check_takes_the_moment_of_its_options(
+    plan_a_folder: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """`check` reads the current moment once, through `_now`, and passes the moment of its options
+    to the checks: a moment on another day than `--date` exits with 2 before the plan is read,
+    and a time of the day passes on plan A."""
+    monkeypatch.setattr(cli, "_now", lambda configuration: NOW)
+    root = ["--root", str(plan_a_folder)]
+    wrong = runner.invoke(app, ["check", *root, *PLAN_A_DAY, "--at", "2026-12-30T08:00+01:00"])
+    assert wrong.exit_code == 2
+    assert "another day than --date 2026-12-31" in wrong.stderr
+    passed = runner.invoke(app, ["check", *root, *PLAN_A_DAY, "--at", "23:00"])
+    assert passed.exit_code == 0, passed.stdout
+    assert "0 error(s), 2 warning(s)" in passed.stdout
 
 
 def test_wrong_configuration_exits_two(plan_folder: Path) -> None:

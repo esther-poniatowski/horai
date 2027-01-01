@@ -785,6 +785,151 @@ def test_schema_states_the_events_that_each_kind_of_output_admits(
     assert all("events/0" in issue.message for issue in issues)
 
 
+# --- Events that each record admits ------------------------------------------------------------
+
+
+def _common_definition(name: str) -> dict[str, Any]:
+    """Return a definition of the schema `common`, as the package ships it."""
+    text = files("horai").joinpath("data", "schemas", "common.v1.schema.yml").read_text("utf-8")
+    definition: dict[str, Any] = load_yaml(text)["$defs"][name]
+    return definition
+
+
+def _forbidden(name: str, position: int = 0) -> str:
+    """Return the description of the negated schema of a rule of `common`, the message by which
+    the validator states the rule: of its own `not`, or of the `not` at `position` of its
+    `allOf`."""
+    definition = _common_definition(name)
+    negated = definition["not"] if "not" in definition else definition["allOf"][position]["not"]
+    description: str = negated["description"]
+    return description
+
+
+STANDING_ONLY = _forbidden("no_standing_output_event")
+RECURRING_ONLY = _forbidden("no_reopening")
+DROP_REASON = _forbidden("drop_reason")
+FIVE_EVENTS = _forbidden("standing_output_event", 0)
+RETIREMENT_REASON = _forbidden("standing_output_event", 1)
+
+
+def _loose_with(events: list[dict[str, Any]], **task: Any) -> dict[str, Any]:
+    return {
+        "_schema": "horai:actions@1",
+        "tasks": {"t": {"action": "Act", **task, "events": events}},
+    }
+
+
+def _package_with(
+    events: list[dict[str, Any]], inner: list[dict[str, Any]] | None = None
+) -> dict[str, Any]:
+    tasks = {"t": {"action": "Act", "events": inner or []}}
+    package = {"output": "Draft", "events": events, "tasks": tasks}
+    return {"_schema": "horai:actions@1", "work_packages": {"p": package}}
+
+
+def _archive_with(events: list[dict[str, Any]]) -> dict[str, Any]:
+    return {"_schema": "horai:archive@1", "tasks": {"t": {"action": "Act", "events": events}}}
+
+
+def _endeavor_with(events: list[dict[str, Any]]) -> dict[str, Any]:
+    return {
+        "_schema": "horai:endeavor@1",
+        "id": "e",
+        "title": "E",
+        "serves": {"id": "horai"},
+        "acceptance_criteria": ["Published"],
+        "events": events,
+    }
+
+
+def _deliverable_with(events: list[dict[str, Any]], standing: bool) -> dict[str, Any]:
+    kind: dict[str, Any] = {"completes": False} if standing else {"acceptance_criteria": ["Done"]}
+    return {
+        "_schema": "horai:deliverable@1",
+        "id": "d",
+        "title": "D",
+        "type": "t",
+        **kind,
+        "events": events,
+    }
+
+
+def _asset_with(events: list[dict[str, Any]]) -> dict[str, Any]:
+    return {"_schema": "horai:asset@1", "id": "a", "title": "A", "type": "t", "events": events}
+
+
+RELEASED = [{"event": "released"}]
+RETIRED = [{"event": "retired"}]
+REOPENED = [{"event": "reopened", "on": "2026-12-28"}]
+DROPPED = [{"event": "dropped"}]
+PAUSE = [{"event": "paused"}, {"event": "resumed"}]
+
+
+@pytest.mark.parametrize(
+    ("data", "location", "message"),
+    [
+        # Item 1: a task admits every event but `released` and `retired`.
+        (_loose_with(PAUSE), "", ""),
+        (_loose_with(RELEASED), "tasks/t/events/0", STANDING_ONLY),
+        (_loose_with(RETIRED), "tasks/t/events/0", STANDING_ONLY),
+        (_archive_with(RELEASED), "tasks/t/events/0", STANDING_ONLY),
+        (_package_with([], RETIRED), "work_packages/p/tasks/t/events/0", STANDING_ONLY),
+        # Item 1: `reopened` only on a task that states `recurs`.
+        (_loose_with(REOPENED, recurs="week"), "", ""),
+        (_loose_with(REOPENED), "tasks/t/events/0", RECURRING_ONLY),
+        (_archive_with(REOPENED), "tasks/t/events/0", RECURRING_ONLY),
+        (_package_with([], REOPENED), "work_packages/p/tasks/t/events/0", RECURRING_ONLY),
+        # Item 2: a work package, an endeavor record and a one-shot deliverable.
+        (_package_with(PAUSE), "", ""),
+        (_package_with(REOPENED), "work_packages/p/events/0", RECURRING_ONLY),
+        (_package_with(RELEASED), "work_packages/p/events/0", STANDING_ONLY),
+        (_endeavor_with(PAUSE), "", ""),
+        (_endeavor_with(REOPENED), "events/0", RECURRING_ONLY),
+        (_endeavor_with(RETIRED), "events/0", STANDING_ONLY),
+        (_deliverable_with(PAUSE, standing=False), "", ""),
+        (_deliverable_with(REOPENED, standing=False), "events/0", RECURRING_ONLY),
+        (_deliverable_with(RELEASED, standing=False), "events/0", STANDING_ONLY),
+        # Item 3: a standing output admits five events, and its retirement states its reason.
+        (
+            _asset_with(
+                [*PAUSE, {"event": "released"}, {"event": "retired", "reason": "handed over"}]
+            ),
+            "",
+            "",
+        ),
+        (_asset_with([{"event": "committed"}]), "events/0", FIVE_EVENTS),
+        (_deliverable_with([{"event": "completed"}], standing=True), "events/0", FIVE_EVENTS),
+        (_asset_with(RETIRED), "events/0", RETIREMENT_REASON),
+        (_deliverable_with(RETIRED, standing=True), "events/0", RETIREMENT_REASON),
+        # Item 4: the drop of a work package, an endeavor record and a one-shot deliverable states
+        # its reason, by the consequence on the commands `complete` and `drop`.
+        (_endeavor_with([{"event": "dropped", "reason": "superseded"}]), "", ""),
+        (_deliverable_with([{"event": "dropped", "reason": "superseded"}], standing=False), "", ""),
+        (_endeavor_with(DROPPED), "events/0", DROP_REASON),
+        (_deliverable_with(DROPPED, standing=False), "events/0", DROP_REASON),
+        (_package_with([{"event": "dropped", "reason": "superseded"}]), "", ""),
+        (_package_with(DROPPED), "work_packages/p/events/0", DROP_REASON),
+        (_loose_with(DROPPED), "", ""),
+    ],
+)
+def test_schema_states_the_events_that_each_record_admits(
+    schemas: SchemaSet, data: dict[str, Any], location: str, message: str
+) -> None:
+    """Each rule on the events passes on an admitted case, and fails on a forbidden one with the
+    description of its negated schema, at the event at fault."""
+    expected = [f"{location}: {message}"] if message else []
+    assert list(schemas.errors(data["_schema"], data)) == expected
+
+
+def test_each_rule_on_the_events_is_one_definition_of_common() -> None:
+    """The records name the rules on the events by reference alone: no schema of a record states
+    an event name in an enumeration or a constant."""
+    folder = files("horai").joinpath("data", "schemas")
+    for name in ("actions", "archive", "asset", "deliverable", "endeavor"):
+        text = folder.joinpath(f"{name}.v1.schema.yml").read_text(encoding="utf-8")
+        assert "enum:" not in text and "const: dropped" not in text, name
+
+
 # --- List of the formats not read --------------------------------------------------------------
 
 

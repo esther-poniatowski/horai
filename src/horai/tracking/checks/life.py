@@ -9,6 +9,8 @@ Checks of the life of the records of `tracking`: their status, their requests an
 - **Requests.** The dates of a request follow its exchange: sent, received, accepted. A completed
   task whose review has accepted no output, and a sent request whose wait cannot be read, draw a
   warning.
+- **Assignees.** An open task whose assignee is a member who has left at the moment of the check
+  draws a warning, so that the user delegates the task again or drops it.
 - **Events.** The first event `started` of a task is not later than its first session, and the days
   of the events of a record follow the order of its list.
 """
@@ -21,15 +23,16 @@ from datetime import date
 from horai.issues import Issue, Severity
 
 from ..loader import Family
+from ..performers import assignee
 from ..placement import plan_tasks, task_family, task_repository
 from ..readiness import CLOSED, WaitMark, waiting
 from ..records.events import EventName
 from ..records.work import Task, Wait
 from ..recurrence import event_day
 from ..resolution import Status
-from ..status import StatusMark, last_event, task_status
+from ..status import MemberStatus, StatusMark, last_event, member_status, task_status
 from ..time_spent import TASK_FAMILIES
-from .context import CheckContext, records_with_events
+from .context import CheckContext, excluded, records_with_events, written
 
 # --- Status ---------------------------------------------------------------------------------------
 
@@ -187,18 +190,55 @@ _WAIT_REASONS = {
 
 def check_request_wait(context: CheckContext) -> Iterator[Issue]:
     """A sent request whose wait cannot be read draws the warning `request/wait`, since the task is
-    held waiting until a wait records the response."""
+    held waiting until a wait records the response; a wait that names an excluded identifier draws
+    `reference/excluded`, as in every other position."""
     plan = context.loaded.plan
     for task in plan_tasks(plan):
-        mark = waiting(task, context.loaded, context.index, context.day).mark
+        state = waiting(task, context.loaded, context.index, context.day)
+        mark = state.mark
         if mark is None:
+            continue
+        family = task_family(plan, task.key)
+        resolution = state.wait
+        if resolution is not None and resolution.status is Status.EXCLUDED:
+            field = f"wait of the request {written(resolution.target)}"
+            consequence = "the task is held waiting"
+            yield excluded(
+                context, (family, task.key), field, str(resolution.target.id), consequence
+            )
             continue
         message = (
             f"the request of the task {task.key}, sent, {_WAIT_REASONS[mark]}; the task is held "
             "waiting"
         )
-        family = task_family(plan, task.key)
         yield context.issue("request/wait", message, family, task.key, Severity.WARNING)
+
+
+# --- Assignees ------------------------------------------------------------------------------------
+
+
+def check_assignees(context: CheckContext) -> Iterator[Issue]:
+    """An open task, whose status is neither `completed` nor `dropped` on the day, whose assignee is
+    a declared member who has left at the moment of the check draws the warning `member/left`,
+    located at the task.
+
+    The assignee is read by the rule on performers: the performer of the last event `delegated`,
+    else the author. A member that the team does not declare is reported by `check_members`.
+    """
+    plan = context.loaded.plan
+    for task in plan_tasks(plan):
+        key = assignee(task).member
+        member = None if key is None else plan.members.get(key)
+        if member is None or member.left_at is None or _closed(task, context):
+            continue
+        if member_status(member, context.moment) is not MemberStatus.LEFT:
+            continue
+        message = (
+            f"the task {task.key} is open, but its assignee, the member {member.key}, left the "
+            f"team at {member.left_at.isoformat()}; delegate the task again or drop it"
+        )
+        family = task_family(plan, task.key)
+        yield context.issue("member/left", message, family, task.key, Severity.WARNING)
 
 
 # --- Events ---------------------------------------------------------------------------------------
