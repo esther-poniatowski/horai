@@ -14,10 +14,18 @@ from pathlib import Path
 import horai.tracking
 
 ROOT = Path(horai.tracking.__file__).parent
-ADMITTED_DISTRIBUTIONS = {"anagraphe_read", "hodegos", "jsonschema", "referencing", "yaml"}
-"""The distributions outside the standard library that `tracking` reads: `anagraphe-read` for the
-targets and the identities of the repositories, Hodegos for the configuration, jsonschema and
-referencing for the schemas, and PyYAML for the files."""
+ADMITTED_DISTRIBUTIONS = {
+    "anagraphe_read",
+    "hodegos",
+    "jsonschema",
+    "referencing",
+    "ruamel",
+    "yaml",
+}
+"""The distributions outside the standard library that `tracking` reads, by their import names:
+`anagraphe-read` for the targets and the identities of the repositories, Hodegos for the
+configuration, jsonschema and referencing for the schemas, PyYAML for the files, and `ruamel.yaml`
+for the writers that keep the layout of a file."""
 
 
 def _modules() -> list[tuple[str, Path, str]]:

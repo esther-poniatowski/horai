@@ -1,26 +1,22 @@
 """
-Writing of clock entries, the only records that this increment of horai writes.
+Writing of clock entries, the marks of the start and of the stop of work.
 
 An entry is appended as one line to the list `entries` of the clock file of its month, so that the
-rest of the file, comments included, is left as written. The new content is parsed back before it
-replaces the file, through a temporary file and a rename in the same folder.
+rest of the file, comments included, is left as written. The new content is parsed back, must hold
+one more entry and pass the schema of a clock log, and replaces the file through a temporary file
+and a rename in the same folder, unless the file changed since it was read, as `writing` states.
 """
 
 from __future__ import annotations
 
-import os
-import re
-import tempfile
 from pathlib import Path
 
 from ..records.clock import ClockEntry
-from .yaml_loader import load_yaml
-
-_EMPTY_LIST = re.compile(r"^entries:\s*\[\s*\]\s*$", re.MULTILINE)
-_TOP_KEY = re.compile(r"^[A-Za-z_][\w-]*:", re.MULTILINE)
+from .schemas import SchemaSet
+from .writing import LayoutError, append_entry
 
 
-class ClockFileError(Exception):
+class ClockFileError(LayoutError):
     """A clock file whose shape forbids an append, reported with the exit status 2."""
 
 
@@ -35,46 +31,32 @@ def _line(entry: ClockEntry) -> str:
     return "  - {" + ", ".join(fields) + "}\n"
 
 
-def _atomic_write(path: Path, text: str) -> None:
-    """Replace `path` by `text` through a temporary file in the same folder."""
-    descriptor, temporary = tempfile.mkstemp(
-        dir=path.parent, prefix=f".{path.name}.", suffix=".tmp"
-    )
-    try:
-        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
-            handle.write(text)
-        os.replace(temporary, path)
-    except BaseException:
-        Path(temporary).unlink(missing_ok=True)
-        raise
-
-
-def append_clock_entry(plan_folder: Path, entry: ClockEntry) -> Path:
+def append_clock_entry(
+    plan_folder: Path, entry: ClockEntry, *, schemas: SchemaSet | None = None
+) -> Path:
     """Append `entry` to the clock file of its month, and return the path of that file.
+
+    `schemas` validates the result, and defaults to the schemas shipped with horai.
 
     Raises
     ------
     ClockFileError
         If the existing file does not end with its list `entries`, or if the result does not parse
         back with one more entry.
+    InvalidResultError
+        If the result fails the schema of a clock log.
+    FileChangedError
+        If the file changed between its read and the rename, or was created meanwhile.
     """
     month = f"{entry.at:%Y-%m}"
     path = plan_folder / "log" / "clock" / f"{month}.yml"
     path.parent.mkdir(parents=True, exist_ok=True)
-    if path.is_file():
-        text = path.read_text(encoding="utf-8")
-        before = len((load_yaml(text) or {}).get("entries") or [])
-        text = _EMPTY_LIST.sub("entries:", text)
-        keys = _TOP_KEY.findall(text)
-        if not keys or keys[-1] != "entries:":
-            raise ClockFileError(f"{path}: the list entries must be the last key of the file")
-        if not text.endswith("\n"):
-            text += "\n"
-    else:
-        text, before = f"_schema: horai:clock-log@1\nmonth: {month}\nentries:\n", 0
-    text += _line(entry)
-    after = load_yaml(text).get("entries") or []
-    if len(after) != before + 1:
-        raise ClockFileError(f"{path}: the entry would not be read back as a new entry of the list")
-    _atomic_write(path, text)
+    header = f"_schema: horai:clock-log@1\nmonth: {month}\nentries:\n"
+    append_entry(
+        path,
+        header,
+        _line(entry),
+        SchemaSet.load() if schemas is None else schemas,
+        refusal=ClockFileError,
+    )
     return path

@@ -301,3 +301,13 @@ def test_start_refuses_a_clock_file_not_ending_with_its_entries(plan_a_folder: P
     before = path.read_text()
     result = _mark(["start", "choose-dialect"], plan_a_folder, "2026-12-31T09:00+01:00")
     assert result.exit_code == 2 and path.read_text() == before
+
+
+def test_start_refuses_a_clock_file_that_fails_its_schema(plan_a_folder: Path) -> None:
+    """A clock log whose result would fail its schema exits with 2, and is left as written."""
+    path = _clock(plan_a_folder, "2026-12")
+    path.write_text(path.read_text() + "  - {at: 2026-12-30T10:00+01:00, event: pause}\n")
+    before = path.read_text()
+    result = _mark(["start", "choose-dialect"], plan_a_folder, "2026-12-31T09:00+01:00")
+    assert result.exit_code == 2 and "horai:clock-log@1" in result.stderr
+    assert path.read_text() == before

@@ -28,11 +28,13 @@ from anagraphe_read import Target
 from . import __version__, info
 from .tracking.checks import check_tracking
 from .tracking.checks.clock import TARGET_FAMILIES
-from .tracking.io.clock_writer import ClockFileError, append_clock_entry
+from .tracking.io.clock_writer import append_clock_entry
 from .tracking.io.config import Configuration, ConfigurationError, resolve_configuration
 from .tracking.io.schemas import SchemaSet
+from .tracking.io.writing import WriteRefused
 from .tracking.issues import Severity, render_issues
-from .tracking.loader import Family, LoadedPlan, clock_repository, load_plan
+from .tracking.formats import Family
+from .tracking.loader import LoadedPlan, clock_repository, load_plan
 from .tracking.records.clock import ClockEntry, ClockEvent
 from .tracking.records.events import EventName
 from .tracking.records.work import Task, WorkPackage
@@ -284,7 +286,7 @@ def cli_start(
         path = append_clock_entry(
             configuration.plan, ClockEntry(at=moment, event=ClockEvent.START, task=target)
         )
-    except ClockFileError as error:
+    except WriteRefused as error:
         raise _fail(str(error)) from error
     typer.echo(f"started {task} ({path.relative_to(configuration.plan)})")
 
@@ -306,7 +308,7 @@ def cli_stop(
         append_clock_entry(
             configuration.plan, ClockEntry(at=_moment(at, configuration), event=ClockEvent.STOP)
         )
-    except ClockFileError as error:
+    except WriteRefused as error:
         raise _fail(str(error)) from error
     typer.echo(f"stopped {running.task.id}")
 
