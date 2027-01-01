@@ -2737,6 +2737,12 @@ identifier in the field id; the name of the file plays no part in it. A mileston
 id within its roadmap. A field that names another record, such as derived_from and the serves
 of an endeavor record, holds a logical target.
 
+<a id="horai.tracking.records.outputs.AGENT"></a>
+
+### horai.tracking.records.outputs.AGENT *= 'agent'*
+
+The value of reached_by that names the work of the agent; every other value is a party key.
+
 <a id="horai.tracking.records.outputs.Milestone"></a>
 
 ### *class* horai.tracking.records.outputs.Milestone(\*, id, acceptance_criteria, reached_by, deadline=None, intended_by=None, reached_on=None, planning=<factory>)
@@ -2761,7 +2767,7 @@ The state to check.
 
 #### reached_by *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
-agent, or the key of a party, as written.
+AGENT, or the key of a party, as written.
 
 <a id="horai.tracking.records.outputs.Milestone.deadline"></a>
 
