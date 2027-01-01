@@ -43,6 +43,13 @@ def _temporaries(folder: Path) -> list[Path]:
     return sorted(folder.glob(".*.tmp"))
 
 
+def _umask() -> int:
+    """Return the umask of the process, which has no reader of its own."""
+    umask = os.umask(0)
+    os.umask(umask)
+    return umask
+
+
 def _edit_before_the_rename(monkeypatch: pytest.MonkeyPatch, path: Path, concurrent: str) -> None:
     """Make every writer save `concurrent` in `path` after its read, as an editor would, just
     before it writes its temporary file."""
@@ -134,6 +141,22 @@ def test_failed_rename_removes_the_temporary_file(
     assert path.read_bytes() == before and not _temporaries(path.parent)
 
 
+@pytest.mark.parametrize(("umask", "mode"), [(0o022, 0o644), (0o077, 0o600), (0o002, 0o664)])
+def test_new_clock_file_takes_the_permissions_of_the_umask(
+    plan: Path, schemas: SchemaSet, umask: int, mode: int
+) -> None:
+    """A clock file that the writer creates takes the permissions that the umask gives to a new
+    file, and not the permissions of the temporary file, readable by its owner alone."""
+    stop = ClockEntry(at=datetime(2027, 1, 4, tzinfo=PARIS), event=ClockEvent.STOP)
+    previous = os.umask(umask)
+    try:
+        path = append_clock_entry(plan, stop, schemas=schemas)
+    finally:
+        os.umask(previous)
+    assert path.name == "2027-01.yml"
+    assert path.stat().st_mode & 0o777 == mode
+
+
 # --- Writer of the inbox -------------------------------------------------------------------------
 
 
@@ -144,6 +167,7 @@ def test_inbox_is_created_with_its_schema(tmp_path: Path, schemas: SchemaSet) ->
     assert path.read_text() == (
         "_schema: horai:inbox@1\nentries:\n  - Answer the mail of the editor\n"
     )
+    assert path.stat().st_mode & 0o777 == 0o666 & ~_umask()
     assert not _temporaries(path.parent)
 
 

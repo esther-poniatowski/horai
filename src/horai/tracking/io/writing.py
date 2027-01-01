@@ -94,10 +94,24 @@ def _write_temporary(descriptor: int, text: str) -> None:
         handle.write(text.encode("utf-8"))
 
 
+def _new_file_mode() -> int:
+    """Return the permissions that the process gives to a file that it creates: read and write for
+    every class of user, less the umask of the process.
+
+    The umask has no reader of its own, so the function sets it and restores it at once; a thread
+    that creates a file in that interval would create it without the umask.
+    """
+    umask = os.umask(0)
+    os.umask(umask)
+    return 0o666 & ~umask
+
+
 def replace_file(path: Path, original: bytes | None, text: str) -> None:
     """Replace `path` by `text` through a temporary file in the same folder and a rename.
 
-    The temporary file takes the permissions of the file that it replaces. Immediately before the
+    The temporary file takes the permissions of the file that it replaces, or, for a new file, the
+    permissions that the umask of the process gives to a file that it creates, since `mkstemp`
+    creates its temporary file readable by its owner alone. Immediately before the
     rename, the file is read again and compared with `original`, the bytes first read, or None
     when the file was absent. An edit saved between that read and the rename is not detected.
 
@@ -112,7 +126,9 @@ def replace_file(path: Path, original: bytes | None, text: str) -> None:
     )
     try:
         _write_temporary(descriptor, text)
-        if original is not None:
+        if original is None:
+            os.chmod(temporary, _new_file_mode())
+        else:
             try:
                 os.chmod(temporary, path.stat().st_mode & 0o7777)
             except FileNotFoundError as error:
