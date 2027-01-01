@@ -1824,10 +1824,10 @@ dependents, as the rule of completion above states. A task is waiting from the s
 request, inclusive, until the wait that request.wait names records received_on. The waiting is
 a value apart from the readiness, and does not enter it.
 
-A work package is waiting when it holds an open waiting task, and when each of its open tasks is
-waiting, depends on a wait that records no received_on up to the day, or depends on a task of the
-same work package that meets one of these conditions. An open task is a task whose status is
-neither completed nor dropped.
+An open task awaits a response when it is waiting, depends on a wait that records no received_on
+up to the day, or depends on an open task of the same work package that meets one of these
+conditions. A work package is waiting when it holds an open waiting task, and when each of its open
+tasks awaits a response. An open task is a task whose status is neither completed nor dropped.
 
 <a id="horai.tracking.readiness.CLOSED"></a>
 
@@ -2028,6 +2028,16 @@ Return whether a task awaits the response to its request on day.
 
 A task without a request, or whose request is not sent by day, is not waiting. A sent request
 whose wait cannot be read keeps the task waiting, with a mark.
+
+<a id="horai.tracking.readiness.awaits_response"></a>
+
+### horai.tracking.readiness.awaits_response(task, loaded, index, starts, day)
+
+Return whether a task awaits a response on day, by the rule on the waiting.
+
+An open task awaits a response when it is waiting, or when it depends on a wait that records no
+received_on up to the day, or on an open task of the same work package that awaits a
+response. A task whose status is completed or dropped awaits none.
 
 <a id="horai.tracking.readiness.work_package_waiting"></a>
 
@@ -2276,6 +2286,11 @@ and whose wait records received_on, the time of verification sums the spans on t
 start, read as a date in its own time zone, is not earlier than received_on; a span counts whole
 or not at all.
 
+A period of days, both included, restricts every sum to the parts of the spans that fall on its
+days, each span split at midnight in the time zone of its start, so that a report over a week
+counts the time of that week alone. Whether a span counts as time of verification still reads the
+day of its start, so that a span cut by the start of the period keeps its answer.
+
 <a id="horai.tracking.time_spent.TASK_FAMILIES"></a>
 
 ### horai.tracking.time_spent.TASK_FAMILIES *= frozenset({Family.ARCHIVED_TASK, Family.TASK})*
@@ -2399,6 +2414,50 @@ Split a span at each midnight, in the time zone of its start.
 [('2026-12-29', '1:00:00'), ('2026-12-30', '1:30:00')]
 ```
 
+<a id="horai.tracking.time_spent.Period"></a>
+
+### *class* horai.tracking.time_spent.Period(first, last)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A span of days, both included, over which the time spent is summed.
+
+### Examples
+
+```pycon
+>>> from datetime import timezone
+>>> paris = timezone(timedelta(hours=1))
+>>> span = Span(Target(id="t"), None, datetime(2026, 12, 27, 23, tzinfo=paris),
+...             datetime(2026, 12, 28, 1, 30, tzinfo=paris))
+>>> str(Period(date(2026, 12, 28), date(2027, 1, 3)).length(span))
+'1:30:00'
+```
+
+<a id="horai.tracking.time_spent.Period.first"></a>
+
+#### first *: [date](https://docs.python.org/3/library/datetime.html#datetime.date)*
+
+The first day of the period.
+
+<a id="horai.tracking.time_spent.Period.last"></a>
+
+#### last *: [date](https://docs.python.org/3/library/datetime.html#datetime.date)*
+
+The last day of the period, included.
+
+<a id="horai.tracking.time_spent.Period.holds"></a>
+
+#### holds(day)
+
+Whether day falls within the period.
+
+<a id="horai.tracking.time_spent.Period.length"></a>
+
+#### length(span)
+
+Return the part of span that falls on the days of the period, the span split at
+each midnight in the time zone of its start.
+
 <a id="horai.tracking.time_spent.Charge"></a>
 
 ### *class* horai.tracking.time_spent.Charge(span, resolution, record=None, parent=None, output=None)
@@ -2439,7 +2498,7 @@ The target output of the span; None when its task or its work package has none.
 
 <a id="horai.tracking.time_spent.TimeSpent"></a>
 
-### *class* horai.tracking.time_spent.TimeSpent(loaded, index, moment=None)
+### *class* horai.tracking.time_spent.TimeSpent(loaded, index, moment=None, period=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -2449,6 +2508,7 @@ The spans of a plan, each charged to its task, its parent and its target output.
   * **loaded** ([*LoadedPlan*](#horai.tracking.loader.LoadedPlan)) – The loaded plan, whose clock logs hold the entries.
   * **index** ([*NameIndex*](#horai.tracking.resolution.NameIndex)) – The index of the named records, which resolves the target of each span.
   * **moment** (*datetime* *|* *None*) – The end of a span still open; without it, an open span is left out.
+  * **period** ([*Period*](#horai.tracking.time_spent.Period) *|* *None*) – The days over which every sum counts the time; without it, the whole life of the plan.
 
 <a id="horai.tracking.time_spent.TimeSpent.charges"></a>
 
@@ -2493,7 +2553,8 @@ another family than a task or a work package, keyed by the target with its repos
 
 #### consumed(package)
 
-Return the time spent on a work package and on its tasks over their whole life.
+Return the time spent on a work package and on its tasks over their whole life, or
+over the period when one is given.
 
 <a id="horai.tracking.time_spent.TimeSpent.verification"></a>
 
@@ -2504,7 +2565,7 @@ Return the time of verification of a task, or None when it has none.
 A task has a time of verification when its request holds a review and the target wait
 of that request resolves to a wait that records received_on. The time sums the spans on
 the task whose start, read as a date in its own time zone, is not earlier than
-received_on.
+received_on, each over the period when one is given.
 
 <a id="horai.tracking.time_spent.TimeSpent.verifications"></a>
 

@@ -24,7 +24,7 @@ Organizes tasks, priorities and schedules across the time scales of complex proj
 Horai records the tasks of complex projects, their priorities and their organization, and plans them across nested time horizons, by the method stated in [docs/](docs/_index.md). A plan is a folder of YAML records, which remain editable by hand and may be kept under version control.
 
 > [!NOTE]
-> The current increment reads and checks a plan, and records the time spent through start and stop marks. The selection of the next task and the view of the week are withdrawn until the planning part of horai is implemented.
+> The current increment reads and checks a plan, records the events of its records and the time spent through start and stop marks, lists the open tasks, and reports the time spent. The selection of the next task and the view of the week are withdrawn until the planning part of horai is implemented.
 
 ---
 
@@ -33,8 +33,10 @@ Horai records the tasks of complex projects, their priorities and their organiza
 - [x] **Checked records:** each file of a plan is validated against its schema, and the references between records are checked.
 - [ ] **Selection of the next task:** the selection rule orders the committed tasks, and reports ties; withdrawn until the planning part is implemented.
 - [ ] **View of the week:** the calendar, the committed tasks with the remaining work of each item, and the follow-ups due; withdrawn until the planning part is implemented.
-- [x] **Time spent:** start and stop marks, from which the time spent is computed.
-- [ ] **Planning sessions:** capture, weekly commitment, round planning and checkpoint decisions written by the tool.
+- [x] **Events of the records:** the completion, the drop, the pause, the release, the retirement, the acknowledgement and the delegation of a record, each appended to its file by its command.
+- [x] **Time spent:** start and stop marks, from which the time spent is reported per task, parent, target output or day.
+- [x] **Listing and capture:** the open tasks under a folder, due by a date or awaiting a response, and the capture of work that arises during a block into the inbox.
+- [ ] **Planning sessions:** the week planning, which sorts the inbox and commits the tasks of the week, the round planning and the checkpoint decisions, written by the tool.
 - [ ] **Obsidian plugin:** live views and forms over the same records.
 
 ---
@@ -43,12 +45,23 @@ Horai records the tasks of complex projects, their priorities and their organiza
 
 ### CLI
 
-The three commands below, run from the folder of a plan, check the records, mark the start of work on a task, and mark the stop of that work:
+The commands below, run from the folder of a plan, cover one day of work:
+
+1. `check` checks the records;
+2. `list` gives the open tasks of one folder;
+3. `start` and `stop` mark the work on a task;
+4. `complete` records that the task is completed;
+5. `report time` sums the time spent over the current week.
+
+The six lines below run these steps in order:
 
 ```sh
 horai check
+horai list projects/
 horai start fit-gating-model
 horai stop
+horai complete fit-gating-model
+horai report time
 ```
 
 The options and exit statuses of every command are listed in the [CLI reference](docs/guide/cli-reference.md).

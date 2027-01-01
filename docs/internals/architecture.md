@@ -18,7 +18,12 @@ The subpackage `horai.tracking` is divided into seven layers. Each layer imports
 | Computed values | `status.py`, `performers.py`, `readiness.py`, `target_output.py`, `time_spent.py` | the values that `tracking` computes from the records, given an explicit day or moment |
 | Checks | `checks/` | the checks of the records: the references between records in `references.py`, the life of the records in `life.py`, the clock in `clock.py`, their shared inputs in `context.py`, and their composition in `__init__.py` |
 
-The command line, `cli.py`, holds the commands, their options and their exit statuses, and imports only `horai` and `horai.tracking`.
+The command line, the package `cli/`, holds the commands, their options and their exit statuses, and imports only `horai` and `horai.tracking`. Its `__init__.py` holds the application, the shared options, the rules of the day and the moment of a command, `check` and `info`. Four modules hold the other commands:
+
+- `marks.py` holds the marks `start` and `stop`;
+- `events.py` holds the eight commands of events;
+- `capture.py` holds the command `capture`;
+- `reports.py` holds the commands `list` and `report time`, with their text and JSON forms.
 
 ## Schemas
 
