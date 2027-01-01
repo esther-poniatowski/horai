@@ -5,8 +5,22 @@ Sphinx scope is restricted to the API tree under this directory. The prose
 documentation (docs/index.md, docs/guide/, docs/internals/, docs/adr/) is
 hand-written Markdown and not part of the Sphinx build.
 
-Build via ``make api`` (Markdown into ``docs/api/``, committed) or
-``make html`` (HTML preview into ``docs/_build/html/``, gitignored).
+Two commands build the API tree from the repository root, in the environment
+``horai`` declared by ``environment.yml``. The first writes the Markdown pages
+that ``docs/api/`` commits; the option ``-d`` keeps the doctrees in the
+gitignored ``docs/_build/``, so that ``docs/api/`` receives only the pages::
+
+    python -m sphinx -b markdown -d docs/_build/doctrees docs/_src docs/api
+
+The second writes an HTML preview into the gitignored ``docs/_build/html/``,
+as the job ``docs`` of the CI workflow does::
+
+    python -m sphinx -b html docs/_src docs/_build/html
+
+Both builds fetch the inventory of ``docs.python.org`` for intersphinx. Without
+network access, a build emits a warning and writes pages without the links to
+the standard library; such pages differ from the committed ones and must not
+replace them.
 """
 
 import os
