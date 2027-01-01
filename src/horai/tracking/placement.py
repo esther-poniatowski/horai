@@ -8,7 +8,8 @@ its targets resolve.
 
 from __future__ import annotations
 
-from .loader import Family, LoadedPlan
+from .formats import Family
+from .loader import LoadedPlan
 from .records.plan import Plan
 from .records.work import Task, WorkPackage
 

@@ -24,7 +24,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import StrEnum
 
-from .loader import Family, LoadedPlan
+from .formats import Family
+from .loader import LoadedPlan
 from .placement import task_family, task_repository, work_package_of
 from .records.outputs import EndeavorRecord
 from .records.work import Overhead, Serves, Task, WorkPackage

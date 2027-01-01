@@ -13,7 +13,8 @@ from horai.tracking.checks import check_tracking
 from horai.tracking.io.config import resolve_configuration
 from horai.tracking.io.schemas import SchemaSet
 from horai.tracking.issues import Issue, Severity
-from horai.tracking.loader import Family, LoadedPlan, load_plan
+from horai.tracking.formats import Family
+from horai.tracking.loader import LoadedPlan, load_plan
 from horai.tracking.performers import acknowledgement, assignee, author
 from horai.tracking.placement import plan_tasks
 from horai.tracking.readiness import readiness, waiting

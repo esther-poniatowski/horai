@@ -6,7 +6,8 @@ from datetime import date, datetime, timedelta, timezone
 
 from anagraphe_read import Target
 
-from horai.tracking.loader import Family, LoadedPlan
+from horai.tracking.formats import Family
+from horai.tracking.loader import LoadedPlan
 from horai.tracking.records.clock import ClockEntry, ClockEvent, ClockLog
 from horai.tracking.records.outputs import Deliverable
 from horai.tracking.records.plan import Plan

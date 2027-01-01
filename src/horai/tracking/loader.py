@@ -26,7 +26,6 @@ import os
 import re
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
-from enum import StrEnum
 from functools import cache
 from importlib.resources import files
 from pathlib import Path, PurePath
@@ -37,6 +36,21 @@ import yaml
 from anagraphe_read import ConfigurationError as RepositoryError
 from anagraphe_read import open_repository
 
+from .formats import (
+    ACTIONS,
+    ASSET,
+    CENTRAL_FILES,
+    CENTRAL_FOLDERS,
+    CLOCK_LOG,
+    DELIVERABLE,
+    DISTRIBUTED,
+    ENDEAVOR,
+    Family,
+    IDEAS,
+    INBOX,
+    KEYED,
+    NAMED,
+)
 from .io.config import CONFIG_SCHEMA, Configuration, is_excluded, missing_root_issues
 from .io.schemas import SchemaSet
 from .io.yaml_loader import load_yaml
@@ -51,40 +65,6 @@ from .records.work import Task, Wait, WorkPackage
 RECORD_SUFFIXES = (".yml", ".yaml")
 """Suffixes of the files in which the records are sought."""
 
-ACTIONS = "horai:actions@1"
-DELIVERABLE = "horai:deliverable@1"
-ASSET = "horai:asset@1"
-ENDEAVOR = "horai:endeavor@1"
-CLOCK_LOG = "horai:clock-log@1"
-PARTIES = "horai:parties@1"
-TEAM = "horai:team@1"
-INBOX = "horai:inbox@1"
-IDEAS = "horai:ideas@1"
-ARCHIVE = "horai:archive@1"
-
-CENTRAL_FILES: Mapping[str, str] = MappingProxyType(
-    {
-        "settings/parties.yml": PARTIES,
-        "settings/team.yml": TEAM,
-        "capture/inbox.yml": INBOX,
-        "capture/ideas.yml": IDEAS,
-        "capture/archive.yml": ARCHIVE,
-    }
-)
-"""The files of a fixed name of the central folder, each read under that name alone."""
-
-CENTRAL_FOLDERS: Mapping[str, str] = MappingProxyType(
-    {
-        "plan/deliverables": DELIVERABLE,
-        "plan/assets": ASSET,
-        "plan/endeavors": ENDEAVOR,
-        "log/clock": CLOCK_LOG,
-    }
-)
-"""The folders of the central folder whose files hold one format each."""
-
-DISTRIBUTED = frozenset({ACTIONS, DELIVERABLE, ASSET, ENDEAVOR})
-"""The formats of the records of the hierarchy, which may lie in any folder under the roots."""
 
 _HEADER_LINE = re.compile(r"\s*(#.*)?|%.*|---(\s+#.*)?")
 """A line before the first key of a file: blank, a comment, a directive or the marker `---`."""
@@ -93,63 +73,6 @@ _MONTH = re.compile(r"^\d{4}-\d{2}$")
 _ANY_FILE = "any.yml"
 """A file name that stands for every file of a folder, since an exclusion depends on its folders
 alone."""
-
-
-class Family(StrEnum):
-    """The family of a record, which together with its key names the record in a plan."""
-
-    WORK_PACKAGE = "work-package"
-    TASK = "task"
-    """A task of a work package or a loose task of a store."""
-    WAIT = "wait"
-    ARCHIVED_TASK = "archived-task"
-    DELIVERABLE = "deliverable"
-    ASSET = "asset"
-    ENDEAVOR = "endeavor"
-    PARTY = "party"
-    MEMBER = "member"
-    INBOX = "inbox"
-    IDEAS = "ideas"
-    CLOCK_LOG = "clock-log"
-    """A clock log, keyed by its month."""
-    INTERMEDIATE_OUTPUT = "intermediate-output"
-    """An intermediate output, keyed by the `id` of the field `creates` of its producing task; it
-    has no record of its own."""
-
-
-NAMED = frozenset(
-    {
-        Family.WORK_PACKAGE,
-        Family.TASK,
-        Family.WAIT,
-        Family.ARCHIVED_TASK,
-        Family.DELIVERABLE,
-        Family.ASSET,
-        Family.ENDEAVOR,
-        Family.INTERMEDIATE_OUTPUT,
-    }
-)
-"""The families of `tracking` that a logical target can name, which share one space of keys, by the
-rule on duplicate identifiers. The members, the parties and the milestones of a roadmap stay
-outside, since a field names them through their map or their roadmap."""
-
-
-KEYED: Mapping[str, Mapping[str, Family]] = MappingProxyType(
-    {
-        ACTIONS: MappingProxyType(
-            {"work_packages": Family.WORK_PACKAGE, "tasks": Family.TASK, "waits": Family.WAIT}
-        ),
-        ARCHIVE: MappingProxyType({"tasks": Family.ARCHIVED_TASK}),
-        PARTIES: MappingProxyType({"parties": Family.PARTY}),
-        TEAM: MappingProxyType({"members": Family.MEMBER}),
-    }
-)
-"""The keyed mappings at the top of each format, each with the family of its entries, whose invalid
-entries are excluded alone.
-
-The tasks of a work package belong to the entry of their work package, so that a defect of one of
-them excludes the whole work package.
-"""
 
 
 @dataclass(frozen=True)

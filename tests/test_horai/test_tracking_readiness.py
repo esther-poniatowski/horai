@@ -8,7 +8,8 @@ from datetime import date
 import pytest
 from anagraphe_read import Target
 
-from horai.tracking.loader import Family, LoadedPlan, Origin
+from horai.tracking.formats import Family
+from horai.tracking.loader import LoadedPlan, Origin
 from horai.tracking.readiness import (
     PauseMark,
     WaitMark,

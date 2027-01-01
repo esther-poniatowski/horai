@@ -9,7 +9,7 @@ import pytest
 from anagraphe_read import Target
 
 from horai.tracking.checks import check_tracking
-from horai.tracking.loader import Family
+from horai.tracking.formats import Family
 from horai.tracking.records.actors import PartyRef
 from horai.tracking.records.clock import ClockEvent
 from horai.tracking.records.events import Event, EventName

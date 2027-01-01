@@ -23,7 +23,8 @@ from datetime import date, datetime
 from anagraphe_read import Target
 
 from ..issues import Issue, Severity
-from ..loader import Family, LoadedPlan
+from ..formats import Family
+from ..loader import LoadedPlan
 from ..placement import plan_tasks, task_family
 from ..records.events import Event
 from ..recurrence import PeriodStarts

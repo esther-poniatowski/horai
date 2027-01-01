@@ -30,7 +30,8 @@ from typing import TypeAlias
 
 from anagraphe_read import Target
 
-from .loader import NAMED, Family, LoadedPlan
+from .formats import NAMED, Family
+from .loader import LoadedPlan
 from .records.outputs import Asset, Deliverable, EndeavorRecord
 from .records.work import Dependency, Overhead, Serves, Task, Wait, WorkPackage
 

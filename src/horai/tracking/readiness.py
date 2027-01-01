@@ -37,7 +37,8 @@ from datetime import date
 from enum import StrEnum
 from types import MappingProxyType
 
-from .loader import Family, LoadedPlan
+from .formats import Family
+from .loader import LoadedPlan
 from .placement import task_repository, work_package_of
 from .records.events import EventName
 from .records.outputs import Asset, Deliverable, EndeavorRecord

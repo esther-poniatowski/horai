@@ -33,7 +33,8 @@ from typing import TypeAlias, TypeVar
 
 from anagraphe_read import Target
 
-from .loader import Family, LoadedPlan
+from .formats import Family
+from .loader import LoadedPlan
 from .placement import plan_tasks, task_repository, work_package_of
 from .records.clock import ClockEvent
 from .records.work import Overhead, Task, Wait, WorkPackage

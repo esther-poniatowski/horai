@@ -27,7 +27,7 @@ from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
 
 from ..issues import Issue, Severity
-from ..loader import Family
+from ..formats import Family
 from ..performers import USER
 from ..placement import plan_tasks, task_family, work_package_of
 from ..records.actors import PartyRef

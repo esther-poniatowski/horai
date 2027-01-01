@@ -17,7 +17,7 @@ from datetime import datetime, timedelta
 from anagraphe_read import Target
 
 from ..issues import Issue, Severity
-from ..loader import Family
+from ..formats import Family
 from ..records.clock import ClockEntry, ClockEvent
 from ..resolution import Status
 from ..time_spent import TASK_FAMILIES

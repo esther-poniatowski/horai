@@ -9,7 +9,8 @@ from anagraphe_read import Target
 
 from horai.tracking.checks import check_tracking
 from horai.tracking.issues import Severity
-from horai.tracking.loader import Family, LoadedPlan, Origin
+from horai.tracking.formats import Family
+from horai.tracking.loader import LoadedPlan, Origin
 from horai.tracking.placement import plan_tasks, task_family
 from horai.tracking.records.actors import Member
 from horai.tracking.records.clock import ClockEntry, ClockEvent, ClockLog

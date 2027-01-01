@@ -21,7 +21,7 @@ from collections.abc import Iterator
 from datetime import date
 
 from ..issues import Issue, Severity
-from ..loader import Family
+from ..formats import Family
 from ..performers import assignee
 from ..placement import plan_tasks, task_family, task_repository
 from ..readiness import CLOSED, WaitMark, waiting

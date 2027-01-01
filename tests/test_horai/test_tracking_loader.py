@@ -14,7 +14,8 @@ from horai.tracking.io.config import resolve_configuration
 from horai.tracking.io.schemas import SchemaSet
 from horai.tracking.io.yaml_loader import load_yaml
 from horai.tracking.issues import Issue, Severity
-from horai.tracking.loader import KEYED, Family, LoadedPlan, formats_not_read, load_plan
+from horai.tracking.formats import KEYED, Family
+from horai.tracking.loader import LoadedPlan, formats_not_read, load_plan
 
 PLANS = Path(__file__).parents[1] / "fixtures" / "plans"
 PLAN_A = PLANS / "tracking"

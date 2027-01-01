@@ -12,7 +12,8 @@ from anagraphe_read import Target
 from horai.tracking.io.config import resolve_configuration
 from horai.tracking.io.schemas import SchemaSet
 from horai.tracking.issues import Issue
-from horai.tracking.loader import NAMED, Family, LoadedPlan, Origin, load_plan
+from horai.tracking.formats import NAMED, Family
+from horai.tracking.loader import LoadedPlan, Origin, load_plan
 from horai.tracking.records.plan import Plan
 from horai.tracking.records.work import Overhead, Task, Wait
 from horai.tracking.resolution import KnownRecord, NameIndex, Resolution, Status
