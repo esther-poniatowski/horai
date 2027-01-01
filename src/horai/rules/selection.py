@@ -296,7 +296,7 @@ def select(
         The day of the selection, which fixes the current week and cycle.
     stream : str | None
         The stream of the current block; ignored while an item is marked non-negotiable.
-    work : Sequence[Span]
+    work : Sequence[~horai.rules.time_spent.Span]
         The spans of work, from which the consumed budgets are computed.
     low_energy : bool
         Whether the selection takes place outside the hours of high energy, which defers the tasks

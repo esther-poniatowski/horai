@@ -277,6 +277,8 @@ the only reader of that input, and it reads no rule of planning:
 A start s is counted when last completion < s <= day, so that a period that begins on the day of
 the completion does not open the task again. The task opens on the day of the counted start, which
 the event reopened records. A rule whose key has no series is unresolved, and the task stays open.
+The last completion is the day of the last event completed in the order of the list events, and
+only a last event dropped ends the task, as the status of a record reads its last event alone.
 
 The default, calendar_period_starts, gives the days under D and day, the calendar weeks, which
 begin on Monday as in ISO 8601, under W and week, and the months, which begin on the first,
@@ -402,7 +404,10 @@ Return the day of an event: its on, else the day of its moment at in its own off
 
 ### horai.tracking.recurrence.last_completion(events)
 
-Return the latest day of the events completed that state a day, or None.
+Return the day of the last event completed in the order of the list, or None.
+
+The answer is None when the list holds no event completed, and when its last event
+completed states neither on nor at, even if an earlier one states a day.
 
 ### Examples
 
@@ -411,6 +416,8 @@ Return the latest day of the events completed that state a day, or None.
 ...           Event(event=EventName.REOPENED, on=date(2026, 12, 28))]
 >>> last_completion(events)
 datetime.date(2026, 12, 21)
+>>> last_completion([*events, Event(event=EventName.COMPLETED)]) is None
+True
 ```
 
 <a id="horai.tracking.recurrence.Opening"></a>
@@ -431,14 +438,14 @@ The task records no event completed, so it is open.
 
 #### UNDATED *= 'undated'*
 
-The task records events completed, none of which states a day, so no opening is
+The last event completed of the task states neither on nor at, so no opening is
 computed.
 
 <a id="horai.tracking.recurrence.Opening.DROPPED"></a>
 
 #### DROPPED *= 'dropped'*
 
-The task records an event dropped, which ends it for good, so no opening is computed.
+The last event of the task is dropped, which ends it, so no opening is computed.
 
 <a id="horai.tracking.recurrence.Opening.UNRESOLVED"></a>
 
@@ -482,7 +489,8 @@ What the rule states.
 
 #### completed_on *: [date](https://docs.python.org/3/library/datetime.html#datetime.date) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
-The day of the last completion; None when no event completed states a day.
+The day of the last event completed; None when the task records none, or when that
+event states no day.
 
 <a id="horai.tracking.recurrence.Reopening.opens_on"></a>
 
@@ -763,6 +771,1383 @@ The constant overhead is returned as it is, and an absent value gives None.
 Resolve the target on of each entry of a field depends_on, in the order of the
 entries.
 
+<a id="module-horai.tracking.placement"></a>
+
+<a id="placement"></a>
+
+## Placement
+
+Placement of a task in a loaded plan: its work package, its family and the repository of its file.
+
+A task lies in a work package, among the loose tasks of a store, or in the archive. The computed
+values of tracking read that placement to find the parent of a task and the repository from which
+its targets resolve.
+
+<a id="horai.tracking.placement.plan_tasks"></a>
+
+### horai.tracking.placement.plan_tasks(plan)
+
+Return every task of a plan: the loose tasks, the tasks of the work packages and the tasks
+of the archive.
+
+### Examples
+
+```pycon
+>>> plan = Plan(tasks={"t": Task(key="t")}, archive={"a": Task(key="a")})
+>>> [task.key for task in plan_tasks(plan)]
+['t', 'a']
+```
+
+<a id="horai.tracking.placement.work_package_of"></a>
+
+### horai.tracking.placement.work_package_of(plan, task_key)
+
+Return the work package that holds the task task_key, or None for a loose task.
+
+### Examples
+
+```pycon
+>>> plan = Plan(work_packages={"p": WorkPackage(key="p", tasks={"t": Task(key="t")})})
+>>> work_package_of(plan, "t").key, work_package_of(plan, "other")
+('p', None)
+```
+
+<a id="horai.tracking.placement.task_family"></a>
+
+### horai.tracking.placement.task_family(plan, task_key)
+
+Return the family of a task: archived-task for a task of the archive, task otherwise.
+
+### Examples
+
+```pycon
+>>> task_family(Plan(archive={"a": Task(key="a")}), "a")
+<Family.ARCHIVED_TASK: 'archived-task'>
+```
+
+<a id="horai.tracking.placement.task_repository"></a>
+
+### horai.tracking.placement.task_repository(loaded, task_key)
+
+Return the repository of the file that holds a task; None when the plan records no origin
+for it, or when that repository has no identity.
+
+<a id="module-horai.tracking.status"></a>
+
+<a id="status"></a>
+
+## Status
+
+Status of a record and of a member, computed from the records of tracking alone.
+
+The status of a task, a work package, an endeavor record, a deliverable and an asset is the name of
+the last event of its list events, in the order of that list, and created for an empty list.
+The dates of the events play no part, so a list whose dates run against its order still gives the
+name of its last entry. A recorded event reopened is such a last event.
+
+A recurring task whose last event is completed reads its rule of recurrence, through the answer
+of reopening, on the day asked:
+
+- a rule that has opened the task again gives reopened;
+- a rule still pending gives completed;
+- a last completion without a day gives reopened, marked as an undated completion;
+- a rule that the input does not resolve leaves the task open: reopened, marked as an unresolved
+  rule.
+
+The marks are read by the warnings of horai check; this module emits no issue.
+
+A member has left once its left_at is not later than the moment asked, and is active otherwise.
+
+<a id="horai.tracking.status.EventRecord"></a>
+
+### horai.tracking.status.EventRecord *: [TypeAlias](https://docs.python.org/3/library/typing.html#typing.TypeAlias)* *= horai.tracking.records.work.WorkPackage | horai.tracking.records.outputs.EndeavorRecord | horai.tracking.records.outputs.Deliverable | horai.tracking.records.outputs.Asset*
+
+A record other than a task whose status is read from its events.
+
+<a id="horai.tracking.status.StatusMark"></a>
+
+### *class* horai.tracking.status.StatusMark
+
+Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
+
+Why the status of a recurring task departs from its last event completed.
+
+<a id="horai.tracking.status.StatusMark.UNDATED_COMPLETION"></a>
+
+#### UNDATED_COMPLETION *= 'undated-completion'*
+
+The last event completed states neither on nor at.
+
+<a id="horai.tracking.status.StatusMark.UNRESOLVED_RULE"></a>
+
+#### UNRESOLVED_RULE *= 'unresolved-rule'*
+
+The input of recurrence gives no series for the key of the rule.
+
+<a id="horai.tracking.status.RecordStatus"></a>
+
+### *class* horai.tracking.status.RecordStatus(value, mark=None, reopening=None)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+The status of a record on one day.
+
+<a id="horai.tracking.status.RecordStatus.value"></a>
+
+#### value *: [EventName](#horai.tracking.records.events.EventName)*
+
+the name of the last event, created for an empty list, or reopened for a
+recurring task that its rule keeps open.
+
+* **Type:**
+  The status
+
+<a id="horai.tracking.status.RecordStatus.mark"></a>
+
+#### mark *: [StatusMark](#horai.tracking.status.StatusMark) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
+
+For a recurring task, why its status departs from its last event completed.
+
+<a id="horai.tracking.status.RecordStatus.reopening"></a>
+
+#### reopening *: [Reopening](#horai.tracking.recurrence.Reopening) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
+
+For a recurring task whose last event is completed, the answer of its rule.
+
+<a id="horai.tracking.status.last_event"></a>
+
+### horai.tracking.status.last_event(events)
+
+Return the name of the last event in the order of the list, or created for an empty list.
+
+### Examples
+
+```pycon
+>>> last_event(()) is EventName.CREATED
+True
+>>> last_event([Event(event=EventName.DROPPED, on=date(2026, 12, 20)),
+...             Event(event=EventName.COMPLETED, on=date(2026, 12, 1))])
+<EventName.COMPLETED: 'completed'>
+```
+
+<a id="horai.tracking.status.record_status"></a>
+
+### horai.tracking.status.record_status(record)
+
+Return the status of a work package, an endeavor record, a deliverable or an asset.
+
+### Examples
+
+```pycon
+>>> package = WorkPackage(key="p", events=(Event(event=EventName.REDUCED),))
+>>> record_status(package).value
+<EventName.REDUCED: 'reduced'>
+```
+
+<a id="horai.tracking.status.task_status"></a>
+
+### horai.tracking.status.task_status(task, starts, day)
+
+Return the status of a task of a store or of the archive on day.
+
+* **Parameters:**
+  * **task** ([*Task*](#horai.tracking.records.work.Task)) – The task.
+  * **starts** ([*PeriodStarts*](#horai.tracking.recurrence.PeriodStarts)) – The input of recurrence, read only for a recurring task whose last event is completed;
+    its series cover the days from the last completion of the task to day.
+  * **day** ([*datetime.date*](https://docs.python.org/3/library/datetime.html#datetime.date)) – The day asked.
+
+### Examples
+
+```pycon
+>>> task = Task(key="t", recurs="week", events=(
+...     Event(event=EventName.COMPLETED, on=date(2026, 12, 21)),))
+>>> starts = calendar_period_starts(date(2026, 12, 21), date(2026, 12, 31))
+>>> task_status(task, starts, date(2026, 12, 27)).value
+<EventName.COMPLETED: 'completed'>
+>>> task_status(task, starts, date(2026, 12, 28)).value
+<EventName.REOPENED: 'reopened'>
+```
+
+<a id="horai.tracking.status.default_period_starts"></a>
+
+### horai.tracking.status.default_period_starts(tasks, day)
+
+Return the default input of recurrence that the tasks need on day.
+
+The calendar series run from the earliest last completion of the recurring tasks, or from
+day when none is dated or earlier, to day.
+
+### Examples
+
+```pycon
+>>> task = Task(key="t", recurs="P1D", events=(
+...     Event(event=EventName.COMPLETED, on=date(2026, 12, 28)),))
+>>> default_period_starts([task], date(2026, 12, 31)).of("D")[0]
+datetime.date(2026, 12, 28)
+```
+
+<a id="horai.tracking.status.MemberStatus"></a>
+
+### *class* horai.tracking.status.MemberStatus
+
+Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
+
+Whether a member of the team is active or has left.
+
+<a id="horai.tracking.status.MemberStatus.ACTIVE"></a>
+
+#### ACTIVE *= 'active'*
+
+<a id="horai.tracking.status.MemberStatus.LEFT"></a>
+
+#### LEFT *= 'left'*
+
+<a id="horai.tracking.status.member_status"></a>
+
+### horai.tracking.status.member_status(member, moment)
+
+Return the status of a member at moment, a moment with the offset of its time zone.
+
+The member has left once its left_at is not later than moment; joined_at is not read.
+
+### Examples
+
+```pycon
+>>> from datetime import timedelta, timezone
+>>> paris = timezone(timedelta(hours=1))
+>>> member = Member(key="coder", name="Coder", joined_at=datetime(2026, 12, 1, tzinfo=paris),
+...                 left_at=datetime(2026, 12, 15, 18, tzinfo=paris))
+>>> member_status(member, datetime(2026, 12, 15, 17, tzinfo=paris))
+<MemberStatus.ACTIVE: 'active'>
+>>> member_status(member, datetime(2026, 12, 15, 18, tzinfo=paris))
+<MemberStatus.LEFT: 'left'>
+```
+
+<a id="module-horai.tracking.readiness"></a>
+
+<a id="readiness"></a>
+
+## Readiness
+
+Readiness and waiting of a task, and the completion of a named record for its dependents.
+
+A record named by an entry of depends_on counts as completed by its family alone:
+
+- a task, of a store or of the archive, once its status is completed or dropped, so a recurring
+  task that its rule opened again counts as open;
+- a work package once its status is completed or dropped, so reduced and paused leave it
+  open;
+- a wait once its received_on is set and not later than the day;
+- an intermediate output once its producing task has the status completed;
+- a one-shot deliverable or an endeavor record once its last event is completed or dropped, as a
+  work package;
+- a standing deliverable or an asset once its events include released, whatever follows;
+- a record supplied by planning once its completed_on is set and not later than the day;
+- an excluded or missing target never.
+
+A task is ready once every entry of its own depends_on, and of the depends_on of its work
+package, counts as completed, once its ready_from, when stated, is not later than the day, and
+while neither the task nor its work package has the status paused. The event resumed ends the
+pause, since the status is read from the last event alone. A paused work package stays open for its
+dependents, as the rule of completion above states. A task is waiting from the sent_on of its
+request, inclusive, until the wait that request.wait names records received_on. The waiting is
+a value apart from the readiness, and does not enter it.
+
+A work package is waiting when it holds an open waiting task, and when each of its open tasks is
+waiting, depends on a wait that records no received_on up to the day, or depends on a task of the
+same work package that meets one of these conditions. An open task is a task whose status is
+neither completed nor dropped.
+
+<a id="horai.tracking.readiness.CLOSED"></a>
+
+### horai.tracking.readiness.CLOSED *= frozenset({EventName.COMPLETED, EventName.DROPPED})*
+
+The statuses of a task, a work package, a one-shot deliverable or an endeavor record that
+release its dependents.
+
+<a id="horai.tracking.readiness.completed_for_dependents"></a>
+
+### horai.tracking.readiness.completed_for_dependents(resolution, starts, day)
+
+Whether the record that a target designates counts as completed for its dependents on day.
+
+* **Parameters:**
+  * **resolution** ([*Resolution*](#horai.tracking.resolution.Resolution)) – The resolution of the target on of an entry of depends_on.
+  * **starts** ([*PeriodStarts*](#horai.tracking.recurrence.PeriodStarts)) – The input of recurrence, read for a recurring task whose last event is completed.
+  * **day** ([*datetime.date*](https://docs.python.org/3/library/datetime.html#datetime.date)) – The day asked.
+
+### Examples
+
+```pycon
+>>> from anagraphe_read import Target
+>>> wait = Wait(key="reply", expects="A reply", received_on=date(2026, 12, 22))
+>>> found = Resolution(Target(id="reply"), None, Status.FOUND,
+...                    Named(Family.WAIT, "reply", None, wait))
+>>> completed_for_dependents(found, PeriodStarts(), date(2026, 12, 21))
+False
+>>> completed_for_dependents(found, PeriodStarts(), date(2026, 12, 22))
+True
+```
+
+<a id="horai.tracking.readiness.BlockingEntry"></a>
+
+### *class* horai.tracking.readiness.BlockingEntry(dependency, resolution, work_package=None)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+An entry of depends_on whose record does not count as completed.
+
+<a id="horai.tracking.readiness.BlockingEntry.dependency"></a>
+
+#### dependency *: [Dependency](#horai.tracking.records.work.Dependency)*
+
+The entry as written.
+
+<a id="horai.tracking.readiness.BlockingEntry.resolution"></a>
+
+#### resolution *: [Resolution](#horai.tracking.resolution.Resolution)*
+
+an open record, an excluded key or a missing record.
+
+* **Type:**
+  The resolution of its target
+
+<a id="horai.tracking.readiness.BlockingEntry.work_package"></a>
+
+#### work_package *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
+
+The key of the work package that states the entry; None for an entry of the task itself.
+
+<a id="horai.tracking.readiness.PauseMark"></a>
+
+### *class* horai.tracking.readiness.PauseMark
+
+Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
+
+Which paused record holds a task back, whatever the entries of its depends_on.
+
+<a id="horai.tracking.readiness.PauseMark.TASK"></a>
+
+#### TASK *= 'task'*
+
+The task itself has the status paused.
+
+<a id="horai.tracking.readiness.PauseMark.WORK_PACKAGE"></a>
+
+#### WORK_PACKAGE *= 'work-package'*
+
+The work package of the task has the status paused.
+
+<a id="horai.tracking.readiness.Readiness"></a>
+
+### *class* horai.tracking.readiness.Readiness(blocking=(), not_before=None, paused=None)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+The readiness of a task on one day.
+
+<a id="horai.tracking.readiness.Readiness.blocking"></a>
+
+#### blocking *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[BlockingEntry](#horai.tracking.readiness.BlockingEntry), ...]* *= ()*
+
+those of the task, then those of its work
+package, each in the order of the entries.
+
+* **Type:**
+  The entries of depends_on that block the task
+
+<a id="horai.tracking.readiness.Readiness.not_before"></a>
+
+#### not_before *: [date](https://docs.python.org/3/library/datetime.html#datetime.date) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
+
+The ready_from of the task, when it is later than the day asked.
+
+<a id="horai.tracking.readiness.Readiness.paused"></a>
+
+#### paused *: [PauseMark](#horai.tracking.readiness.PauseMark) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
+
+the task itself, else its work package; None
+when neither has the status paused.
+
+* **Type:**
+  The paused record that holds the task back
+
+<a id="horai.tracking.readiness.Readiness.ready"></a>
+
+#### *property* ready *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
+
+Whether no entry blocks the task, its ready_from is reached, and neither the task nor
+its work package is paused.
+
+<a id="horai.tracking.readiness.readiness"></a>
+
+### horai.tracking.readiness.readiness(task, loaded, index, starts, day)
+
+Return the readiness of a task on day, from the entries of its own depends_on, from
+those of its work package, from its ready_from, and from the status of the task and of its
+work package.
+
+The entries of the task resolve from the repository of the file of the task, and the entries of
+its work package from the repository of the file of the work package.
+
+<a id="horai.tracking.readiness.WaitMark"></a>
+
+### *class* horai.tracking.readiness.WaitMark
+
+Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
+
+Why the wait of a sent request cannot be read, so that the task is held waiting.
+
+<a id="horai.tracking.readiness.WaitMark.NO_WAIT"></a>
+
+#### NO_WAIT *= 'no-wait'*
+
+The request names no wait.
+
+<a id="horai.tracking.readiness.WaitMark.UNRESOLVED_WAIT"></a>
+
+#### UNRESOLVED_WAIT *= 'unresolved-wait'*
+
+The target wait resolves to an excluded key or to no record.
+
+<a id="horai.tracking.readiness.WaitMark.NOT_A_WAIT"></a>
+
+#### NOT_A_WAIT *= 'not-a-wait'*
+
+The target wait names a record of another family.
+
+<a id="horai.tracking.readiness.Waiting"></a>
+
+### *class* horai.tracking.readiness.Waiting(waiting, sent_on=None, wait=None, mark=None)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+Whether a task awaits the response to its request on one day.
+
+<a id="horai.tracking.readiness.Waiting.waiting"></a>
+
+#### waiting *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
+
+Whether the request is sent, on or before the day, and its wait records no received_on
+up to the day.
+
+<a id="horai.tracking.readiness.Waiting.sent_on"></a>
+
+#### sent_on *: [date](https://docs.python.org/3/library/datetime.html#datetime.date) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
+
+The day on which the request was sent; None for a task without a sent request.
+
+<a id="horai.tracking.readiness.Waiting.wait"></a>
+
+#### wait *: [Resolution](#horai.tracking.resolution.Resolution) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
+
+The resolution of the target wait of the request; None when the request names none.
+
+<a id="horai.tracking.readiness.Waiting.mark"></a>
+
+#### mark *: [WaitMark](#horai.tracking.readiness.WaitMark) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
+
+For a sent request, why its wait cannot be read.
+
+<a id="horai.tracking.readiness.waiting"></a>
+
+### horai.tracking.readiness.waiting(task, loaded, index, day)
+
+Return whether a task awaits the response to its request on day.
+
+A task without a request, or whose request is not sent by day, is not waiting. A sent request
+whose wait cannot be read keeps the task waiting, with a mark.
+
+<a id="horai.tracking.readiness.work_package_waiting"></a>
+
+### horai.tracking.readiness.work_package_waiting(package, loaded, index, starts, day)
+
+Return whether a work package awaits a response on day.
+
+The work package is waiting when it holds an open waiting task, and when each of its open tasks
+is waiting, depends on a wait that records no received_on up to the day, or depends on a task
+of the same work package that meets one of these conditions. A dependency cycle among its tasks
+ends the search, so that a task on the cycle meets no condition through it.
+
+<a id="module-horai.tracking.performers"></a>
+
+<a id="performers"></a>
+
+## Performers
+
+Performers of a task, computed from its events: the author, the assignee and the acknowledgement.
+
+- The author is the actor by of the event created, and the user for a task without that event.
+- The assignee is the performer to of the last event delegated, and the author for a task never
+  delegated.
+- The acknowledgement is the value as of the last event acknowledged, and none for a task never
+  acknowledged.
+
+A performer keeps the key of its map as written; whether the team or the file of the parties
+declares that key is a check of horai check.
+
+<a id="horai.tracking.performers.USER"></a>
+
+### horai.tracking.performers.USER *= 'user'*
+
+The value of by that names the user.
+
+<a id="horai.tracking.performers.author"></a>
+
+### horai.tracking.performers.author(task)
+
+Return the author of a task: the actor by of its first event created, or the user.
+
+An event created without by, or with by: user, names the user.
+
+### Examples
+
+```pycon
+>>> from horai.tracking.records.events import Event
+>>> author(Task(key="t", events=(Event(event=EventName.CREATED, by="coder"),)))
+Performer(member='coder', party=None)
+>>> author(Task(key="t")).is_user
+True
+```
+
+<a id="horai.tracking.performers.assignee"></a>
+
+### horai.tracking.performers.assignee(task)
+
+Return the assignee of a task: the performer to of its last event delegated, or its
+author.
+
+### Examples
+
+```pycon
+>>> from horai.tracking.records.events import Event
+>>> task = Task(key="t", events=(
+...     Event(event=EventName.DELEGATED, to=Performer(member="coder")),
+...     Event(event=EventName.DELEGATED, to=Performer(party="colleague-b"))))
+>>> assignee(task)
+Performer(member=None, party='colleague-b')
+```
+
+<a id="horai.tracking.performers.acknowledgement"></a>
+
+### horai.tracking.performers.acknowledgement(task)
+
+Return the acknowledgement of a task: the value as of its last event acknowledged, or
+None.
+
+<a id="module-horai.tracking.target_output"></a>
+
+<a id="target-output"></a>
+
+## Target output
+
+Target output of a work package and of a task: the output to which their hours are charged.
+
+The rules read the field serves, resolved through the index of the named records from the
+repository of the record that states it:
+
+- a work package that names a deliverable or an asset has that output as its target output;
+- a work package that names an endeavor record has the standing output that the endeavor names in
+  its own serves;
+- a work package of the overhead has its own management output, which has no record;
+- a task of a work package takes the target output of its work package, whatever it states itself;
+- a loose task, of a store or of the archive, applies the rules of a work package to its own
+  serves;
+- a record without serves, or whose serves or endeavor does not resolve to a record, has no
+  target output.
+
+A serves that resolves to a record of another family, such as a task, gives no target output
+either. Each departure from a resolved output carries a mark, which the warnings of horai check
+read; this module emits no issue.
+
+<a id="horai.tracking.target_output.OUTPUT_FAMILIES"></a>
+
+### horai.tracking.target_output.OUTPUT_FAMILIES *= frozenset({Family.ASSET, Family.DELIVERABLE})*
+
+The families of a record that is a target output.
+
+<a id="horai.tracking.target_output.ManagementOutput"></a>
+
+### *class* horai.tracking.target_output.ManagementOutput(family, key)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+The management output of work for the overhead, which has no record: the output of the work
+package, or of the loose task, that states serves: overhead.
+
+<a id="horai.tracking.target_output.ManagementOutput.family"></a>
+
+#### family *: [Family](#horai.tracking.loader.Family)*
+
+a work package, a task or an archived task.
+
+* **Type:**
+  The family of the record whose output it is
+
+<a id="horai.tracking.target_output.ManagementOutput.key"></a>
+
+#### key *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
+
+The identifier of the work package or of the loose task whose output it is.
+
+<a id="horai.tracking.target_output.OutputMark"></a>
+
+### *class* horai.tracking.target_output.OutputMark
+
+Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
+
+Why a record that states serves has no target output.
+
+<a id="horai.tracking.target_output.OutputMark.UNRESOLVED_SERVES"></a>
+
+#### UNRESOLVED_SERVES *= 'unresolved-serves'*
+
+The target of serves resolves to an excluded key or to no record.
+
+<a id="horai.tracking.target_output.OutputMark.SERVES_OTHER_FAMILY"></a>
+
+#### SERVES_OTHER_FAMILY *= 'serves-other-family'*
+
+The target of serves names a record that is neither an output nor an endeavor record.
+
+<a id="horai.tracking.target_output.OutputMark.UNRESOLVED_ENDEAVOR"></a>
+
+#### UNRESOLVED_ENDEAVOR *= 'unresolved-endeavor'*
+
+The serves of the endeavor record named resolves to an excluded key or to no record.
+
+<a id="horai.tracking.target_output.OutputMark.ENDEAVOR_SERVES_OTHER_FAMILY"></a>
+
+#### ENDEAVOR_SERVES_OTHER_FAMILY *= 'endeavor-serves-other-family'*
+
+The serves of the endeavor record named names a record that is not an output.
+
+<a id="horai.tracking.target_output.TargetOutput"></a>
+
+### *class* horai.tracking.target_output.TargetOutput(output, mark=None, resolution=None)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+The target output of a work package or of a task; output is None when it has none.
+
+<a id="horai.tracking.target_output.TargetOutput.output"></a>
+
+#### output *: [Named](#horai.tracking.resolution.Named) | [ManagementOutput](#horai.tracking.target_output.ManagementOutput) | [None](https://docs.python.org/3/builtins/constants.html#None)*
+
+The deliverable or the asset, as the index names it, or the management output; None for a
+record without a parent or whose parent does not resolve to an output.
+
+<a id="horai.tracking.target_output.TargetOutput.mark"></a>
+
+#### mark *: [OutputMark](#horai.tracking.target_output.OutputMark) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
+
+For a record that states serves and has no target output, why it has none.
+
+<a id="horai.tracking.target_output.TargetOutput.resolution"></a>
+
+#### resolution *: [Resolution](#horai.tracking.resolution.Resolution) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
+
+the serves of the record, or of the
+endeavor record that it names; None for the overhead and for a record without serves.
+
+* **Type:**
+  The resolution of the target that decided the answer
+
+<a id="horai.tracking.target_output.work_package_output"></a>
+
+### horai.tracking.target_output.work_package_output(package, loaded, index)
+
+Return the target output of a work package.
+
+### Examples
+
+```pycon
+>>> from horai.tracking.records.plan import Plan
+>>> package = WorkPackage(key="p", serves=Overhead.OVERHEAD)
+>>> loaded = LoadedPlan(Plan(work_packages={"p": package}), {})
+>>> str(work_package_output(package, loaded, NameIndex(loaded)).output)
+'overhead/p'
+```
+
+<a id="horai.tracking.target_output.task_output"></a>
+
+### horai.tracking.target_output.task_output(task, loaded, index)
+
+Return the target output of a task: that of its work package, or, for a loose task of a
+store or of the archive, the output that its own serves gives.
+
+<a id="module-horai.tracking.time_spent"></a>
+
+<a id="time-spent"></a>
+
+## Time spent
+
+Time spent, computed from the clock entries of every clock log and stored nowhere.
+
+The entries of every clock log are merged and sorted by their moment. A start opens a span on its
+target, which the next clock entry closes, whether a stop or the start of another target. A
+span still open runs until the moment given, when one is given, and is left out otherwise. A span
+is split at each midnight, in the time zone of its start, to be summed per day.
+
+The target of a span is a logical target, resolved through the index of the named records from the
+repository of its clock log. It names a task, or a work package for work without a task. Each span
+is charged:
+
+- to its task, when it names a task;
+- to its parent: the work package of the task, the work package that the entry names, or, for a
+  loose task, the record that its serves names, or the overhead;
+- to the target output of its task or of its work package.
+
+A span whose target is excluded, missing, or names a record of another family enters the unresolved
+time, under its target, so that no time is lost. The consumed of a work package sums the spans on
+the work package and on its tasks over their whole life. On a task whose request holds a review
+and whose wait records received_on, the time of verification sums the spans on the task whose
+start, read as a date in its own time zone, is not earlier than received_on; a span counts whole
+or not at all.
+
+<a id="horai.tracking.time_spent.TASK_FAMILIES"></a>
+
+### horai.tracking.time_spent.TASK_FAMILIES *= frozenset({Family.ARCHIVED_TASK, Family.TASK})*
+
+The families of a task, which a clock entry names for work on that task.
+
+<a id="horai.tracking.time_spent.RecordRef"></a>
+
+### *class* horai.tracking.time_spent.RecordRef(family, key)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A record named by its family and its key, which identify it in a plan.
+
+<a id="horai.tracking.time_spent.RecordRef.family"></a>
+
+#### family *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
+
+The family of the record, as the index of the named records states it.
+
+<a id="horai.tracking.time_spent.RecordRef.key"></a>
+
+#### key *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
+
+The identifier of the record.
+
+<a id="horai.tracking.time_spent.Parent"></a>
+
+### horai.tracking.time_spent.Parent *: [TypeAlias](https://docs.python.org/3/library/typing.html#typing.TypeAlias)* *= horai.tracking.time_spent.RecordRef | horai.tracking.records.work.Overhead*
+
+a work package, the record named by the serves of a loose task, or the
+overhead.
+
+* **Type:**
+  The parent of a span
+
+<a id="horai.tracking.time_spent.OutputRef"></a>
+
+### horai.tracking.time_spent.OutputRef *: [TypeAlias](https://docs.python.org/3/library/typing.html#typing.TypeAlias)* *= horai.tracking.time_spent.RecordRef | horai.tracking.target_output.ManagementOutput*
+
+a deliverable, an asset, or a management output.
+
+* **Type:**
+  The target output of a span
+
+<a id="horai.tracking.time_spent.Span"></a>
+
+### *class* horai.tracking.time_spent.Span(target, repository, start, end, running=False, recalled=False)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A period of work on one target, between a start and the next clock entry.
+
+<a id="horai.tracking.time_spent.Span.target"></a>
+
+#### target *: Target*
+
+The logical target of the start, as written.
+
+<a id="horai.tracking.time_spent.Span.repository"></a>
+
+#### repository *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)*
+
+The repository of the clock log that holds the start, from which the target resolves.
+
+<a id="horai.tracking.time_spent.Span.start"></a>
+
+#### start *: [datetime](https://docs.python.org/3/library/datetime.html#datetime.datetime)*
+
+The moment of the start.
+
+<a id="horai.tracking.time_spent.Span.end"></a>
+
+#### end *: [datetime](https://docs.python.org/3/library/datetime.html#datetime.datetime)*
+
+The moment of the next clock entry, or the moment given for a running span.
+
+<a id="horai.tracking.time_spent.Span.running"></a>
+
+#### running *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
+
+Whether no clock entry closes the span yet.
+
+<a id="horai.tracking.time_spent.Span.recalled"></a>
+
+#### recalled *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
+
+Whether the start is marked recalled.
+
+<a id="horai.tracking.time_spent.Span.duration"></a>
+
+#### *property* duration *: [timedelta](https://docs.python.org/3/library/datetime.html#datetime.timedelta)*
+
+The length of the span.
+
+<a id="horai.tracking.time_spent.spans"></a>
+
+### horai.tracking.time_spent.spans(loaded, moment=None)
+
+Pair the clock entries of every clock log of the plan into spans, in the order of start.
+
+* **Parameters:**
+  * **loaded** ([*LoadedPlan*](#horai.tracking.loader.LoadedPlan)) – The loaded plan, whose clock logs hold the entries.
+  * **moment** (*datetime* *|* *None*) – The end of a span still open, with the offset of its time zone; without it, an open span is
+    left out.
+
+<a id="horai.tracking.time_spent.split_by_day"></a>
+
+### horai.tracking.time_spent.split_by_day(span)
+
+Split a span at each midnight, in the time zone of its start.
+
+### Examples
+
+```pycon
+>>> from datetime import timezone
+>>> paris = timezone(timedelta(hours=1))
+>>> span = Span(Target(id="t"), None, datetime(2026, 12, 29, 23, tzinfo=paris),
+...             datetime(2026, 12, 30, 1, 30, tzinfo=paris))
+>>> [(str(day), str(length)) for day, length in split_by_day(span)]
+[('2026-12-29', '1:00:00'), ('2026-12-30', '1:30:00')]
+```
+
+<a id="horai.tracking.time_spent.Charge"></a>
+
+### *class* horai.tracking.time_spent.Charge(span, resolution, record=None, parent=None, output=None)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+Where the time of one span is charged.
+
+<a id="horai.tracking.time_spent.Charge.span"></a>
+
+#### span *: [Span](#horai.tracking.time_spent.Span)*
+
+The span.
+
+<a id="horai.tracking.time_spent.Charge.resolution"></a>
+
+#### resolution *: [Resolution](#horai.tracking.resolution.Resolution)*
+
+The resolution of the target of the span.
+
+<a id="horai.tracking.time_spent.Charge.record"></a>
+
+#### record *: [RecordRef](#horai.tracking.time_spent.RecordRef) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
+
+The task or the work package that the span names; None for unresolved time.
+
+<a id="horai.tracking.time_spent.Charge.parent"></a>
+
+#### parent *: [RecordRef](#horai.tracking.time_spent.RecordRef) | [Overhead](#horai.tracking.records.work.Overhead) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
+
+The parent of the span; None for unresolved time and for a loose task without a parent.
+
+<a id="horai.tracking.time_spent.Charge.output"></a>
+
+#### output *: [RecordRef](#horai.tracking.time_spent.RecordRef) | [ManagementOutput](#horai.tracking.target_output.ManagementOutput) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
+
+The target output of the span; None when its task or its work package has none.
+
+<a id="horai.tracking.time_spent.TimeSpent"></a>
+
+### *class* horai.tracking.time_spent.TimeSpent(loaded, index, moment=None)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+The spans of a plan, each charged to its task, its parent and its target output.
+
+* **Parameters:**
+  * **loaded** ([*LoadedPlan*](#horai.tracking.loader.LoadedPlan)) – The loaded plan, whose clock logs hold the entries.
+  * **index** ([*NameIndex*](#horai.tracking.resolution.NameIndex)) – The index of the named records, which resolves the target of each span.
+  * **moment** (*datetime* *|* *None*) – The end of a span still open; without it, an open span is left out.
+
+<a id="horai.tracking.time_spent.TimeSpent.charges"></a>
+
+#### charges *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Charge](#horai.tracking.time_spent.Charge), ...]*
+
+The spans of the plan, in the order of start, each with its charge.
+
+<a id="horai.tracking.time_spent.TimeSpent.by_task"></a>
+
+#### by_task()
+
+Return the time spent on each task, keyed by the identifier of the task.
+
+<a id="horai.tracking.time_spent.TimeSpent.by_parent"></a>
+
+#### by_parent()
+
+Return the time spent under each parent; the time of a loose task without a parent is
+left out.
+
+<a id="horai.tracking.time_spent.TimeSpent.by_output"></a>
+
+#### by_output()
+
+Return the time spent for each target output; the time without one is left out.
+
+<a id="horai.tracking.time_spent.TimeSpent.by_day"></a>
+
+#### by_day()
+
+Return the time spent on each day, in the time zone of the start of each span, the
+unresolved time included.
+
+<a id="horai.tracking.time_spent.TimeSpent.unresolved"></a>
+
+#### unresolved()
+
+Return the time of the spans whose target is excluded, missing or names a record of
+another family than a task or a work package, keyed by the target with its repository.
+
+<a id="horai.tracking.time_spent.TimeSpent.consumed"></a>
+
+#### consumed(package)
+
+Return the time spent on a work package and on its tasks over their whole life.
+
+<a id="horai.tracking.time_spent.TimeSpent.verification"></a>
+
+#### verification(task)
+
+Return the time of verification of a task, or None when it has none.
+
+A task has a time of verification when its request holds a review and the target wait
+of that request resolves to a wait that records received_on. The time sums the spans on
+the task whose start, read as a date in its own time zone, is not earlier than
+received_on.
+
+<a id="horai.tracking.time_spent.TimeSpent.verifications"></a>
+
+#### verifications()
+
+Return the time of verification of every task that has one, keyed by its identifier.
+
+<a id="module-horai.tracking.checks"></a>
+
+<a id="checks"></a>
+
+## Checks
+
+The checks of tracking: every defect that horai check finds in the records of tracking.
+
+check_tracking returns the issues of the loader, followed by the issues of each check below, in
+the order of the list CHECKS. Each check reads only values of tracking, the day and the moment;
+none reads the system clock, a file, the environment, or a value of planning. The moment is an
+argument, which the command computes from its options. A warning never fails the check; an error
+does.
+
+The rules that the schema of a record states, such as the events that each kind of output admits,
+are not checked again here, and neither are the defects that the loader reports: the duplicate
+identifiers, the suffixes, the name of the stores and the files of planning.
+
+<a id="horai.tracking.checks.Check"></a>
+
+### horai.tracking.checks.Check
+
+the issues that it finds in one context.
+
+* **Type:**
+  A check of tracking
+
+alias of [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[`CheckContext`](#horai.tracking.checks.context.CheckContext)], [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`Issue`](top-level.md#horai.issues.Issue)]]
+
+<a id="horai.tracking.checks.CHECKS"></a>
+
+### horai.tracking.checks.CHECKS *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[CheckContext](#horai.tracking.checks.context.CheckContext)], [Iterator](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[Issue](top-level.md#horai.issues.Issue)]], ...]* *= (<function check_unresolved_dependencies>, <function check_dependency_cycles>, <function check_unresolved_serves>, <function check_endeavor_serves>, <function check_recurrence>, <function check_completion_due>, <function check_request_dates>, <function check_request_wait>, <function check_derived_deliverables>, <function check_parties>, <function check_members>, <function check_assignees>, <function check_milestones>, <function check_task_start>, <function check_event_order>, <function check_stops>, <function check_clock_targets>)*
+
+The checks of tracking, in the order in which their issues are reported.
+
+<a id="horai.tracking.checks.check_tracking"></a>
+
+### horai.tracking.checks.check_tracking(loaded, issues, day, moment)
+
+Return the issues of the loader, followed by the issues of every check of tracking.
+
+* **Parameters:**
+  * **loaded** ([*LoadedPlan*](#horai.tracking.loader.LoadedPlan)) – The loaded plan.
+  * **issues** (*Iterable* *[*[*Issue*](top-level.md#horai.issues.Issue) *]*) – The issues that the loader reported on that plan, kept first and in their order.
+  * **day** ([*datetime.date*](https://docs.python.org/3/library/datetime.html#datetime.date)) – The day of the check, which the status, the waiting and the reviews read.
+  * **moment** ([*datetime.datetime*](https://docs.python.org/3/library/datetime.html#datetime.datetime)) – The moment of the check, with the offset of its time zone: the end of a span still open,
+    and the moment at which the status of a member is read.
+
+### Examples
+
+```pycon
+>>> from datetime import timedelta, timezone
+>>> from horai.tracking.records.plan import Plan
+>>> moment = datetime(2026, 12, 31, 12, tzinfo=timezone(timedelta(hours=1)))
+>>> check_tracking(LoadedPlan(Plan(), {}), [], moment.date(), moment)
+[]
+```
+
+<a id="module-horai.tracking.checks.context"></a>
+
+<a id="context"></a>
+
+### Context
+
+The inputs shared by the checks of tracking, and the location of the issues that they report.
+
+Every check reads one CheckContext: the loaded plan, the index of the named records, the input of
+recurrence, the day and the moment, and the time spent computed from them. No check reads the
+system clock, a file or the environment, so two runs on one context give the same issues.
+
+An issue is located at the file that holds its record, read from the origins of the loaded plan,
+and at the key of that record.
+
+A field that names an excluded identifier draws the warning reference/excluded in every position,
+a logical target, a party, a member or the target of a clock entry, since the loader excluded the
+record that held the identifier, or every holder of a duplicate; excluded states that warning
+once.
+
+<a id="horai.tracking.checks.context.CheckContext"></a>
+
+### *class* horai.tracking.checks.context.CheckContext(loaded, index, starts, day, moment, time)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+The values that the checks of tracking read.
+
+<a id="horai.tracking.checks.context.CheckContext.loaded"></a>
+
+#### loaded *: [LoadedPlan](#horai.tracking.loader.LoadedPlan)*
+
+The loaded plan, with the origin of each record.
+
+<a id="horai.tracking.checks.context.CheckContext.index"></a>
+
+#### index *: [NameIndex](#horai.tracking.resolution.NameIndex)*
+
+The index of the named records, which resolves every logical target.
+
+<a id="horai.tracking.checks.context.CheckContext.starts"></a>
+
+#### starts *: [PeriodStarts](#horai.tracking.recurrence.PeriodStarts)*
+
+The input of recurrence, read by the status of the recurring tasks.
+
+<a id="horai.tracking.checks.context.CheckContext.day"></a>
+
+#### day *: [date](https://docs.python.org/3/library/datetime.html#datetime.date)*
+
+The day of the check.
+
+<a id="horai.tracking.checks.context.CheckContext.moment"></a>
+
+#### moment *: [datetime](https://docs.python.org/3/library/datetime.html#datetime.datetime)*
+
+the end of a span still open, and the moment at which the status of
+a member is read.
+
+* **Type:**
+  The moment of the check
+
+<a id="horai.tracking.checks.context.CheckContext.time"></a>
+
+#### time *: [TimeSpent](#horai.tracking.time_spent.TimeSpent)*
+
+The spans of the plan up to moment, each charged to its task, parent and output.
+
+<a id="horai.tracking.checks.context.CheckContext.issue"></a>
+
+#### issue(rule, message, family, key, severity=Severity.ERROR)
+
+Return an issue located at the file that holds the record key of family, and at
+that key; the path is empty when the plan records no origin for the record.
+
+<a id="horai.tracking.checks.context.records_with_events"></a>
+
+### horai.tracking.checks.context.records_with_events(context)
+
+Yield the family, the key and the events of every record that holds a list events: the
+tasks, the work packages, the deliverables, the assets and the endeavor records.
+
+<a id="horai.tracking.checks.context.excluded"></a>
+
+### horai.tracking.checks.context.excluded(context, subject, field, identifier, consequence)
+
+Return the warning reference/excluded on a field that names an excluded identifier.
+
+The subject is the family and the key of the record whose field names the identifier, and
+the issue is located at that record.
+
+<a id="horai.tracking.checks.context.unresolved"></a>
+
+### horai.tracking.checks.context.unresolved(context, resolution, subject, field, consequence)
+
+Return the warning on a target that resolves to no record, or None for a target found.
+
+The subject is the family and the key of the record whose field names the target. A
+missing record draws reference/unresolved, an excluded key reference/excluded.
+
+<a id="horai.tracking.checks.context.written"></a>
+
+### horai.tracking.checks.context.written(target)
+
+Return a logical target as the records write it.
+
+### Examples
+
+```pycon
+>>> written(Target(repository="repo1", id="kernel-survey"))
+'{repository: repo1, id: kernel-survey}'
+```
+
+<a id="module-horai.tracking.checks.references"></a>
+
+<a id="references"></a>
+
+### References
+
+Checks of the references between the records of tracking.
+
+- **Dependencies.** An entry of depends_on of a task or of a work package whose target resolves
+  to no record draws a warning, since the dependency counts as not completed; the entries that
+  resolve must form no cycle.
+- **Parents.** A serves of a task, of a work package or of an endeavor record that resolves to no
+  record draws a warning, since the record has no target output, and neither have the tasks and the
+  work packages that serve an endeavor record without one; a serves that names a record of
+  another family, and the serves of an endeavor record that names no standing output, draw a
+  warning too.
+- **Derived deliverables.** A derived_from names a deliverable, and the sources form no cycle;
+  chains are admitted.
+- **Parties and members.** A party named by its key is declared in the file of the parties, and a
+  member named by an event is declared in the team file, or is user.
+- **Milestones.** The milestone of a work package names a milestone of the roadmap of the record
+  that its serves names.
+
+Each target resolves from the repository of the file that states it. In every position, a field
+that names an excluded identifier draws the warning reference/excluded, located at the record
+that holds the field.
+
+<a id="horai.tracking.checks.references.Node"></a>
+
+### horai.tracking.checks.references.Node
+
+its family and its key.
+
+* **Type:**
+  A record of the graph of dependencies
+
+alias of [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
+
+<a id="horai.tracking.checks.references.check_unresolved_dependencies"></a>
+
+### horai.tracking.checks.references.check_unresolved_dependencies(context)
+
+An entry of depends_on whose target is missing draws reference/unresolved, and one whose
+key is excluded draws reference/excluded, both warnings.
+
+<a id="horai.tracking.checks.references.check_dependency_cycles"></a>
+
+### horai.tracking.checks.references.check_dependency_cycles(context)
+
+The resolved entries of depends_on form no cycle; each cycle is an error
+reference/cycle that names its records in order, located at its first record.
+
+<a id="horai.tracking.checks.references.check_unresolved_serves"></a>
+
+### horai.tracking.checks.references.check_unresolved_serves(context)
+
+A loose task or a work package whose serves names a missing record draws
+reference/unresolved, one that names an excluded identifier reference/excluded, and one
+that names a record of another family output/serves; all three are warnings.
+
+A task of a work package takes the target output of its work package, which is checked once,
+on the work package.
+
+<a id="horai.tracking.checks.references.check_endeavor_serves"></a>
+
+### horai.tracking.checks.references.check_endeavor_serves(context)
+
+The serves of an endeavor record that names a missing record draws reference/unresolved,
+one that names an excluded identifier reference/excluded, and one that names a record other
+than a standing deliverable or an asset output/serves; each is a warning located at the
+endeavor record, whether or not a task or a work package serves that endeavor.
+
+<a id="horai.tracking.checks.references.check_derived_deliverables"></a>
+
+### horai.tracking.checks.references.check_derived_deliverables(context)
+
+A derived_from that resolves to no record draws a warning, as an entry of depends_on
+does; one that names a record other than a deliverable is an error reference/family; the
+sources form no cycle, a deliverable derived from itself included, and each cycle is an error
+reference/cycle.
+
+<a id="horai.tracking.checks.references.check_parties"></a>
+
+### horai.tracking.checks.references.check_parties(context)
+
+A party named by its key is declared in settings/parties.yml; an occasional party, written
+{name: …}, is exempt. An undeclared key is an error reference/party, and a key whose
+entry the loader excluded draws the warning reference/excluded.
+
+<a id="horai.tracking.checks.references.check_members"></a>
+
+### horai.tracking.checks.references.check_members(context)
+
+The field by of every event names user or a declared member, and to: {member: <key>}
+names a declared member; a key absent from the team is an error reference/member, and a key
+whose entry the loader excluded draws the warning reference/excluded.
+
+<a id="horai.tracking.checks.references.check_milestones"></a>
+
+### horai.tracking.checks.references.check_milestones(context)
+
+The milestone of a work package names the id of a milestone in the roadmap of the record
+that its serves names; a serves absent or overhead, a record without a roadmap, or an
+id absent from it is an error reference/milestone. A serves that resolves to no record is
+reported by check_unresolved_serves alone.
+
+<a id="module-horai.tracking.checks.life"></a>
+
+<a id="life"></a>
+
+### Life
+
+Checks of the life of the records of tracking: their status, their requests and their events.
+
+- **Status.** A recurring task whose rule the input of recurrence does not resolve, and a recurring
+  task whose last completion has no day, draw a warning, since each stays open.
+- **Completion due.** A work package without acceptance criteria whose tasks are all closed, and a
+  task whose review has accepted its output, draw a warning while the record lacks the event
+  completed.
+- **Requests.** The dates of a request follow its exchange: sent, received, accepted. A completed
+  task whose review has accepted no output, and a sent request whose wait cannot be read, draw a
+  warning.
+- **Assignees.** An open task whose assignee is a member who has left at the moment of the check
+  draws a warning, so that the user delegates the task again or drops it.
+- **Events.** The first event started of a task is not later than its first session, and the days
+  of the events of a record follow the order of its list.
+
+<a id="horai.tracking.checks.life.check_recurrence"></a>
+
+### horai.tracking.checks.life.check_recurrence(context)
+
+A recurring task whose rule the input does not resolve draws status/unresolved-rule, and
+one whose last event completed states neither on nor at draws
+status/undated-completion; both are warnings.
+
+A task whose last event is dropped has ended, so its rule is not reported.
+
+<a id="horai.tracking.checks.life.check_completion_due"></a>
+
+### horai.tracking.checks.life.check_completion_due(context)
+
+A condition of completion that holds on a record that lacks a closing event draws the
+warning status/completion-due:
+
+- a work package without acceptance criteria that holds at least one task, all of them
+  completed or dropped;
+- a task whose review states an accepted_on not later than the day.
+
+<a id="horai.tracking.checks.life.check_request_dates"></a>
+
+### horai.tracking.checks.life.check_request_dates(context)
+
+The dates of a request follow its exchange: sent_on is not later than the received_on of
+its wait, and received_on is not later than the accepted_on of its review; a review that
+accepts an output while the wait records no received_on breaks the order too. Each break is an
+error request/dates. A completed task whose review states a test and no accepted_on draws
+the warning request/review.
+
+A comparison with received_on is made only when the target wait of the request resolves to
+a wait.
+
+<a id="horai.tracking.checks.life.check_request_wait"></a>
+
+### horai.tracking.checks.life.check_request_wait(context)
+
+A sent request whose wait cannot be read draws the warning request/wait, since the task is
+held waiting until a wait records the response; a wait that names an excluded identifier draws
+reference/excluded, as in every other position.
+
+<a id="horai.tracking.checks.life.check_assignees"></a>
+
+### horai.tracking.checks.life.check_assignees(context)
+
+An open task, whose status is neither completed nor dropped on the day, whose assignee is
+a declared member who has left at the moment of the check draws the warning member/left,
+located at the task.
+
+The assignee is read by the rule on performers: the performer of the last event delegated,
+else the author. A member that the team does not declare is reported by check_members.
+
+<a id="horai.tracking.checks.life.check_task_start"></a>
+
+### horai.tracking.checks.life.check_task_start(context)
+
+The first event started of a task whose day is later than the day of its first session
+draws the warning task/started.
+
+<a id="horai.tracking.checks.life.check_event_order"></a>
+
+### horai.tracking.checks.life.check_event_order(context)
+
+An event whose day is earlier than the day of the last dated event before it in the list
+draws the warning events/order; the status reads the order of the list alone.
+
+<a id="module-horai.tracking.checks.clock"></a>
+
+<a id="clock"></a>
+
+### Clock
+
+Checks of the clock entries of every clock log of the plan.
+
+- **Stops.** The entries of every clock log are merged and sorted by their moment, as the time spent
+  pairs them. A stop that follows no start closes no running span, and draws a warning.
+- **Targets.** Each start whose target does not resolve to a task or to a work package draws a
+  warning that names its target, whatever the moment of the check; when the time spent counts a
+  span for that entry, the warning names its time, which is unresolved time. A target that names an
+  excluded identifier draws reference/excluded, as in every other position.
+
+<a id="horai.tracking.checks.clock.TARGET_FAMILIES"></a>
+
+### horai.tracking.checks.clock.TARGET_FAMILIES *= frozenset({Family.ARCHIVED_TASK, Family.TASK, Family.WORK_PACKAGE})*
+
+a task, or a work package for work without a
+task.
+
+* **Type:**
+  The families that the target of a start names
+
+<a id="horai.tracking.checks.clock.check_stops"></a>
+
+### horai.tracking.checks.clock.check_stops(context)
+
+A stop that closes no running span draws the warning clock/stop, located at its log.
+
+<a id="horai.tracking.checks.clock.check_clock_targets"></a>
+
+### horai.tracking.checks.clock.check_clock_targets(context)
+
+Each start whose target does not resolve to a task or to a work package draws a warning
+located at its log, one per entry, whatever the moment of the check: reference/excluded for
+an excluded identifier, clock/unresolved otherwise. When the time spent counts a span for the
+entry, the message names its time.
+
+A target that names an appointment falls here, since planning supplies the appointments.
+
 <a id="module-horai.tracking.records"></a>
 
 <a id="records"></a>
@@ -1013,11 +2398,11 @@ The entries of the ideas file, in their order.
 
 Build the ideas file from the validated content of its file.
 
-<a id="module-horai.tracking.records.clock"></a>
-
-<a id="clock"></a>
+<a id="id1"></a>
 
 ### Clock
+
+<a id="module-horai.tracking.records.clock"></a>
 
 Clock entries: the marks of the start and of the stop of work, one file per month.
 

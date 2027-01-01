@@ -56,7 +56,7 @@ Formats of the report of check.
 
 <a id="horai.cli.cli_check"></a>
 
-### horai.cli.cli_check(root=<typer.models.OptionInfo object>, config=<typer.models.OptionInfo object>, day=<typer.models.OptionInfo object>, report=<typer.models.OptionInfo object>)
+### horai.cli.cli_check(root=<typer.models.OptionInfo object>, config=<typer.models.OptionInfo object>, day=<typer.models.OptionInfo object>, at=<typer.models.OptionInfo object>, report=<typer.models.OptionInfo object>)
 
 Validate the files of the plan and the references between its records.
 
