@@ -7,10 +7,12 @@ hand-written Markdown and not part of the Sphinx build.
 
 Two commands build the API tree from the repository root, in the environment
 ``horai`` declared by ``environment.yml``. The first writes the Markdown pages
-that ``docs/api/`` commits; the option ``-d`` keeps the doctrees in the
-gitignored ``docs/_build/``, so that ``docs/api/`` receives only the pages::
+that ``docs/api/`` commits. The option ``-E`` rebuilds the environment, so
+that a source page removed since the last build leaves no stale reference.
+The option ``-d`` keeps the doctrees in the gitignored ``docs/_build/``, so
+that ``docs/api/`` receives only the pages::
 
-    python -m sphinx -b markdown -d docs/_build/doctrees docs/_src docs/api
+    python -m sphinx -E -b markdown -d docs/_build/doctrees docs/_src docs/api
 
 The second writes an HTML preview into the gitignored ``docs/_build/html/``,
 as the job ``docs`` of the CI workflow does::

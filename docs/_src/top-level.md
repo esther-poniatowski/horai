@@ -16,12 +16,3 @@ Package entry point and modules outside any subpackage.
    :undoc-members:
    :show-inheritance:
 ```
-
-## Issues
-
-```{eval-rst}
-.. automodule:: horai.issues
-   :members:
-   :undoc-members:
-   :show-inheritance:
-```

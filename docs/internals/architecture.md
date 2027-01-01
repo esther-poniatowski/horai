@@ -1,31 +1,24 @@
 # Architecture
 
-The package `horai` reads the YAML records of a plan, validates them against their schemas, and computes from them what the method defines: the state of each task, the time spent, the remaining work, the selection of the next task, and the views. This note states how the package is divided, so that a change finds its single place.
+The package `horai` reads the YAML records of a plan and validates them against their schemas. From these records, the package computes the values of the recorded work, such as the status of a task, its readiness and the time spent, and it checks the records. This note states how the package is divided, so that a change finds its single place.
 
-> [!WARNING] Division to come
-> This note describes the code that the command line runs. The decision on [tracking and planning](../adr/tracking-and-planning.md) divides the package into two subpackages. The subpackage `horai.tracking` already holds the parts of `tracking`:
->
-> - the records, in the folder `tracking/records/`;
-> - the loader, in the module `tracking/loader.py`;
-> - the reopening of a recurring task, in the module `tracking/recurrence.py`;
-> - the resolution of a target, in the module `tracking/resolution.py`;
-> - the placement of each task in its work package, its family and the repository of its file, in the module `tracking/placement.py`;
-> - the computed values, in the modules `status.py`, `readiness.py`, `target_output.py`, `time_spent.py` and `performers.py` of `tracking/`;
-> - the checks, in the folder `tracking/checks/`: the references between records in `references.py`, the life of the records in `life.py`, the clock in `clock.py`, and their shared inputs in `context.py`.
->
-> The function `check_tracking` composes the loader and the checks of `tracking`, and the command `check` reads that composition. The other commands read the layers below, and this note changes as each of them moves to `tracking`.
+The decision on [tracking and planning](../adr/tracking-and-planning.md) divides the package into two subpackages, `tracking` and `planning`, of which `planning` imports `tracking` and never the reverse. The package holds `tracking` alone until `planning` is implemented. The command line imports `tracking`, and a test asserts that no module of `tracking` imports a module of `horai` outside `tracking`.
 
 ## Layers
 
-The package is divided into five layers. Each layer imports only the layers listed before it, so that the rules of the method never depend on files, on the clock or on the command line.
+The subpackage `horai.tracking` is divided into seven layers. Each layer imports only the layers listed before it, and the computed values also import one another. Therefore, the records never depend on files, and no computation depends on the command line.
 
-| Layer | Modules | Responsibility |
+| Layer | Modules of `tracking/` | Responsibility |
 | --- | --- | --- |
-| Domain | `domain/time.py`, `domain/records.py`, `issues.py` | the ISO 8601 notations, the typed records of a plan, and the issue reported by a check |
-| Input and output | `io/yaml_loader.py`, `io/schemas.py`, `io/config.py`, `io/loader.py`, `io/clock_writer.py`, `io/actions_writer.py` | the reading of YAML, the validation against the schemas, the resolution of the configuration, the loading of a plan, the appending of clock entries, and the appending of the milestones of stages |
-| Rules | `rules/state.py`, `rules/time_spent.py`, `rules/budgets.py`, `rules/selection.py`, `rules/calendar.py`, `rules/checks.py`, `rules/calendar_checks.py`, `rules/stages.py` | pure computations on a loaded plan, given an explicit day or moment |
-| Rendering | `render/text.py` | the text of the reports and of the views |
-| Command line | `cli.py` | the commands, their options and their exit statuses |
+| Notations and issues | `time.py`, `issues.py` | the ISO 8601 notations, and the issue reported by a check with the text report of the issues |
+| Records | `records/` | the typed records of a plan, built from validated data |
+| Files | `io/yaml_loader.py`, `io/schemas.py`, `io/config.py`, `io/clock_writer.py` | the reading of YAML, the validation against the schemas, the resolution of the configuration, and the appending of clock entries |
+| Loading | `loader.py` | the loading of the files of a plan into its records, with the file and the repository of each record |
+| Resolution and placement | `recurrence.py`, `resolution.py`, `placement.py` | the reopening of a recurring task, the resolution of a logical target, and the place of each task in its work package, its family and the repository of its file |
+| Computed values | `status.py`, `performers.py`, `readiness.py`, `target_output.py`, `time_spent.py` | the values that `tracking` computes from the records, given an explicit day or moment |
+| Checks | `checks/` | the checks of the records: the references between records in `references.py`, the life of the records in `life.py`, the clock in `clock.py`, their shared inputs in `context.py`, and their composition in `__init__.py` |
+
+The command line, `cli.py`, holds the commands, their options and their exit statuses, and imports only `horai` and `horai.tracking`.
 
 ## Schemas
 
@@ -33,22 +26,19 @@ The JSON Schema of each record type is a YAML file of `src/horai/data/schemas/`,
 
 ## Loading
 
-A plan is loaded in three steps, and a file that fails one of them is excluded:
+The loader reads the central folder at the places of the file layout. The loader then finds every other file of the central folder and of the roots of the configuration by its key `_schema`. Outside the places of the central folder, the loader reads a file only when its first key is `_schema` with a value of the owner `horai`. Therefore, the loader parses no other YAML record of a workspace. The loader reads each file in two steps, and excludes a file that fails either step:
 
 1. the YAML reader keeps dates, hours and durations as strings, and resolves only the scalar types of the YAML 1.2 core schema;
-2. the key `_schema` must name the type that the folder of the file expects, and the content must satisfy that schema;
-3. the name of the file must agree with the layout: a slug for a titled record, the month for a log or for the dates of a month.
+2. the content must satisfy the schema that its key `_schema` names.
 
-The central folder is read at the paths of the layout. A root missing on the machine draws a warning, and the other roots are read. Both loaders call one function of `io/config.py` to decide whether a path lies under a pattern of `exclude`, global or of its root. Under the roots that the configuration declares, a file is read only when its first lines name a schema of `horai`, so that the other YAML records of a workspace are not parsed. A record of the hierarchy found there is loaded as if it sat in its default folder; a central record found there is reported as misplaced.
+A record whose format belongs to the central folder, found in another folder, is an error `placement/central`, and the loader does not read its file. The loader names in a warning each file of a format of `planning` or of a retired format. The loader reports as an error each file of another format of `horai` that it does not know. The loader reads neither kind of file. A root missing on the machine draws a warning, and the other roots are read. The function `is_excluded` of `io/config.py` decides whether a path lies under a pattern of `exclude`, global or of its root.
 
-A file under a root whose key `_schema` names a type of horai that the tool does not know is reported, and is not read.
+A defect located in one entry of a keyed mapping, such as a task of a store, excludes that entry alone. When several records hold one key, every holder is excluded. The loader records the key of every excluded record in `LoadedPlan.excluded`, and a check reports a reference to it as excluded rather than missing.
 
-The identifier of an excluded file joins the set `Plan.excluded`. A check reports a reference to it as excluded rather than missing, and a computation that needs it reports itself undefined.
+## Computations
 
-## Rules
-
-Each rule receives the plan and an explicit day, or the spans of work computed from the clock entries. The calendar of a date is computed once, in `rules/calendar.py`, from the typical week, the departures of the date and the absences, and the week view, the command `next` and the checks read it there. No rule reads the clock, the environment or a file, so each rule is tested on a constructed plan. The commitment state, the remaining work and the selection follow the kernel notes cited in the docstrings of their modules. The selection returns tiers of tied candidates and never breaks a tie.
+Each computed value and each check receives the loaded plan and an explicit day or moment. No computed value and no check reads the system clock, the environment or a file. Therefore, a test builds the plan that each of them receives, and two runs on one input give the same result. The docstring of each module cites the rules that the module implements.
 
 ## Writing
 
-Two modules write the files of a plan. Each writer parses its result back, then replaces the file through a temporary file in the same folder. The clock writer `io/clock_writer.py` appends one line to the list `entries` of the clock file of the month. The clock writer refuses a file whose list `entries` is not the last key, so that it never rewrites a file whose layout the user changed. The actions writer `io/actions_writer.py` appends the milestone of a stage to the mapping `milestones` of a store of actions, and creates that mapping when the store lacks it. The rest of the store keeps its text, comments included.
+The clock writer `io/clock_writer.py` is the only module that writes the files of a plan. The clock writer appends one line to the list `entries` of the clock file of the month, and creates that file when the month has no clock file. The clock writer refuses a file whose list `entries` is not the last key, so that it never rewrites a file whose layout the user changed. The clock writer parses its result back before it replaces the file through a temporary file in the same folder. The rest of the file, comments included, keeps its text.

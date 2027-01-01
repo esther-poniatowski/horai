@@ -13,6 +13,517 @@ its time spent.
 
 The part planning imports this part, and this part never imports planning.
 
+<a id="module-horai.tracking.time"></a>
+
+<a id="time"></a>
+
+## Time
+
+Conversion of the ISO 8601 notations used by the records of a plan.
+
+The records hold dates, hours of the day, timestamps and durations as strings, which their schemas
+validate. This module converts them, once, into the types of the standard library.
+
+<a id="horai.tracking.time.parse_duration"></a>
+
+### horai.tracking.time.parse_duration(text)
+
+Convert an ISO 8601 duration in days, hours and minutes.
+
+* **Parameters:**
+  **text** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – A duration such as `PT4H`, `PT1H30M` or `P1D`.
+* **Returns:**
+  The duration.
+* **Return type:**
+  timedelta
+* **Raises:**
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If the text is not a duration of the admitted form.
+
+### Examples
+
+```pycon
+>>> parse_duration("PT1H30M")
+datetime.timedelta(seconds=5400)
+```
+
+<a id="horai.tracking.time.format_duration"></a>
+
+### horai.tracking.time.format_duration(value)
+
+Write a duration in the notation that parse_duration reads, rounded to the minute.
+
+### Examples
+
+```pycon
+>>> format_duration(timedelta(hours=1, minutes=45))
+'PT1H45M'
+>>> format_duration(timedelta(0))
+'PT0M'
+```
+
+<a id="horai.tracking.time.parse_date"></a>
+
+### horai.tracking.time.parse_date(text)
+
+Convert an ISO 8601 date such as `2026-11-13`.
+
+<a id="horai.tracking.time.parse_time"></a>
+
+### horai.tracking.time.parse_time(text)
+
+Convert an hour of the day such as `09:30`.
+
+<a id="horai.tracking.time.parse_timestamp"></a>
+
+### horai.tracking.time.parse_timestamp(text)
+
+Convert an ISO 8601 timestamp, which must carry the offset of its time zone.
+
+* **Raises:**
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If the timestamp has no offset.
+
+### Examples
+
+```pycon
+>>> parse_timestamp("2026-11-13T09:02+01:00").utcoffset()
+datetime.timedelta(seconds=3600)
+```
+
+<a id="horai.tracking.time.pert"></a>
+
+### horai.tracking.time.pert(optimistic, probable, pessimistic)
+
+Compute the PERT value of three durations, (optimistic + 4 probable + pessimistic) / 6.
+
+### Examples
+
+```pycon
+>>> pert(timedelta(hours=4), timedelta(hours=5), timedelta(hours=12))
+datetime.timedelta(seconds=21600)
+```
+
+<a id="horai.tracking.time.parse_span"></a>
+
+### horai.tracking.time.parse_span(text)
+
+Convert an interval of one day, such as `08:30-12:30`, into its bounds in minutes.
+
+The end may be `24:00`, the end of the day. An interval that ends before it starts is
+returned as written, and the check of the calendar reports it.
+
+### Examples
+
+```pycon
+>>> parse_span("08:30-12:30")
+(510, 750)
+>>> parse_span("20:00-24:00")
+(1200, 1440)
+```
+
+<a id="horai.tracking.time.minute_of_day"></a>
+
+### horai.tracking.time.minute_of_day(moment)
+
+Return the minutes after midnight of an hour of the day.
+
+### Examples
+
+```pycon
+>>> minute_of_day(time(9, 30))
+570
+```
+
+<a id="module-horai.tracking.issues"></a>
+
+<a id="issues"></a>
+
+## Issues
+
+Issues: the defects that horai check reports in the records of a plan.
+
+An issue names the rule that it breaks, the file and the record concerned, and a message. Its
+severity decides the exit status of the check: an error fails it, a warning does not. The
+text report of the check writes one line per issue, then a count by severity.
+
+<a id="horai.tracking.issues.Severity"></a>
+
+### *class* horai.tracking.issues.Severity
+
+Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
+
+Severity of an issue.
+
+<a id="horai.tracking.issues.Severity.ERROR"></a>
+
+#### ERROR *= 'error'*
+
+<a id="horai.tracking.issues.Severity.WARNING"></a>
+
+#### WARNING *= 'warning'*
+
+<a id="horai.tracking.issues.Issue"></a>
+
+### *class* horai.tracking.issues.Issue(rule, message, path='', record='', severity=Severity.ERROR)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+One defect found in the records of a plan.
+
+<a id="horai.tracking.issues.Issue.rule"></a>
+
+#### rule *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
+
+Identifier of the broken rule, in the form `area/kind`, such as `schema/invalid`.
+
+<a id="horai.tracking.issues.Issue.message"></a>
+
+#### message *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
+
+Statement of the defect, naming the value at fault.
+
+<a id="horai.tracking.issues.Issue.path"></a>
+
+#### path *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= ''*
+
+Path of the file concerned, relative to the plan; empty for a defect of the whole plan.
+
+<a id="horai.tracking.issues.Issue.record"></a>
+
+#### record *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= ''*
+
+Identifier of the record or of the task concerned, when one is concerned.
+
+<a id="horai.tracking.issues.Issue.severity"></a>
+
+#### severity *: [Severity](#horai.tracking.issues.Severity)* *= 'error'*
+
+Severity of the issue.
+
+<a id="horai.tracking.issues.Issue.location"></a>
+
+#### location()
+
+Return the file and the record concerned, in the form `path#record`.
+
+<a id="horai.tracking.issues.render_issues"></a>
+
+### horai.tracking.issues.render_issues(issues)
+
+Write one line per issue, then a count by severity.
+
+<a id="module-horai.tracking.io"></a>
+
+<a id="files"></a>
+
+## Files
+
+Input and output of horai: configuration, schemas, and the files of a plan.
+
+<a id="module-horai.tracking.io.yaml_loader"></a>
+
+<a id="yaml-loader"></a>
+
+### YAML loader
+
+Reading of YAML with the scalar types of the YAML 1.2 core schema.
+
+PyYAML follows YAML 1.1, which reads `2026-11-13` as a date, `10:00` as the integer 600 and
+`no` as false. The records of a plan hold dates, hours and durations as strings, which their
+schemas validate, so this loader keeps such scalars as strings. It resolves only `true` and
+`false` as booleans, and only decimal numbers as integers and floats.
+
+<a id="horai.tracking.io.yaml_loader.CoreLoader"></a>
+
+### *class* horai.tracking.io.yaml_loader.CoreLoader(stream)
+
+Bases: `SafeLoader`
+
+A safe loader that resolves the scalar types of the YAML 1.2 core schema only.
+
+<a id="horai.tracking.io.yaml_loader.CoreLoader.yaml_implicit_resolvers"></a>
+
+#### yaml_implicit_resolvers *= {'': [('tag:yaml.org,2002:null', re.compile('^(?:~|null|Null|NULL|)$'))], '+': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '-': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '.': [('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '0': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '1': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '2': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '3': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '4': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '5': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '6': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '7': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '8': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '9': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], 'F': [('tag:yaml.org,2002:bool', re.compile('^(?:true|True|TRUE|false|False|FALSE)$'))], 'N': [('tag:yaml.org,2002:null', re.compile('^(?:~|null|Null|NULL|)$'))], 'T': [('tag:yaml.org,2002:bool', re.compile('^(?:true|True|TRUE|false|False|FALSE)$'))], 'f': [('tag:yaml.org,2002:bool', re.compile('^(?:true|True|TRUE|false|False|FALSE)$'))], 'n': [('tag:yaml.org,2002:null', re.compile('^(?:~|null|Null|NULL|)$'))], 't': [('tag:yaml.org,2002:bool', re.compile('^(?:true|True|TRUE|false|False|FALSE)$'))], '~': [('tag:yaml.org,2002:null', re.compile('^(?:~|null|Null|NULL|)$'))]}*
+
+<a id="horai.tracking.io.yaml_loader.load_yaml"></a>
+
+### horai.tracking.io.yaml_loader.load_yaml(text)
+
+Parse a YAML document with the scalar types of the YAML 1.2 core schema.
+
+### Examples
+
+```pycon
+>>> load_yaml("day: 2026-11-13\nstart: 10:00\nanswer: no\nrisk: true")
+{'day': '2026-11-13', 'start': '10:00', 'answer': 'no', 'risk': True}
+```
+
+<a id="module-horai.tracking.io.schemas"></a>
+
+<a id="schemas"></a>
+
+### Schemas
+
+The JSON Schemas of the records, shipped as package data.
+
+Each record type has one schema file in `horai/data/schemas`, and the definitions shared by
+several types live in `common.v1.schema.yml`. The schemas are the contract of the record formats:
+horai validates every file against them, and Ekphrasis builds its forms from them. A logical target
+references the resource `addressing.v1` of Anagraphe by its absolute `$id`; anagraphe-read
+ships that resource, which the registry of the validators holds beside the schemas of horai.
+
+<a id="horai.tracking.io.schemas.SchemaSet"></a>
+
+### *class* horai.tracking.io.schemas.SchemaSet(documents)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+The validators of every record type, keyed by the value of \_schema.
+
+### Examples
+
+```pycon
+>>> schemas = SchemaSet.load()
+>>> "horai:actions@1" in schemas.types()
+True
+```
+
+<a id="horai.tracking.io.schemas.SchemaSet.load"></a>
+
+#### *classmethod* load()
+
+Load the schema files shipped with the package.
+
+<a id="horai.tracking.io.schemas.SchemaSet.types"></a>
+
+#### types()
+
+Return the identifiers of the record types, such as `horai:actions@1`.
+
+<a id="horai.tracking.io.schemas.SchemaSet.errors"></a>
+
+#### errors(schema_id, data)
+
+Yield one message per violation of the schema schema_id by data.
+
+Each message starts with the path of the value at fault, such as `tasks/0/budget`. A
+violated pattern or format is stated by the description of its schema, and a violated
+not by the description of the negated schema, when the schema holds one.
+
+<a id="module-horai.tracking.io.config"></a>
+
+<a id="configuration"></a>
+
+### Configuration
+
+Resolution of the root, the configuration file and the folder of a plan.
+
+Hodegos locates the root and the configuration file, as its specification states:
+[https://github.com/esther-poniatowski/hodegos/blob/main/docs/specification.md](https://github.com/esther-poniatowski/hodegos/blob/main/docs/specification.md)
+
+The file `horai.yml` lies at one of three places of the root: the root itself, its subfolder
+`.config/`, or its subfolder `config/`. Horai adds one extension: the environment variable
+`HORAI_CONFIG` names a configuration file at any path, so that a path chosen once serves every
+command, and the plugin sets it from its settings.
+
+The relative paths written in the file resolve from the root, wherever the file lies. A
+configuration that states no root reads the root of the plan as its one root. A root of the records
+missing on the machine, such as a repository not cloned there, is kept and marked missing, so that
+each loader reports it and loads the other roots.
+
+<a id="horai.tracking.io.config.TOOL"></a>
+
+### horai.tracking.io.config.TOOL *= Tool(name='horai', extensions=('yml',), pyproject=False, stacked=False)*
+
+the file `horai.yml` and the variable `HORAI_ROOT`.
+
+* **Type:**
+  Convention of Horai for Hodegos
+
+<a id="horai.tracking.io.config.DEFAULT_ROOTS"></a>
+
+### horai.tracking.io.config.DEFAULT_ROOTS *= ('.',)*
+
+the root of the plan alone.
+
+* **Type:**
+  The roots of a configuration that states no key roots
+
+<a id="horai.tracking.io.config.ConfigurationError"></a>
+
+### *exception* horai.tracking.io.config.ConfigurationError
+
+Bases: [`Exception`](https://docs.python.org/3/builtins/exceptions.html#Exception)
+
+A wrong command line or configuration, reported with the exit status 2.
+
+<a id="horai.tracking.io.config.RecordRoot"></a>
+
+### *class* horai.tracking.io.config.RecordRoot(path, exclude=(), missing=False)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A folder under which the records of the plan are found by their key \_schema.
+
+<a id="horai.tracking.io.config.RecordRoot.path"></a>
+
+#### path *: [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path)*
+
+The folder, resolved from the root of the plan.
+
+<a id="horai.tracking.io.config.RecordRoot.exclude"></a>
+
+#### exclude *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]* *= ()*
+
+Patterns of paths, relative to this folder, under which no record is sought, in addition to
+the global list exclude of the configuration.
+
+<a id="horai.tracking.io.config.RecordRoot.missing"></a>
+
+#### missing *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
+
+Whether the folder is absent on this machine, such as a repository not cloned there.
+
+<a id="horai.tracking.io.config.Configuration"></a>
+
+### *class* horai.tracking.io.config.Configuration(root, plan, timezone, path, record_roots=(), exclude=(), actions_file='TODO.yml')
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+The resolved configuration of one run.
+
+<a id="horai.tracking.io.config.Configuration.root"></a>
+
+#### root *: [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path)*
+
+Folder from which the paths of the configuration are resolved.
+
+<a id="horai.tracking.io.config.Configuration.plan"></a>
+
+#### plan *: [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path)*
+
+Folder of the plan.
+
+<a id="horai.tracking.io.config.Configuration.timezone"></a>
+
+#### timezone *: [ZoneInfo](https://docs.python.org/3/library/zoneinfo.html#zoneinfo.ZoneInfo) | [None](https://docs.python.org/3/builtins/constants.html#None)*
+
+Time zone of the agent, or None for the local zone of the machine.
+
+<a id="horai.tracking.io.config.Configuration.path"></a>
+
+#### path *: [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path) | [None](https://docs.python.org/3/builtins/constants.html#None)*
+
+Configuration file read, or None when the built-in defaults apply.
+
+<a id="horai.tracking.io.config.Configuration.record_roots"></a>
+
+#### record_roots *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[RecordRoot](#horai.tracking.io.config.RecordRoot), ...]* *= ()*
+
+Folders under which the records are found by their key \_schema, in the order of the
+configuration, the missing ones included; the root of the plan alone when the configuration
+states no root.
+
+<a id="horai.tracking.io.config.Configuration.exclude"></a>
+
+#### exclude *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]* *= ()*
+
+Patterns of paths, relative to each root, under which no record is sought.
+
+<a id="horai.tracking.io.config.Configuration.actions_file"></a>
+
+#### actions_file *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'TODO.yml'*
+
+Name of the file in which each folder keeps its actions.
+
+<a id="horai.tracking.io.config.is_excluded"></a>
+
+### horai.tracking.io.config.is_excluded(relative, patterns)
+
+Whether a file lies under a path that the patterns exclude of a configuration exclude.
+
+relative is the path of the file relative to a root. A pattern without a slash matches a
+folder name at any depth, as in .gitignore; a pattern with a slash matches a path from the
+root. The result depends on the folders of the file alone, never on its name.
+
+### Examples
+
+```pycon
+>>> is_excluded(PurePath("projects/x/archive/a.yml"), ["archive"])
+True
+>>> is_excluded(PurePath("utils/scripts/tests/a.yml"), ["utils/scripts/tests"])
+True
+>>> is_excluded(PurePath("conferences/a.yml"), ["archive"])
+False
+```
+
+<a id="horai.tracking.io.config.missing_root_issues"></a>
+
+### horai.tracking.io.config.missing_root_issues(roots, base)
+
+Return one warning root/missing for each root absent on the machine.
+
+The path of each warning is the path of the root relative to base, the root of the plan.
+
+### Examples
+
+```pycon
+>>> roots = [RecordRoot(Path("/p/a")), RecordRoot(Path("/b"), missing=True)]
+>>> issues = missing_root_issues(roots, Path("/p"))
+>>> [(issue.rule, issue.path, issue.severity.value) for issue in issues]
+[('root/missing', '../b', 'warning')]
+```
+
+<a id="horai.tracking.io.config.resolve_configuration"></a>
+
+### horai.tracking.io.config.resolve_configuration(root, config, environ, cwd)
+
+Resolve the root, the configuration file and the folder of the plan.
+
+* **Parameters:**
+  * **root** (*Path* *|* *None*) – Value of the option `--root`.
+  * **config** (*Path* *|* *None*) – Value of the option `--config`.
+  * **environ** (*Mapping* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* [*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Environment variables, read for `HORAI_ROOT` and `HORAI_CONFIG`.
+  * **cwd** (*Path*) – Current folder.
+* **Returns:**
+  The resolved configuration.
+* **Return type:**
+  [Configuration](#horai.tracking.io.config.Configuration)
+* **Raises:**
+  [**ConfigurationError**](#horai.tracking.io.config.ConfigurationError) – If a named file is absent, if two places of the root hold a file, if the file is invalid,
+      if the folder of the plan is absent, or if a root names a file. A root absent on the machine
+      is no error: it is kept, marked missing. A configuration without the key roots has the
+      root of the plan as its one root, and an empty list roots fails the schema.
+
+<a id="module-horai.tracking.io.clock_writer"></a>
+
+<a id="clock-writer"></a>
+
+### Clock writer
+
+Writing of clock entries, the only records that this increment of horai writes.
+
+An entry is appended as one line to the list entries of the clock file of its month, so that the
+rest of the file, comments included, is left as written. The new content is parsed back before it
+replaces the file, through a temporary file and a rename in the same folder.
+
+<a id="horai.tracking.io.clock_writer.ClockFileError"></a>
+
+### *exception* horai.tracking.io.clock_writer.ClockFileError
+
+Bases: [`Exception`](https://docs.python.org/3/builtins/exceptions.html#Exception)
+
+A clock file whose shape forbids an append, reported with the exit status 2.
+
+<a id="horai.tracking.io.clock_writer.append_clock_entry"></a>
+
+### horai.tracking.io.clock_writer.append_clock_entry(plan_folder, entry)
+
+Append entry to the clock file of its month, and return the path of that file.
+
+* **Raises:**
+  [**ClockFileError**](#horai.tracking.io.clock_writer.ClockFileError) – If the existing file does not end with its list entries, or if the result does not parse
+      back with one more entry.
+
 <a id="module-horai.tracking.loader"></a>
 
 <a id="loader"></a>
@@ -246,16 +757,27 @@ The list is the data file `formats-not-read.yml` of the package. Each format map
 Load the records of tracking from the central folder and from every root of a plan.
 
 * **Parameters:**
-  * **configuration** ([*Configuration*](io.md#horai.io.config.Configuration)) – The resolved configuration: the central folder, the roots with their exclusions, the
+  * **configuration** ([*Configuration*](#horai.tracking.io.config.Configuration)) – The resolved configuration: the central folder, the roots with their exclusions, the
     global exclusions and the name of the stores of actions.
-  * **schemas** ([*SchemaSet*](io.md#horai.io.schemas.SchemaSet)) – Validators of the formats.
+  * **schemas** ([*SchemaSet*](#horai.tracking.io.schemas.SchemaSet)) – Validators of the formats.
 * **Returns:**
   The records of the valid files, with the origin of each record and the keys of the
   excluded records, and the issues: a warning for each missing root and for each file of a
   format not read, an error for each file that cannot be read, that names an unknown format
   of horai or that fails its schema, and for each holder of a shared key.
 * **Return type:**
-  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[LoadedPlan](#horai.tracking.loader.LoadedPlan), [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Issue](top-level.md#horai.issues.Issue)]]
+  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[LoadedPlan](#horai.tracking.loader.LoadedPlan), [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Issue](#horai.tracking.issues.Issue)]]
+
+<a id="horai.tracking.loader.clock_repository"></a>
+
+### horai.tracking.loader.clock_repository(configuration)
+
+Return the identifier of the repository of the clock logs of a plan, from which the target of
+a clock entry resolves; None when that repository has no identity.
+
+The repository is derived as load_plan derives it for each clock log, also before the folder
+of the clock logs holds a file. An identity that cannot be derived gives None, and load_plan
+reports it.
 
 <a id="module-horai.tracking.recurrence"></a>
 
@@ -1768,11 +2290,11 @@ the issues that it finds in one context.
 * **Type:**
   A check of tracking
 
-alias of [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[`CheckContext`](#horai.tracking.checks.context.CheckContext)], [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`Issue`](top-level.md#horai.issues.Issue)]]
+alias of [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[`CheckContext`](#horai.tracking.checks.context.CheckContext)], [`Iterator`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[`Issue`](#horai.tracking.issues.Issue)]]
 
 <a id="horai.tracking.checks.CHECKS"></a>
 
-### horai.tracking.checks.CHECKS *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[CheckContext](#horai.tracking.checks.context.CheckContext)], [Iterator](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[Issue](top-level.md#horai.issues.Issue)]], ...]* *= (<function check_unresolved_dependencies>, <function check_dependency_cycles>, <function check_unresolved_serves>, <function check_endeavor_serves>, <function check_recurrence>, <function check_completion_due>, <function check_request_dates>, <function check_request_wait>, <function check_derived_deliverables>, <function check_parties>, <function check_members>, <function check_assignees>, <function check_milestones>, <function check_task_start>, <function check_event_order>, <function check_stops>, <function check_clock_targets>)*
+### horai.tracking.checks.CHECKS *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[[CheckContext](#horai.tracking.checks.context.CheckContext)], [Iterator](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator)[[Issue](#horai.tracking.issues.Issue)]], ...]* *= (<function check_unresolved_dependencies>, <function check_dependency_cycles>, <function check_unresolved_serves>, <function check_endeavor_serves>, <function check_recurrence>, <function check_completion_due>, <function check_request_dates>, <function check_request_wait>, <function check_derived_deliverables>, <function check_parties>, <function check_members>, <function check_assignees>, <function check_milestones>, <function check_task_start>, <function check_event_order>, <function check_stops>, <function check_clock_targets>)*
 
 The checks of tracking, in the order in which their issues are reported.
 
@@ -1784,7 +2306,7 @@ Return the issues of the loader, followed by the issues of every check of tracki
 
 * **Parameters:**
   * **loaded** ([*LoadedPlan*](#horai.tracking.loader.LoadedPlan)) – The loaded plan.
-  * **issues** (*Iterable* *[*[*Issue*](top-level.md#horai.issues.Issue) *]*) – The issues that the loader reported on that plan, kept first and in their order.
+  * **issues** (*Iterable* *[*[*Issue*](#horai.tracking.issues.Issue) *]*) – The issues that the loader reported on that plan, kept first and in their order.
   * **day** ([*datetime.date*](https://docs.python.org/3/library/datetime.html#datetime.date)) – The day of the check, which the status, the waiting and the reviews read.
   * **moment** ([*datetime.datetime*](https://docs.python.org/3/library/datetime.html#datetime.datetime)) – The moment of the check, with the offset of its time zone: the end of a span still open,
     and the moment at which the status of a member is read.

@@ -51,7 +51,7 @@ timezone: Europe/Paris
 | ------ | ------- |
 | 0 | The command succeeded. |
 | 1 | `check` found at least one error. |
-| 2 | The command line or the configuration is wrong, or a named task or stream does not exist. |
+| 2 | The command line or the configuration is wrong, or `start` names no task or work package on which work may start. |
 
 ## Commands
 
@@ -100,31 +100,9 @@ The day decides whether a recurring task has reopened, and the moment decides wh
 
 The text report gives one line per issue, with its severity, its rule, the file and the record concerned, then the count of errors and of warnings. The JSON report gives the list of the issues, each with the keys `rule`, `message`, `path`, `record` and `severity`. Only an error sets the exit status 1.
 
-### `next`
-
-The command applies the selection rule to the tasks committed for the current week, and prints the candidates in tiers. Candidates of one tier are tied by the rule, and the choice among them is left to the agent.
-
-```sh
-horai next [--stream STREAM] [--date DATE]
-```
-
-| Option | Description | Default |
-| ------ | ----------- | ------- |
-| `--stream` | Stream of the current block. | the stream of the block of the week that holds the current moment |
-
-While an item is marked non-negotiable, the candidates are its own tasks, and the stream is ignored. The notes under the tiers state why an item was excluded, such as a consumed budget awaiting its checkpoint decision.
-
-### `view week`
-
-The week view prints the calendar of the current week, which is the typical week changed by the departures of the week, then the committed tasks grouped by stream, with the remaining work of each item, the loose tasks, the marks of the day read from the log of days, and the state of each request, then the follow-ups and the fallbacks due, the time spent against each reserve per week, and the running task.
-
-```sh
-horai view week [--date DATE]
-```
-
 ### `start`
 
-The start mark records that work begins on a task, on a milestone or a question for work without a task, or on an appointment, for attending it. Starting a task stops the running task; starting the task already running changes nothing.
+The start mark records that work begins on a task, or on a work package for work without a task. The command ends with the status 2 when its key names no task and no work package of the plan, as the key of an appointment does. The command also ends with the status 2 when its key names a task or a work package that is completed or dropped on the day of the mark. Starting a task stops the running task; starting the task already running changes nothing.
 
 ```sh
 horai start TASK [--at MOMENT]
@@ -143,23 +121,6 @@ The stop mark records that work ends on the running task. Without a running task
 ```sh
 horai stop [--at MOMENT]
 ```
-
-### `stages`
-
-The command creates the milestone of each stage that an active deliverable has reached and that no milestone holds, as the [round planning](../procedures/round-planning.md) requires at a change of phase. Each milestone is named `<deliverable>-<stage>`, takes the predictability of its stage, or else that of the type, and is appended under its key to the milestones of the store of actions of the folder of its deliverable.
-
-```sh
-horai stages [--deliverable ID] [--stream STREAM] [--into FOLDER] [--dry-run]
-```
-
-| Option | Description | Default |
-| ------ | ----------- | ------- |
-| `--deliverable` | Identifier of the one deliverable to examine. | every active deliverable |
-| `--stream` | Stream of the milestones whose deliverable has no stream shared by its milestones. | the stream shared by the milestones of the deliverable |
-| `--into` | Folder whose store of actions receives the new milestones. | the folder of the deliverable; `plan/` for a deliverable of the central folder |
-| `--dry-run` | List the missing stages without writing. | off |
-
-The rest of the store is left as written. A deliverable whose milestones share no stream, without `--stream`, ends the command with the status 2.
 
 ### `info`
 
