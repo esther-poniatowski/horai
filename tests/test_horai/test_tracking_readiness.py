@@ -14,6 +14,7 @@ from horai.tracking.readiness import (
     PauseMark,
     WaitMark,
     Waiting,
+    awaits_response,
     completed_for_dependents,
     readiness,
     waiting,
@@ -446,3 +447,49 @@ def test_work_package_waits_when_each_open_task_awaits(
     """A work package waits when it holds a waiting task and each open task awaits a response,
     directly or through the tasks and waits that it depends on."""
     assert _package_waits(*tasks) is is_waiting
+
+
+# --- Task that awaits a response -----------------------------------------------------------------
+
+
+def _awaits(key: str, *tasks: Task, loose: tuple[Task, ...] = ()) -> bool:
+    package = WorkPackage(key="package", tasks={task.key: task for task in tasks})
+    plan = Plan(
+        work_packages={"package": package},
+        tasks={task.key: task for task in loose},
+        waits=PLAN.waits,
+    )
+    loaded = LoadedPlan(plan, {}, frozenset())
+    task = {**package.tasks, **plan.tasks}[key]
+    return awaits_response(task, loaded, NameIndex(loaded), STARTS, DAY)
+
+
+@pytest.mark.parametrize(
+    ("key", "tasks", "loose", "awaits"),
+    [
+        ("ask", (_member("ask", wait="wait-open"),), (), True),
+        ("after", (_member("ask", wait="wait-open"), _member("after", "ask")), (), True),
+        ("after", (_member("ask", wait="wait-received"), _member("after", "ask")), (), False),
+        ("free", (_member("ask", wait="wait-open"), _member("free")), (), False),
+        ("ask", (_member("ask", wait="wait-open", closed=True),), (), False),
+        ("a", (_member("a", "b"), _member("b", "a")), (), False),
+        ("loose", (), (_member("loose", "wait-open"),), True),
+        ("loose", (_member("ask", wait="wait-open"),), (_member("loose", "ask"),), False),
+    ],
+    ids=[
+        "sender",
+        "through-the-sender",
+        "response-received",
+        "free-task",
+        "closed-task",
+        "cycle",
+        "loose-task-on-an-open-wait",
+        "loose-task-on-a-sender-of-a-work-package",
+    ],
+)
+def test_task_awaits_a_response_by_the_rule_on_the_waiting(
+    key: str, tasks: tuple[Task, ...], loose: tuple[Task, ...], awaits: bool
+) -> None:
+    """An open task awaits a response when it is waiting, depends on a wait without `received_on`,
+    or depends on a task of its own work package that awaits one; a closed task awaits none."""
+    assert _awaits(key, *tasks, loose=loose) is awaits

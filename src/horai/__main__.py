@@ -10,7 +10,7 @@ To launch the command-line interface, execute::
 
 See Also
 --------
-horai.cli: Module implementing the application's command-line interface.
+horai.cli: Package implementing the application's command-line interface.
 """
 
 from .cli import app

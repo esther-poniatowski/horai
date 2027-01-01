@@ -119,7 +119,7 @@ def test_day_and_moment_of_a_command_that_computes(
     """`--at` combines a time of day with the day of `--date`, today by default, or gives a full
     moment that fixes its own day; without it, the moment is the end of the day, or now when
     earlier. The current moment is given, never read."""
-    assert cli._point_in_time(day, at, PLAN_A_CONFIGURATION, NOW) == expected
+    assert cli.point_in_time(day, at, PLAN_A_CONFIGURATION, NOW) == expected
 
 
 @pytest.mark.parametrize(
@@ -137,17 +137,17 @@ def test_day_and_moment_of_a_command_that_computes(
 def test_wrong_day_or_moment_is_an_error_of_the_arguments(day: str | None, at: str | None) -> None:
     """A full moment on another day than `--date`, and a value of neither form, exit with 2."""
     with pytest.raises(typer.Exit) as raised:
-        cli._point_in_time(day, at, PLAN_A_CONFIGURATION, NOW)
+        cli.point_in_time(day, at, PLAN_A_CONFIGURATION, NOW)
     assert raised.value.exit_code == 2
 
 
 def test_check_takes_the_moment_of_its_options(
     plan_a_folder: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """`check` reads the current moment once, through `_now`, and passes the moment of its options
-    to the checks: a moment on another day than `--date` exits with 2 before the plan is read,
-    and a time of the day passes on plan A."""
-    monkeypatch.setattr(cli, "_now", lambda configuration: NOW)
+    """`check` reads the current moment once, through `current_moment`, and passes the moment of
+    its options to the checks: a moment on another day than `--date` exits with 2 before the plan
+    is read, and a time of the day passes on plan A."""
+    monkeypatch.setattr(cli, "current_moment", lambda configuration: NOW)
     root = ["--root", str(plan_a_folder)]
     wrong = runner.invoke(app, ["check", *root, *PLAN_A_DAY, "--at", "2026-12-30T08:00+01:00"])
     assert wrong.exit_code == 2
@@ -311,3 +311,28 @@ def test_start_refuses_a_clock_file_that_fails_its_schema(plan_a_folder: Path) -
     result = _mark(["start", "choose-dialect"], plan_a_folder, "2026-12-31T09:00+01:00")
     assert result.exit_code == 2 and "horai:clock-log@1" in result.stderr
     assert path.read_text() == before
+
+
+def test_help_lists_the_fifteen_commands() -> None:
+    """The help of horai lists the fifteen commands of the release without planning, `report`
+    holding `time`."""
+    commands = {
+        "check",
+        "list",
+        "capture",
+        "start",
+        "stop",
+        "complete",
+        "drop",
+        "release",
+        "retire",
+        "pause",
+        "resume",
+        "acknowledge",
+        "delegate",
+        "report",
+        "info",
+    }
+    listed = typer.main.get_command(app).commands  # type: ignore[attr-defined]
+    assert set(listed) == commands
+    assert set(listed["report"].commands) == {"time"}

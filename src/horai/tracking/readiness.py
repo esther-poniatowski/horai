@@ -23,10 +23,10 @@ dependents, as the rule of completion above states. A task is waiting from the `
 request, inclusive, until the wait that `request.wait` names records `received_on`. The waiting is
 a value apart from the readiness, and does not enter it.
 
-A work package is waiting when it holds an open waiting task, and when each of its open tasks is
-waiting, depends on a wait that records no `received_on` up to the day, or depends on a task of the
-same work package that meets one of these conditions. An open task is a task whose status is
-neither `completed` nor `dropped`.
+An open task awaits a response when it is waiting, depends on a wait that records no `received_on`
+up to the day, or depends on an open task of the same work package that meets one of these
+conditions. A work package is waiting when it holds an open waiting task, and when each of its open
+tasks awaits a response. An open task is a task whose status is neither `completed` nor `dropped`.
 """
 
 from __future__ import annotations
@@ -282,6 +282,55 @@ def waiting(task: Task, loaded: LoadedPlan, index: NameIndex, day: date) -> Wait
     return Waiting(received is None or received > day, sent_on, resolution)
 
 
+def _awaits(  # pylint: disable=too-many-arguments,too-many-positional-arguments
+    task: Task,
+    package: WorkPackage | None,
+    loaded: LoadedPlan,
+    index: NameIndex,
+    starts: PeriodStarts,
+    day: date,
+    visiting: frozenset[str],
+) -> bool:
+    """Whether the open task `task` awaits a response on `day`: it is waiting, or depends on a wait
+    that records no `received_on` up to the day, or on an open task of its work package `package`
+    that awaits a response. The keys of `visiting` end the search, so that a dependency cycle meets
+    no condition through itself."""
+    if waiting(task, loaded, index, day).waiting:
+        return True
+    resolutions = index.resolve_dependencies(task.depends_on, task_repository(loaded, task.key))
+    for resolution in resolutions:
+        named = resolution.named
+        if resolution.status is not Status.FOUND or named is None:
+            continue
+        if isinstance(named.record, Wait) and not _wait_done(named, starts, day):
+            return True
+        other = None if package is None else package.tasks.get(named.key)
+        if (
+            named.family == Family.TASK
+            and other is not None
+            and named.key not in visiting
+            and task_status(other, starts, day).value not in CLOSED
+            and _awaits(other, package, loaded, index, starts, day, visiting | {named.key})
+        ):
+            return True
+    return False
+
+
+def awaits_response(
+    task: Task, loaded: LoadedPlan, index: NameIndex, starts: PeriodStarts, day: date
+) -> bool:
+    """Return whether a task awaits a response on `day`, by the rule on the waiting.
+
+    An open task awaits a response when it is waiting, or when it depends on a wait that records no
+    `received_on` up to the day, or on an open task of the same work package that awaits a
+    response. A task whose status is `completed` or `dropped` awaits none.
+    """
+    if task_status(task, starts, day).value in CLOSED:
+        return False
+    package = work_package_of(loaded.plan, task.key)
+    return _awaits(task, package, loaded, index, starts, day, frozenset({task.key}))
+
+
 def work_package_waiting(
     package: WorkPackage, loaded: LoadedPlan, index: NameIndex, starts: PeriodStarts, day: date
 ) -> bool:
@@ -292,34 +341,14 @@ def work_package_waiting(
     of the same work package that meets one of these conditions. A dependency cycle among its tasks
     ends the search, so that a task on the cycle meets no condition through it.
     """
-    open_tasks = {
-        key: task
-        for key, task in package.tasks.items()
+    open_tasks = [
+        task
+        for task in package.tasks.values()
         if task_status(task, starts, day).value not in CLOSED
-    }
-    sending = {key for key, task in open_tasks.items() if waiting(task, loaded, index, day).waiting}
-    if not sending:
+    ]
+    if not any(waiting(task, loaded, index, day).waiting for task in open_tasks):
         return False
-
-    def awaits(key: str, visiting: frozenset[str]) -> bool:
-        """Whether the open task `key` awaits a response, directly or through its dependencies."""
-        if key in sending:
-            return True
-        task = open_tasks[key]
-        resolutions = index.resolve_dependencies(task.depends_on, task_repository(loaded, key))
-        for resolution in resolutions:
-            named = resolution.named
-            if resolution.status is not Status.FOUND or named is None:
-                continue
-            if isinstance(named.record, Wait) and not _wait_done(named, starts, day):
-                return True
-            if (
-                named.family == Family.TASK
-                and named.key in open_tasks
-                and named.key not in visiting
-                and awaits(named.key, visiting | {key})
-            ):
-                return True
-        return False
-
-    return all(awaits(key, frozenset({key})) for key in open_tasks)
+    return all(
+        _awaits(task, package, loaded, index, starts, day, frozenset({task.key}))
+        for task in open_tasks
+    )

@@ -21,6 +21,11 @@ the work package and on its tasks over their whole life. On a task whose request
 and whose wait records `received_on`, the time of verification sums the spans on the task whose
 start, read as a date in its own time zone, is not earlier than `received_on`; a span counts whole
 or not at all.
+
+A period of days, both included, restricts every sum to the parts of the spans that fall on its
+days, each span split at midnight in the time zone of its start, so that a report over a week
+counts the time of that week alone. Whether a span counts as time of verification still reads the
+day of its start, so that a span cut by the start of the period keeps its answer.
 """
 
 from __future__ import annotations
@@ -142,6 +147,39 @@ def split_by_day(span: Span) -> tuple[tuple[date, timedelta], ...]:
 
 
 @dataclass(frozen=True)
+class Period:
+    """A span of days, both included, over which the time spent is summed.
+
+    Examples
+    --------
+    >>> from datetime import timezone
+    >>> paris = timezone(timedelta(hours=1))
+    >>> span = Span(Target(id="t"), None, datetime(2026, 12, 27, 23, tzinfo=paris),
+    ...             datetime(2026, 12, 28, 1, 30, tzinfo=paris))
+    >>> str(Period(date(2026, 12, 28), date(2027, 1, 3)).length(span))
+    '1:30:00'
+    """
+
+    first: date
+    """The first day of the period."""
+    last: date
+    """The last day of the period, included."""
+
+    def __post_init__(self) -> None:
+        if self.last < self.first:
+            raise ValueError(f"the period ends on {self.last}, before its first day {self.first}")
+
+    def holds(self, day: date) -> bool:
+        """Whether `day` falls within the period."""
+        return self.first <= day <= self.last
+
+    def length(self, span: Span) -> timedelta:
+        """Return the part of `span` that falls on the days of the period, the span split at
+        each midnight in the time zone of its start."""
+        return sum((length for day, length in split_by_day(span) if self.holds(day)), timedelta(0))
+
+
+@dataclass(frozen=True)
 class Charge:
     """Where the time of one span is charged."""
 
@@ -179,13 +217,20 @@ class TimeSpent:
         The index of the named records, which resolves the target of each span.
     moment : datetime | None
         The end of a span still open; without it, an open span is left out.
+    period : Period | None
+        The days over which every sum counts the time; without it, the whole life of the plan.
     """
 
     def __init__(
-        self, loaded: LoadedPlan, index: NameIndex, moment: datetime | None = None
+        self,
+        loaded: LoadedPlan,
+        index: NameIndex,
+        moment: datetime | None = None,
+        period: Period | None = None,
     ) -> None:
         self._loaded = loaded
         self._index = index
+        self._period = period
         self.charges: tuple[Charge, ...] = tuple(
             self._charge(span) for span in spans(loaded, moment)
         )
@@ -223,15 +268,28 @@ class TimeSpent:
             return None
         return RecordRef(resolved.named.family, resolved.named.key)
 
-    def _resolved(self) -> Iterator[Charge]:
-        """Yield the charges of the spans whose target names a task or a work package."""
-        return (charge for charge in self.charges if charge.record is not None)
+    def _counted(self) -> Iterator[tuple[Charge, timedelta]]:
+        """Yield each charge with the length of its span that counts: the whole span without a
+        period, and its part on the days of the period otherwise, a span outside the period left
+        out."""
+        for charge in self.charges:
+            if self._period is None:
+                yield charge, charge.span.duration
+                continue
+            length = self._period.length(charge.span)
+            if length:
+                yield charge, length
+
+    def _resolved(self) -> Iterator[tuple[Charge, timedelta]]:
+        """Yield the charges of the spans whose target names a task or a work package, each with
+        the length that counts."""
+        return ((charge, length) for charge, length in self._counted() if charge.record is not None)
 
     def by_task(self) -> dict[str, timedelta]:
         """Return the time spent on each task, keyed by the identifier of the task."""
         return _sum(
-            (charge.record.key, charge.span.duration)
-            for charge in self._resolved()
+            (charge.record.key, length)
+            for charge, length in self._resolved()
             if charge.record is not None and charge.record.family in TASK_FAMILIES
         )
 
@@ -239,35 +297,41 @@ class TimeSpent:
         """Return the time spent under each parent; the time of a loose task without a parent is
         left out."""
         return _sum(
-            (charge.parent, charge.span.duration)
-            for charge in self._resolved()
+            (charge.parent, length)
+            for charge, length in self._resolved()
             if charge.parent is not None
         )
 
     def by_output(self) -> dict[OutputRef, timedelta]:
         """Return the time spent for each target output; the time without one is left out."""
         return _sum(
-            (charge.output, charge.span.duration)
-            for charge in self._resolved()
+            (charge.output, length)
+            for charge, length in self._resolved()
             if charge.output is not None
         )
 
     def by_day(self) -> dict[date, timedelta]:
         """Return the time spent on each day, in the time zone of the start of each span, the
         unresolved time included."""
-        return _sum(part for charge in self.charges for part in split_by_day(charge.span))
+        return _sum(
+            (day, length)
+            for charge in self.charges
+            for day, length in split_by_day(charge.span)
+            if self._period is None or self._period.holds(day)
+        )
 
     def unresolved(self) -> dict[Target, timedelta]:
         """Return the time of the spans whose target is excluded, missing or names a record of
         another family than a task or a work package, keyed by the target with its repository."""
         return _sum(
-            (charge.span.target.normalized(charge.span.repository), charge.span.duration)
-            for charge in self.charges
+            (charge.span.target.normalized(charge.span.repository), length)
+            for charge, length in self._counted()
             if charge.record is None
         )
 
     def consumed(self, package: WorkPackage) -> timedelta:
-        """Return the time spent on a work package and on its tasks over their whole life."""
+        """Return the time spent on a work package and on its tasks over their whole life, or
+        over the period when one is given."""
         return self.by_parent().get(RecordRef(Family.WORK_PACKAGE, package.key), timedelta(0))
 
     def verification(self, task: Task) -> timedelta | None:
@@ -276,7 +340,7 @@ class TimeSpent:
         A task has a time of verification when its request holds a `review` and the target `wait`
         of that request resolves to a wait that records `received_on`. The time sums the spans on
         the task whose start, read as a date in its own time zone, is not earlier than
-        `received_on`.
+        `received_on`, each over the period when one is given.
         """
         request = None if task.coordination is None else task.coordination.request
         if request is None or request.review is None or request.wait is None:
@@ -290,8 +354,8 @@ class TimeSpent:
             return None
         return sum(
             (
-                charge.span.duration
-                for charge in self._resolved()
+                length
+                for charge, length in self._resolved()
                 if charge.record is not None
                 and charge.record.family in TASK_FAMILIES
                 and charge.record.key == task.key
