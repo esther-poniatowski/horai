@@ -4,11 +4,8 @@ Command-line interface of horai.
 Commands
 --------
 check : Validate the files of a plan and the references between its records.
-next : Apply the selection rule and print the candidates, in tiers.
-view week : Print the view of the current week.
-start : Mark the start of work on a task.
+start : Mark the start of work on a task, or on a work package for work without a task.
 stop : Mark the stop of work.
-stages : Create the milestones of the stages that the active deliverables have reached.
 info : Print diagnostic information.
 
 The options ``--root`` and ``--config`` and the exit statuses follow the conventions of the command
@@ -26,28 +23,24 @@ from enum import StrEnum
 from pathlib import Path
 
 import typer
+from anagraphe_read import Target
 
 from . import __version__, info
-from .domain.records import WEEKDAYS, ClockEntry, Plan
-from .domain.time import parse_date, parse_timestamp
-from .io.clock_writer import ClockFileError, append_clock_entry
-from .io.config import Configuration, ConfigurationError, resolve_configuration
-from .io.loader import Discovery, load_plan
-from .io.actions_writer import ActionsFileError, append_stage_milestone
-from .io.schemas import SchemaSet
-from .issues import Issue, Severity
-from .render.text import render_issues, render_selection, render_week
-from .rules.calendar import calendar_day
-from .rules.calendar_checks import appointment_ids
-from .rules.selection import marked, select
-from .rules.stages import missing_stages
-from .rules.time_spent import spans
 from .tracking.checks import check_tracking
-from .tracking.loader import load_plan as load_tracking
+from .tracking.checks.clock import TARGET_FAMILIES
+from .tracking.io.clock_writer import ClockFileError, append_clock_entry
+from .tracking.io.config import Configuration, ConfigurationError, resolve_configuration
+from .tracking.io.schemas import SchemaSet
+from .tracking.issues import Severity, render_issues
+from .tracking.loader import Family, LoadedPlan, clock_repository, load_plan
+from .tracking.records.clock import ClockEntry, ClockEvent
+from .tracking.records.events import EventName
+from .tracking.records.work import Task, WorkPackage
+from .tracking.resolution import Named, NameIndex, Status
+from .tracking.status import default_period_starts, record_status, task_status
+from .tracking.time import parse_date, parse_timestamp
 
 app = typer.Typer(add_completion=False, no_args_is_help=True)
-view_app = typer.Typer(no_args_is_help=True, help="Print a view of the plan.")
-app.add_typer(view_app, name="view")
 
 ROOT_OPTION = typer.Option(
     None, "--root", "-r", help="Folder from which the configuration is found."
@@ -95,14 +88,6 @@ def _configure(root: Path | None, config: Path | None) -> Configuration:
 def _now(configuration: Configuration) -> datetime:
     """Return the current moment, in the time zone of the configuration."""
     return datetime.now(configuration.timezone).astimezone(configuration.timezone)
-
-
-def _day(value: str | None, configuration: Configuration) -> date:
-    """Return the day given by --date, or today."""
-    try:
-        return parse_date(value) if value else _now(configuration).date()
-    except ValueError as error:
-        raise _fail(f"--date: {error}") from error
 
 
 _TIME_OF_DAY = re.compile(r"\d{2}:\d{2}(:\d{2})?")
@@ -175,20 +160,6 @@ def _point_in_time(
     return moment.date(), moment
 
 
-def _load(configuration: Configuration) -> tuple[Plan, list[Issue]]:
-    """Load the plan named by the configuration."""
-    return load_plan(
-        configuration.plan,
-        SchemaSet.load(),
-        Discovery(
-            configuration.record_roots,
-            configuration.exclude,
-            configuration.root,
-            configuration.actions_file,
-        ),
-    )
-
-
 @app.command("check")
 def cli_check(
     root: Path | None = ROOT_OPTION,
@@ -202,7 +173,7 @@ def cli_check(
     """Validate the files of the plan and the references between its records."""
     configuration = _configure(root, config)
     asked, moment = _point_in_time(day, at, configuration, _now(configuration))
-    loaded, found = load_tracking(configuration, SchemaSet.load())
+    loaded, found = load_plan(configuration, SchemaSet.load())
     issues = check_tracking(loaded, found, asked, moment)
     if report is ReportFormat.JSON:
         typer.echo(json.dumps([vars(issue) for issue in issues], indent=2, default=str))
@@ -210,60 +181,6 @@ def cli_check(
         typer.echo(render_issues(issues))
     if any(issue.severity == Severity.ERROR for issue in issues):
         raise typer.Exit(1)
-
-
-def _low_energy(plan: Plan, moment: datetime) -> bool:
-    """Whether `moment` lies outside the hours of high energy that the profile states."""
-    if plan.profile is None or not plan.profile.energy:
-        return False
-    minute = moment.hour * 60 + moment.minute
-    hours = plan.profile.energy.get(WEEKDAYS[moment.weekday()], ())
-    return not any(start <= minute < end for start, end in hours)
-
-
-def _current_stream(plan: Plan, moment: datetime) -> str | None:
-    """Return the stream of the block of the calendar that holds `moment`, or None."""
-    for block in calendar_day(plan, moment.date()).blocks():
-        start = datetime.combine(moment.date(), block.start, moment.tzinfo)
-        if start <= moment < start + block.length:
-            return block.stream
-    return None
-
-
-@app.command("next")
-def cli_next(
-    stream: str | None = typer.Option(None, "--stream", help="Stream of the current block."),
-    root: Path | None = ROOT_OPTION,
-    config: Path | None = CONFIG_OPTION,
-    day: str | None = DATE_OPTION,
-) -> None:
-    """Apply the selection rule and print the candidates, in tiers."""
-    configuration = _configure(root, config)
-    plan, _ = _load(configuration)
-    now = _now(configuration)
-    on = _day(day, configuration)
-    work = spans(plan.clock, now)
-    if stream is None and marked(plan) == (None, None):
-        stream = _current_stream(plan, now)
-        if stream is None:
-            raise _fail("no block of the calendar holds this moment; name the stream with --stream")
-    if stream is not None and plan.profile and stream not in plan.profile.streams:
-        raise _fail(f"no stream {stream} in the profile")
-    selection = select(plan, on, stream, work, low_energy=_low_energy(plan, now))
-    typer.echo(render_selection(selection, stream))
-
-
-@view_app.command("week")
-def cli_view_week(
-    root: Path | None = ROOT_OPTION,
-    config: Path | None = CONFIG_OPTION,
-    day: str | None = DATE_OPTION,
-) -> None:
-    """Print the view of the current week."""
-    configuration = _configure(root, config)
-    plan, _ = _load(configuration)
-    work = spans(plan.clock, _now(configuration))
-    typer.echo(render_week(plan, _day(day, configuration), work))
 
 
 def _moment(at: str | None, configuration: Configuration) -> datetime:
@@ -283,10 +200,57 @@ def _moment(at: str | None, configuration: Configuration) -> datetime:
     return parse_timestamp(moment.isoformat())
 
 
-def _running(plan: Plan) -> str | None:
-    """Return the task under way, from the last clock entry, or None."""
-    entries = sorted(plan.clock, key=lambda e: e.at)
-    return entries[-1].task if entries and entries[-1].event == "start" else None
+def _running(loaded: LoadedPlan) -> ClockEntry | None:
+    """Return the entry `start` of the running session, or None when no session runs.
+
+    The entries of every clock log of the plan are merged and sorted by their moment, as the time
+    spent pairs them, and a session runs when the last of them is a `start`.
+    """
+    entries = sorted(
+        (entry for log in loaded.plan.clock_logs for entry in log.entries), key=lambda e: e.at
+    )
+    return entries[-1] if entries and entries[-1].event is ClockEvent.START else None
+
+
+_CLOSED = frozenset({EventName.COMPLETED, EventName.DROPPED})
+"""The statuses of a task or of a work package on which `start` refuses to start work."""
+
+
+def _closed(named: Named, day: date) -> EventName | None:
+    """Return the status of a task or of a work package on `day` when it is completed or dropped,
+    or None when work on it may start."""
+    record = named.record
+    if isinstance(record, Task):
+        status = task_status(record, default_period_starts((record,), day), day).value
+    elif isinstance(record, WorkPackage):
+        status = record_status(record).value
+    else:
+        return None
+    return status if status in _CLOSED else None
+
+
+def _target_to_start(loaded: LoadedPlan, key: str, repository: str | None, day: date) -> Target:
+    """Return the target `{id: key}` of a task or of a work package on which work may start.
+
+    The target resolves from the repository of the clock logs, as the target of a clock entry does.
+
+    Raises
+    ------
+    typer.Exit
+        With status 2, when the key names no task and no work package, such as an appointment,
+        which `planning` supplies, and when it names a task or a work package completed or dropped
+        on `day`.
+    """
+    target = Target(id=key)
+    resolution = NameIndex(loaded).resolve(target, repository)
+    named = resolution.named if resolution.status is Status.FOUND else None
+    if named is None or named.family not in TARGET_FAMILIES:
+        raise _fail(f"no task or work package named {key}")
+    closed = _closed(named, day)
+    if closed is not None:
+        kind = "work package" if named.family == Family.WORK_PACKAGE else "task"
+        raise _fail(f"the {kind} {key} is {closed}")
+    return target
 
 
 AT_OPTION = typer.Option(None, "--at", help="Moment of the mark, in ISO 8601; now by default.")
@@ -295,26 +259,30 @@ AT_OPTION = typer.Option(None, "--at", help="Moment of the mark, in ISO 8601; no
 @app.command("start")
 def cli_start(
     task: str = typer.Argument(
-        ..., help="Identifier of a task, of a milestone or a question, or of an appointment."
+        ..., help="Identifier of a task, or of a work package for work without a task."
     ),
     at: str | None = AT_OPTION,
     root: Path | None = ROOT_OPTION,
     config: Path | None = CONFIG_OPTION,
 ) -> None:
-    """Mark the start of work on a task; the task under way stops."""
+    """Mark the start of work on a task, or on a work package for work without a task; the task
+    under way stops."""
     configuration = _configure(root, config)
-    plan, _ = _load(configuration)
-    found = plan.find_task(task)
-    if found is None and task not in plan.items and task not in appointment_ids(plan):
-        raise _fail(f"no task, milestone or appointment named {task}")
-    if found is not None and not found[1].is_open:
-        raise _fail(f"the task {task} is completed")
-    if _running(plan) == task:
+    moment = _moment(at, configuration)
+    loaded, _ = load_plan(configuration, SchemaSet.load())
+    repository = clock_repository(configuration)
+    target = _target_to_start(loaded, task, repository, moment.date())
+    running = _running(loaded)
+    if (
+        running is not None
+        and running.task is not None
+        and running.task.normalized(repository) == target.normalized(repository)
+    ):
         typer.echo(f"{task} is already running")
         return
     try:
         path = append_clock_entry(
-            configuration.plan, ClockEntry(_moment(at, configuration), "start", task)
+            configuration.plan, ClockEntry(at=moment, event=ClockEvent.START, task=target)
         )
     except ClockFileError as error:
         raise _fail(str(error)) from error
@@ -329,16 +297,18 @@ def cli_stop(
 ) -> None:
     """Mark the stop of work on the task under way."""
     configuration = _configure(root, config)
-    plan, _ = _load(configuration)
-    running = _running(plan)
-    if running is None:
+    loaded, _ = load_plan(configuration, SchemaSet.load())
+    running = _running(loaded)
+    if running is None or running.task is None:
         typer.echo("no task is running")
         return
     try:
-        append_clock_entry(configuration.plan, ClockEntry(_moment(at, configuration), "stop"))
+        append_clock_entry(
+            configuration.plan, ClockEntry(at=_moment(at, configuration), event=ClockEvent.STOP)
+        )
     except ClockFileError as error:
         raise _fail(str(error)) from error
-    typer.echo(f"stopped {running}")
+    typer.echo(f"stopped {running.task.id}")
 
 
 @app.command("info")
@@ -366,68 +336,3 @@ def main_callback(  # pylint: disable=unused-argument  # typer reads the option
     )
 ) -> None:
     """Organize tasks, priorities and schedules from the YAML records of a plan."""
-
-
-def _deliverable_folder(plan: Plan, deliverable: str, configuration: Configuration) -> Path:
-    """Return the folder whose store holds the milestones of `deliverable`.
-
-    A deliverable of the central folder has its milestones in the central store, `plan/`; a
-    distributed one, in the store of its own folder.
-    """
-    source = plan.sources.get(deliverable, "")
-    if source.startswith("plan/deliverables/") and (configuration.plan / source).is_file():
-        return configuration.plan / "plan"
-    return (configuration.root / source).parent
-
-
-# A command of Typer takes each option as a parameter.
-@app.command("stages")
-def cli_stages(  # pylint: disable=too-many-arguments,too-many-positional-arguments
-    deliverable: str | None = typer.Option(
-        None, "--deliverable", help="Identifier of the one deliverable to examine."
-    ),
-    stream: str | None = typer.Option(
-        None, "--stream", help="Stream of the milestones whose deliverable has no shared stream."
-    ),
-    into: Path | None = typer.Option(
-        None,
-        "--into",
-        help="Folder whose store receives the milestones; that of the deliverable by default.",
-    ),
-    dry_run: bool = typer.Option(False, "--dry-run", help="List the missing stages only."),
-    root: Path | None = ROOT_OPTION,
-    config: Path | None = CONFIG_OPTION,
-) -> None:
-    """Create the milestones of the stages that the active deliverables have reached."""
-    configuration = _configure(root, config)
-    plan, _ = _load(configuration)
-    if deliverable is not None and deliverable not in plan.deliverables:
-        raise _fail(f"no deliverable named {deliverable}")
-    if stream is not None and plan.profile and stream not in plan.profile.streams:
-        raise _fail(f"no stream {stream} in the profile")
-    missing = missing_stages(plan, deliverable)
-    if not missing:
-        typer.echo("no stage is missing")
-        return
-    unplaced = []
-    for milestone in missing:
-        chosen = milestone.stream or stream
-        if chosen is None:
-            unplaced.append(milestone.name)
-            continue
-        if dry_run:
-            typer.echo(f"missing {milestone.name} ({chosen})")
-            continue
-        store = (into or _deliverable_folder(plan, milestone.deliverable.id, configuration)) / (
-            configuration.actions_file
-        )
-        try:
-            path = append_stage_milestone(store, milestone, chosen)
-        except ActionsFileError as error:
-            raise _fail(str(error)) from error
-        typer.echo(f"added {milestone.name} to {path}")
-    if unplaced:
-        raise _fail(
-            "the milestones of these deliverables share no stream; name it with --stream: "
-            + ", ".join(unplaced)
-        )

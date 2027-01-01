@@ -6,7 +6,6 @@ from datetime import date
 
 import pytest
 
-from horai.domain.time import parse_timestamp
 from horai.tracking.records.events import Event, EventName
 from horai.tracking.records.work import Task
 from horai.tracking.recurrence import (
@@ -18,6 +17,7 @@ from horai.tracking.recurrence import (
     reopening,
     rule_parts,
 )
+from horai.tracking.time import parse_timestamp
 
 
 def _task(rule: str, *events: Event) -> Task:

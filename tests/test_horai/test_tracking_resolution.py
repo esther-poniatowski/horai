@@ -9,9 +9,9 @@ from pathlib import Path
 import pytest
 from anagraphe_read import Target
 
-from horai.io.config import resolve_configuration
-from horai.io.schemas import SchemaSet
-from horai.issues import Issue
+from horai.tracking.io.config import resolve_configuration
+from horai.tracking.io.schemas import SchemaSet
+from horai.tracking.issues import Issue
 from horai.tracking.loader import NAMED, Family, LoadedPlan, Origin, load_plan
 from horai.tracking.records.plan import Plan
 from horai.tracking.records.work import Overhead, Task, Wait

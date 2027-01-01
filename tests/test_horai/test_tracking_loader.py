@@ -10,10 +10,10 @@ from typing import Any
 import pytest
 from anagraphe_read import Target
 
-from horai.io.config import resolve_configuration
-from horai.io.schemas import SchemaSet
-from horai.io.yaml_loader import load_yaml
-from horai.issues import Issue, Severity
+from horai.tracking.io.config import resolve_configuration
+from horai.tracking.io.schemas import SchemaSet
+from horai.tracking.io.yaml_loader import load_yaml
+from horai.tracking.issues import Issue, Severity
 from horai.tracking.loader import KEYED, Family, LoadedPlan, formats_not_read, load_plan
 
 PLANS = Path(__file__).parents[1] / "fixtures" / "plans"
@@ -251,6 +251,35 @@ def test_file_without_schema_or_of_another_owner_is_skipped(
     _write(root / "notes" / "other.yaml", "_schema: other:record@1\ntitle: another tool\n")
     _, issues = _load(root, schemas)
     assert issues == []
+
+
+def test_hidden_folder_and_other_suffixes_are_not_searched(
+    tmp_path: Path, schemas: SchemaSet
+) -> None:
+    """Under a root, a record in a file `.yaml` is read; a record in a hidden folder, or in a file
+    of another suffix, is not."""
+    root = _plan_a(tmp_path)
+    record = (
+        "_schema: horai:asset@1\nid: {key}\ntitle: A notebook\ntype: notebook\n"
+        "events: [{{event: created, on: 2026-12-01}}]\n"
+    )
+    _write(root / "notes" / "notebook.yaml", record.format(key="notebook"))
+    _write(root / ".hidden" / "hidden-notebook.yml", record.format(key="hidden-notebook"))
+    _write(root / "notes" / "json-notebook.json", record.format(key="json-notebook"))
+    loaded, issues = _load(root, schemas)
+    assert issues == []
+    assert set(loaded.plan.assets) == {"tool-suite", "notebook"}
+
+
+def test_clock_log_named_by_another_month_is_an_error(tmp_path: Path, schemas: SchemaSet) -> None:
+    """A clock log whose file is named by another month than its key `month` is an error, and its
+    entries are not loaded."""
+    root = _plan_a(tmp_path)
+    log = root / "log" / "clock" / "2026-12.yml"
+    log.write_text(log.read_text(encoding="utf-8").replace("month: 2026-12", "month: 2026-11"))
+    loaded, issues = _load(root, schemas)
+    assert _rules(issues) == [("identifier/month", "log/clock/2026-12.yml", Severity.ERROR)]
+    assert not loaded.plan.clock_logs
 
 
 def test_central_place_holds_its_format(tmp_path: Path, schemas: SchemaSet) -> None:

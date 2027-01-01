@@ -2,10 +2,7 @@
 
 from __future__ import annotations
 
-import ast
-import pkgutil
 import shutil
-import sys
 from collections.abc import Mapping
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -14,8 +11,7 @@ from typing import Any
 import pytest
 from anagraphe_read import Target
 
-import horai.tracking
-from horai.io.yaml_loader import load_yaml
+from horai.tracking.io.yaml_loader import load_yaml
 from horai.tracking.records.actors import Member, Party, PartyRef, Relation
 from horai.tracking.records.captures import Ideas, Inbox
 from horai.tracking.records.clock import ClockEvent, ClockLog
@@ -34,14 +30,6 @@ from horai.tracking.records.work import (
 )
 
 FIXTURE = Path(__file__).parents[1] / "fixtures" / "plans" / "tracking"
-ADMITTED_IMPORTS = {
-    "horai.domain.time",
-    "horai.issues",
-    "horai.io.config",
-    "horai.io.yaml_loader",
-    "horai.io.schemas",
-}
-ADMITTED_DISTRIBUTIONS = {"anagraphe_read", "yaml"}
 PARIS = timezone(timedelta(hours=1))
 
 
@@ -67,7 +55,11 @@ def _build_plan() -> Plan:
     """Build the plan of the fixture from every file, chosen by its `_schema`."""
     stores = [_read(str(path.relative_to(FIXTURE))) for path in _files_of("horai:actions@1")]
     outputs: dict[str, dict[str, Any]] = {"deliverable": {}, "asset": {}, "endeavor": {}}
-    builders = {"deliverable": Deliverable, "asset": Asset, "endeavor": EndeavorRecord}
+    builders: dict[str, Any] = {
+        "deliverable": Deliverable,
+        "asset": Asset,
+        "endeavor": EndeavorRecord,
+    }
     for kind, records in outputs.items():
         for path in _files_of(f"horai:{kind}@1"):
             record = builders[kind].from_data(_read(str(path.relative_to(FIXTURE))))
@@ -340,6 +332,7 @@ def test_intermediate_output_is_named_by_the_id_that_creates_gives_it(plan: Plan
     dependency = tasks["write-common"].depends_on[0]
     assert dependency.on == Target(id=produced.id)
     common = tasks["write-common"].creates
+    assert common is not None
     assert common == OutputToCreate(type="schema-file", name="Common definitions", id=common.id)
     assert tasks["write-common"].output is None
     assert plan.tasks["review-code"].output == Target(id="common-schema")
@@ -389,54 +382,3 @@ def test_record_of_output_takes_its_identifier_from_id_not_from_its_file(
     record = builder.from_data(data)
     assert record.id == data["id"] == Path(relative).stem
     assert record.id != renamed.stem
-
-
-def _imported_names(path: Path, package: str) -> set[str]:
-    """Return the absolute names that one module of `package` imports: each module of an
-    `import`, and each name `<module>.<name>` of a `from` import, relative imports resolved."""
-    names: set[str] = set()
-    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
-        if isinstance(node, ast.Import):
-            names.update(alias.name for alias in node.names)
-        elif isinstance(node, ast.ImportFrom):
-            module = node.module or ""
-            if node.level:
-                parts = package.split(".")
-                base = ".".join(parts[: len(parts) - node.level + 1])
-                module = f"{base}.{module}" if module else base
-            names.update(f"{module}.{alias.name}" for alias in node.names)
-    return names
-
-
-def _is_admitted(name: str) -> bool:
-    """Whether an imported name lies in the standard library, in an admitted distribution, in
-    `horai.tracking`, or in an admitted module of horai."""
-    if name != "horai" and not name.startswith("horai."):
-        top = name.partition(".")[0]
-        return top in sys.stdlib_module_names or top in ADMITTED_DISTRIBUTIONS
-    return any(
-        name == admitted or name.startswith(f"{admitted}.")
-        for admitted in ("horai.tracking", *ADMITTED_IMPORTS)
-    )
-
-
-def test_tracking_imports_no_other_module_of_horai() -> None:
-    """The package imports, of horai, only itself and the admitted modules, and, outside horai,
-    only the standard library, `anagraphe_read` and `yaml`, whose errors the loader catches."""
-    root = Path(horai.tracking.__file__).parent
-    offending: dict[str, set[str]] = {}
-    modules = [("horai.tracking", root / "__init__.py", "horai.tracking")]
-    for info in pkgutil.walk_packages([str(root)], prefix="horai.tracking."):
-        relative = info.name.removeprefix("horai.tracking.").replace(".", "/")
-        path = root / (f"{relative}/__init__.py" if info.ispkg else f"{relative}.py")
-        modules.append((info.name, path, info.name if info.ispkg else info.name.rpartition(".")[0]))
-    assert {"horai.tracking.loader", "horai.tracking.records.work"} <= {
-        name for name, _, _ in modules
-    }
-    for name, path, package in modules:
-        foreign = {
-            imported for imported in _imported_names(path, package) if not _is_admitted(imported)
-        }
-        if foreign:
-            offending[name] = foreign
-    assert not offending

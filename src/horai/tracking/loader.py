@@ -37,11 +37,10 @@ import yaml
 from anagraphe_read import ConfigurationError as RepositoryError
 from anagraphe_read import open_repository
 
-from horai.io.config import CONFIG_SCHEMA, Configuration, is_excluded, missing_root_issues
-from horai.io.schemas import SchemaSet
-from horai.io.yaml_loader import load_yaml
-from horai.issues import Issue, Severity
-
+from .io.config import CONFIG_SCHEMA, Configuration, is_excluded, missing_root_issues
+from .io.schemas import SchemaSet
+from .io.yaml_loader import load_yaml
+from .issues import Issue, Severity
 from .records.actors import Member, Party
 from .records.captures import Ideas, Inbox
 from .records.clock import ClockLog
@@ -876,3 +875,17 @@ def load_plan(configuration: Configuration, schemas: SchemaSet) -> tuple[LoadedP
         loading.plan(), MappingProxyType(loading.origins), frozenset(loading.excluded)
     )
     return loaded, loading.issues
+
+
+def clock_repository(configuration: Configuration) -> str | None:
+    """Return the identifier of the repository of the clock logs of a plan, from which the target of
+    a clock entry resolves; None when that repository has no identity.
+
+    The repository is derived as `load_plan` derives it for each clock log, also before the folder
+    of the clock logs holds a file. An identity that cannot be derived gives None, and `load_plan`
+    reports it.
+    """
+    place = next(place for place, schema_id in CENTRAL_FOLDERS.items() if schema_id == CLOCK_LOG)
+    roots = [root.path for root in configuration.record_roots if not root.missing]
+    repositories = _Repositories(roots, configuration.plan, configuration.root)
+    return repositories.of(configuration.plan / place / _ANY_FILE)

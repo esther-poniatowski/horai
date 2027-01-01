@@ -7,8 +7,8 @@ from datetime import date, datetime, timedelta, timezone
 
 from anagraphe_read import Target
 
-from horai.issues import Severity
 from horai.tracking.checks import check_tracking
+from horai.tracking.issues import Severity
 from horai.tracking.loader import Family, LoadedPlan, Origin
 from horai.tracking.placement import plan_tasks, task_family
 from horai.tracking.records.actors import Member

@@ -17,8 +17,7 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable, Iterator
 from datetime import date, datetime
 
-from horai.issues import Issue
-
+from ..issues import Issue
 from ..loader import LoadedPlan
 from ..placement import plan_tasks
 from ..resolution import NameIndex
@@ -80,7 +79,7 @@ def check_tracking(
     ----------
     loaded : ~horai.tracking.loader.LoadedPlan
         The loaded plan.
-    issues : Iterable[~horai.issues.Issue]
+    issues : Iterable[~horai.tracking.issues.Issue]
         The issues that the loader reported on that plan, kept first and in their order.
     day : datetime.date
         The day of the check, which the status, the waiting and the reviews read.

@@ -15,7 +15,7 @@ from typing import Any
 
 from anagraphe_read import Target
 
-from horai.domain.time import parse_date, parse_timestamp
+from ..time import parse_date, parse_timestamp
 
 
 def date_or_none(value: str | None) -> date | None:

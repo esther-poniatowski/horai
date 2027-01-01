@@ -1,4 +1,0 @@
-_schema: horai:parties@1
-parties:
-  supervisor: {name: Thomas Hardy}
-  lab: {name: the lab}

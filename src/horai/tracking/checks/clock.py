@@ -16,8 +16,7 @@ from datetime import datetime, timedelta
 
 from anagraphe_read import Target
 
-from horai.issues import Issue, Severity
-
+from ..issues import Issue, Severity
 from ..loader import Family
 from ..records.clock import ClockEntry, ClockEvent
 from ..resolution import Status

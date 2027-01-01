@@ -13,7 +13,7 @@ import re
 import tempfile
 from pathlib import Path
 
-from ..domain.records import ClockEntry
+from ..records.clock import ClockEntry
 from .yaml_loader import load_yaml
 
 _EMPTY_LIST = re.compile(r"^entries:\s*\[\s*\]\s*$", re.MULTILINE)

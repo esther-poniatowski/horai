@@ -26,8 +26,7 @@ from __future__ import annotations
 from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
 
-from horai.issues import Issue, Severity
-
+from ..issues import Issue, Severity
 from ..loader import Family
 from ..performers import USER
 from ..placement import plan_tasks, task_family, work_package_of

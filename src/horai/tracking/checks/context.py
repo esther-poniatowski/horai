@@ -22,8 +22,7 @@ from datetime import date, datetime
 
 from anagraphe_read import Target
 
-from horai.issues import Issue, Severity
-
+from ..issues import Issue, Severity
 from ..loader import Family, LoadedPlan
 from ..placement import plan_tasks, task_family
 from ..records.events import Event

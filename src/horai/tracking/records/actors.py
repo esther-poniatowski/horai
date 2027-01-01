@@ -14,8 +14,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Any
 
-from horai.domain.time import parse_timestamp
-
+from ..time import parse_timestamp
 from ._convert import readonly, timestamp_or_none
 
 

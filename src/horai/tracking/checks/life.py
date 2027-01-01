@@ -20,8 +20,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from datetime import date
 
-from horai.issues import Issue, Severity
-
+from ..issues import Issue, Severity
 from ..loader import Family
 from ..performers import assignee
 from ..placement import plan_tasks, task_family, task_repository

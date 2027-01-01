@@ -1,3 +1,0 @@
-_schema: horai:holding@1
-tasks:
-  port-plotting-scripts: {action: Port the plotting scripts, held_since: 2026-10-20}

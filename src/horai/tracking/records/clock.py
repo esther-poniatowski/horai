@@ -14,8 +14,7 @@ from typing import Any
 
 from anagraphe_read import Target
 
-from horai.domain.time import parse_timestamp
-
+from ..time import parse_timestamp
 from ._convert import target_or_none
 
 

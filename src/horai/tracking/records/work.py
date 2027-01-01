@@ -21,8 +21,7 @@ from typing import Any, TypeAlias
 
 from anagraphe_read import Target
 
-from horai.domain.time import parse_date
-
+from ..time import parse_date
 from ._convert import date_or_none, readonly, target_or_none
 from .actors import PartyRef, party_ref_or_none
 from .events import Event, events_from
