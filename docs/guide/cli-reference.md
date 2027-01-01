@@ -51,7 +51,7 @@ timezone: Europe/Paris
 | ------ | ------- |
 | 0 | The command succeeded. |
 | 1 | `check` found at least one error. |
-| 2 | The command line or the configuration is wrong, or `start` names no task or work package on which work may start. |
+| 2 | The command line or the configuration is wrong, `start` names no task or work package on which work may start, or a mark cannot be written to its clock file. |
 
 ## Commands
 
@@ -112,11 +112,15 @@ horai start TASK [--at MOMENT]
 | ------ | ----------- | ------- |
 | `--at` | Moment of the mark, in ISO 8601; without an offset, the time zone of the configuration applies. | now |
 
-The mark is appended to the clock file of its month, `log/clock/<month>.yml`, which is created when absent.
+The mark is appended to the clock file of its month, `log/clock/<month>.yml`, which is created when absent. The command refuses to write the mark, and ends with the status 2, on three conditions of the clock file:
+
+- its list `entries` is not its last key;
+- the file changed since the command read it;
+- the new content would fail the schema of a clock log.
 
 ### `stop`
 
-The stop mark records that work ends on the running task. Without a running task, the command changes nothing.
+The stop mark records that work ends on the running task. Without a running task, the command changes nothing. The command writes the mark to the clock file of its month, and refuses to write it on the conditions that the section on [`start`](#start) lists.
 
 ```sh
 horai stop [--at MOMENT]

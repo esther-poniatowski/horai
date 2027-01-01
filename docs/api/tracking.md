@@ -211,6 +211,122 @@ Return the file and the record concerned, in the form `path#record`.
 
 Write one line per issue, then a count by severity.
 
+<a id="module-horai.tracking.formats"></a>
+
+<a id="formats"></a>
+
+## Formats
+
+The formats of the records of tracking, and the families of the records that they hold.
+
+Each format is named by the identifier that the key \_schema of a file states. The central folder
+of a plan holds some formats at fixed places, and the formats of the hierarchy may lie in any
+folder under the roots. A record is named in a plan by its family and its key. The loader, the
+writers, the checks and the computed values read this vocabulary here.
+
+<a id="horai.tracking.formats.CENTRAL_FILES"></a>
+
+### horai.tracking.formats.CENTRAL_FILES *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= mappingproxy({'settings/parties.yml': 'horai:parties@1', 'settings/team.yml': 'horai:team@1', 'capture/inbox.yml': 'horai:inbox@1', 'capture/ideas.yml': 'horai:ideas@1', 'capture/archive.yml': 'horai:archive@1'})*
+
+The files of a fixed name of the central folder, each read under that name alone.
+
+<a id="horai.tracking.formats.CENTRAL_FOLDERS"></a>
+
+### horai.tracking.formats.CENTRAL_FOLDERS *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= mappingproxy({'plan/deliverables': 'horai:deliverable@1', 'plan/assets': 'horai:asset@1', 'plan/endeavors': 'horai:endeavor@1', 'log/clock': 'horai:clock-log@1'})*
+
+The folders of the central folder whose files hold one format each.
+
+<a id="horai.tracking.formats.DISTRIBUTED"></a>
+
+### horai.tracking.formats.DISTRIBUTED *= frozenset({'horai:actions@1', 'horai:asset@1', 'horai:deliverable@1', 'horai:endeavor@1'})*
+
+The formats of the records of the hierarchy, which may lie in any folder under the roots.
+
+<a id="horai.tracking.formats.Family"></a>
+
+### *class* horai.tracking.formats.Family
+
+Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
+
+The family of a record, which together with its key names the record in a plan.
+
+<a id="horai.tracking.formats.Family.WORK_PACKAGE"></a>
+
+#### WORK_PACKAGE *= 'work-package'*
+
+<a id="horai.tracking.formats.Family.TASK"></a>
+
+#### TASK *= 'task'*
+
+A task of a work package or a loose task of a store.
+
+<a id="horai.tracking.formats.Family.WAIT"></a>
+
+#### WAIT *= 'wait'*
+
+<a id="horai.tracking.formats.Family.ARCHIVED_TASK"></a>
+
+#### ARCHIVED_TASK *= 'archived-task'*
+
+<a id="horai.tracking.formats.Family.DELIVERABLE"></a>
+
+#### DELIVERABLE *= 'deliverable'*
+
+<a id="horai.tracking.formats.Family.ASSET"></a>
+
+#### ASSET *= 'asset'*
+
+<a id="horai.tracking.formats.Family.ENDEAVOR"></a>
+
+#### ENDEAVOR *= 'endeavor'*
+
+<a id="horai.tracking.formats.Family.PARTY"></a>
+
+#### PARTY *= 'party'*
+
+<a id="horai.tracking.formats.Family.MEMBER"></a>
+
+#### MEMBER *= 'member'*
+
+<a id="horai.tracking.formats.Family.INBOX"></a>
+
+#### INBOX *= 'inbox'*
+
+<a id="horai.tracking.formats.Family.IDEAS"></a>
+
+#### IDEAS *= 'ideas'*
+
+<a id="horai.tracking.formats.Family.CLOCK_LOG"></a>
+
+#### CLOCK_LOG *= 'clock-log'*
+
+A clock log, keyed by its month.
+
+<a id="horai.tracking.formats.Family.INTERMEDIATE_OUTPUT"></a>
+
+#### INTERMEDIATE_OUTPUT *= 'intermediate-output'*
+
+An intermediate output, keyed by the id of the field creates of its producing task; it
+has no record of its own.
+
+<a id="horai.tracking.formats.NAMED"></a>
+
+### horai.tracking.formats.NAMED *= frozenset({Family.ARCHIVED_TASK, Family.ASSET, Family.DELIVERABLE, Family.ENDEAVOR, Family.INTERMEDIATE_OUTPUT, Family.TASK, Family.WAIT, Family.WORK_PACKAGE})*
+
+The families of tracking that a logical target can name, which share one space of keys, by the
+rule on duplicate identifiers. The members, the parties and the milestones of a roadmap stay
+outside, since a field names them through their map or their roadmap.
+
+<a id="horai.tracking.formats.KEYED"></a>
+
+### horai.tracking.formats.KEYED *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Family](#horai.tracking.formats.Family)]]* *= mappingproxy({'horai:actions@1': mappingproxy({'work_packages': <Family.WORK_PACKAGE: 'work-package'>, 'tasks': <Family.TASK: 'task'>, 'waits': <Family.WAIT: 'wait'>}), 'horai:archive@1': mappingproxy({'tasks': <Family.ARCHIVED_TASK: 'archived-task'>}), 'horai:parties@1': mappingproxy({'parties': <Family.PARTY: 'party'>}), 'horai:team@1': mappingproxy({'members': <Family.MEMBER: 'member'>})})*
+
+The keyed mappings at the top of each format, each with the family of its entries, whose invalid
+entries are excluded alone.
+
+The tasks of a work package belong to the entry of their work package, so that a defect of one of
+them excludes the whole work package.
+
 <a id="module-horai.tracking.io"></a>
 
 <a id="files"></a>
@@ -494,35 +610,271 @@ Resolve the root, the configuration file and the folder of the plan.
       is no error: it is kept, marked missing. A configuration without the key roots has the
       root of the plan as its one root, and an empty list roots fails the schema.
 
+<a id="module-horai.tracking.io.writing"></a>
+
+<a id="writing"></a>
+
+### Writing
+
+The steps that every writer of horai shares: the refusals, the validation and the replacement.
+
+A writer reads the bytes of its file once, builds the new content from those bytes, parses that
+content back with the YAML reader of tracking, and validates it against the schema that its key
+\_schema names, since the schema alone states the rules across the fields of a record. The new
+content then replaces the file through a temporary file in the same folder and a rename, and the
+temporary file is removed on every failure.
+
+Immediately before the rename, the writer reads the file again, and refuses to write when its bytes
+differ from the bytes first read, or when a file absent at the first read now exists. No lock
+excludes a text editor, so an edit saved between that second read and the rename is still lost;
+the guard narrows the window of a lost edit to that interval, and does not close it.
+
+The writers of the lists entries, the clock logs and the capture files, append one line of text
+to the list, which is the last key of the file, so that the rest of the file, comments included, is
+left as written.
+
+<a id="horai.tracking.io.writing.WriteRefused"></a>
+
+### *exception* horai.tracking.io.writing.WriteRefused
+
+Bases: [`Exception`](https://docs.python.org/3/builtins/exceptions.html#Exception)
+
+A write that a writer refuses, leaving the file unchanged; each message names the file.
+
+<a id="horai.tracking.io.writing.FileChangedError"></a>
+
+### *exception* horai.tracking.io.writing.FileChangedError
+
+Bases: [`WriteRefused`](#horai.tracking.io.writing.WriteRefused)
+
+A file changed since the writer read it, or created since the writer found it absent.
+
+<a id="horai.tracking.io.writing.InvalidResultError"></a>
+
+### *exception* horai.tracking.io.writing.InvalidResultError
+
+Bases: [`WriteRefused`](#horai.tracking.io.writing.WriteRefused)
+
+A new content that fails the schema named by its key \_schema.
+
+<a id="horai.tracking.io.writing.RecordNotFoundError"></a>
+
+### *exception* horai.tracking.io.writing.RecordNotFoundError
+
+Bases: [`WriteRefused`](#horai.tracking.io.writing.WriteRefused)
+
+A file that does not hold the record named by its family and its key.
+
+<a id="horai.tracking.io.writing.LayoutError"></a>
+
+### *exception* horai.tracking.io.writing.LayoutError
+
+Bases: [`WriteRefused`](#horai.tracking.io.writing.WriteRefused)
+
+A file whose layout the writer cannot keep, or whose shape forbids the change.
+
+<a id="horai.tracking.io.writing.read_original"></a>
+
+### horai.tracking.io.writing.read_original(path)
+
+Return the bytes of path, or None when no file lies there.
+
+<a id="horai.tracking.io.writing.validate"></a>
+
+### horai.tracking.io.writing.validate(path, text, schemas)
+
+Parse text with the YAML reader of tracking, validate it against the schema that its key
+\_schema names, and return the parsed content.
+
+* **Raises:**
+  [**InvalidResultError**](#horai.tracking.io.writing.InvalidResultError) – If the text does not parse, names no schema of horai, or fails that schema.
+
+<a id="horai.tracking.io.writing.replace_file"></a>
+
+### horai.tracking.io.writing.replace_file(path, original, text)
+
+Replace path by text through a temporary file in the same folder and a rename.
+
+The temporary file takes the permissions of the file that it replaces. Immediately before the
+rename, the file is read again and compared with original, the bytes first read, or None
+when the file was absent. An edit saved between that read and the rename is not detected.
+
+* **Raises:**
+  [**FileChangedError**](#horai.tracking.io.writing.FileChangedError) – If the file changed or was removed since its first read, or exists although it was
+      absent. The file is left unchanged, and the temporary file is removed.
+
+<a id="horai.tracking.io.writing.append_entry"></a>
+
+### horai.tracking.io.writing.append_entry(path, header, line, schemas, \*, refusal=<class 'horai.tracking.io.writing.LayoutError'>, expected=<object object>)
+
+Append line to the list entries of path, which must be the last key of the file.
+
+An absent file is created with header, which ends with the key entries. An empty flow list
+entries: [] becomes a block list. The new content must parse back with one more entry, equal
+to expected when it is given, and must pass its schema before it replaces the file.
+
+* **Raises:**
+  [**WriteRefused**](#horai.tracking.io.writing.WriteRefused) – An instance of refusal when the list entries is not the last key of the file, or when
+      the result does not read back with one more entry equal to expected;
+      InvalidResultError when the result fails its schema; FileChangedError when the file
+      changed since its read.
+
 <a id="module-horai.tracking.io.clock_writer"></a>
 
 <a id="clock-writer"></a>
 
 ### Clock writer
 
-Writing of clock entries, the only records that this increment of horai writes.
+Writing of clock entries, the marks of the start and of the stop of work.
 
 An entry is appended as one line to the list entries of the clock file of its month, so that the
-rest of the file, comments included, is left as written. The new content is parsed back before it
-replaces the file, through a temporary file and a rename in the same folder.
+rest of the file, comments included, is left as written. The new content is parsed back, must hold
+one more entry and pass the schema of a clock log, and replaces the file through a temporary file
+and a rename in the same folder, unless the file changed since it was read, as writing states.
 
 <a id="horai.tracking.io.clock_writer.ClockFileError"></a>
 
 ### *exception* horai.tracking.io.clock_writer.ClockFileError
 
-Bases: [`Exception`](https://docs.python.org/3/builtins/exceptions.html#Exception)
+Bases: [`LayoutError`](#horai.tracking.io.writing.LayoutError)
 
 A clock file whose shape forbids an append, reported with the exit status 2.
 
 <a id="horai.tracking.io.clock_writer.append_clock_entry"></a>
 
-### horai.tracking.io.clock_writer.append_clock_entry(plan_folder, entry)
+### horai.tracking.io.clock_writer.append_clock_entry(plan_folder, entry, \*, schemas=None)
 
 Append entry to the clock file of its month, and return the path of that file.
 
+schemas validates the result, and defaults to the schemas shipped with horai.
+
 * **Raises:**
-  [**ClockFileError**](#horai.tracking.io.clock_writer.ClockFileError) – If the existing file does not end with its list entries, or if the result does not parse
-      back with one more entry.
+  * [**ClockFileError**](#horai.tracking.io.clock_writer.ClockFileError) – If the existing file does not end with its list entries, or if the result does not parse
+        back with one more entry.
+  * [**InvalidResultError**](#horai.tracking.io.writing.InvalidResultError) – If the result fails the schema of a clock log.
+  * [**FileChangedError**](#horai.tracking.io.writing.FileChangedError) – If the file changed between its read and the rename, or was created meanwhile.
+
+<a id="module-horai.tracking.io.capture_writer"></a>
+
+<a id="capture-writer"></a>
+
+### Capture writer
+
+Writing of the capture files whose list entries holds one line of text per entry.
+
+The inbox receives the work that arises during a block, one line of authored text per entry. An
+entry is appended as one line to the list entries of the file, in the form of the clock entries,
+so that the rest of the file, comments included, is left as written. The text is written as a YAML
+scalar that reads back as the same string: plain when every YAML reader reads the plain form as
+that string, and quoted otherwise, such as a text that holds `: `` or `` #`, starts with `-`
+or `{`, or reads as a boolean, a null or a date.
+
+<a id="horai.tracking.io.capture_writer.INBOX_PLACE"></a>
+
+### horai.tracking.io.capture_writer.INBOX_PLACE *= 'capture/inbox.yml'*
+
+The place of the inbox in the central folder of a plan.
+
+<a id="horai.tracking.io.capture_writer.append_text_entry"></a>
+
+### horai.tracking.io.capture_writer.append_text_entry(path, schema_id, text, \*, schemas=None)
+
+Append text as one line to the list entries of the capture file path, of the format
+schema_id, and create the file with its key \_schema when it is absent.
+
+* **Raises:**
+  * [**InvalidResultError**](#horai.tracking.io.writing.InvalidResultError) – If text is empty or holds a line break, since an entry is one line of text, or if the
+        result fails the schema schema_id.
+  * [**LayoutError**](#horai.tracking.io.writing.LayoutError) – If the list entries is not the last key of the file, or if the entry would not read back
+        as text.
+  * [**FileChangedError**](#horai.tracking.io.writing.FileChangedError) – If the file changed between its read and the rename, or was created meanwhile.
+
+<a id="horai.tracking.io.capture_writer.append_inbox_entry"></a>
+
+### horai.tracking.io.capture_writer.append_inbox_entry(plan_folder, text, \*, schemas=None)
+
+Append text to the inbox of the plan whose central folder is plan_folder, and return the
+path of the inbox. The errors are those of append_text_entry.
+
+<a id="module-horai.tracking.io.event_writer"></a>
+
+<a id="event-writer"></a>
+
+### Event writer
+
+Writing of the events of a record: one event appended to the list events of a task, of a work
+package or of a record of output.
+
+The file is one that the author also edits in a text editor, so the writer changes only the list
+events of the record and keeps the rest of the file byte for byte. It reads and rewrites the file
+through ruamel.yaml in round-trip mode, which keeps the comments and the layout, with the quotes
+of the file, a width that never folds a line, and the indentation of the file, guessed from its
+text. The new event takes the style of its siblings, a flow or a block mapping, and writes each
+day and each moment as the siblings write them, unquoted.
+
+A record lies in its file as follows:
+
+- a task at tasks/<key> of a store of actions, or at work_packages/<wp>/tasks/<key>;
+- a work package at work_packages/<key> of a store of actions;
+- a deliverable, an asset or an endeavor record as the top-level mapping of its own file, whose
+  field id is the key of the record.
+
+A record without a list events receives the key events as its last key, a block list of flow
+mappings, or a flow list inside a record written as one flow mapping.
+
+Before the replacement, three guards compare the new content with the text read. The new text must
+be the text read with one contiguous insertion, which lies within the record: whole lines, or a
+part of the one line that holds a flow list events or a flow record. The new content must read
+back, through the YAML reader of tracking, as the content read with the one event appended. The
+new content must pass the schema of its file. Each layout that ruamel.yaml cannot keep therefore
+draws a refusal, never a silent rewrite.
+
+<a id="horai.tracking.io.event_writer.FORMATS"></a>
+
+### horai.tracking.io.event_writer.FORMATS *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[Family](#horai.tracking.formats.Family), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= mappingproxy({<Family.TASK: 'task'>: 'horai:actions@1', <Family.WORK_PACKAGE: 'work-package'>: 'horai:actions@1', <Family.DELIVERABLE: 'deliverable'>: 'horai:deliverable@1', <Family.ASSET: 'asset'>: 'horai:asset@1', <Family.ENDEAVOR: 'endeavor'>: 'horai:endeavor@1'})*
+
+The families whose records receive events, each with the format of the file that holds it.
+
+<a id="horai.tracking.io.event_writer.DEFAULT_INDENTATION"></a>
+
+### horai.tracking.io.event_writer.DEFAULT_INDENTATION *= (2, 4, 2)*
+
+the indentation of a nested mapping, of
+the content of a block list, and of its dash, as the stores of the fixtures write them.
+
+* **Type:**
+  The indentation of a file that states none of its own
+
+<a id="horai.tracking.io.event_writer.Location"></a>
+
+### horai.tracking.io.event_writer.Location
+
+The keys that lead from the top of a file to a record; empty for a record of output.
+
+alias of [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), …]
+
+<a id="horai.tracking.io.event_writer.append_event"></a>
+
+### horai.tracking.io.event_writer.append_event(path, family, key, event, \*, schemas=None)
+
+Append event to the list events of the record of family and key in the file path.
+
+* **Parameters:**
+  * **path** (*Path*) – The absolute path of the file, which may lie in any repository of the plan; the writer
+    resolves nothing itself.
+  * **family** ([*Family*](#horai.tracking.formats.Family)) – A task, a work package, a deliverable, an asset or an endeavor record.
+  * **key** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – The key of the record: its key in the store, or the field id of a record of output.
+  * **event** (*Mapping* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* *Any* *]*) – The event, such as `{"event": "completed", "on": "2026-12-31"}`, whose values are those
+    that the YAML reader of tracking reads: strings for a day and for a moment.
+  * **schemas** ([*SchemaSet*](#horai.tracking.io.schemas.SchemaSet) *|* *None*) – The validators of the result; the schemas shipped with horai by default.
+* **Raises:**
+  * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – If family names no family whose records receive events.
+  * [**RecordNotFoundError**](#horai.tracking.io.writing.RecordNotFoundError) – If the file is absent, its format holds no record of family, or it holds no record of
+        key, or several.
+  * [**LayoutError**](#horai.tracking.io.writing.LayoutError) – If the file cannot be read, or if the new text would change a line beyond the insertion of
+        the event, or would not read back as the content read with the event appended.
+  * [**InvalidResultError**](#horai.tracking.io.writing.InvalidResultError) – If the new content fails the schema of the file.
+  * [**FileChangedError**](#horai.tracking.io.writing.FileChangedError) – If the file changed between its read and the rename.
 
 <a id="module-horai.tracking.loader"></a>
 
@@ -555,109 +907,6 @@ that file. It keeps every logical target as written; the resolution of the targe
 ### horai.tracking.loader.RECORD_SUFFIXES *= ('.yml', '.yaml')*
 
 Suffixes of the files in which the records are sought.
-
-<a id="horai.tracking.loader.CENTRAL_FILES"></a>
-
-### horai.tracking.loader.CENTRAL_FILES *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= mappingproxy({'settings/parties.yml': 'horai:parties@1', 'settings/team.yml': 'horai:team@1', 'capture/inbox.yml': 'horai:inbox@1', 'capture/ideas.yml': 'horai:ideas@1', 'capture/archive.yml': 'horai:archive@1'})*
-
-The files of a fixed name of the central folder, each read under that name alone.
-
-<a id="horai.tracking.loader.CENTRAL_FOLDERS"></a>
-
-### horai.tracking.loader.CENTRAL_FOLDERS *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= mappingproxy({'plan/deliverables': 'horai:deliverable@1', 'plan/assets': 'horai:asset@1', 'plan/endeavors': 'horai:endeavor@1', 'log/clock': 'horai:clock-log@1'})*
-
-The folders of the central folder whose files hold one format each.
-
-<a id="horai.tracking.loader.DISTRIBUTED"></a>
-
-### horai.tracking.loader.DISTRIBUTED *= frozenset({'horai:actions@1', 'horai:asset@1', 'horai:deliverable@1', 'horai:endeavor@1'})*
-
-The formats of the records of the hierarchy, which may lie in any folder under the roots.
-
-<a id="horai.tracking.loader.Family"></a>
-
-### *class* horai.tracking.loader.Family
-
-Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
-
-The family of a record, which together with its key names the record in a plan.
-
-<a id="horai.tracking.loader.Family.WORK_PACKAGE"></a>
-
-#### WORK_PACKAGE *= 'work-package'*
-
-<a id="horai.tracking.loader.Family.TASK"></a>
-
-#### TASK *= 'task'*
-
-A task of a work package or a loose task of a store.
-
-<a id="horai.tracking.loader.Family.WAIT"></a>
-
-#### WAIT *= 'wait'*
-
-<a id="horai.tracking.loader.Family.ARCHIVED_TASK"></a>
-
-#### ARCHIVED_TASK *= 'archived-task'*
-
-<a id="horai.tracking.loader.Family.DELIVERABLE"></a>
-
-#### DELIVERABLE *= 'deliverable'*
-
-<a id="horai.tracking.loader.Family.ASSET"></a>
-
-#### ASSET *= 'asset'*
-
-<a id="horai.tracking.loader.Family.ENDEAVOR"></a>
-
-#### ENDEAVOR *= 'endeavor'*
-
-<a id="horai.tracking.loader.Family.PARTY"></a>
-
-#### PARTY *= 'party'*
-
-<a id="horai.tracking.loader.Family.MEMBER"></a>
-
-#### MEMBER *= 'member'*
-
-<a id="horai.tracking.loader.Family.INBOX"></a>
-
-#### INBOX *= 'inbox'*
-
-<a id="horai.tracking.loader.Family.IDEAS"></a>
-
-#### IDEAS *= 'ideas'*
-
-<a id="horai.tracking.loader.Family.CLOCK_LOG"></a>
-
-#### CLOCK_LOG *= 'clock-log'*
-
-A clock log, keyed by its month.
-
-<a id="horai.tracking.loader.Family.INTERMEDIATE_OUTPUT"></a>
-
-#### INTERMEDIATE_OUTPUT *= 'intermediate-output'*
-
-An intermediate output, keyed by the id of the field creates of its producing task; it
-has no record of its own.
-
-<a id="horai.tracking.loader.NAMED"></a>
-
-### horai.tracking.loader.NAMED *= frozenset({Family.ARCHIVED_TASK, Family.ASSET, Family.DELIVERABLE, Family.ENDEAVOR, Family.INTERMEDIATE_OUTPUT, Family.TASK, Family.WAIT, Family.WORK_PACKAGE})*
-
-The families of tracking that a logical target can name, which share one space of keys, by the
-rule on duplicate identifiers. The members, the parties and the milestones of a roadmap stay
-outside, since a field names them through their map or their roadmap.
-
-<a id="horai.tracking.loader.KEYED"></a>
-
-### horai.tracking.loader.KEYED *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Family](#horai.tracking.loader.Family)]]* *= mappingproxy({'horai:actions@1': mappingproxy({'work_packages': <Family.WORK_PACKAGE: 'work-package'>, 'tasks': <Family.TASK: 'task'>, 'waits': <Family.WAIT: 'wait'>}), 'horai:archive@1': mappingproxy({'tasks': <Family.ARCHIVED_TASK: 'archived-task'>}), 'horai:parties@1': mappingproxy({'parties': <Family.PARTY: 'party'>}), 'horai:team@1': mappingproxy({'members': <Family.MEMBER: 'member'>})})*
-
-The keyed mappings at the top of each format, each with the family of its entries, whose invalid
-entries are excluded alone.
-
-The tasks of a work package belong to the entry of their work package, so that a defect of one of
-them excludes the whole work package.
 
 <a id="horai.tracking.loader.Origin"></a>
 
@@ -701,14 +950,14 @@ The records of the valid files.
 
 <a id="horai.tracking.loader.LoadedPlan.origins"></a>
 
-#### origins *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Family](#horai.tracking.loader.Family), [str](https://docs.python.org/3/builtins/stdtypes.html#str)], [Origin](#horai.tracking.loader.Origin)]*
+#### origins *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Family](#horai.tracking.formats.Family), [str](https://docs.python.org/3/builtins/stdtypes.html#str)], [Origin](#horai.tracking.loader.Origin)]*
 
 The origin of each record of plan, and of each intermediate output that a task of plan
 creates, which lies in the file of that task.
 
 <a id="horai.tracking.loader.LoadedPlan.excluded"></a>
 
-#### excluded *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Family](#horai.tracking.loader.Family), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]]* *= frozenset({})*
+#### excluded *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Family](#horai.tracking.formats.Family), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]]* *= frozenset({})*
 
 an invalid entry, an entry or
 a file whose value cannot be read, an invalid file of a known format whose records state their
@@ -1899,7 +2148,7 @@ package, or of the loose task, that states serves: overhead.
 
 <a id="horai.tracking.target_output.ManagementOutput.family"></a>
 
-#### family *: [Family](#horai.tracking.loader.Family)*
+#### family *: [Family](#horai.tracking.formats.Family)*
 
 a work package, a task or an archived task.
 

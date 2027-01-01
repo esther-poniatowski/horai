@@ -1,6 +1,6 @@
 # Plan of work
 
-The plan of work of horai lists the steps of each increment, with the state of each step. An increment opens with the decisions that it needs, each ratified by the author and recorded in the [accepted decision records](docs/adr/_index.md). An increment closes on an exit criterion measured in use. Each completed step carries the date of its check, and the [handoff](docs/handoff.md) carries the state between sessions.
+The plan of work of horai lists the steps of each increment, with the state of each step. An increment opens with the decisions that it needs, each ratified by the author and recorded in the [accepted decision records](docs/adr/_index.md). An increment closes on an exit criterion measured in use. Each completed step carries the date of its check, and keeps its record when a later step removes its code. Step 4 of [tracking and planning](#tracking-and-planning) removed from the release, on 2027-01-01, the selection, the calendar, the views and the stages that earlier steps record. Their code remains in the history of Git for the planning part. The [handoff](docs/handoff.md) carries the state between sessions.
 
 ## Increment 1: read side and clock
 
@@ -12,7 +12,7 @@ The plan of work of horai lists the steps of each increment, with the state of e
 - [x] **Commands**: `check`, `next`, `view week`, `start` and `stop`. (2026-11-13)
 - [x] **Tests**: a fixture plan of the research profile, and tests of each rule with planted failures. (2026-11-13)
 - [x] **Streams**: identify the streams of the research profile by slugs. (2026-11-13)
-- [ ] **Exit criterion**: the plan of the author passes `check`, and `next`, `view week`, `start` and `stop` serve one week of day plannings.
+- [ ] **Exit criterion**: the plan of the author passes `check`, and `start` and `stop` record the time spent over one week of work. The part of the criterion on `next` and `view week` moves to step 7 of [tracking and planning](#tracking-and-planning), with the planning.
 
 ## Integration with Geonexus
 
@@ -84,7 +84,7 @@ The steps follow the decision on [tracking and planning](docs/adr/tracking-and-p
 ## Increment 2: write side
 
 - [ ] **Commands**: capture into the inbox, mark the day, complete a task, commit the week, and record a decision entry.
-- [ ] **Writer**: a round-trip YAML writer that changes only the edited value of a file.
+- [x] **Writer**: a round-trip YAML writer that changes only the edited value of a file. (2027-01-01)
 - [ ] **Protocol**: `horai serve --stdio`, the versioned protocol between the core and the plugin.
 
 ## Increment 3: forms and plugin

@@ -27,6 +27,15 @@
    :show-inheritance:
 ```
 
+## Formats
+
+```{eval-rst}
+.. automodule:: horai.tracking.formats
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
 ## Files
 
 ```{eval-rst}
@@ -63,10 +72,37 @@
    :show-inheritance:
 ```
 
+### Writing
+
+```{eval-rst}
+.. automodule:: horai.tracking.io.writing
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
 ### Clock writer
 
 ```{eval-rst}
 .. automodule:: horai.tracking.io.clock_writer
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
+### Capture writer
+
+```{eval-rst}
+.. automodule:: horai.tracking.io.capture_writer
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
+### Event writer
+
+```{eval-rst}
+.. automodule:: horai.tracking.io.event_writer
    :members:
    :undoc-members:
    :show-inheritance:

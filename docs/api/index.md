@@ -9,6 +9,7 @@
   * [Package](tracking.md#module-horai.tracking)
   * [Time](tracking.md#module-horai.tracking.time)
   * [Issues](tracking.md#module-horai.tracking.issues)
+  * [Formats](tracking.md#module-horai.tracking.formats)
   * [Files](tracking.md#module-horai.tracking.io)
   * [Loader](tracking.md#module-horai.tracking.loader)
   * [Recurrence](tracking.md#module-horai.tracking.recurrence)

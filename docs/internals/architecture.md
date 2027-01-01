@@ -11,8 +11,8 @@ The subpackage `horai.tracking` is divided into seven layers. Each layer imports
 | Layer | Modules of `tracking/` | Responsibility |
 | --- | --- | --- |
 | Notations and issues | `time.py`, `issues.py` | the ISO 8601 notations, and the issue reported by a check with the text report of the issues |
-| Records | `records/` | the typed records of a plan, built from validated data |
-| Files | `io/yaml_loader.py`, `io/schemas.py`, `io/config.py`, `io/clock_writer.py` | the reading of YAML, the validation against the schemas, the resolution of the configuration, and the appending of clock entries |
+| Records and formats | `records/`, `formats.py` | the typed records of a plan, built from validated data, and the formats of the files with the family of each record |
+| Files | `io/yaml_loader.py`, `io/schemas.py`, `io/config.py`, `io/writing.py`, `io/clock_writer.py`, `io/capture_writer.py`, `io/event_writer.py` | the reading of YAML, the validation against the schemas, the resolution of the configuration, and the writers of the clock entries, of the entries of the inbox and of the events |
 | Loading | `loader.py` | the loading of the files of a plan into its records, with the file and the repository of each record |
 | Resolution and placement | `recurrence.py`, `resolution.py`, `placement.py` | the reopening of a recurring task, the resolution of a logical target, and the place of each task in its work package, its family and the repository of its file |
 | Computed values | `status.py`, `performers.py`, `readiness.py`, `target_output.py`, `time_spent.py` | the values that `tracking` computes from the records, given an explicit day or moment |
@@ -41,4 +41,8 @@ Each computed value and each check receives the loaded plan and an explicit day 
 
 ## Writing
 
-The clock writer `io/clock_writer.py` is the only module that writes the files of a plan. The clock writer appends one line to the list `entries` of the clock file of the month, and creates that file when the month has no clock file. The clock writer refuses a file whose list `entries` is not the last key, so that it never rewrites a file whose layout the user changed. The clock writer parses its result back before it replaces the file through a temporary file in the same folder. The rest of the file, comments included, keeps its text.
+Three writers of `io/` write the files of a plan, and the command line calls only the clock writer. The module `io/writing.py` holds the steps that the three writers share. A writer reads the bytes of its file once, and validates its new content against the schema that the key `_schema` of the file names. Immediately before the rename, the writer reads the file again, and refuses to write when the file changed since its first read. Then the new content replaces the file through a temporary file in the same folder. The writer removes that temporary file on every failure.
+
+The clock writer `io/clock_writer.py` and the writer of the capture files `io/capture_writer.py` append one line to the list `entries` of their file, and create the file when it is absent. Each refuses a file whose list `entries` is not the last key, so that the rest of the file, comments included, keeps its text.
+
+The writer of events `io/event_writer.py` appends one event to the list `events` of a task, a work package or a record of output. The writer rewrites the file through `ruamel.yaml` in round trip, with the indentation of the file. The writer refuses a rewrite that changes a line of the file beyond the insertion of the event, or whose content does not read back as the former content with the event appended.
