@@ -29,7 +29,7 @@ properties:
     description: the roadmap of the endeavor from its commitment, its ordered list of milestones
     $ref: 'urn:horai:schema:common:1#/$defs/milestones'
   events:
-    description: the events of the endeavor, any event but `reopened`, `released` and `retired`, among them `created`, `committed`, `paused`, `resumed`, `dropped` and `completed`; the drop of an endeavor states its `reason`
+    description: the events of the endeavor, any event but `reopened`, `released`, `retired`, `acknowledged` and `delegated`, among them `created`, `committed`, `paused`, `resumed`, `dropped` and `completed`; the drop of an endeavor states its `reason`
     $ref: 'urn:horai:schema:common:1#/$defs/events'
     items: {$ref: 'urn:horai:schema:common:1#/$defs/effort_event'}
   planning:

@@ -251,6 +251,12 @@ $defs:
       description: an event `reopened` on a record that states no `recurs`; only a recurring loose task records it
       required: [event]
       properties: {event: {const: reopened}}
+  no_performer_event:
+    description: an event of a record other than a task, which is neither `acknowledged` nor `delegated`
+    not:
+      description: an event `acknowledged` or `delegated` on a record other than a task; only a task has an acknowledgement and an assignee
+      required: [event]
+      properties: {event: {enum: [acknowledged, delegated]}}
   drop_reason:
     description: an event of a work package, of an endeavor record or of a one-shot deliverable, whose drop states its `reason`
     not:
@@ -259,10 +265,11 @@ $defs:
       properties: {event: {const: dropped}}
       not: {required: [reason]}
   effort_event:
-    description: an event of an effort, a work package, an endeavor record or a one-shot deliverable, any event but `reopened`, `released` and `retired`, whose drop states its `reason`
+    description: an event of an effort, a work package, an endeavor record or a one-shot deliverable, any event but `reopened`, `released`, `retired`, `acknowledged` and `delegated`, whose drop states its `reason`
     allOf:
       - {$ref: '#/$defs/no_standing_output_event'}
       - {$ref: '#/$defs/no_reopening'}
+      - {$ref: '#/$defs/no_performer_event'}
       - {$ref: '#/$defs/drop_reason'}
   standing_output_event:
     description: an event of a standing output, an asset or a deliverable of `completes` false, among `created`, `paused`, `resumed`, `released` and `retired` only, whose retirement states its `reason`
