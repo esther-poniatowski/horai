@@ -31,4 +31,4 @@ The team file is a record of type `horai:team@1`, as the decision on [explicit n
 
 When a member leaves, it remains declared, so that the tasks that name it remain valid.
 
-Whether a check reports the open tasks assigned to a member that has left is open, as the decision on [members and delegation](../adr/members-and-delegation.md) lists.
+`horai check` warns on each open task assigned to a member that has left, by the rule on the [tasks of a member who has left](../adr/tracking-and-planning.md#^member-left). The user then delegates the task again or drops it.

@@ -104,7 +104,7 @@ Every endeavor, standing output, work package and task keeps its history in a li
 - `reason`, its justification, which a rule may require, such as the drop of an endeavor;
 - `link`, a record that the event concerns, such as the record that replaces a dropped one.
 
-The events are `created`, `acknowledged`, `committed`, `started`, `deferred`, `delegated`, `paused`, `resumed`, `reduced`, `dropped`, `completed`, `reopened`, `released` and `retired`. The events `resumed`, `released` and `retired` apply to a standing output only, as the [events of a standing output](milestone.md#^standing-output-events) state. A recurring task records `reopened`, as its [reopening](../../specification/task-record.md#^reopened) states.
+The events are `created`, `acknowledged`, `committed`, `started`, `deferred`, `delegated`, `paused`, `resumed`, `reduced`, `dropped`, `completed`, `reopened`, `released` and `retired`. The events `released` and `retired` apply to a standing output only, as the [events of a standing output](milestone.md#^standing-output-events) state. The event `resumed` ends the pause of every record that admits `paused`, and a paused task is not ready until it is resumed, by the rule on the [owner of an event](../../adr/tracking-and-planning.md#^event-owner). A recurring task records `reopened`, as its [reopening](../../specification/task-record.md#^reopened) states.
 
 - **End of an effort and of an output.** The event `dropped` ends an effort that will not be carried out, started or not, and the event `started` records whether work began. The event `retired` ends a [standing output](output.md#^standing) whose service ends, such as a platform handed over.
 

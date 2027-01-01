@@ -3,14 +3,17 @@
 The package `horai` reads the YAML records of a plan, validates them against their schemas, and computes from them what the method defines: the state of each task, the time spent, the remaining work, the selection of the next task, and the views. This note states how the package is divided, so that a change finds its single place.
 
 > [!WARNING] Division to come
-> This note describes the code that the command line runs. The decision on [tracking and planning](../adr/tracking-and-planning.md) divides the package into two subpackages. The subpackage `horai.tracking` already holds four parts of `tracking`:
+> This note describes the code that the command line runs. The decision on [tracking and planning](../adr/tracking-and-planning.md) divides the package into two subpackages. The subpackage `horai.tracking` already holds the parts of `tracking`:
 >
 > - the records, in the folder `tracking/records/`;
 > - the loader, in the module `tracking/loader.py`;
 > - the reopening of a recurring task, in the module `tracking/recurrence.py`;
-> - the resolution of a target, in the module `tracking/resolution.py`.
+> - the resolution of a target, in the module `tracking/resolution.py`;
+> - the placement of each task in its work package, its family and the repository of its file, in the module `tracking/placement.py`;
+> - the computed values, in the modules `status.py`, `readiness.py`, `target_output.py`, `time_spent.py` and `performers.py` of `tracking/`;
+> - the checks, in the folder `tracking/checks/`: the references between records in `references.py`, the life of the records in `life.py`, the clock in `clock.py`, and their shared inputs in `context.py`.
 >
-> No command reads these parts yet. This note changes once the command line reads them.
+> The function `check_tracking` composes the loader and the checks of `tracking`, and the command `check` reads that composition. The other commands read the layers below, and this note changes as each of them moves to `tracking`.
 
 ## Layers
 

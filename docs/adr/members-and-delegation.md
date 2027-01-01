@@ -88,17 +88,17 @@ The kernel counted an automated agent to which work is handed as an [external pa
   - the [research profile](../profiles/research.md).
 - The decision on [cycles, horizons and operations](cycles-horizons-and-operations.md) amends this decision in place: every planning may read the events of members.
 - The decision on [dates and urgency](dates-and-urgency.md) amends this decision in place: `joined` and `left` become `joined_at` and `left_at`.
-- The decision on [tracking and planning](tracking-and-planning.md) amends this decision in place: the team file without the option Delegation, and the readiness computed by `tracking`.
+- The decision on [tracking and planning](tracking-and-planning.md) amends this decision in place: the team file without the option Delegation, the readiness computed by `tracking`, and the warning on the open tasks of a member who has left.
 - Eight notes remain to be restated with the kernel on the new objects:
   - the notes on task selection, the plannings, the views, the log, the file layout and the task record;
   - the procedures of the day planning and of the week planning.
 - The author replaced the watermark `acknowledged` of the entry of a day planning by a decision of a planning on each task of a member. A decision, and not a reading, then settles each task.
 - The decision on [decisions and events](decisions-and-events.md) amends this decision in place: the acknowledgement as the understanding of a task, the four decisions, the lists of the log entry and the events. The decision on [dates and urgency](dates-and-urgency.md) amends it in place by the name `follow_up_on`.
-- Twelve questions remain open:
+- Twelve questions were left open, of which two are settled:
   - whether the actor of the event `created` replaces the field `author`, settled on 2026-12-29: it does;
   - a claim of a task by its assignee, after a fresh read of the store;
   - which tasks a member completes, and which it only delivers to the acceptance of the user;
-  - a check that reports the open tasks assigned to a member that has left;
+  - a check that reports the open tasks assigned to a member that has left, settled on 2027-01-01: `horai check` warns on each of them, by the rule on the [tasks of a member who has left](tracking-and-planning.md#^member-left);
   - the rounds of a request, kept as a list when a check rejects an output;
   - the class of calibration of the delegated tasks;
   - a generic note of rules for agents, shipped with `horai` and linked by each project, with a fresh read before every write;
