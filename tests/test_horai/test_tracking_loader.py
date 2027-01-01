@@ -262,7 +262,7 @@ def test_hidden_folder_and_other_suffixes_are_not_searched(
     root = _plan_a(tmp_path)
     record = (
         "_schema: horai:asset@1\nid: {key}\ntitle: A notebook\ntype: notebook\n"
-        "events: [{{event: created, on: 2026-12-01}}]\n"
+        "events: [{{event: created, 'on': 2026-12-01}}]\n"
     )
     _write(root / "notes" / "notebook.yaml", record.format(key="notebook"))
     _write(root / ".hidden" / "hidden-notebook.yml", record.format(key="hidden-notebook"))
@@ -305,7 +305,7 @@ def test_store_of_another_name_is_reported_and_loaded(tmp_path: Path, schemas: S
     _write(
         root / "notes" / "_todo.yml",
         "_schema: horai:actions@1\ntasks:\n  read-notes:\n    action: Read the notes\n"
-        "    events: [{event: created, on: 2026-12-01}]\n",
+        "    events: [{event: created, 'on': 2026-12-01}]\n",
     )
     loaded, issues = _load(root, schemas)
     assert _rules(issues) == [("identifier/actions-file", "notes/_todo.yml", Severity.ERROR)]
@@ -321,7 +321,7 @@ def test_configuration_without_roots_reads_the_root_of_the_plan(
     _write(
         vault / "notes" / "TODO.yml",
         "_schema: horai:actions@1\ntasks:\n  vault-note:\n    action: Sort the notes\n"
-        "    events: [{event: created, on: 2026-12-01}]\n",
+        "    events: [{event: created, 'on': 2026-12-01}]\n",
     )
     configuration = vault / "horai.yml"
     configuration.write_text("_schema: horai:configuration@1\nplan: planning\n", encoding="utf-8")
@@ -338,7 +338,7 @@ def test_configuration_without_roots_reads_the_root_of_the_plan(
 
 ANOTHER_PLANNING = (
     "_schema: horai:actions@1\ntasks:\n  week-planning:\n    action: Another planning\n"
-    "    events: [{event: created, on: 2026-12-01}]\n"
+    "    events: [{event: created, 'on': 2026-12-01}]\n"
 )
 
 
@@ -386,7 +386,7 @@ def test_duplicate_identifier_of_an_output_excludes_every_holder(
         (
             "notes/TODO.yml",
             ANOTHER_PLANNING.replace(
-                "on: 2026-12-01}", "on: 2026-12-01, at: 2026-02-30T09:00+01:00}"
+                "'on': 2026-12-01}", "'on': 2026-12-01, at: 2026-02-30T09:00+01:00}"
             ),
             {
                 ("file/invalid-value", "notes/TODO.yml", "week-planning"),
@@ -525,9 +525,9 @@ def test_record_of_exclusions_holds_every_excluded_key(tmp_path: Path, schemas: 
         root / "notes" / "TODO.yml",
         "_schema: horai:actions@1\ntasks:\n"
         "  bad-task:\n    action: Break it\n    bogus: 1\n"
-        "    events: [{event: created, on: 2026-12-01}]\n"
+        "    events: [{event: created, 'on': 2026-12-01}]\n"
         "  write-common:\n    action: Write it twice\n"
-        "    events: [{event: created, on: 2026-12-01}]\n",
+        "    events: [{event: created, 'on': 2026-12-01}]\n",
     )
     team = root / "settings" / "team.yml"
     team.write_text(
@@ -566,9 +566,9 @@ def test_keys_of_an_excluded_store_are_recorded(tmp_path: Path, schemas: SchemaS
     _write(
         root / "notes" / "TODO.yml",
         "_schema: horai:actions@1\nbogus: 1\nwork_packages:\n  notes-package:\n"
-        "    output: Notes\n    events: [{event: created, on: 2026-12-01}]\n"
+        "    output: Notes\n    events: [{event: created, 'on': 2026-12-01}]\n"
         "    tasks:\n      sort-notes:\n        action: Sort them\n"
-        "        events: [{event: created, on: 2026-12-01}]\n",
+        "        events: [{event: created, 'on': 2026-12-01}]\n",
     )
     loaded, issues = _load(root, schemas)
     assert [(issue.rule, issue.path) for issue in issues] == [("schema/invalid", "notes/TODO.yml")]
@@ -579,7 +579,7 @@ def test_keys_of_an_excluded_store_are_recorded(tmp_path: Path, schemas: SchemaS
 
 NOTES_STORE = (
     "_schema: horai:actions@1\ntasks:\n  sort-notes:\n    action: Sort the notes\n"
-    "    events: [{event: created, on: 2026-12-01}]\n"
+    "    events: [{event: created, 'on': 2026-12-01}]\n"
 )
 
 
@@ -615,7 +615,7 @@ def test_file_whose_first_key_is_another_key_is_skipped(tmp_path: Path, schemas:
 # --- Exclusion of an entry alone ---------------------------------------------------------------
 
 VALID_TASK = (
-    "  kept-task:\n    action: Keep this task\n    events: [{event: created, on: 2026-12-01}]\n"
+    "  kept-task:\n    action: Keep this task\n    events: [{event: created, 'on': 2026-12-01}]\n"
 )
 
 
@@ -630,7 +630,8 @@ def test_invalid_task_is_excluded_alone(tmp_path: Path, schemas: SchemaSet, key:
     names its key, and the valid task of the same store loads."""
     root = _plan_a(tmp_path)
     invalid = (
-        f"  {key}:\n    action: Break this task\n    events: [{{event: created, on: 2026-12-01}}]\n"
+        f"  {key}:\n    action: Break this task\n"
+        "    events: [{event: created, 'on': 2026-12-01}]\n"
     )
     if key == "bad-task":
         invalid += "    bogus: 1\n"
@@ -706,9 +707,9 @@ def test_invalid_task_of_a_work_package_excludes_its_work_package(
     """A task nested in a work package belongs to the entry of that work package."""
     root = _plan_a(tmp_path)
     package = (
-        "  notes-package:\n    output: Notes\n    events: [{event: created, on: 2026-12-01}]\n"
+        "  notes-package:\n    output: Notes\n    events: [{event: created, 'on': 2026-12-01}]\n"
         "    tasks:\n      broken-nested:\n        action: Break it\n        bogus: 1\n"
-        "        events: [{event: created, on: 2026-12-01}]\n"
+        "        events: [{event: created, 'on': 2026-12-01}]\n"
     )
     _store(root, package, top="work_packages")
     loaded, issues = _load(root, schemas)

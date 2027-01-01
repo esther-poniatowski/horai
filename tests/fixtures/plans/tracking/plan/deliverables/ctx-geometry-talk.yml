@@ -6,4 +6,4 @@ completes: true
 derived_from: {id: ctx-geometry}
 acceptance_criteria: [The talk is given]
 events:
-  - {event: created, on: 2026-12-01}
+  - {event: created, 'on': 2026-12-01}

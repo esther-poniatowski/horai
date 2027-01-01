@@ -6,7 +6,7 @@ from __future__ import annotations
 import os
 import shutil
 from collections.abc import Callable
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -200,7 +200,9 @@ def test_empty_inbox_becomes_a_block_list(plan: Path, schemas: SchemaSet) -> Non
         ("[not a list]", "'[not a list]'"),
         ("yes", "'yes'"),
         ("null", "'null'"),
-        ("2026-12-01", "'2026-12-01'"),
+        ("2026-12-01", "2026-12-01"),
+        ("2026-12-31 10:00:00", "'2026-12-31 10:00:00'"),
+        ("on", "'on'"),
         ("10:00", "'10:00'"),
         ("42", "'42'"),
         ("it's the editor's turn: reply", "'it''s the editor''s turn: reply'"),
@@ -211,15 +213,17 @@ def test_empty_inbox_becomes_a_block_list(plan: Path, schemas: SchemaSet) -> Non
 def test_text_of_an_entry_reads_back_as_the_same_string(
     plan: Path, schemas: SchemaSet, text: str, written: str
 ) -> None:
-    """The text is written plain when every reader reads the plain form as that text, and quoted
-    otherwise; it reads back as the same string through the reader of `tracking` and PyYAML."""
+    """The text is written plain when every reader reads the plain form alike, and quoted
+    otherwise; it reads back as the same string through the reader of `tracking`, and as the same
+    text through PyYAML, which reads a day as a date whose ISO form is that day."""
     path = plan / "capture" / "inbox.yml"
     before = path.read_text()
     append_inbox_entry(plan, text, schemas=schemas)
     after = path.read_text()
     assert after == before + f"  - {written}\n"
     assert load_yaml(after)["entries"][-1] == text
-    assert yaml.safe_load(after)["entries"][-1] == text
+    reading = yaml.safe_load(after)["entries"][-1]
+    assert (reading.isoformat() if isinstance(reading, date) else reading) == text
 
 
 def _other_key_last(path: Path) -> None:

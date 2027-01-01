@@ -3,4 +3,4 @@ tasks:
   draft-readme:
     action: Draft the readme of the tool
     events:
-      - {event: created, on: 2026-12-06, by: user}
+      - {event: created, 'on': 2026-12-06, by: user}

@@ -3,4 +3,4 @@ id: analysis-tool
 title: Analysis tool
 type: tool
 events:
-  - {event: created, on: 2026-11-01, by: user}
+  - {event: created, 'on': 2026-11-01, by: user}

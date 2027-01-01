@@ -4,4 +4,4 @@ tasks:
     action: Sketch the figures of the survey
     serves: {id: survey-article}
     events:
-      - {event: created, on: 2026-12-02, by: user}
+      - {event: created, 'on': 2026-12-02, by: user}

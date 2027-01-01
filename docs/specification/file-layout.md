@@ -62,7 +62,7 @@ The records lie in YAML files, and the record notes document their fields. The r
 
 ## Example
 
-A store of actions holds its work packages under `work_packages`, its loose tasks under `tasks` and its waits under `waits`. The example holds a loose task, committed by the week planning of 2026-11-09, and a wait that no request opens. The task states no author and no assignee, since both follow from its events, by the rule on [performers](../adr/tracking-and-planning.md#^performers). The field `in` of an event names the entry of the log of plannings as `<date>/<cycle>`, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states.
+A store of actions holds its work packages under `work_packages`, its loose tasks under `tasks` and its waits under `waits`. The example holds a loose task, committed by the week planning of 2026-11-09, and a wait that no request opens. The task states no author and no assignee, since both follow from its events, by the rule on [performers](../adr/tracking-and-planning.md#^performers). The field `in` of an event names the entry of the log of plannings as `<date>/<cycle>`, as the decision on [cycles, horizons and operations](../adr/cycles-horizons-and-operations.md) states. Each event holds its key `on` in the quoted form `'on'`, as the decision on [explicit names](../adr/explicit-names.md) states.
 
 ```yaml
 _schema: horai:actions@1
@@ -72,9 +72,9 @@ tasks:
     activity: training
     risk: {level: medium, reason: the chapter may need a prerequisite}
     events:
-      - {event: created, on: 2026-11-06, by: user}
-      - {event: committed, on: 2026-11-09, by: user, in: 2026-11-09/week}
-      - {event: started, on: 2026-11-12, by: user}
+      - {event: created, 'on': 2026-11-06, by: user}
+      - {event: committed, 'on': 2026-11-09, by: user, in: 2026-11-09/week}
+      - {event: started, 'on': 2026-11-12, by: user}
 waits:
   dataset-release:
     party: consortium

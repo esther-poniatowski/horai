@@ -24,8 +24,8 @@ milestones:
       estimate: PT20H
       decides: [continue, drop]
 events:
-  - {event: created, on: 2026-11-01, by: user}
-  - {event: committed, on: 2026-11-02, by: user, in: 2026-11-02/season}
+  - {event: created, 'on': 2026-11-01, by: user}
+  - {event: committed, 'on': 2026-11-02, by: user, in: 2026-11-02/season}
 planning:
   indicators:
     citations: {description: citations of the article}

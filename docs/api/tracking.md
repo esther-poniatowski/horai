@@ -348,6 +348,10 @@ PyYAML follows YAML 1.1, which reads `2026-11-13` as a date, `10:00` as the inte
 schemas validate, so this loader keeps such scalars as strings. It resolves only `true` and
 `false` as booleans, and only decimal numbers as integers and floats.
 
+Other readers of the same files follow YAML 1.1 or YAML 1.2. A writer therefore writes a scalar
+plain only when every reader reads it alike, and quotes it otherwise, so that `on`, the day of an
+event, is written `'on'`; horai check warns on a plain scalar that readers read apart.
+
 <a id="horai.tracking.io.yaml_loader.CoreLoader"></a>
 
 ### *class* horai.tracking.io.yaml_loader.CoreLoader(stream)
@@ -371,6 +375,69 @@ Parse a YAML document with the scalar types of the YAML 1.2 core schema.
 ```pycon
 >>> load_yaml("day: 2026-11-13\nstart: 10:00\nanswer: no\nrisk: true")
 {'day': '2026-11-13', 'start': '10:00', 'answer': 'no', 'risk': True}
+```
+
+<a id="horai.tracking.io.yaml_loader.reads_alike"></a>
+
+### horai.tracking.io.yaml_loader.reads_alike(text)
+
+Whether the plain scalar text reads as one value under the reader of tracking, a reader
+of YAML 1.1 and a reader of YAML 1.2.
+
+A day or a moment in ISO form is exempt: a reader that gives it a date object keeps its text,
+which the consumer writes back in ISO form. Any other difference loses the text, such as the
+boolean that YAML 1.1 gives to `on`, `yes` or `off`, the integer 600 that it gives to
+`10:00`, or the moment that it gives to `2026-12-31 10:00:00`, whose ISO form holds a `T`.
+
+### Examples
+
+```pycon
+>>> texts = ["Call Ana", "2026-12-01", "on", "no", "10:00", "017", "2026-12-31 10:00:00"]
+>>> [reads_alike(text) for text in texts]
+[True, True, False, False, False, False, False]
+```
+
+<a id="horai.tracking.io.yaml_loader.writes_plain"></a>
+
+### horai.tracking.io.yaml_loader.writes_plain(text)
+
+Whether the string text can be written as a plain scalar: it reads back as the string
+text under the reader of tracking, and as the same value under every other reader.
+
+### Examples
+
+```pycon
+>>> [writes_plain(text) for text in ["Call Ana", "2026-12-01", "on", "a: b", "null"]]
+[True, True, False, False, False]
+```
+
+<a id="horai.tracking.io.yaml_loader.scalar"></a>
+
+### horai.tracking.io.yaml_loader.scalar(text)
+
+Write text as a YAML scalar that every reader reads back as text: plain when possible,
+else in single quotes, or in double quotes when the text holds a character that single quotes
+cannot hold.
+
+### Examples
+
+```pycon
+>>> [scalar(text) for text in ["Call Ana", "on", "it's: done", "tab\there"]]
+['Call Ana', "'on'", "'it''s: done'", '"tab\\there"']
+```
+
+<a id="horai.tracking.io.yaml_loader.unportable_scalars"></a>
+
+### horai.tracking.io.yaml_loader.unportable_scalars(text)
+
+Return the plain scalars of the YAML document text, keys and values, that do not read
+alike under every reader, each once, in the order of the document.
+
+### Examples
+
+```pycon
+>>> unportable_scalars("events:\n  - {event: completed, on: 2026-12-01}\n  - {'on': x}\n")
+['on']
 ```
 
 <a id="module-horai.tracking.io.schemas"></a>
@@ -695,7 +762,9 @@ Parse text with the YAML reader of tracking, validate it against the schema that
 
 Replace path by text through a temporary file in the same folder and a rename.
 
-The temporary file takes the permissions of the file that it replaces. Immediately before the
+The temporary file takes the permissions of the file that it replaces, or, for a new file, the
+permissions that the umask of the process gives to a file that it creates, since mkstemp
+creates its temporary file readable by its owner alone. Immediately before the
 rename, the file is read again and compared with original, the bytes first read, or None
 when the file was absent. An edit saved between that read and the rename is not detected.
 
@@ -765,9 +834,9 @@ Writing of the capture files whose list entries holds one line of text per entry
 The inbox receives the work that arises during a block, one line of authored text per entry. An
 entry is appended as one line to the list entries of the file, in the form of the clock entries,
 so that the rest of the file, comments included, is left as written. The text is written as a YAML
-scalar that reads back as the same string: plain when every YAML reader reads the plain form as
-that string, and quoted otherwise, such as a text that holds `: `` or `` #`, starts with `-`
-or `{`, or reads as a boolean, a null or a date.
+scalar that reads back as the same string: plain when every YAML reader reads the plain form alike,
+a day or a moment included, and quoted otherwise, such as a text that holds `: `` or `` #`,
+starts with `-` or `{`, or reads as a boolean or a null.
 
 <a id="horai.tracking.io.capture_writer.INBOX_PLACE"></a>
 

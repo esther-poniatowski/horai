@@ -4,9 +4,9 @@ title: Horai
 type: software
 completes: false
 events:
-  - {event: created, on: 2026-11-01, by: user}
-  - {event: paused, on: 2026-11-20}
-  - {event: resumed, on: 2026-12-01}
+  - {event: created, 'on': 2026-11-01, by: user}
+  - {event: paused, 'on': 2026-11-20}
+  - {event: resumed, 'on': 2026-12-01}
 planning:
   indicators:
     open-defects: {description: open defects, bound: at_most, level: 5}

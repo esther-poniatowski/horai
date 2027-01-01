@@ -4,62 +4,22 @@ Writing of the capture files whose list `entries` holds one line of text per ent
 The inbox receives the work that arises during a block, one line of authored text per entry. An
 entry is appended as one line to the list `entries` of the file, in the form of the clock entries,
 so that the rest of the file, comments included, is left as written. The text is written as a YAML
-scalar that reads back as the same string: plain when every YAML reader reads the plain form as
-that string, and quoted otherwise, such as a text that holds ``: `` or `` #``, starts with ``-``
-or ``{``, or reads as a boolean, a null or a date.
+scalar that reads back as the same string: plain when every YAML reader reads the plain form alike,
+a day or a moment included, and quoted otherwise, such as a text that holds ``: `` or `` #``,
+starts with ``-`` or ``{``, or reads as a boolean or a null.
 """
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
-
-import yaml
-from ruamel.yaml import YAML
-from ruamel.yaml.error import YAMLError as RuamelError
 
 from ..formats import CENTRAL_FILES, INBOX
 from .schemas import SchemaSet
 from .writing import InvalidResultError, append_entry
-from .yaml_loader import load_yaml
+from .yaml_loader import scalar
 
 INBOX_PLACE = next(place for place, schema_id in CENTRAL_FILES.items() if schema_id == INBOX)
 """The place of the inbox in the central folder of a plan."""
-
-_RUAMEL = YAML(typ="safe", pure=True)
-
-
-def _reads_back(text: str) -> bool:
-    """Whether the plain scalar `text`, as an item of a block list, reads as the string `text`
-    through the reader of `tracking`, a reader of YAML 1.1 and a reader of YAML 1.2.
-
-    Examples
-    --------
-    >>> [_reads_back(text) for text in ["Call Ana", "yes", "a: b", "2026-12-01"]]
-    [True, False, False, False]
-    """
-    document = f"- {text}\n"
-    try:
-        readings = [load_yaml(document), yaml.safe_load(document), _RUAMEL.load(document)]
-    except (yaml.YAMLError, RuamelError, ValueError):
-        return False
-    return all(reading == [text] for reading in readings)
-
-
-def _scalar(text: str) -> str:
-    """Write `text` as a YAML scalar that reads back as `text`: plain when possible, else in single
-    quotes, or in double quotes when the text holds a character that single quotes cannot hold.
-
-    Examples
-    --------
-    >>> [_scalar(text) for text in ["Call Ana", "null", "it's: done", "tab\\there"]]
-    ['Call Ana', "'null'", "'it''s: done'", '"tab\\\\there"']
-    """
-    if _reads_back(text):
-        return text
-    if text.isprintable():
-        return "'" + text.replace("'", "''") + "'"
-    return json.dumps(text, ensure_ascii=False)
 
 
 def append_text_entry(
@@ -85,7 +45,7 @@ def append_text_entry(
     append_entry(
         path,
         f"_schema: {schema_id}\nentries:\n",
-        f"  - {_scalar(text)}\n",
+        f"  - {scalar(text)}\n",
         SchemaSet.load() if schemas is None else schemas,
         expected=text,
     )

@@ -11,7 +11,7 @@ from .cli_support import changed, copy_plan_a, edit, freeze, run, snapshot
 TODO = Path("plan") / "TODO.yml"
 CLOCK = Path("log") / "clock" / "2026-12.yml"
 CHOOSE_DIALECT_LAST = (
-    "          - {event: acknowledged, on: 2026-12-29, by: user, as: understood}\n"
+    "          - {event: acknowledged, 'on': 2026-12-29, by: user, as: understood}\n"
 )
 
 
@@ -31,7 +31,7 @@ def test_first_start_appends_started_then_the_clock_entry(plan: Path) -> None:
     assert first.stdout == (
         "started choose-dialect (plan/TODO.yml)\nstarted choose-dialect (log/clock/2026-12.yml)\n"
     )
-    started = "          - {event: started, on: 2026-12-31, at: 2026-12-31T09:00+01:00}\n"
+    started = "          - {event: started, 'on': 2026-12-31, at: 2026-12-31T09:00+01:00}\n"
     assert CHOOSE_DIALECT_LAST + started in (plan / TODO).read_text()
     assert run(plan, "stop", "--at", "10:00").exit_code == 0
     events = (plan / TODO).read_text()
@@ -63,7 +63,7 @@ def test_start_without_at_takes_the_current_minute(plan: Path) -> None:
     """Without `--at`, the mark and the event `started` take the current moment to the minute."""
     assert run(plan, "start", "ctx-exploration").exit_code == 0
     assert (
-        "      - {event: started, on: 2026-12-31, at: 2026-12-31T12:00+01:00}\n"
+        "      - {event: started, 'on': 2026-12-31, at: 2026-12-31T12:00+01:00}\n"
         in (plan / TODO).read_text()
     )
     assert (
@@ -109,19 +109,19 @@ def test_refused_clock_entry_names_the_event_already_written(plan: Path) -> None
     result = run(plan, "start", "choose-dialect", "--at", "09:00")
     assert result.exit_code == 2
     assert "already written: started choose-dialect (plan/TODO.yml)" in result.stderr
-    assert "- {event: started, on: 2026-12-31" in (plan / TODO).read_text()
+    assert "- {event: started, 'on': 2026-12-31" in (plan / TODO).read_text()
 
 
 def test_start_of_a_reopened_recurring_task_records_the_reopening(plan: Path) -> None:
     """The rule `week` opened `week-planning` again on 2026-12-28: without `reopened` in the file,
     `start` appends `reopened` on that day, then `started`, then the clock entry."""
-    edit(plan / TODO, "      - {event: reopened, on: 2026-12-28}\n", "")
+    edit(plan / TODO, "      - {event: reopened, 'on': 2026-12-28}\n", "")
     result = run(plan, "start", "week-planning", "--at", "09:00")
     assert result.exit_code == 0, result.stderr
     assert (
-        "      - {event: completed, on: 2026-12-21}\n"
-        "      - {event: reopened, on: 2026-12-28}\n"
-        "      - {event: started, on: 2026-12-31, at: 2026-12-31T09:00+01:00}\n"
+        "      - {event: completed, 'on': 2026-12-21}\n"
+        "      - {event: reopened, 'on': 2026-12-28}\n"
+        "      - {event: started, 'on': 2026-12-31, at: 2026-12-31T09:00+01:00}\n"
     ) in (plan / TODO).read_text()
 
 

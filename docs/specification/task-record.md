@@ -108,7 +108,7 @@ Deferred work, and work that another performer must do, enters the store of acti
 
 ## Wait
 
-A wait is a keyed record of a store of actions, under the mapping `waits`, beside the tasks of that store, as the decision on [wait records](../adr/wait-records.md) states. The request of a task opens a wait. A wait opened by no task records an event that the agent did not request, such as a dataset that others will release. A task that needs the response states `depends_on: [{on: {id: <identifier of the wait>}}]`, so that several tasks depend on one wait and none of them restates it. ^wait
+A wait is a keyed record of a store of actions, under the mapping `waits`, beside the tasks of that store, as the decision on [wait records](../adr/wait-records.md) states. The request of a task opens a wait. A wait opened by no task records an event that the agent did not request, such as a dataset that others will release. A task that needs the response states `depends_on: [{'on': {id: <identifier of the wait>}}]`, so that several tasks depend on one wait and none of them restates it. ^wait
 
 | Field | When it is required | Kind | Values | Source |
 | --- | --- | --- | --- | --- |

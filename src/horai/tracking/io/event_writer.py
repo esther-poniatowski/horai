@@ -51,7 +51,7 @@ from ruamel.yaml.util import load_yaml_guess_indent
 from ..formats import ACTIONS, ASSET, DELIVERABLE, ENDEAVOR, Family
 from .schemas import SchemaSet
 from .writing import LayoutError, RecordNotFoundError, read_original, replace_file, validate
-from .yaml_loader import load_yaml
+from .yaml_loader import load_yaml, writes_plain
 
 FORMATS: Mapping[Family, str] = MappingProxyType(
     {
@@ -73,22 +73,20 @@ Location = tuple[str, ...]
 
 
 class _Scalar(str):
-    """A string of the new event, written plain whenever the reader of `tracking` reads its plain
-    form as the same string, such as a day or a moment."""
+    """A string of the new event, a key or a value, written plain whenever every reader reads its
+    plain form alike, such as a day or a moment."""
 
 
 def _represent_scalar(representer: RoundTripRepresenter, data: _Scalar) -> Any:
-    """Represent `data` under the tag that `ruamel.yaml` resolves for its plain form, so that the
-    emitter writes a day unquoted, or as a string that the emitter quotes as needed."""
+    """Represent `data` plain, under the tag that `ruamel.yaml` resolves for its plain form, when
+    every reader reads that form alike; else in single quotes, as ``'on'``, or as a string that the
+    emitter quotes as needed when single quotes cannot hold it."""
     value = str(data)
-    try:
-        plain = load_yaml(value) == value
-    except yaml.YAMLError:
-        plain = False
-    tag = "tag:yaml.org,2002:str"
-    if plain:
+    if writes_plain(value):
         tag = representer.dumper.resolver.resolve(ScalarNode, value, (True, False))
-    return representer.represent_scalar(tag, value)
+        return representer.represent_scalar(tag, value)
+    style = "'" if value.isprintable() else None
+    return representer.represent_scalar("tag:yaml.org,2002:str", value, style=style)
 
 
 class _Representer(RoundTripRepresenter):
@@ -194,11 +192,11 @@ def _locate(path: Path, data: Any, family: Family, key: str) -> Location:
 
 def _node(value: Any) -> Any:
     """Return `value` as a node of the round trip: each mapping and each list in flow style, and
-    each string written plain when the reader of `tracking` reads it back unchanged."""
+    each string, a key or a value, written plain when every reader reads it alike."""
     if isinstance(value, str):
         return _Scalar(value)
     if isinstance(value, Mapping):
-        mapping = CommentedMap((name, _node(item)) for name, item in value.items())
+        mapping = CommentedMap((_node(name), _node(item)) for name, item in value.items())
         mapping.fa.set_flow_style()
         return mapping
     if isinstance(value, Sequence):

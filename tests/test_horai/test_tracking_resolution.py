@@ -96,9 +96,9 @@ def test_target_whose_record_lies_in_another_repository_is_missing(
         vault / "notes" / "TODO.yml",
         "_schema: horai:actions@1\ntasks:\n  cite-survey:\n    action: Cite the survey\n"
         "    serves: {id: survey-article}\n"
-        "    depends_on:\n      - {on: {repository: tool-repo, id: outline-survey}}\n"
-        "      - {on: {repository: lab-notes, id: outline-survey}}\n"
-        "    events: [{event: created, on: 2026-12-10}]\n",
+        "    depends_on:\n      - {'on': {repository: tool-repo, id: outline-survey}}\n"
+        "      - {'on': {repository: lab-notes, id: outline-survey}}\n"
+        "    events: [{event: created, 'on': 2026-12-10}]\n",
     )
     loaded, issues = _load(vault, schemas)
     assert issues == []

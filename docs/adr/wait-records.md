@@ -19,7 +19,7 @@ The decision on [keyed records, groups of fields and requests](keyed-records-gro
 - **Wait.** A wait is a keyed record of a store of actions, under the mapping `waits`, beside the tasks of that store. A wait states what it `expects`, the date of its follow-up in `follow_up_on`, and the date of the response in `received_on`.
 - **Opening.** A wait is opened by the request of a task, or by no task, for an event that the agent did not request.
 - **Request.** The request of a task names its wait, and keeps `party`, `sent_on`, `fallback_by` and `review`. A request addressed to a member names its wait in the same way.
-- **Dependents.** A task that needs the response states `depends_on: [{on: {id: <key of the wait>}}]`, a logical target, by the rule on [references](tracking-and-planning.md#^references).
+- **Dependents.** A task that needs the response states `depends_on: [{'on': {id: <key of the wait>}}]`, a logical target, by the rule on [references](tracking-and-planning.md#^references).
 
 ## Constraints that decide the design
 

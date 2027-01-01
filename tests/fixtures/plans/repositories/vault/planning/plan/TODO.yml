@@ -5,4 +5,4 @@ tasks:
     serves: overhead
     recurs: week
     events:
-      - {event: created, on: 2026-11-02, by: user}
+      - {event: created, 'on': 2026-11-02, by: user}

@@ -53,7 +53,7 @@ from .formats import (
 )
 from .io.config import CONFIG_SCHEMA, Configuration, is_excluded, missing_root_issues
 from .io.schemas import SchemaSet
-from .io.yaml_loader import load_yaml
+from .io.yaml_loader import load_yaml, scalar, unportable_scalars
 from .issues import Issue, Severity
 from .records.actors import Member, Party
 from .records.captures import Ideas, Inbox
@@ -289,7 +289,8 @@ class _Loading:  # pylint: disable=too-many-instance-attributes
         self.loaded.add(path)
         relative = self.relative(path)
         try:
-            data = load_yaml(path.read_text(encoding="utf-8"))
+            text = path.read_text(encoding="utf-8")
+            data = load_yaml(text)
         except (OSError, UnicodeDecodeError, yaml.YAMLError) as error:
             message = f"cannot be read as YAML: {error}"
             self.issues.append(Issue("file/unreadable", message, relative))
@@ -297,6 +298,12 @@ class _Loading:  # pylint: disable=too-many-instance-attributes
         if not isinstance(data, dict):
             self.issues.append(Issue("file/not-a-record", "the file must hold a mapping", relative))
             return None
+        for value in unportable_scalars(text):
+            message = (
+                f"the plain scalar {value} reads as another value under YAML 1.1 or YAML 1.2; "
+                f"write it {scalar(value)}"
+            )
+            self.issues.append(Issue("yaml/not-portable", message, relative, "", Severity.WARNING))
         return data
 
     def expected(self, path: Path, schema_id: str) -> None:

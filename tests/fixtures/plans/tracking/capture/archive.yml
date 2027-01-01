@@ -3,4 +3,4 @@ tasks:
   old-reading:
     action: Read the old survey
     events:
-      - {event: created, on: 2026-09-01}
+      - {event: created, 'on': 2026-09-01}

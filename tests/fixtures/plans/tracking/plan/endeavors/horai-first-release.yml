@@ -9,8 +9,8 @@ milestones:
     acceptance_criteria: [The schemas of tracking validate plan A]
     reached_by: agent
 events:
-  - {event: created, on: 2026-12-14, by: user}
-  - {event: committed, on: 2026-12-14, by: user, in: 2026-12-14/season}
+  - {event: created, 'on': 2026-12-14, by: user}
+  - {event: committed, 'on': 2026-12-14, by: user, in: 2026-12-14/season}
 planning:
   indicators:
     commands-done: {description: commands of the first release implemented}

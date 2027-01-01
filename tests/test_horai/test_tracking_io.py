@@ -154,7 +154,7 @@ STORE = """_schema: horai:actions@1
 tasks:
   {key}:
     action: Do the work of {key}
-    events: [{{event: created, on: 2026-12-01}}]
+    events: [{{event: created, 'on': 2026-12-01}}]
 """
 
 

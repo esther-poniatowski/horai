@@ -4,7 +4,7 @@ title: Tool suite
 type: tool
 aim: tooling
 events:
-  - {event: created, on: 2026-10-01, by: user}
+  - {event: created, 'on': 2026-10-01, by: user}
 planning:
   indicators:
     tools-released: {description: released tools, bound: at_least, level: 3, per: P1Y, alert: 4}

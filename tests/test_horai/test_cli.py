@@ -256,8 +256,8 @@ def test_start_rejects_unknown_or_completed_tasks(
 def test_start_refuses_a_completed_work_package(plan_a_folder: Path) -> None:
     """A work package whose last event is `completed` is refused with 2, as a completed task is."""
     path = plan_a_folder / "plan" / "TODO.yml"
-    created = "      - {event: created, on: 2026-12-01}\n    tasks:\n      fit-model:\n"
-    completed = "      - {event: completed, on: 2026-12-20}\n    tasks:\n      fit-model:\n"
+    created = "      - {event: created, 'on': 2026-12-01}\n    tasks:\n      fit-model:\n"
+    completed = "      - {event: completed, 'on': 2026-12-20}\n    tasks:\n      fit-model:\n"
     text = path.read_text()
     assert text.count(created) == 1
     path.write_text(text.replace(created, created.split("    tasks:", maxsplit=1)[0] + completed))

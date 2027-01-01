@@ -4,4 +4,4 @@ title: Survey article
 type: article
 acceptance_criteria: [Accepted by the journal]
 events:
-  - {event: created, on: 2026-12-01, by: user}
+  - {event: created, 'on': 2026-12-01, by: user}

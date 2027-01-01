@@ -6,11 +6,11 @@ work_packages:
     milestone: schemas
     acceptance_criteria: [Plan A validates]
     depends_on:
-      - {on: {id: dataset-release}, because: the fixtures use the released data}
+      - {'on': {id: dataset-release}, because: the fixtures use the released data}
     supplied_by: consortium
     events:
-      - {event: created, on: 2026-12-14, by: user}
-      - {event: committed, on: 2026-12-15, by: user, in: 2026-12-15/round}
+      - {event: created, 'on': 2026-12-14, by: user}
+      - {event: committed, 'on': 2026-12-15, by: user, in: 2026-12-15/round}
     planning:
       predictability: routine
       budget: PT6H
@@ -27,15 +27,15 @@ work_packages:
         ready_from: 2026-12-29
         intended_by: 2026-12-30
         depends_on:
-          - {on: {id: conditional-form}, because: the definitions use the chosen form}
+          - {'on': {id: conditional-form}, because: the definitions use the chosen form}
         steps:
           - {action: Write the event, done: true}
           - {action: Write the task, details: The generic task with every group}
         events:
-          - {event: created, on: 2026-12-14, by: user}
-          - {event: delegated, on: 2026-12-29, by: user, to: {member: coder}}
+          - {event: created, 'on': 2026-12-14, by: user}
+          - {event: delegated, 'on': 2026-12-29, by: user, to: {member: coder}}
           - {event: started, at: 2026-12-29T10:00+01:00, by: coder}
-          - {event: delegated, on: 2026-12-30, by: coder, to: user, reason: the coder needs a decision}
+          - {event: delegated, 'on': 2026-12-30, by: coder, to: user, reason: the coder needs a decision}
         planning:
           scheduled_for: 2026-12-29
           budget: PT2H
@@ -47,24 +47,24 @@ work_packages:
         chosen: if and then
         rationale: The standard keywords are checked by every validator.
         events:
-          - {event: created, on: 2026-12-29, by: coder}
-          - {event: acknowledged, on: 2026-12-29, by: user, as: understood}
+          - {event: created, 'on': 2026-12-29, by: coder}
+          - {event: acknowledged, 'on': 2026-12-29, by: user, as: understood}
   ctx-exploration:
     question: Does the geometry hold across contexts?
     serves: {id: ctx-geometry}
     events:
-      - {event: created, on: 2026-12-01}
+      - {event: created, 'on': 2026-12-01}
     tasks:
       fit-model:
         question: Which kernel fits the data?
         answer: The spectral kernel fits best.
         details: See the notebook.
         depends_on:
-          - {on: {repository: repo1, id: kernel-survey}, because: the survey lists the kernels}
+          - {'on': {repository: repo1, id: kernel-survey}, because: the survey lists the kernels}
         events:
-          - {event: created, on: 2026-12-01}
-          - {event: delegated, on: 2026-12-01, by: user, to: {party: colleague-b}}
-          - {event: completed, on: 2026-12-03}
+          - {event: created, 'on': 2026-12-01}
+          - {event: delegated, 'on': 2026-12-01, by: user, to: {party: colleague-b}}
+          - {event: completed, 'on': 2026-12-03}
 tasks:
   week-planning:
     action: Hold the week planning
@@ -73,9 +73,9 @@ tasks:
     recurs: week
     trigger: schedule
     events:
-      - {event: created, on: 2026-11-02, by: user}
-      - {event: completed, on: 2026-12-21}
-      - {event: reopened, on: 2026-12-28}
+      - {event: created, 'on': 2026-11-02, by: user}
+      - {event: completed, 'on': 2026-12-21}
+      - {event: reopened, 'on': 2026-12-28}
   request-data:
     action: Request the dataset from the consortium
     activity: coordinating
@@ -89,9 +89,9 @@ tasks:
         wait: {id: dataset-reply}
       prepares: lab-meeting
     depends_on:
-      - {on: {id: horai-schemas}}
+      - {'on': {id: horai-schemas}}
     events:
-      - {event: created, on: 2026-12-09}
+      - {event: created, 'on': 2026-12-09}
     planning:
       proposed_for: week
       origin: request
@@ -107,8 +107,8 @@ tasks:
         wait: {id: coder-delivery}
         review: {test: The tests pass, accepted_on: 2026-12-28}
     events:
-      - {event: created, on: 2026-12-20}
-      - {event: dropped, on: 2026-12-28, reason: duplicate, link: {id: write-common}}
+      - {event: created, 'on': 2026-12-20}
+      - {event: dropped, 'on': 2026-12-28, reason: duplicate, link: {id: write-common}}
 waits:
   dataset-reply:
     expects: The dataset

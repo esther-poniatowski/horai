@@ -16,8 +16,8 @@ from .cli_support import changed, copy_plan_a, edit, freeze, run, snapshot
 
 TODO = Path("plan") / "TODO.yml"
 WRITE_COMMON_LAST = (
-    "          - {event: delegated, on: 2026-12-30, by: coder, to: user, reason: the coder needs a"
-    " decision}\n"
+    "          - {event: delegated, 'on': 2026-12-30, by: coder, to: user,"
+    " reason: the coder needs a decision}\n"
 )
 """The last event of the task `write-common`, after which an event of the task is appended."""
 
@@ -145,20 +145,20 @@ def test_complete_appends_the_day_alone_without_at(plan: Path) -> None:
     assert result.exit_code == 0, result.stderr
     assert result.stdout == "completed write-common (plan/TODO.yml)\n"
     text = (plan / TODO).read_text()
-    assert WRITE_COMMON_LAST + "          - {event: completed, on: 2026-12-31}\n" in text
+    assert WRITE_COMMON_LAST + "          - {event: completed, 'on': 2026-12-31}\n" in text
 
 
 @pytest.mark.parametrize(
     ("options", "written"),
     [
-        (["--at", "14:00"], "{event: completed, on: 2026-12-31, at: 2026-12-31T14:00+01:00}"),
+        (["--at", "14:00"], "{event: completed, 'on': 2026-12-31, at: 2026-12-31T14:00+01:00}"),
         (
             ["--date", "2026-12-30", "--at", "09:15"],
-            "{event: completed, on: 2026-12-30, at: 2026-12-30T09:15+01:00}",
+            "{event: completed, 'on': 2026-12-30, at: 2026-12-30T09:15+01:00}",
         ),
         (
             ["--at", "2026-12-29T18:00+01:00"],
-            "{event: completed, on: 2026-12-29, at: 2026-12-29T18:00+01:00}",
+            "{event: completed, 'on': 2026-12-29, at: 2026-12-29T18:00+01:00}",
         ),
     ],
     ids=["time-of-today", "time-of-the-day", "full-moment"],
@@ -199,8 +199,8 @@ def test_record_of_output_receives_its_event_in_its_own_file(plan: Path) -> None
         (plan / "plan/assets/tool-suite.yml")
         .read_text()
         .endswith(
-            "  - {event: created, on: 2026-10-01, by: user}\n"
-            "  - {event: released, on: 2026-12-31}\n"
+            "  - {event: created, 'on': 2026-10-01, by: user}\n"
+            "  - {event: released, 'on': 2026-12-31}\n"
             "planning:\n"
             "  indicators:\n"
             "    tools-released: {description: released tools, bound: at_least, level: 3,"
@@ -238,10 +238,12 @@ def test_drop_accepts_a_task_without_a_reason_and_writes_a_given_one(plan: Path)
     bare = run(plan, "drop", "choose-dialect")
     assert bare.exit_code == 0, bare.stderr
     text = (plan / TODO).read_text()
-    assert "as: understood}\n          - {event: dropped, on: 2026-12-31}\n" in text
+    assert "as: understood}\n          - {event: dropped, 'on': 2026-12-31}\n" in text
     reason = run(plan, "drop", "request-data", "--reason", "a duplicate")
     assert reason.exit_code == 0, reason.stderr
-    assert "- {event: dropped, on: 2026-12-31, reason: a duplicate}\n" in (plan / TODO).read_text()
+    assert (
+        "- {event: dropped, 'on': 2026-12-31, reason: a duplicate}\n" in (plan / TODO).read_text()
+    )
 
 
 def test_retire_requires_a_reason(plan: Path) -> None:
@@ -254,7 +256,7 @@ def test_acknowledge_writes_its_value_and_refuses_another(plan: Path) -> None:
     assert run(plan, "acknowledge", "write-common", "--as", "understood").exit_code == 0
     text = (plan / TODO).read_text()
     assert (
-        WRITE_COMMON_LAST + "          - {event: acknowledged, on: 2026-12-31, as: understood}\n"
+        WRITE_COMMON_LAST + "          - {event: acknowledged, 'on': 2026-12-31, as: understood}\n"
         in text
     )
     assert run(plan, "acknowledge", "write-common", "--as", "agreed").exit_code == 2
@@ -270,7 +272,7 @@ def test_delegate_names_the_map_of_its_performer(plan: Path, performer: str, wri
     """`--to` names a member, a party or the user, written with the key of its map."""
     result = run(plan, "delegate", "write-common", "--to", performer)
     assert result.exit_code == 0, result.stderr
-    line = f"          - {{event: delegated, on: 2026-12-31, to: {written}}}\n"
+    line = f"          - {{event: delegated, 'on': 2026-12-31, to: {written}}}\n"
     assert WRITE_COMMON_LAST + line in (plan / TODO).read_text()
 
 
@@ -320,7 +322,7 @@ def test_resume_applies_to_a_closed_record(plan: Path) -> None:
     """`resume`, which the schemas admit after every event, is written on a completed task."""
     result = run(plan, "resume", "fit-model")
     assert result.exit_code == 0, result.stderr
-    assert "          - {event: resumed, on: 2026-12-31}\n" in (plan / TODO).read_text()
+    assert "          - {event: resumed, 'on': 2026-12-31}\n" in (plan / TODO).read_text()
 
 
 def test_complete_refuses_a_task_whose_review_has_not_accepted_its_output(plan: Path) -> None:
@@ -329,7 +331,7 @@ def test_complete_refuses_a_task_whose_review_has_not_accepted_its_output(plan: 
     path = plan / TODO
     edit(
         path,
-        "      - {event: dropped, on: 2026-12-28, reason: duplicate, link: {id: write-common}}\n",
+        "      - {event: dropped, 'on': 2026-12-28, reason: duplicate, link: {id: write-common}}\n",
         "",
     )
     edit(
@@ -368,16 +370,16 @@ def test_complete_on_a_reopened_recurring_task_records_the_reopening_first(plan:
     """The rule `week` opened `week-planning` again on Monday 2026-12-28, after its completion of
     2026-12-21: `complete` appends `reopened` on the day of the rule, then `completed`."""
     path = plan / TODO
-    edit(path, "      - {event: reopened, on: 2026-12-28}\n", "")
+    edit(path, "      - {event: reopened, 'on': 2026-12-28}\n", "")
     result = run(plan, "complete", "week-planning")
     assert result.exit_code == 0, result.stderr
     assert result.stdout == (
         "reopened week-planning (plan/TODO.yml)\ncompleted week-planning (plan/TODO.yml)\n"
     )
     assert (
-        "      - {event: completed, on: 2026-12-21}\n"
-        "      - {event: reopened, on: 2026-12-28}\n"
-        "      - {event: completed, on: 2026-12-31}\n"
+        "      - {event: completed, 'on': 2026-12-21}\n"
+        "      - {event: reopened, 'on': 2026-12-28}\n"
+        "      - {event: completed, 'on': 2026-12-31}\n"
     ) in path.read_text()
 
 
@@ -425,7 +427,7 @@ def test_refused_event_writes_no_reopening(plan: Path) -> None:
     """Every refusal precedes the writes: a performer of no map refuses `delegate` on the reopened
     `week-planning` before its `reopened` is written."""
     path = plan / TODO
-    edit(path, "      - {event: reopened, on: 2026-12-28}\n", "")
+    edit(path, "      - {event: reopened, 'on': 2026-12-28}\n", "")
     before = path.read_text()
     result = run(plan, "delegate", "week-planning", "--to", "nobody")
     assert result.exit_code == 2

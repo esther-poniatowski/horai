@@ -94,7 +94,7 @@ When a command has already written an event before a refused write, its message 
 
 ### `check`
 
-The check validates every record of the plan against the schema of its format, then checks the files, the references between records, the life of each record and the clock log. When a record fails its schema, or when several records hold its identifier, the check reports an error and excludes the record from every computation. Each reference to such a record draws the warning `reference/excluded` instead of `reference/unresolved`. A file in a format of `planning`, or in a retired format, is not read, and draws a warning.
+The check validates every record of the plan against the schema of its format, then checks the files, the references between records, the life of each record and the clock log. When a record fails its schema, or when several records hold its identifier, the check reports an error and excludes the record from every computation. Each reference to such a record draws the warning `reference/excluded` instead of `reference/unresolved`. A file in a format of `planning`, or in a retired format, is not read, and draws a warning. The check reports the warning `yaml/not-portable` when a reader of YAML 1.1 or of YAML 1.2 reads a plain key or value as another value. The warning names the quoted form, such as `'on'` for the plain key `on`, since YAML 1.1 reads the plain `on` as the boolean true.
 
 The files are checked for their form and their place, and the breach of each of these rules is an error:
 

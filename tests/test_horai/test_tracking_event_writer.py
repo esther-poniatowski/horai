@@ -28,7 +28,7 @@ from horai.tracking.formats import Family
 
 PLAN_A = Path(__file__).parents[1] / "fixtures" / "plans" / "tracking"
 COMPLETED = {"event": "completed", "on": "2026-12-31"}
-COMPLETED_LINE = "{event: completed, on: 2026-12-31}"
+COMPLETED_LINE = "{event: completed, 'on': 2026-12-31}"
 
 
 @dataclass(frozen=True)
@@ -78,14 +78,14 @@ def _append(path: Path, family: Family, key: str, event: dict[str, Any], schemas
         (
             Family.TASK,
             "write-common",
-            "          - {event: delegated, on: 2026-12-30, by: coder, to: user,"
+            "          - {event: delegated, 'on': 2026-12-30, by: coder, to: user,"
             " reason: the coder needs a decision}\n",
         ),
-        (Family.TASK, "week-planning", "      - {event: reopened, on: 2026-12-28}\n"),
+        (Family.TASK, "week-planning", "      - {event: reopened, 'on': 2026-12-28}\n"),
         (
             Family.WORK_PACKAGE,
             "horai-schemas",
-            "      - {event: committed, on: 2026-12-15, by: user, in: 2026-12-15/round}\n",
+            "      - {event: committed, 'on': 2026-12-15, by: user, in: 2026-12-15/round}\n",
         ),
     ],
     ids=["task-of-a-work-package", "loose-task", "work-package"],
@@ -109,7 +109,7 @@ def test_record_of_a_store_receives_one_flow_line(
             Call(
                 "plan/deliverables/ctx-geometry.yml", Family.DELIVERABLE, "ctx-geometry", COMPLETED
             ),
-            "  - {event: committed, on: 2026-11-02, by: user, in: 2026-11-02/season}\n",
+            "  - {event: committed, 'on': 2026-11-02, by: user, in: 2026-11-02/season}\n",
             f"  - {COMPLETED_LINE}\n",
         ),
         (
@@ -119,8 +119,8 @@ def test_record_of_a_store_receives_one_flow_line(
                 "horai",
                 {"event": "released", "on": "2026-12-31", "at": "2026-12-31T18:00+01:00"},
             ),
-            "  - {event: resumed, on: 2026-12-01}\n",
-            "  - {event: released, on: 2026-12-31, at: 2026-12-31T18:00+01:00}\n",
+            "  - {event: resumed, 'on': 2026-12-01}\n",
+            "  - {event: released, 'on': 2026-12-31, at: 2026-12-31T18:00+01:00}\n",
         ),
         (
             Call(
@@ -129,8 +129,8 @@ def test_record_of_a_store_receives_one_flow_line(
                 "tool-suite",
                 {"event": "retired", "on": "2026-12-31", "reason": "replaced: by the new suite"},
             ),
-            "  - {event: created, on: 2026-10-01, by: user}\n",
-            "  - {event: retired, on: 2026-12-31, reason: 'replaced: by the new suite'}\n",
+            "  - {event: created, 'on': 2026-10-01, by: user}\n",
+            "  - {event: retired, 'on': 2026-12-31, reason: 'replaced: by the new suite'}\n",
         ),
         (
             Call(
@@ -139,8 +139,8 @@ def test_record_of_a_store_receives_one_flow_line(
                 "horai-first-release",
                 {"event": "paused", "on": "2026-12-31", "by": "user"},
             ),
-            "  - {event: committed, on: 2026-12-14, by: user, in: 2026-12-14/season}\n",
-            "  - {event: paused, on: 2026-12-31, by: user}\n",
+            "  - {event: committed, 'on': 2026-12-14, by: user, in: 2026-12-14/season}\n",
+            "  - {event: paused, 'on': 2026-12-31, by: user}\n",
         ),
     ],
     ids=["one-shot-deliverable", "standing-deliverable", "asset", "endeavor"],
@@ -165,8 +165,8 @@ def test_nested_values_of_an_event_are_flow_mappings(plan: Path, schemas: Schema
     before = path.read_text(encoding="utf-8")
     event = {"event": "delegated", "on": "2026-12-31", "to": {"member": "coder"}}
     after = _append(path, Family.TASK, "request-data", event, schemas)
-    anchor = "      - {event: created, on: 2026-12-09}\n"
-    line = "      - {event: delegated, on: 2026-12-31, to: {member: coder}}\n"
+    anchor = "      - {event: created, 'on': 2026-12-09}\n"
+    line = "      - {event: delegated, 'on': 2026-12-31, to: {member: coder}}\n"
     assert after == _after(before, anchor, line)
     assert load_yaml(after)["tasks"]["request-data"]["events"][-1] == event
 
@@ -177,14 +177,14 @@ def test_block_list_of_block_mappings_receives_a_block_mapping(
     """When the last sibling is a block mapping, the new event is a block mapping too."""
     path = plan / "plan" / "TODO.yml"
     flow = (
-        "      - {event: created, on: 2026-12-20}\n"
-        "      - {event: dropped, on: 2026-12-28, reason: duplicate, link: {id: write-common}}\n"
+        "      - {event: created, 'on': 2026-12-20}\n"
+        "      - {event: dropped, 'on': 2026-12-28, reason: duplicate, link: {id: write-common}}\n"
     )
     block = (
         "      - event: created\n"
-        "        on: 2026-12-20\n"
+        "        'on': 2026-12-20\n"
         "      - event: dropped\n"
-        "        on: 2026-12-28\n"
+        "        'on': 2026-12-28\n"
         "        reason: duplicate\n"
         "        link: {id: write-common}\n"
     )
@@ -194,7 +194,7 @@ def test_block_list_of_block_mappings_receives_a_block_mapping(
     before = path.read_text(encoding="utf-8")
     event = {"event": "paused", "on": "2026-12-31"}
     after = _append(path, Family.TASK, "review-code", event, schemas)
-    added = "      - event: paused\n        on: 2026-12-31\n"
+    added = "      - event: paused\n        'on': 2026-12-31\n"
     assert after == _after(before, "        link: {id: write-common}\n", added)
 
 
@@ -202,8 +202,8 @@ def test_block_list_of_block_mappings_receives_a_block_mapping(
     ("written", "expected"),
     [
         (
-            "    events: [{event: created, on: 2026-12-29, by: coder}]\n",
-            f"    events: [{{event: created, on: 2026-12-29, by: coder}}, {COMPLETED_LINE}]\n",
+            "    events: [{event: created, 'on': 2026-12-29, by: coder}]\n",
+            f"    events: [{{event: created, 'on': 2026-12-29, by: coder}}, {COMPLETED_LINE}]\n",
         ),
         ("    events: []\n", f"    events: [{COMPLETED_LINE}]\n"),
         ("    events:\n", f"    events:\n      - {COMPLETED_LINE}\n"),
@@ -217,8 +217,8 @@ def test_flow_or_empty_list_of_events_changes_its_one_line(
     path = plan / "plan" / "TODO.yml"
     events = (
         "        events:\n"
-        "          - {event: created, on: 2026-12-29, by: coder}\n"
-        "          - {event: acknowledged, on: 2026-12-29, by: user, as: understood}\n"
+        "          - {event: created, 'on': 2026-12-29, by: coder}\n"
+        "          - {event: acknowledged, 'on': 2026-12-29, by: user, as: understood}\n"
     )
     text = path.read_text(encoding="utf-8")
     assert text.count(events) == 1
@@ -239,7 +239,7 @@ def test_absent_list_of_events_becomes_the_last_key_of_the_record(
     """A task without a list `events` receives the key `events` after its last key, with a block
     list of one flow mapping."""
     path = plan / "plan" / "TODO.yml"
-    events = "    events:\n      - {event: created, on: 2026-12-09}\n"
+    events = "    events:\n      - {event: created, 'on': 2026-12-09}\n"
     text = path.read_text(encoding="utf-8")
     assert text.count(events) == 1
     path.write_text(text.replace(events, ""), encoding="utf-8")
@@ -254,9 +254,9 @@ def test_absent_list_of_events_becomes_the_last_key_of_the_record(
     [
         (
             "  weekly-review: {action: Hold the weekly review, serves: overhead,"
-            " events: [{event: created, on: 2026-11-02}]}\n",
+            " events: [{event: created, 'on': 2026-11-02}]}\n",
             "  weekly-review: {action: Hold the weekly review, serves: overhead,"
-            f" events: [{{event: created, on: 2026-11-02}}, {COMPLETED_LINE}]}}\n",
+            f" events: [{{event: created, 'on': 2026-11-02}}, {COMPLETED_LINE}]}}\n",
         ),
         (
             "  weekly-review: {action: Hold the weekly review}\n",
@@ -283,24 +283,24 @@ tasks:
   first:
     action: Write the first part  # the easy part
     events:
-      - {event: created, on: 2026-12-01}
+      - {event: created, 'on': 2026-12-01}
       # a comment after the events of first
   # The second task follows.
   second:
     action: Write the second part
     events:
-      - {event: created, on: 2026-12-02}  # created by hand
+      - {event: created, 'on': 2026-12-02}  # created by hand
   # The third task follows.
   third:
     action: Write the third part
     events:
       - event: created
-        on: 2026-12-03  # by hand
+        'on': 2026-12-03  # by hand
 
   fourth:
     action: Write the fourth part
     events:
-      - {event: created, on: 2026-12-04}
+      - {event: created, 'on': 2026-12-04}
 
 # A comment after the records.
 """
@@ -309,18 +309,18 @@ tasks:
 @pytest.mark.parametrize(
     ("key", "anchor", "added"),
     [
-        ("first", "      - {event: created, on: 2026-12-01}\n", f"      - {COMPLETED_LINE}\n"),
+        ("first", "      - {event: created, 'on': 2026-12-01}\n", f"      - {COMPLETED_LINE}\n"),
         (
             "second",
-            "      - {event: created, on: 2026-12-02}  # created by hand\n",
+            "      - {event: created, 'on': 2026-12-02}  # created by hand\n",
             f"      - {COMPLETED_LINE}\n",
         ),
         (
             "third",
-            "        on: 2026-12-03  # by hand\n",
-            "      - event: completed\n        on: 2026-12-31\n",
+            "        'on': 2026-12-03  # by hand\n",
+            "      - event: completed\n        'on': 2026-12-31\n",
         ),
-        ("fourth", "      - {event: created, on: 2026-12-04}\n", f"      - {COMPLETED_LINE}\n"),
+        ("fourth", "      - {event: created, 'on': 2026-12-04}\n", f"      - {COMPLETED_LINE}\n"),
     ],
     ids=["comment-after-the-list", "comment-of-the-line", "block-mapping", "last-record"],
 )
