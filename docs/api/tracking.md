@@ -226,13 +226,13 @@ writers, the checks and the computed values read this vocabulary here.
 
 <a id="horai.tracking.formats.CENTRAL_FILES"></a>
 
-### horai.tracking.formats.CENTRAL_FILES *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= mappingproxy({'settings/parties.yml': 'horai:parties@1', 'settings/team.yml': 'horai:team@1', 'capture/inbox.yml': 'horai:inbox@1', 'capture/ideas.yml': 'horai:ideas@1', 'capture/archive.yml': 'horai:archive@1'})*
+### horai.tracking.formats.CENTRAL_FILES *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= mappingproxy({'capture/archive.yml': 'horai:archive@1', 'capture/ideas.yml': 'horai:ideas@1', 'capture/inbox.yml': 'horai:inbox@1', 'settings/parties.yml': 'horai:parties@1', 'settings/team.yml': 'horai:team@1'})*
 
 The files of a fixed name of the central folder, each read under that name alone.
 
 <a id="horai.tracking.formats.CENTRAL_FOLDERS"></a>
 
-### horai.tracking.formats.CENTRAL_FOLDERS *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= mappingproxy({'plan/deliverables': 'horai:deliverable@1', 'plan/assets': 'horai:asset@1', 'plan/endeavors': 'horai:endeavor@1', 'log/clock': 'horai:clock-log@1'})*
+### horai.tracking.formats.CENTRAL_FOLDERS *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= mappingproxy({'log/clock': 'horai:clock-log@1', 'plan/assets': 'horai:asset@1', 'plan/deliverables': 'horai:deliverable@1', 'plan/endeavors': 'horai:endeavor@1'})*
 
 The folders of the central folder whose files hold one format each.
 
@@ -319,7 +319,7 @@ outside, since a field names them through their map or their roadmap.
 
 <a id="horai.tracking.formats.KEYED"></a>
 
-### horai.tracking.formats.KEYED *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Family](#horai.tracking.formats.Family)]]* *= mappingproxy({'horai:actions@1': mappingproxy({'work_packages': <Family.WORK_PACKAGE: 'work-package'>, 'tasks': <Family.TASK: 'task'>, 'waits': <Family.WAIT: 'wait'>}), 'horai:archive@1': mappingproxy({'tasks': <Family.ARCHIVED_TASK: 'archived-task'>}), 'horai:parties@1': mappingproxy({'parties': <Family.PARTY: 'party'>}), 'horai:team@1': mappingproxy({'members': <Family.MEMBER: 'member'>})})*
+### horai.tracking.formats.KEYED *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Family](#horai.tracking.formats.Family)]]* *= mappingproxy({'horai:actions@1': mappingproxy({'tasks': Family.TASK, 'waits': Family.WAIT, 'work_packages': Family.WORK_PACKAGE}), 'horai:archive@1': mappingproxy({'tasks': Family.ARCHIVED_TASK}), 'horai:parties@1': mappingproxy({'parties': Family.PARTY}), 'horai:team@1': mappingproxy({'members': Family.MEMBER})})*
 
 The keyed mappings at the top of each format, each with the family of its entries, whose invalid
 entries are excluded alone.
@@ -900,7 +900,7 @@ draws a refusal, never a silent rewrite.
 
 <a id="horai.tracking.io.event_writer.FORMATS"></a>
 
-### horai.tracking.io.event_writer.FORMATS *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[Family](#horai.tracking.formats.Family), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= mappingproxy({<Family.TASK: 'task'>: 'horai:actions@1', <Family.WORK_PACKAGE: 'work-package'>: 'horai:actions@1', <Family.DELIVERABLE: 'deliverable'>: 'horai:deliverable@1', <Family.ASSET: 'asset'>: 'horai:asset@1', <Family.ENDEAVOR: 'endeavor'>: 'horai:endeavor@1'})*
+### horai.tracking.io.event_writer.FORMATS *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[Family](#horai.tracking.formats.Family), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= mappingproxy({Family.ASSET: 'horai:asset@1', Family.DELIVERABLE: 'horai:deliverable@1', Family.ENDEAVOR: 'horai:endeavor@1', Family.TASK: 'horai:actions@1', Family.WORK_PACKAGE: 'horai:actions@1'})*
 
 The families whose records receive events, each with the format of the file that holds it.
 
