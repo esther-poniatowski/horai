@@ -134,6 +134,16 @@ def test_record_of_a_store_receives_one_flow_line(
         ),
         (
             Call(
+                "plan/assets/tool-suite.yml",
+                Family.ASSET,
+                "tool-suite",
+                {"event": "retired", "on": "2026-12-31", "reason": "replaced, then archived"},
+            ),
+            "  - {event: created, 'on': 2026-10-01, by: user}\n",
+            "  - {event: retired, 'on': 2026-12-31, reason: 'replaced, then archived'}\n",
+        ),
+        (
+            Call(
                 "plan/endeavors/horai-first-release.yml",
                 Family.ENDEAVOR,
                 "horai-first-release",
@@ -143,7 +153,13 @@ def test_record_of_a_store_receives_one_flow_line(
             "  - {event: paused, 'on': 2026-12-31, by: user}\n",
         ),
     ],
-    ids=["one-shot-deliverable", "standing-deliverable", "asset", "endeavor"],
+    ids=[
+        "one-shot-deliverable",
+        "standing-deliverable",
+        "asset",
+        "comma-in-a-flow-mapping",
+        "endeavor",
+    ],
 )
 def test_record_of_output_in_its_own_file_receives_one_flow_line(
     plan: Path, schemas: SchemaSet, call: Call, anchor: str, line: str

@@ -341,97 +341,121 @@ Input and output of horai: configuration, schemas, and the files of a plan.
 
 ### YAML loader
 
-Reading of YAML with the scalar types of the YAML 1.2 core schema.
+Reading and writing of YAML by the rule of the YAML scalars specification of Anagraphe.
 
-PyYAML follows YAML 1.1, which reads `2026-11-13` as a date, `10:00` as the integer 600 and
-`no` as false. The records of a plan hold dates, hours and durations as strings, which their
-schemas validate, so this loader keeps such scalars as strings. It resolves only `true` and
-`false` as booleans, and only decimal numbers as integers and floats.
-
-Other readers of the same files follow YAML 1.1 or YAML 1.2. A writer therefore writes a scalar
-plain only when every reader reads it alike, and quotes it otherwise, so that `on`, the day of an
-event, is written `'on'`; horai check warns on a plain scalar that readers read apart.
-
-<a id="horai.tracking.io.yaml_loader.CoreLoader"></a>
-
-### *class* horai.tracking.io.yaml_loader.CoreLoader(stream)
-
-Bases: `SafeLoader`
-
-A safe loader that resolves the scalar types of the YAML 1.2 core schema only.
-
-<a id="horai.tracking.io.yaml_loader.CoreLoader.yaml_implicit_resolvers"></a>
-
-#### yaml_implicit_resolvers *= {'': [('tag:yaml.org,2002:null', re.compile('^(?:~|null|Null|NULL|)$'))], '+': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '-': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '.': [('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '0': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '1': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '2': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '3': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '4': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '5': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '6': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '7': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '8': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], '9': [('tag:yaml.org,2002:int', re.compile('^[-+]?[0-9]+$')), ('tag:yaml.org,2002:float', re.compile('^[-+]?(?:\\\\.[0-9]+|[0-9]+(?:\\\\.[0-9]\*)?)(?:[eE][-+]?[0-9]+)?$'))], 'F': [('tag:yaml.org,2002:bool', re.compile('^(?:true|True|TRUE|false|False|FALSE)$'))], 'N': [('tag:yaml.org,2002:null', re.compile('^(?:~|null|Null|NULL|)$'))], 'T': [('tag:yaml.org,2002:bool', re.compile('^(?:true|True|TRUE|false|False|FALSE)$'))], 'f': [('tag:yaml.org,2002:bool', re.compile('^(?:true|True|TRUE|false|False|FALSE)$'))], 'n': [('tag:yaml.org,2002:null', re.compile('^(?:~|null|Null|NULL|)$'))], 't': [('tag:yaml.org,2002:bool', re.compile('^(?:true|True|TRUE|false|False|FALSE)$'))], '~': [('tag:yaml.org,2002:null', re.compile('^(?:~|null|Null|NULL|)$'))]}*
+The [YAML scalars specification](https://github.com/esther-poniatowski/anagraphe/blob/main/docs/specification/yaml-scalars.md)
+owns the rule, and `anagraphe_read` implements it. `load_yaml` reads a file by the core schema
+of YAML 1.2, so a day, an hour and `no` stay strings. `reads_alike` decides whether a reader of
+YAML 1.1 and a reader of YAML 1.2 give one plain scalar the same value. `scalar` returns the
+written form of a string, so that `on`, the day of an event, is written `'on'`. This module
+adds the check of `horai check`, which warns on each plain scalar that the two readers read
+apart.
 
 <a id="horai.tracking.io.yaml_loader.load_yaml"></a>
 
 ### horai.tracking.io.yaml_loader.load_yaml(text)
 
-Parse a YAML document with the scalar types of the YAML 1.2 core schema.
+Return the data of one YAML document, each plain scalar read by the core schema of YAML 1.2.
+
+* **Parameters:**
+  **text** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – The text of the document.
+* **Returns:**
+  The data: None, a boolean, an integer, a float, a string, a list or a dictionary.
+* **Return type:**
+  Any
+* **Raises:**
+  **yaml.YAMLError** – If the text is not one YAML document, an explicit tag lies outside the core schema or names
+      a value outside its type, or the name of an anchor or an alias holds a character that
+      PyYAML and YAML 1.2 read apart.
 
 ### Examples
 
 ```pycon
->>> load_yaml("day: 2026-11-13\nstart: 10:00\nanswer: no\nrisk: true")
-{'day': '2026-11-13', 'start': '10:00', 'answer': 'no', 'risk': True}
+>>> load_yaml("a: on\nb: 2026-12-01\nc: 0o17\nd: 017\ne: true\n")
+{'a': 'on', 'b': '2026-12-01', 'c': 15, 'd': 17, 'e': True}
 ```
 
 <a id="horai.tracking.io.yaml_loader.reads_alike"></a>
 
 ### horai.tracking.io.yaml_loader.reads_alike(text)
 
-Whether the plain scalar text reads as one value under the reader of tracking, a reader
-of YAML 1.1 and a reader of YAML 1.2.
+Return whether a plain scalar reads as the same type and value under the core schema of YAML
+1.2 and under each source of the YAML 1.1 types, as the YAML scalars specification states.
 
-A day or a moment in ISO form is exempt: a reader that gives it a date object keeps its text,
-which the consumer writes back in ISO form. Any other difference loses the text, such as the
-boolean that YAML 1.1 gives to `on`, `yes` or `off`, the integer 600 that it gives to
-`10:00`, or the moment that it gives to `2026-12-31 10:00:00`, whose ISO form holds a `T`.
+The two sources are the type repository and PyYAML, so `y` reads apart by the repository,
+and `1.5_0` and `-.5` read apart by PyYAML. A day `YYYY-MM-DD`, and a moment
+`YYYY-MM-DDThh:mm:ss` with a numeric offset `+hh:mm` or `-hh:mm` or none, read alike when
+they name a valid date, by the exemption of the specification. Any other timestamp of YAML 1.1
+reads apart.
 
-### Examples
-
-```pycon
->>> texts = ["Call Ana", "2026-12-01", "on", "no", "10:00", "017", "2026-12-31 10:00:00"]
->>> [reads_alike(text) for text in texts]
-[True, True, False, False, False, False, False]
-```
-
-<a id="horai.tracking.io.yaml_loader.writes_plain"></a>
-
-### horai.tracking.io.yaml_loader.writes_plain(text)
-
-Whether the string text can be written as a plain scalar: it reads back as the string
-text under the reader of tracking, and as the same value under every other reader.
+* **Parameters:**
+  **text** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – The text of one plain scalar, as a file writes it without quotes.
+* **Returns:**
+  True when a writer may write the string plain, as far as its type is concerned.
+* **Return type:**
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 ### Examples
 
 ```pycon
->>> [writes_plain(text) for text in ["Call Ana", "2026-12-01", "on", "a: b", "null"]]
-[True, True, False, False, False]
+>>> [reads_alike(text) for text in ("on", "n", "10:00", "017", "0o17", "1_000", "1e5")]
+[False, False, False, False, False, False, False]
+>>> [reads_alike(text) for text in ("-.5", "1.5_0", "<<", "=", "2026-12-31 10:00:00")]
+[False, False, False, False, False]
+>>> [reads_alike(text) for text in ("0x1F", ".inf", ".nan", "true", "12", "1.5", "lab")]
+[True, True, True, True, True, True, True]
+>>> [reads_alike(text) for text in (".", "..", "1.2.3")]
+[True, True, True]
+>>> reads_alike("2026-12-01"), reads_alike("2026-12-31T10:00:00+01:00")
+(True, True)
+>>> reads_alike("2026-12-31T10:00:00Z"), reads_alike("2026-02-30")
+(False, False)
 ```
 
 <a id="horai.tracking.io.yaml_loader.scalar"></a>
 
-### horai.tracking.io.yaml_loader.scalar(text)
+### horai.tracking.io.yaml_loader.scalar(text, \*, flow=True)
 
-Write text as a YAML scalar that every reader reads back as text: plain when possible,
-else in single quotes, or in double quotes when the text holds a character that single quotes
-cannot hold.
+Return the written form of a string, as a key or a value of a YAML file.
+
+The string stays plain when the core schema reads it as a string, when [`reads_alike()`](#horai.tracking.io.yaml_loader.reads_alike)
+holds for it, and when its characters meet the conditions of the specification on a plain
+string, those of a flow collection included unless `flow` is false. Otherwise, it is written
+in single quotes, or in double quotes with the escapes of JSON when it holds a line break, a
+byte order mark or a character outside the printable set of YAML.
+
+* **Parameters:**
+  * **text** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – The string to write.
+  * **flow** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Whether the string may be written inside a flow collection, between brackets or braces.
+    The default holds in every position; a writer of block collections only passes false, so
+    that a comma or a bracket does not quote the string.
+* **Returns:**
+  The text of the scalar, which every reader of YAML 1.1 or of the core schema reads as the
+  string.
+* **Return type:**
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 ### Examples
 
 ```pycon
->>> [scalar(text) for text in ["Call Ana", "on", "it's: done", "tab\there"]]
-['Call Ana', "'on'", "'it''s: done'", '"tab\\there"']
+>>> scalar("lab"), scalar("on"), scalar("017"), scalar("a, b"), scalar("'a'")
+('lab', "'on'", "'017'", "'a, b'", "'''a'''")
+>>> print(scalar("two\nlines"))
+"two\nlines"
+>>> scalar("2026-12-01"), scalar("")
+('2026-12-01', "''")
+>>> scalar("a, b", flow=False), scalar("[x]", flow=False), scalar("on", flow=False)
+('a, b', "'[x]'", "'on'")
+>>> scalar("?x", flow=False), scalar("?x"), scalar("a:b"), scalar("a: b")
+('?x', "'?x'", 'a:b', "'a: b'")
 ```
 
 <a id="horai.tracking.io.yaml_loader.unportable_scalars"></a>
 
 ### horai.tracking.io.yaml_loader.unportable_scalars(text)
 
-Return the plain scalars of the YAML document text, keys and values, that do not read
-alike under every reader, each once, in the order of the document.
+Return the plain scalars of the YAML document text, keys and values, that a reader of YAML
+1.1 and a reader of YAML 1.2 read apart, each once, in the order of the document.
 
 ### Examples
 
@@ -833,10 +857,11 @@ Writing of the capture files whose list entries holds one line of text per entry
 
 The inbox receives the work that arises during a block, one line of authored text per entry. An
 entry is appended as one line to the list entries of the file, in the form of the clock entries,
-so that the rest of the file, comments included, is left as written. The text is written as a YAML
-scalar that reads back as the same string: plain when every YAML reader reads the plain form alike,
-a day or a moment included, and quoted otherwise, such as a text that holds `: `` or `` #`,
-starts with `-` or `{`, or reads as a boolean or a null.
+so that the rest of the file, comments included, is left as written. The text is written by
+scalar as the item of a block list: plain when a reader of YAML 1.1 and a reader of YAML 1.2 read
+the plain form alike, a day or a moment included, and quoted otherwise, such as a text that holds
+`: `` or `` #`, starts with `- `` or ``{`, or reads as a boolean or a null. A comma stays plain,
+since the item lies in no flow collection.
 
 <a id="horai.tracking.io.capture_writer.INBOX_PLACE"></a>
 

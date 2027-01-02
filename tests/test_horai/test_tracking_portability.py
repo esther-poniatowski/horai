@@ -22,20 +22,23 @@ from .cli_support import copy_plan_a, run
         pytest.param("on", False, id="boolean-of-yaml-1.1"),
         pytest.param("Off", False, id="boolean-capitalized"),
         pytest.param("yes", False, id="yes"),
-        pytest.param("y", True, id="letter-y"),
+        pytest.param("y", False, id="boolean-of-the-type-repository"),
         pytest.param("10:00", False, id="sexagesimal"),
         pytest.param("017", False, id="leading-zero"),
-        pytest.param("0x1F", False, id="hexadecimal"),
-        pytest.param(".inf", False, id="infinity"),
+        pytest.param("0x1F", True, id="hexadecimal"),
+        pytest.param(".inf", True, id="infinity"),
         pytest.param("true", True, id="boolean-of-every-reader"),
         pytest.param("12", True, id="decimal"),
+        pytest.param(".", True, id="path-of-the-root"),
+        pytest.param("-.5", False, id="sign-before-the-point"),
     ],
 )
 def test_plain_scalar_reads_alike_only_when_every_reader_gives_it_one_value(
     text: str, alike: bool
 ) -> None:
-    """A plain scalar reads alike when the reader of `tracking`, YAML 1.1 and YAML 1.2 give it one
-    value, a day or a moment whose ISO form is its text excepted."""
+    """A plain scalar reads alike when a reader of YAML 1.1 and a reader of YAML 1.2 give it one
+    value, as the YAML scalars specification of Anagraphe states, a valid day or moment in ISO form
+    excepted."""
     assert reads_alike(text) is alike
 
 

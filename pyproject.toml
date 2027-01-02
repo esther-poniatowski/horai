@@ -44,7 +44,7 @@ dependencies = [
     # Hodegos resolves the root of a command and locates `horai.yml`.
     "hodegos>=0.1,<1",
     # anagraphe-read parses the logical targets and derives the identity of a repository.
-    "anagraphe-read>=0.20,<1",
+    "anagraphe-read>=0.22.1,<1",
 ]
 
 

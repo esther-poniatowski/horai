@@ -205,17 +205,21 @@ def test_empty_inbox_becomes_a_block_list(plan: Path, schemas: SchemaSet) -> Non
         ("on", "'on'"),
         ("10:00", "'10:00'"),
         ("42", "'42'"),
+        ("y", "'y'"),
+        ("Call Ana, then Bob", "Call Ana, then Bob"),
         ("it's the editor's turn: reply", "'it''s the editor''s turn: reply'"),
         ("  indented", "'  indented'"),
-        ("tab\there", '"tab\\there"'),
+        ("tab\there", "'tab\there'"),
+        ("line\u2028break", '"line\\u2028break"'),
     ],
 )
 def test_text_of_an_entry_reads_back_as_the_same_string(
     plan: Path, schemas: SchemaSet, text: str, written: str
 ) -> None:
-    """The text is written plain when every reader reads the plain form alike, and quoted
-    otherwise; it reads back as the same string through the reader of `tracking`, and as the same
-    text through PyYAML, which reads a day as a date whose ISO form is that day."""
+    """The text is written plain when every reader reads the plain form alike, a comma included,
+    since the entry lies in a block list, and quoted otherwise. It reads back as the same string
+    through the reader of `tracking`, and as the same text through PyYAML, which reads a day as a
+    date whose ISO form is that day."""
     path = plan / "capture" / "inbox.yml"
     before = path.read_text()
     append_inbox_entry(plan, text, schemas=schemas)

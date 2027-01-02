@@ -51,7 +51,7 @@ from ruamel.yaml.util import load_yaml_guess_indent
 from ..formats import ACTIONS, ASSET, DELIVERABLE, ENDEAVOR, Family
 from .schemas import SchemaSet
 from .writing import LayoutError, RecordNotFoundError, read_original, replace_file, validate
-from .yaml_loader import load_yaml, writes_plain
+from .yaml_loader import load_yaml, scalar
 
 FORMATS: Mapping[Family, str] = MappingProxyType(
     {
@@ -73,19 +73,22 @@ Location = tuple[str, ...]
 
 
 class _Scalar(str):
-    """A string of the new event, a key or a value, written plain whenever every reader reads its
-    plain form alike, such as a day or a moment."""
+    """A string of the new event, a key or a value, written plain whenever `scalar` writes it
+    plain, such as a day or a moment."""
 
 
 def _represent_scalar(representer: RoundTripRepresenter, data: _Scalar) -> Any:
-    """Represent `data` plain, under the tag that `ruamel.yaml` resolves for its plain form, when
-    every reader reads that form alike; else in single quotes, as ``'on'``, or as a string that the
-    emitter quotes as needed when single quotes cannot hold it."""
+    """Represent `data` in the style of its written form by `scalar`: plain, under the tag that
+    `ruamel.yaml` resolves for its plain form; in single quotes, as ``'on'``; or in double quotes.
+
+    The written form is that of a flow collection, whose conditions hold in a block mapping too,
+    since the new event takes the style of its siblings."""
     value = str(data)
-    if writes_plain(value):
+    written = scalar(value)
+    if written == value:
         tag = representer.dumper.resolver.resolve(ScalarNode, value, (True, False))
         return representer.represent_scalar(tag, value)
-    style = "'" if value.isprintable() else None
+    style = "'" if written.startswith("'") else '"'
     return representer.represent_scalar("tag:yaml.org,2002:str", value, style=style)
 
 

@@ -3,10 +3,11 @@ Writing of the capture files whose list `entries` holds one line of text per ent
 
 The inbox receives the work that arises during a block, one line of authored text per entry. An
 entry is appended as one line to the list `entries` of the file, in the form of the clock entries,
-so that the rest of the file, comments included, is left as written. The text is written as a YAML
-scalar that reads back as the same string: plain when every YAML reader reads the plain form alike,
-a day or a moment included, and quoted otherwise, such as a text that holds ``: `` or `` #``,
-starts with ``-`` or ``{``, or reads as a boolean or a null.
+so that the rest of the file, comments included, is left as written. The text is written by
+`scalar` as the item of a block list: plain when a reader of YAML 1.1 and a reader of YAML 1.2 read
+the plain form alike, a day or a moment included, and quoted otherwise, such as a text that holds
+``: `` or `` #``, starts with ``- `` or ``{``, or reads as a boolean or a null. A comma stays plain,
+since the item lies in no flow collection.
 """
 
 from __future__ import annotations
@@ -45,7 +46,7 @@ def append_text_entry(
     append_entry(
         path,
         f"_schema: {schema_id}\nentries:\n",
-        f"  - {scalar(text)}\n",
+        f"  - {scalar(text, flow=False)}\n",
         SchemaSet.load() if schemas is None else schemas,
         expected=text,
     )

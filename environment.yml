@@ -41,5 +41,5 @@ dependencies:
       # Merismos is required by anagraphe-read; the commit is the pin of Anagraphe
       - merismos @ git+https://github.com/esther-poniatowski/merismos.git@74267731c172676ace9cee9ea224d74d118b1f32
       # The logical targets and the identity of a repository are read by anagraphe-read
-      - anagraphe-read @ git+https://github.com/esther-poniatowski/anagraphe.git@3be9614073b7806ccac0be4e6834b6cd6ceda37f#subdirectory=packages/read-python
+      - anagraphe-read @ git+https://github.com/esther-poniatowski/anagraphe.git@8ff6d99bae2e812125e3ec005c5690cc09ff1fdd#subdirectory=packages/read-python
 variables:
